@@ -9,7 +9,8 @@ extends RefCounted
 ##   turret   stands still and is not pushed (or hops around slowly with "speed" > 0); shakes, then
 ##            shoots its "pattern" when the player is within "range" (Enemy.shoot_pattern).
 ##   wall     climbs around on the walls ("climb" metres up), cannot touch the player and shoots its
-##            "pattern" from up there. Turns around now and then.
+##            "pattern" from up there. Turns around now and then ("speed" 0 = sticks where it is,
+##            like the worms of the Moormutter). "shot_range" = its shots fade after that many metres.
 ##   bouncer  flies diagonally through the room and bounces off walls and rocks, like a ball.
 ##   spawner  keeps away from the player (closer than "flee" metres: it runs) and lets out helpers
 ##            ("summon") every "spawn_every" seconds; it swells up before. Chase it!
@@ -215,7 +216,11 @@ func _fire_when_ready(delta: float, distance: float) -> void:
 	if _timer <= 0.0:
 		_timer = interval() * enemy.rng.randf_range(0.9, 1.15)
 		if _shot_done:
-			enemy.shoot_pattern(String(enemy.data.get("pattern", "aimed")), {})
+			# "shot_range": the shots fade after that many metres (life = range / speed).
+			var options: Dictionary = {}
+			if enemy.data.has("shot_range"):
+				options["life"] = float(enemy.data["shot_range"]) / maxf(0.5, float(enemy.data.get("shot_speed", 4.0)))
+			enemy.shoot_pattern(String(enemy.data.get("pattern", "aimed")), options)
 		_shot_done = false
 
 
@@ -231,7 +236,7 @@ func _wall(delta: float, distance: float) -> void:
 		_turn_wait = enemy.rng.randf_range(3.0, 6.0)
 		_way = -_way
 	_along = fposmod(_along + _way * enemy.speed() * delta, perimeter)
-	var flat: Vector2 = _point_along(rect, _along)
+	var flat: Vector2 = point_along(rect, _along)
 	place = Vector3(flat.x, float(enemy.data.get("climb", 1.4)), flat.y)
 	_fire_when_ready(delta, distance)
 
@@ -255,11 +260,11 @@ func _wall_ghost(delta: float, distance: float) -> void:
 				# Not in a door: try a few places along the walls.
 				for attempt in 12:
 					_along = enemy.rng.randf_range(0.0, perimeter)
-					var flat: Vector2 = _point_along(rect, _along)
+					var flat: Vector2 = point_along(rect, _along)
 					var mid: Vector2 = rect.get_center()
 					if absf(flat.x - mid.x) > 1.6 and absf(flat.y - mid.y) > 1.6:
 						break
-				var spot: Vector2 = _point_along(rect, _along)
+				var spot: Vector2 = point_along(rect, _along)
 				place = Vector3(spot.x, 0, spot.y)
 				_state = Ghost.EMERGING
 				_left = float(data.get("emerge", 0.9))
@@ -310,7 +315,7 @@ func _sink(data: Dictionary) -> void:
 
 
 ## The point `along` metres around the rectangle (clockwise from the top left corner).
-static func _point_along(rect: Rect2, along: float) -> Vector2:
+static func point_along(rect: Rect2, along: float) -> Vector2:
 	var w: float = rect.size.x
 	var h: float = rect.size.y
 	if along < w:

@@ -26,7 +26,7 @@ func run() -> void:
 	var total: int = int(bag.call("total_value"))
 	check(total > 0, "the furs are worth something")
 	check(worth.text.contains(str(total)), "the window shows the worth of the bag")
-	check((window.get("_stats") as Label).text.contains("Synergien"), "the values show the synergies")
+	check((window.get("_stats") as Label).text.contains("Reichweite"), "the values show the range")
 	# Quick drop: hover the fur, hold X.
 	var index: int = -1
 	for i in int(bag.call("size")):

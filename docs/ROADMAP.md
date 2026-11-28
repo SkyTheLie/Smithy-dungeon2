@@ -165,6 +165,7 @@ Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsi
 - ✅ Sturmadler-Boss (Meteoriten, Sturzflug, Windstoß; `storm_eagle`, `feature/vogel-boss`).
 - ✅ Säurewurm-Boss (Sprung aus dem Boden, Säurepfützen; `acid_worm`, `feature/wurm-boss`).
 - ✅ Wandgeist: kommt aus der Wand, zieht an, Kralle (`wall_wraith`, ai `wall_ghost`, `feature/wand-geist`).
+- ✅ Moormutter wirft Wandwürmer an die Wände (Angriff `wall_toss`, Gegner `wall_worm`, ai `wall` mit speed 0): kleben fest, schießen nur bis 7 m, Schüsse verglühen nach 7,5 m (`shot_range`). Tab zeigt Reichweite statt Synergien (2026-11-29).
 - ✅ Gegner machen je Dungeon mehr Schaden (`damage_mult`), Moor/Wiese mehr Leben, Kraft +0,4 (`feature/gegner-skalierung`).
 - ✅ Skills überarbeitet: große Stufen am Dungeon-Fortschritt, Punkte reichen nicht für alles, Kraft/Blaues Herz teurer, schwache Skills stärker (`feature/skills-dungeons`).
 - ✅ Musik wird je Boss-Phase schneller (`feature/boss-musik`).
