@@ -261,8 +261,10 @@ static func _describe_backpack(piece: Dictionary, with_price: bool) -> String:
 	var lines: Array[String] = [Language.translate(String(data.get("name", ""))), Language.translate("Rucksack: %d×%d Felder") % [cells.x, cells.y]]
 	if with_price:
 		lines.append(Language.translate("Preis: %d Gold") % int(piece.get("price", 0)))
+	if piece.has("uid"):
+		lines.append(Language.translate("Belegt: %d/%d") % [(piece.get("items", []) as Array).size(), cells.x * cells.y])
 	lines.append(Language.translate(String(data.get("desc", ""))))
-	lines.append(Language.translate("Klick oder in den Reiter Inventar ziehen: an das Inventar anbauen"))
+	lines.append(Language.translate("Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."))
 	return "\n".join(lines)
 
 

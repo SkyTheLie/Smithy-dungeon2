@@ -2097,6 +2097,9 @@ msgstr "クリック：このセットを装備・右クリック：今の装備
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "クリック：整理（T）・右クリック：並び順変更・Ctrl+クリック：ロック"
 
+msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
+msgstr "クリック：開く。上にドラッグ：中に入れる。インベントリタブへドラッグ：取り付ける（中身も一緒）。"
+
 msgid "Klick: öffnen. Teile darauf ziehen: hineinlegen."
 msgstr "クリック：開く。ドラッグで重ねる：しまう。"
 
@@ -3896,6 +3899,9 @@ msgstr "壁の亡霊"
 
 msgid "Wandspinne"
 msgstr "壁グモ"
+
+msgid "Wandwurm"
+msgstr "壁ワーム"
 
 msgid "Warm und dicht."
 msgstr "暖かくて厚い。"

@@ -61,7 +61,7 @@ func add_backpacks(placements: Array) -> void:
 		return
 	for entry: Variant in placements:
 		for cell: Vector2i in BagLayout.cells_of(entry):
-			cells[cell] = String((entry as Dictionary)["id"])
+			cells[cell] = BagLayout.key_of(entry)
 	changed.emit()
 
 

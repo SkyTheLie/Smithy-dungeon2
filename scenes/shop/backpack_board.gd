@@ -9,7 +9,9 @@ extends Control
 ## The loot brought home lies on it too (MetaState.bag_places, not the safe place: that is its own
 ## board in the shop): drag it to move it (move_in_bag), into the stash (the shop) or from the
 ## stash into the bag (stash_to_bag), also gear, relics and potions (carried along, lost on death
-## unless in the safe place). A backpack with loot in it stays where it is.
+## unless in the safe place). A backpack with loot on it does not move; taken off into the
+## stash, the loot on it goes into it (MetaState.detach_backpack). The same kind of backpack may
+## hang there twice: attached ones are known by their own name (BagLayout.key_of).
 
 signal changed
 
@@ -18,6 +20,8 @@ const BAG_FILL := Color(0.3, 0.22, 0.17)
 const BAG_LINE := Color(0.55, 0.4, 0.28)
 const OK_COLOR := Color(0.3, 0.9, 0.35, 0.45)
 const BAD_COLOR := Color(1.0, 0.25, 0.2, 0.45)
+## The picture of an attached backpack is faint: its cells and the loot on them stay clear.
+const ICON_ALPHA: float = 0.3
 
 var cell_px: float = 16.0
 var _area: Rect2i
@@ -136,7 +140,7 @@ func _draw() -> void:
 		var texture: Texture2D = icon_of(id)
 		if texture:
 			var side: float = minf(minf(whole.size.x, whole.size.y) * 0.8, 40.0)
-			draw_texture_rect(texture, Rect2(whole.get_center() - Vector2(side, side) / 2.0, Vector2(side, side)), false, Color(1, 1, 1, 0.85))
+			draw_texture_rect(texture, Rect2(whole.get_center() - Vector2(side, side) / 2.0, Vector2(side, side)), false, Color(1, 1, 1, ICON_ALPHA))
 	for i in _places.size():
 		var place: Dictionary = _places[i]
 		var at := Vector2i(int(place["x"]), int(place["y"]))
@@ -157,24 +161,24 @@ func _notification(what: int) -> void:
 		queue_redraw()
 
 
-## The attached backpack lying on `cell` ("" = none).
+## The own name (BagLayout.key_of) of the attached backpack lying on `cell` ("" = none).
 func backpack_at(cell: Vector2i) -> String:
 	for entry: Variant in MetaState.backpacks():
 		if BagLayout.cells_of(entry).has(cell):
-			return String((entry as Dictionary)["id"])
+			return BagLayout.key_of(entry)
 	return ""
 
 
-## Drag data for attached backpack `id`: turned `rot`, grabbed at cell `grab` of it. Sets the
-## preview on `source`.
-func make_drag(source: Control, id: String, rot: bool, grab: Vector2i) -> Dictionary:
+## Drag data for the attached backpack named `key` (kind `id`): turned `rot`, grabbed at cell
+## `grab` of it. Sets the preview on `source`.
+func make_drag(source: Control, key: String, id: String, rot: bool, grab: Vector2i) -> Dictionary:
 	var preview := BagBoard.DragPreview.new()
 	preview.setup_box(icon_of(id), BagLayout.backpack_size(id), rot, grab, cell_px, color_of(id))
 	var holder := Control.new()
 	holder.add_child(preview)
 	source.set_drag_preview(holder)
 	AudioManager.play_sound("pickup", 1.2)
-	return {"backpack": id, "rot": rot, "grab": grab, "size": BagLayout.backpack_size(id), "preview": preview}
+	return {"backpack": key, "backpack_id": id, "rot": rot, "grab": grab, "size": BagLayout.backpack_size(id), "preview": preview}
 
 
 func _get_drag_data(at: Vector2) -> Variant:
@@ -184,23 +188,24 @@ func _get_drag_data(at: Vector2) -> Variant:
 	if index >= 0:
 		var place: Dictionary = _places[index]
 		return ItemBoard.make_drag(self, "bag", index, place, bool(place.get("rot", false)), cell - Vector2i(int(place["x"]), int(place["y"])), cell_px)
-	var id: String = backpack_at(cell)
-	if id.is_empty():
+	var key: String = backpack_at(cell)
+	if key.is_empty():
 		return null
 	for entry: Variant in MetaState.backpacks():
 		var placement: Dictionary = entry
-		if String(placement["id"]) == id:
-			return make_drag(self, id, bool(placement["rot"]), cell - Vector2i(int(placement["x"]), int(placement["y"])))
+		if BagLayout.key_of(placement) == key:
+			return make_drag(self, key, String(placement["id"]), bool(placement["rot"]), cell - Vector2i(int(placement["x"]), int(placement["y"])))
 	return null
 
 
-## The backpack id of a drag: an attached one ("backpack") or one from the stash ("" = neither).
+## The backpack kind (backpacks.json id) of a drag: an attached one ("backpack" = its own name,
+## "backpack_id" = its kind) or one from the stash ("" = neither).
 static func dragged_backpack(data: Variant) -> String:
 	if not data is Dictionary:
 		return ""
 	var drag: Dictionary = data
 	if drag.has("backpack"):
-		return String(drag["backpack"])
+		return String(drag.get("backpack_id", drag["backpack"]))
 	if String(drag.get("from", "")) == "stash" and ShopGoods.is_backpack(drag.get("piece", {})):
 		return String((drag["piece"] as Dictionary)["id"])
 	return ""
@@ -211,12 +216,12 @@ static func allowed(drag: Dictionary, cell: Vector2i) -> bool:
 	var id: String = dragged_backpack(drag)
 	var placed: Array = MetaState.backpacks()
 	if drag.has("backpack"):
-		return BagLayout.is_valid(BagLayout.with_moved(placed, id, cell, bool(drag["rot"])))
+		return BagLayout.is_valid(BagLayout.with_moved(placed, String(drag["backpack"]), cell, bool(drag["rot"])))
 	# A new one from the stash: only below the limit (MetaState.backpack_limit).
 	if not MetaState.can_attach_backpack():
 		return false
 	var next: Array = placed.duplicate()
-	next.append({"id": id, "x": cell.x, "y": cell.y, "rot": bool(drag["rot"])})
+	next.append({"id": id, "key": BagLayout.new_key(placed, id), "x": cell.x, "y": cell.y, "rot": bool(drag["rot"])})
 	return BagLayout.is_valid(next)
 
 

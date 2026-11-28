@@ -579,7 +579,7 @@ func _stash_judge(data: Dictionary, cell: Vector2i, rot: bool) -> int:
 	var own: Array[Dictionary] = MetaState.stash()
 	var grid: Vector2i = MetaState.stash_grid()
 	if data.has("backpack"):
-		var piece: Dictionary = {"id": String(data["backpack"]), "backpack": true}
+		var piece: Dictionary = {"id": BackpackBoard.dragged_backpack(data), "backpack": true}
 		return 1 if ItemGrid.fits(own, grid, piece, cell, rot) else 0
 	if String(data.get("from", "")) == "table":
 		var price: int = int((data["piece"] as Dictionary).get("price", 0))
@@ -649,9 +649,9 @@ func _container_under(data: Dictionary, cell: Vector2i) -> int:
 	var own: Array[Dictionary] = MetaState.stash()
 	var target: int = ItemGrid.index_at(own, cell + (data.get("grab", Vector2i.ZERO) as Vector2i))
 	var index: int = int(data.get("index", -1))
-	if target < 0 or target == index or not ShopGoods.is_container(own[target]):
+	if target < 0 or target == index or not ShopGoods.is_box(own[target]):
 		return -1
-	var uid: int = int(own[target].get("uid", 0))
+	var uid: int = MetaState.box_uid(target)
 	return uid if MetaState.container_fits(uid, index) else -1
 
 
@@ -1458,9 +1458,10 @@ func _on_inventory_clicked(index: int) -> void:
 			_bark("no_room")
 		_refresh()
 		return
-	# A container: open it (again: close it).
-	if ShopGoods.is_container(own[index]):
-		var uid: int = int(own[index].get("uid", 0))
+	# A container or a backpack: open it (again: close it). Backpacks are attached by dragging
+	# them into the Inventar tab.
+	if ShopGoods.is_box(own[index]):
+		var uid: int = MetaState.box_uid(index)
 		if _container_window.visible and _container_window.uid == uid:
 			_container_window.close_box()
 		else:

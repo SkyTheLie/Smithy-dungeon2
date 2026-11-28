@@ -32,6 +32,9 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-11-29 · fix/rucksaecke · `container_put` speicherte Beute über `_owned` (für Ausrüstung gedacht): aus 5 Erz wurde 1 Stück mit `rarity`, das danach nicht mehr als Beute galt · neu: Beute und Ausrüstung getrennt behandeln (`_is_loot` prüfen), bevor eine Hilfsfunktion ein Teil umbaut
+- 2026-11-29 · fix/rucksaecke · Angebaute Rucksäcke hießen nach ihrer Art (`id`), darum ging dieselbe Art nur einmal · 5 (Dinge, die es mehrfach geben kann, bekommen einen eigenen Namen/uid statt der Art-Id)
+
 - 2026-11-28 · feature/kisten · `Content.pick_weighted` mit Zahlen als Ids (`rings` [[1, 3], [2, 1]]): `String(1)` gibt es nicht, Absturz beim Bauen der Ebene · neu: `pick_weighted` nur mit Text-Ids; Zahlen-Tabellen vorher mit `str()` umwandeln
 
 - 2026-11-28 · feature/behaelter-tausch · `test_shop` schlug selten fehl: `end_run` mit ungesetztem Zufall, Egon nahm nachts manchmal die ganze Dose (1 %), danach fehlte Gold zum Kaufen · 13 (Tests geben `end_run` immer einen Zufall mit festem Seed)

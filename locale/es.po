@@ -2097,6 +2097,9 @@ msgstr "Clic: ponerse este conjunto · Clic derecho: guardar lo que llevas"
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Clic: ordenar (T) · Clic derecho: cambiar orden · Ctrl+clic en una pieza: bloquear"
 
+msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
+msgstr "Clic: abrir; arrastra objetos encima: guardarlos. Arrástrala a la pestaña Inventario: acoplarla (el contenido va con ella)."
+
 msgid "Klick: öffnen. Teile darauf ziehen: hineinlegen."
 msgstr "Clic: abrir. Arrastra piezas encima: guardarlas."
 
@@ -3896,6 +3899,9 @@ msgstr "Espectro del muro"
 
 msgid "Wandspinne"
 msgstr "Araña de Pared"
+
+msgid "Wandwurm"
+msgstr "Gusano de pared"
 
 msgid "Warm und dicht."
 msgstr "Cálido y espeso."

@@ -2097,6 +2097,9 @@ msgstr "Clique: vestir este conjunto · Clique direito: salvar o que você veste
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Clique: organizar (T) · Clique direito: mudar ordem · Ctrl+clique numa peça: travar"
 
+msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
+msgstr "Clique: abrir; arraste itens para cima: guardar. Arraste para a aba Inventário: prender (o conteúdo vai junto)."
+
 msgid "Klick: öffnen. Teile darauf ziehen: hineinlegen."
 msgstr "Clique: abrir. Arraste peças para cima: guardar."
 
@@ -3896,6 +3899,9 @@ msgstr "Espectro da parede"
 
 msgid "Wandspinne"
 msgstr "Aranha de Parede"
+
+msgid "Wandwurm"
+msgstr "Verme de parede"
 
 msgid "Warm und dicht."
 msgstr "Quente e espessa."

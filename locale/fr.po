@@ -2097,6 +2097,9 @@ msgstr "Clic : porter cette tenue · Clic droit : enregistrer ce que tu portes"
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Clic : trier (T) · Clic droit : changer le tri · Ctrl+clic sur un objet : verrouiller"
 
+msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
+msgstr "Clic : ouvrir ; glisser des objets dessus : les ranger. Glisser dans l'onglet Inventaire : l'attacher (le contenu suit)."
+
 msgid "Klick: öffnen. Teile darauf ziehen: hineinlegen."
 msgstr "Clic : ouvrir. Glisser des objets dessus : les ranger."
 
@@ -3896,6 +3899,9 @@ msgstr "Spectre du mur"
 
 msgid "Wandspinne"
 msgstr "Araignée des Murs"
+
+msgid "Wandwurm"
+msgstr "Ver des murs"
 
 msgid "Warm und dicht."
 msgstr "Chaude et épaisse."
