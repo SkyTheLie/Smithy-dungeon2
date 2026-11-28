@@ -127,7 +127,7 @@ func _section_title(tier: int) -> Label:
 	var data: Dictionary = (Content.relics().get("tiers", {}) as Dictionary).get(str(tier), {})
 	var runs: int = int(data.get("dungeons", 0))
 	var hold: String = Language.translate("Hält für immer") if runs <= 0 else Language.translate("Hält noch %d Dungeons") % runs
-	title.text = "R%d · %s · %s" % [tier, Language.translate("Relikt"), hold]
+	title.text = "%s · %s · %s" % [Language.translate("Stufe %d") % tier, Language.translate("Relikt"), hold]
 	title.add_theme_color_override("font_color", Rarity.color(int(data.get("rarity", tier))))
 	return title
 

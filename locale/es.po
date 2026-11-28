@@ -1743,6 +1743,9 @@ msgstr "¡Bien hecho! Ahora, a la mazmorra."
 msgid "Gute Wahl! Ein Sammlerstück. Ehrlich!"
 msgstr "¡Buena elección! Una pieza de colección. ¡De verdad!"
 
+msgid "Göttlich"
+msgstr "Divino"
+
 msgid "Habe %d Herz-Container gleichzeitig"
 msgstr "Ten %d contenedores de corazón a la vez"
 
@@ -2772,6 +2775,9 @@ msgstr "Reliquias y supervivencia"
 msgid "Relikte einer Stufe mehr gehen nie kaputt: erst Stufe 1, dann Stufe 2 und so weiter."
 msgstr "Las reliquias de un nivel más nunca se rompen: primero el nivel 1, luego el 2 y así."
 
+msgid "Relikte zweier Stufen mehr gehen nie kaputt: erst Stufe 1 und 2, dann 3 und 4 und so weiter."
+msgstr "Las reliquias de dos niveles más nunca se rompen: primero los niveles 1 y 2, luego 3 y 4, y así sucesivamente."
+
 msgid "Relikte: %d %% pro Hebel, Stufen %s"
 msgstr "Reliquias: %d %% por palanca, niveles %s"
 
@@ -3761,6 +3767,9 @@ msgstr "Abajo está tu bolsa. Ahí va todo lo que compras o traes de la mazmorra
 
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Entre nosotros, socio: el jefe final de las brasas guarda un rubí de brasa. Tráemelo y te enseño el camino al pantano. ¡En serio!"
+
+msgid "Uralt"
+msgstr "Ancestral"
 
 msgid "Utility"
 msgstr "Utilidad"

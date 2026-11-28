@@ -1743,6 +1743,9 @@ msgstr "Отлично! Теперь — в подземелье."
 msgid "Gute Wahl! Ein Sammlerstück. Ehrlich!"
 msgstr "Хороший выбор! Коллекционная вещь. Честно!"
 
+msgid "Göttlich"
+msgstr "Божественный"
+
 msgid "Habe %d Herz-Container gleichzeitig"
 msgstr "Имей %d сердец-контейнеров одновременно"
 
@@ -2772,6 +2775,9 @@ msgstr "Реликвии и выживание"
 msgid "Relikte einer Stufe mehr gehen nie kaputt: erst Stufe 1, dann Stufe 2 und so weiter."
 msgstr "Реликвии ещё одного уровня никогда не ломаются: сначала уровень 1, потом 2 и так далее."
 
+msgid "Relikte zweier Stufen mehr gehen nie kaputt: erst Stufe 1 und 2, dann 3 und 4 und so weiter."
+msgstr "Реликвии ещё двух уровней никогда не ломаются: сначала 1 и 2, потом 3 и 4 и так далее."
+
 msgid "Relikte: %d %% pro Hebel, Stufen %s"
 msgstr "Реликвии: %d %% за рывок, ступени %s"
 
@@ -3761,6 +3767,9 @@ msgstr "Внизу твоя сумка. Туда попадает всё, что
 
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Между нами, партнёр: финальный босс углей хранит угольный рубин. Принеси его мне, и я покажу дорогу к болоту. Честно!"
+
+msgid "Uralt"
+msgstr "Древний"
 
 msgid "Utility"
 msgstr "Польза"

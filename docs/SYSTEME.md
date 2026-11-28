@@ -463,6 +463,13 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `WispLure` (`scenes/objects/wisp_lure.gd`): `Dungeon._add_wisp` stellt in normale Räume von Themen mit `wisps: true` (Sumpfufer, Tiefes Moor) mit `chance` ein grünes Licht (Kugel, Lichthof, Licht, schwebt). Erst wenn der Raum geschafft ist und der Spieler näher als `lure_distance` kommt, fliegt es zur nächsten von `spots` Stellen (Ton `voice`). An der letzten ruft es `Dungeon.wisp_reached`: Schatz (`treasure_chance`: Münzen `coins` + `per_floor`, außerhalb des Raum-Budgets) oder Hinterhalt (Türen zu, Gegner `ambush`).
 - Eigener Zufall je Raum (`hash([Seed, Ebene, Zelle, "wisp"])`). Daten: `floors.json` `wisps`. Test: `test_wisps_play`.
 
+## Relikt-Stufen 1–10 – 2026-11-28 (`feature/relikt-stufen`)
+
+- `data/relics.json` `tiers` 1–10: Haltbarkeit 5, 5, 4, 4, 3, 3, 2, 2, 1, 1 Dungeons; Preis 40 … 800; Gewicht 10 … 1; Spielerstufe 0, 2, 5, 8, 11, 14, 17, 20, 24, 28; dazu `unlock` (`MetaState.meets`): Stufe 5–6 nach der Glut, 7–8 nach dem Moor, 9 nach der Wiese, 10 nach dem Frostgipfel (`ShopGoods.is_tier_open`).
+- Verteilung der 177 Relikte: 12, 14, 16, 20, 22, 22, 22, 18, 16, 15 (vorher 19/24/106/28 auf 4 Stufen). Gerechnet aus der alten Stufe und einer Stärke-Schätzung (Werte, Flags, Boss-/Geheim-Pool, Freischaltung); einzelne Relikte lassen sich in `items` von Hand verschieben.
+- Farben: `Rarity` hat jetzt R1–R10 (R9 Uralt türkis, R10 Göttlich himmelweiß, nur für Relikte). Lexikon zeigt „Stufe N · Relikt“, der Chancen-Balken die offenen Stufen als Zahlen.
+- Reliktschutz schützt je Skill-Stufe 2 Relikt-Stufen (`relic_keep_tier` 2).
+
 ## Trank-Skills und Schutztrank – 2026-11-28 (`feature/trank-skills`)
 
 - Neue Gold-Skill-Gruppe **Tränke** (`skills.json` `traenke`): **Trankgürtel** (600 Gold, ab Stufe 6, Effekt `potion_slots`) gibt einen zweiten Trank-Platz (`MetaState.potion_slot_names`, höchstens `potions.json` `slots_max` 2); **Brauerkunst** (2 Stufen, Effekt `potion_heal`) lässt Heiltränke je Stufe ein halbes Herz mehr heilen (`RunState.potion_heal`, auch im Tooltip).

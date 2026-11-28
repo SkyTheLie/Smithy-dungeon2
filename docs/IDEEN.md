@@ -80,7 +80,7 @@ Was gebaut wird, steht in `docs/ROADMAP.md`. Woher die Logik kommt: `docs/SMITHY
   - Jede Stufe ist ein eigener **Pool**. Am Anfang ist nur Stufe 1 offen (davon tauchen nur ein paar im Shop auf, siehe oben: 3 Stück).
   - Weitere Stufen werden **freigeschaltet** durch: Dungeons beenden, bestimmte Sachen zum Händler bringen, Quests.
   - Vorschlag für die Daten: `data/relics.json` mit `tier` 1–10 je Relikt und `data/relic_tiers.json` mit `unlock` je Stufe (wie `unlock` bei Items: `{"type": "wins", "count": 1}`, `{"type": "deliver", "id": "ruby", "count": 3}`, `{"type": "quest", "id": "…"}`).
-  - Offen: Wie hängen die 10 Relikt-Stufen mit den 8 Item-Seltenheiten (R1–R8, Rahmenfarbe) zusammen? Vorschlag: eigene Rahmenfarbe je Stufe.
+  - ✅ Gebaut (2026-11-28, `feature/relikt-stufen`): 10 Stufen in `data/relics.json`, jede mit eigener Rahmenfarbe (R1–R8 wie die Ausrüstung, dazu R9 Uralt türkis und R10 Göttlich himmelweiß); Stufen 5–10 brauchen Spielerstufe und einen besiegten Dungeon. Abgabe beim Händler und Quests als Freischaltung: noch offen.
 - Offen: Kann man ein kaputtes Relikt reparieren / schmieden? Zählt ein Relikt für Synergien mit Run-Items? *(Vorschlag: ja, das macht Spaß.)*
 
 - Schmieden: dieselben Minispiele wie in Smithy (Amboss-Takt, Schleifstein, Werkbank)? → offen, eher später.
@@ -130,7 +130,7 @@ Was gebaut wird, steht in `docs/ROADMAP.md`. Woher die Logik kommt: `docs/SMITHY
 
 Beantwortet am 2026-11-26: Dungeon bleibt 1 : 1 wie Dungeon Smithy (3D), ein Tag = ein Run, neu würfeln wird teurer, Ausrüstung bleibt beim Tod (Inventar und Geld bei sich sind weg), Händler = Egon Ehrlich.
 
-1. Relikt-Stufen 1–10 und Item-Seltenheit R1–R8: eigene Farben je Relikt-Stufe?
+1. ✅ Relikt-Stufen 1–10: eigene Farbe je Stufe (R1–R10).
 2. Kann man ein kaputtes Relikt reparieren?
 3. Zählt ein Relikt für Synergien mit Run-Items? *(Vorschlag: ja.)*
 4. Wie viel steigt der Preis fürs erneute Würfeln? *(Vorschlag: 10, 20, 40, 80 … Gold, am nächsten Tag wieder 10.)*

@@ -334,9 +334,11 @@ static func rarity_chances() -> Array:
 	return result
 
 
-## A relic tier can come on the table from its player level on (relics.json tiers level).
+## A relic tier can come on the table from its player level on (relics.json tiers level), and
+## once its "unlock" is met (e.g. a dungeon beaten).
 static func is_tier_open(tier: int) -> bool:
-	return MetaState.level() >= int(_tier(tier).get("level", 0))
+	var data: Dictionary = _tier(tier)
+	return MetaState.level() >= int(data.get("level", 0)) and MetaState.meets(data.get("unlock", {}))
 
 
 ## The relic tiers that can come now (1, 2 …).

@@ -1743,6 +1743,9 @@ msgstr "よくやった！ さあダンジョンへ。"
 msgid "Gute Wahl! Ein Sammlerstück. Ehrlich!"
 msgstr "いい選択だ！コレクターズアイテムだぜ。正直に！"
 
+msgid "Göttlich"
+msgstr "神話級"
+
 msgid "Habe %d Herz-Container gleichzeitig"
 msgstr "ハートの器を同時に%d個持つ"
 
@@ -2772,6 +2775,9 @@ msgstr "レリックと生存"
 msgid "Relikte einer Stufe mehr gehen nie kaputt: erst Stufe 1, dann Stufe 2 und so weiter."
 msgstr "さらに1段階上の遺物が壊れなくなる。まず段階1、次に段階2…と続く。"
 
+msgid "Relikte zweier Stufen mehr gehen nie kaputt: erst Stufe 1 und 2, dann 3 und 4 und so weiter."
+msgstr "さらに2段階分の遺物が壊れなくなる：まず段階1と2、次に3と4、以下同様。"
+
 msgid "Relikte: %d %% pro Hebel, Stufen %s"
 msgstr "レリック：レバー1回%d %%、段階 %s"
 
@@ -3761,6 +3767,9 @@ msgstr "下がお前のカバンだ。買った物やダンジョンから持ち
 
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "ここだけの話、相棒：残り火の最後のボスが残り火のルビーを守っている。持ってきたら沼への道を教えるよ。本当さ！"
+
+msgid "Uralt"
+msgstr "太古"
 
 msgid "Utility"
 msgstr "補助"

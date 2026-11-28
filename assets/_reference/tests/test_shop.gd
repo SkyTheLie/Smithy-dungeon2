@@ -211,10 +211,10 @@ func _relics() -> void:
 	rng.seed = 8
 	check_eq(goods.call("pick_relic", rng), "", "nothing found yet: no relics")
 	check(goods.call("relic_tier", "moorherz") == 1 and goods.call("relic_runs", "moorherz") == 5, "Moorherz (+1 heart) is weak and holds 5 dungeons")
-	check(goods.call("relic_tier", "dreizack") == 4 and goods.call("relic_runs", "dreizack") == 1, "Dreifachschuss is strong and holds one dungeon")
+	check(goods.call("relic_tier", "dreizack") == 9 and goods.call("relic_runs", "dreizack") == 1, "Dreifachschuss is strong and holds one dungeon")
 	check_eq(goods.call("relic_tier", "glutstab"), 0, "the start weapons are no relics")
 	progress.call("discover", "dreizack")
-	check_eq(goods.call("pick_relic", rng), "", "level 0: only relic tier R1 can come, the Dreifachschuss is R4")
+	check_eq(goods.call("pick_relic", rng), "", "level 0: only relic tier 1 can come, the Dreifachschuss is tier 9")
 	progress.call("discover", "moorherz")
 	check_eq(goods.call("pick_relic", rng), "moorherz", "a found R1 item can come as a relic")
 	check_eq(goods.call("rarity_chances"), [[1, 100.0]], "level 0: only R1 on the table")
@@ -223,7 +223,7 @@ func _relics() -> void:
 	var chances: Array = goods.call("rarity_chances")
 	check(chances.size() >= 5 and is_equal_approx(chances.reduce(func(sum: float, part: Array) -> float: return sum + float(part[1]), 0.0), 100.0),
 			"higher level: more rarities, together 100 %")
-	check_eq(goods.call("open_relic_tiers"), [1, 2, 3, 4] as Array[int], "from level 20: every relic tier")
+	check_eq(goods.call("open_relic_tiers"), [1, 2, 3, 4] as Array[int], "high level, no dungeon beaten: tiers 1 to 4")
 	var found: bool = false
 	for i in 60:
 		var table: Array = goods.call("roll", rng)
@@ -232,10 +232,10 @@ func _relics() -> void:
 			break
 	check(found, "now and then a relic lies on the table")
 	meta.call("start_new")
-	meta.call("gift_gold", 500)
+	meta.call("gift_gold", 1000)
 	meta.call("_write", "table", [goods.call("make_relic", "dreizack")])
 	check(meta.call("buy", 0), "a relic can be bought")
-	check_eq(meta.call("box"), 250, "tier 4 costs 250")
+	check_eq(meta.call("box"), 400, "tier 9 costs 600")
 	var own: Array = meta.call("stash")
 	check(own[0].get("relic") and own[0].get("left") == 1, "it lies in the inventory, one dungeon left")
 	check(meta.call("equip", 0), "it goes into the relic slot")
