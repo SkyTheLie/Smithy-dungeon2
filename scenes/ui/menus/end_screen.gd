@@ -169,7 +169,13 @@ func open(run: RunState, won: bool, fled: bool = false, climbed: bool = false) -
 	if won or fled or climbed:
 		lines.append(Language.translate("Mit nach Hause: %d Gold, %d Beute") % [run.coins, _count(run.bag.contents())])
 	else:
+		lines.append(Language.translate("Getötet von: %s") % run.death_cause_text())
 		lines.append(Language.translate("Gerettet (sicherer Platz): %d Gold, %d Beute") % [_gold(run.bag.safe_contents()), _count(run.bag.safe_contents())])
+		if run.lost_loot > 0 or run.lost_gold > 0:
+			lines.append(Language.translate("Verloren: %d Gold, %d Beute") % [run.lost_gold, run.lost_loot])
+	lines.append(Language.translate("Zeit: %d:%02d") % [int(run.time) / 60, int(run.time) % 60])
+	if run.new_floor_record():
+		lines.append(Language.translate("Neuer Rekord: Ebene %d!") % (run.floor_index + 1))
 	# Keys stay in the dungeon: they break at the way out (Egon tells it in the tutorial).
 	if run.fragile_keys() > 0:
 		lines.append(Language.translate("Schlüssel zerbrochen: %d") % run.fragile_keys())

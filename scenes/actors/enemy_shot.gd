@@ -233,6 +233,7 @@ func pop() -> void:
 			var shot := EnemyShot.new()
 			shot.velocity = Vector3.FORWARD.rotated(Vector3.UP, TAU * i / burst) * maxf(3.5, velocity.length() * 1.6)
 			shot.player = player
+			shot.cause = cause
 			parent.add_child(shot)
 			shot.global_position = Vector3(global_position.x, 0.9, global_position.z)
 	queue_free()

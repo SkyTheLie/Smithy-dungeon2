@@ -12,6 +12,9 @@ msgstr "%d сердец"
 msgid "%d Skillpunkte"
 msgstr "%d очков навыков"
 
+msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
+msgstr "Тебя достал %s? Позорище. Никому не скажу. За небольшие чаевые."
+
 msgid "%s: ab Stufe %d"
 msgstr "%s: с уровня %d"
 
@@ -459,6 +462,9 @@ msgstr "Полоска над рычагом показывает, что мож
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "У босса он был, я знаю! Принеси, если найдёшь. Я подожду. С нетерпением."
 
+msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
+msgstr "Босс, да? В следующий раз ты его побьёшь. Или сначала купишь что-нибудь приличное. У меня, например."
+
 msgid "Der Endboss am Frostgipfel hat einen Frost-Aquamarin. Bring ihn Egon."
 msgstr "У финального босса Морозной вершины есть морозный аквамарин. Принеси его Эгону."
 
@@ -557,6 +563,9 @@ msgstr "Оружие воина: взмах меча бьёт всех пере�
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "Оружие мага: стреляет огненными шарами"
+
+msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
+msgstr "Своя бомба, партнёр? Её бросают подальше. От себя. Маленький совет, бесплатно. Один раз."
 
 msgid "Diebeshand"
 msgstr "Рука вора"
@@ -914,6 +923,9 @@ msgstr "Серебряная руда, удача выше"
 
 msgid "Ein Stab mit Feuer-Spitze. Für Magier."
 msgstr "Посох с огненным навершием. Для магов."
+
+msgid "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast."
+msgstr "Камень с потолка? Есть шлемы. Со скидкой. Почти."
 
 msgid "Ein Wolfsfell, drei Bomben, drei Schlüssel"
 msgstr "Волчья шкура, три бомбы, три ключа"
@@ -1415,6 +1427,9 @@ msgstr "Подбитые враги замедляются"
 
 msgid "Getroffene Gegner werden vergiftet"
 msgstr "Подбитые враги отравлены"
+
+msgid "Getötet von: %s"
+msgstr "Убит: %s"
 
 msgid "Gewinne %d Runs"
 msgstr "Победи в %d забегах"
@@ -2193,6 +2208,9 @@ msgstr "Ходи на W A S D."
 msgid "Lautstärke"
 msgstr "Громкость"
 
+msgid "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen."
+msgstr "Лава горячая, партнёр. Нигде не написано, знаю. У меня есть табличка … на продажу."
+
 msgid "Lavagolem"
 msgstr "Лавовый голем"
 
@@ -2447,6 +2465,9 @@ msgstr "Семена паслёна"
 
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "Новые реликвии держатся на одно подземелье дольше."
+
+msgid "Neuer Rekord: Ebene %d!"
+msgstr "Новый рекорд: уровень %d!"
 
 msgid "Neuer Run"
 msgstr "Новый забег"
@@ -3011,6 +3032,9 @@ msgstr "Уже пройдено!"
 
 msgid "Schon getauscht"
 msgstr "Уже обменяно"
+
+msgid "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens."
+msgstr "Опять ловушка? Продам тебе сапоги. Дорогие. Но хорошие. Обычно."
 
 msgid "Schreckensbrief"
 msgstr "Письмо ужаса"
@@ -3714,6 +3738,9 @@ msgstr "Продать: подойди к торговцу и нажми %s · T
 msgid "Verkauft für %d Gold"
 msgstr "Продано за %d золотых"
 
+msgid "Verloren: %d Gold, %d Beute"
+msgstr "Потеряно: %d золота, %d добычи"
+
 msgid "Viel größere Bomben"
 msgstr "Намного большие бомбы"
 
@@ -3966,6 +3993,9 @@ msgstr "Десять бомб"
 msgid "Zehn Münzen, Glück hoch"
 msgstr "Десять монет, удача выше"
 
+msgid "Zeit: %d:%02d"
+msgstr "Время: %d:%02d"
+
 msgid "Zerbrechlicher Schlüssel"
 msgstr "Хрупкий ключ"
 
@@ -4097,6 +4127,21 @@ msgstr "твоей реликвии остался один забег"
 
 msgid "dein Trank-Platz ist leer"
 msgstr "место для зелья пустое"
+
+msgid "deine eigene Bombe"
+msgstr "твоя собственная бомба"
+
+msgid "der Lavasee"
+msgstr "лавовое озеро"
+
+msgid "ein Gegner"
+msgstr "враг"
+
+msgid "ein Stein von der Decke"
+msgstr "камень с потолка"
+
+msgid "eine Falle"
+msgstr "ловушка"
 
 msgid "hält %d Runs"
 msgstr "на %d забегов"

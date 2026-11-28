@@ -115,9 +115,28 @@ func _on_died() -> void:
 		Progress.add_count("deaths")
 		if Game.run.last_hit_cause in ["trap", "bomb"]:
 			Progress.add_count("deaths_" + Game.run.last_hit_cause)
+		elif Game.run.last_hit_cause == "lava":
+			Progress.add_count("deaths_trap")
+	# For the death summary: what is lost (everything outside the safe place) and what killed.
+	_count_losses(Game.run)
+	MetaState.set_last_death_cause(Game.run.last_hit_cause)
 	MetaState.end_run(0, Game.run.bag.lose_unsafe(), rng)
 	await get_tree().create_timer(DEATH_DELAY, false).timeout
 	end_screen.open(Game.run, false)
+
+
+## Counts what the player loses at death: loot pieces and gold outside the safe place.
+func _count_losses(run: RunState) -> void:
+	run.lost_loot = 0
+	run.lost_gold = 0
+	for i in run.bag.places.size():
+		if run.bag.is_safe(i):
+			continue
+		var place: Dictionary = run.bag.places[i]
+		if String(place.get("id", "")) == Bag.GOLD:
+			run.lost_gold += int(place.get("count", 0))
+		else:
+			run.lost_loot += 1
 
 
 ## The ladder in the start room: the game stops and asks.

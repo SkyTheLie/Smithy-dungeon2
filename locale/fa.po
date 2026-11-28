@@ -12,6 +12,9 @@ msgstr "%d قلب"
 msgid "%d Skillpunkte"
 msgstr "%d امتیاز مهارت"
 
+msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
+msgstr "%s گیرت انداخت؟ خجالت‌آور است. به کسی نمی‌گویم. در ازای یک انعام کوچک."
+
 msgid "%s: ab Stufe %d"
 msgstr "%s: از سطح %d"
 
@@ -459,6 +462,9 @@ msgstr "نوار بالای اهرم نشان می‌دهد چه چیزی ممک
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "رئیس یکی داشت، می‌دانم! اگر پیدا کردی برایم بیاور. منتظرم. بی‌صبرانه."
 
+msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
+msgstr "غول مرحله، ها؟ دفعه بعد شکستش می‌دهی. یا اول یک چیز درست‌وحسابی می‌خری. مثلاً از من."
+
 msgid "Der Endboss am Frostgipfel hat einen Frost-Aquamarin. Bring ihn Egon."
 msgstr "غول آخر قلهٔ یخ یک زبرجد یخی دارد. آن را برای اگون بیاور."
 
@@ -557,6 +563,9 @@ msgstr "سلاح جنگجو: یک ضربه‌ی شمشیر به همه‌ی جل
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "سلاح جادوگر: گلوله‌های آتشین شلیک می‌کند"
+
+msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
+msgstr "بمب خودت، رفیق؟ باید پرتش کنی. دور از خودت. یک نکته کوچک، رایگان. فقط همین یک بار."
 
 msgid "Diebeshand"
 msgstr "دست دزد"
@@ -914,6 +923,9 @@ msgstr "یک سنگ نقره، شانس بیشتر"
 
 msgid "Ein Stab mit Feuer-Spitze. Für Magier."
 msgstr "عصایی با نوک آتشین. برای جادوگران."
+
+msgid "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast."
+msgstr "سنگ از سقف؟ کلاه‌خود دارم. با تخفیف. تقریباً."
 
 msgid "Ein Wolfsfell, drei Bomben, drei Schlüssel"
 msgstr "یک پوست گرگ، سه بمب، سه کلید"
@@ -1415,6 +1427,9 @@ msgstr "دشمنان آسیب‌دیده کند می‌شوند"
 
 msgid "Getroffene Gegner werden vergiftet"
 msgstr "دشمنان آسیب‌دیده مسموم می‌شوند"
+
+msgid "Getötet von: %s"
+msgstr "کشته شده توسط: %s"
 
 msgid "Gewinne %d Runs"
 msgstr "%d بار برنده شو"
@@ -2193,6 +2208,9 @@ msgstr "با W A S D راه برو."
 msgid "Lautstärke"
 msgstr "صدا"
 
+msgid "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen."
+msgstr "گدازه داغ است، رفیق. هیچ‌جا ننوشته، می‌دانم. یک تابلو دارم … برای فروش."
+
 msgid "Lavagolem"
 msgstr "گولم گدازه"
 
@@ -2447,6 +2465,9 @@ msgstr "دانه تاجریزی"
 
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "یادگارهای تازه یک سیاه‌چال بیشتر دوام می‌آورند."
+
+msgid "Neuer Rekord: Ebene %d!"
+msgstr "رکورد جدید: طبقه %d!"
 
 msgid "Neuer Run"
 msgstr "دور جدید"
@@ -3011,6 +3032,9 @@ msgstr "قبلاً تمامش کرده‌ای!"
 
 msgid "Schon getauscht"
 msgstr "قبلاً معاوضه شده"
+
+msgid "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens."
+msgstr "باز هم تله؟ برایت چکمه می‌فروشم. گران. ولی خوب. بیشتر وقت‌ها."
 
 msgid "Schreckensbrief"
 msgstr "نامه وحشت"
@@ -3714,6 +3738,9 @@ msgstr "فروش: پیش فروشنده برو و %s را بزن · Tab: بست�
 msgid "Verkauft für %d Gold"
 msgstr "به %d طلا فروخته شد"
 
+msgid "Verloren: %d Gold, %d Beute"
+msgstr "از دست رفته: %d سکه، %d غنیمت"
+
 msgid "Viel größere Bomben"
 msgstr "بمب‌های خیلی بزرگ‌تر"
 
@@ -3966,6 +3993,9 @@ msgstr "ده بمب"
 msgid "Zehn Münzen, Glück hoch"
 msgstr "ده سکه، شانس بالاتر"
 
+msgid "Zeit: %d:%02d"
+msgstr "زمان: %d:%02d"
+
 msgid "Zerbrechlicher Schlüssel"
 msgstr "کلید شکننده"
 
@@ -4097,6 +4127,21 @@ msgstr "یادگارت فقط یک دور دیگر دوام می‌آورد"
 
 msgid "dein Trank-Platz ist leer"
 msgstr "جای معجونت خالی است"
+
+msgid "deine eigene Bombe"
+msgstr "بمب خودت"
+
+msgid "der Lavasee"
+msgstr "دریاچه گدازه"
+
+msgid "ein Gegner"
+msgstr "یک دشمن"
+
+msgid "ein Stein von der Decke"
+msgstr "سنگی از سقف"
+
+msgid "eine Falle"
+msgstr "یک تله"
 
 msgid "hält %d Runs"
 msgstr "%d دور دوام می‌آورد"

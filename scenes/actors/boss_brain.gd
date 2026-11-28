@@ -651,6 +651,7 @@ func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 					var fissure := FireFissure.new()
 					fissure.player = boss.player
 					fissure.damage = boss.hit_damage(int(boss.data.get("damage", 2)))
+					fissure.cause = "enemy:" + boss.id
 					var start: Vector3 = boss.global_position + aim * (boss.radius + 0.4)
 					fissure.setup(start, start + aim, 18.0)
 					fissure.clip(boss.room_rect(0.3))

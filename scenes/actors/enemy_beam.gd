@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 	if flames and firing():
 		_pour_flames(delta)
 	if firing() and player and _touches(player.global_position, player.hit_radius()):
-		player.take_hit(damage)
+		player.take_hit(damage, "enemy:" + source.id)
 
 
 ## Lays the box from the enemy to the first wall / rock: thin and faint while aiming, thick and

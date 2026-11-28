@@ -12,6 +12,9 @@ msgstr "%d颗心"
 msgid "%d Skillpunkte"
 msgstr "%d 技能点"
 
+msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
+msgstr "被%s干掉了？真丢人。我不会告诉别人的。给点小费就行。"
+
 msgid "%s: ab Stufe %d"
 msgstr "%s：%d级起"
 
@@ -459,6 +462,9 @@ msgstr "拉杆上方的条显示可能出现什么：灰色普通，绿色结实
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "那个首领有一颗，我知道！找到了就带给我。我等着。急着等。"
 
+msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
+msgstr "是首领吧？下次你就能打赢它。或者先买点像样的东西。比如在我这儿买。"
+
 msgid "Der Endboss am Frostgipfel hat einen Frost-Aquamarin. Bring ihn Egon."
 msgstr "霜峰的最终首领有一颗霜冻海蓝宝石。带给埃贡。"
 
@@ -557,6 +563,9 @@ msgstr "战士的武器：挥剑击中你前方的所有敌人"
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "法师的武器：发射火球"
+
+msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
+msgstr "自己的炸弹，伙计？要扔出去。离自己远点。小建议，免费。仅此一次。"
 
 msgid "Diebeshand"
 msgstr "盗贼之手"
@@ -914,6 +923,9 @@ msgstr "一块银矿石，幸运提升"
 
 msgid "Ein Stab mit Feuer-Spitze. Für Magier."
 msgstr "顶端带火的法杖。法师专用。"
+
+msgid "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast."
+msgstr "天花板掉石头？我有头盔。打折的。差不多。"
 
 msgid "Ein Wolfsfell, drei Bomben, drei Schlüssel"
 msgstr "一张狼皮、三颗炸弹、三把钥匙"
@@ -1415,6 +1427,9 @@ msgstr "被击中的敌人会减速"
 
 msgid "Getroffene Gegner werden vergiftet"
 msgstr "被击中的敌人会中毒"
+
+msgid "Getötet von: %s"
+msgstr "被击杀: %s"
 
 msgid "Gewinne %d Runs"
 msgstr "通关%d次"
@@ -2193,6 +2208,9 @@ msgstr "用 W A S D 移动。"
 msgid "Lautstärke"
 msgstr "音量"
 
+msgid "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen."
+msgstr "岩浆很烫，伙计。哪儿都没写，我知道。我这儿有块牌子……出售。"
+
 msgid "Lavagolem"
 msgstr "熔岩魔像"
 
@@ -2447,6 +2465,9 @@ msgstr "颠茄种子"
 
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "新圣物多撑一个地牢。"
+
+msgid "Neuer Rekord: Ebene %d!"
+msgstr "新纪录：第 %d 层！"
 
 msgid "Neuer Run"
 msgstr "再来一局"
@@ -3011,6 +3032,9 @@ msgstr "已通关过！"
 
 msgid "Schon getauscht"
 msgstr "已交换"
+
+msgid "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens."
+msgstr "又是陷阱？我卖你靴子。贵的。但很好。大多数时候。"
 
 msgid "Schreckensbrief"
 msgstr "恐惧信函"
@@ -3714,6 +3738,9 @@ msgstr "出售：走到商人身边按 %s · Tab：关闭"
 msgid "Verkauft für %d Gold"
 msgstr "以%d金币售出"
 
+msgid "Verloren: %d Gold, %d Beute"
+msgstr "丢失：%d 金币，%d 件战利品"
+
 msgid "Viel größere Bomben"
 msgstr "炸弹大得多"
 
@@ -3966,6 +3993,9 @@ msgstr "十枚炸弹"
 msgid "Zehn Münzen, Glück hoch"
 msgstr "十枚硬币，幸运提升"
 
+msgid "Zeit: %d:%02d"
+msgstr "时间：%d:%02d"
+
 msgid "Zerbrechlicher Schlüssel"
 msgstr "易碎钥匙"
 
@@ -4097,6 +4127,21 @@ msgstr "你的圣物只能再撑一次"
 
 msgid "dein Trank-Platz ist leer"
 msgstr "你的药水栏是空的"
+
+msgid "deine eigene Bombe"
+msgstr "你自己的炸弹"
+
+msgid "der Lavasee"
+msgstr "熔岩湖"
+
+msgid "ein Gegner"
+msgstr "一个敌人"
+
+msgid "ein Stein von der Decke"
+msgstr "天花板掉下的石头"
+
+msgid "eine Falle"
+msgstr "一个陷阱"
 
 msgid "hält %d Runs"
 msgstr "可用 %d 次冒险"
