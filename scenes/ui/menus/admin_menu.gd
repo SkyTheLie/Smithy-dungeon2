@@ -160,6 +160,8 @@ func _build_travel() -> Control:
 	_button(rooms, "Boss-Altar", func() -> void: _act(dungeon.teleport_to_boss_altar))
 	_button(rooms, "Boss-Szene überspringen", _on_skip_scene)
 	_button(rooms, "Räderkluft", func() -> void: _act(dungeon.enter_gear_chasm))
+	_button(rooms, "Feuer-Raum hier", func() -> void: _act(dungeon.admin_fire_floor))
+	_button(rooms, "Flammen-Löcher hier", func() -> void: _act(dungeon.admin_flame_vents))
 	for type: String in [FloorLayout.START_ROOM, FloorLayout.BOSS, FloorLayout.ITEM, FloorLayout.SHOP, FloorLayout.SECRET, FloorLayout.SACRIFICE, FloorLayout.SPECIAL]:
 		_button(rooms, "Raum: %s" % type, _on_room.bind(type))
 	_button(rooms, "Testraum (alle Items)", func() -> void: _act(dungeon.toggle_test_room))

@@ -2787,6 +2787,7 @@
 		"row": {"spots": [-5.5, -3.5, 3.5, 5.5], "gap": 0.35, "cycle": 4.0},
 		"plate": {"lanes": [-3.5, 3.5], "size": 0.9, "cooldown": 2.0}
 	},
+	"fire_floors": {"_info": "Brennende Räume (scenes/objects/fire_floor.gd, Dungeon._rolls_fire_floor): der ganze Boden brennt, nur tiles Steinplatten (tile_size Meter) sind sicher und wandern mit speed m/s in einer Runde von Tür zu Tür (alle vier Richtungen; ohne Tür biegen sie nahe der Mitte ab) und tragen den Spieler. damage = halbe Herzen im Feuer, Fliegen schützt. Keine Gegner, Steine oder Fallen dort. chance je normalem Raum ab Ebene from_floor (eine Ebene kann fire_floor_chance setzen); 0 = noch nicht im Spiel, nur über das Admin-Menü (Feuer-Raum hier). Flammen-Löcher: hazard_types flame_vent (noch in keinem Thema).", "chance": 0.0, "from_floor": 1, "tiles": 3, "tile_size": 1.8, "speed": 1.4, "damage": 2},
 	"spike_stones": {
 		"_info": "Stachelsteine (scenes/objects/spike_stone.gd): bewegen sich auf festen Bahnen durch normale Räume (nicht in Stein-Kammern, nicht direkt am Start, ab Ebene from_floor). chance je Raum (Ebene: spike_stone_chance), count = [min, max] Steine, paths [[Bahn, Gewicht]]: line_x (hin und her quer), line_z (hin und her längs), square (Rechteck-Runde), circle (Kreis um die Mitte). damage in halben Kohlen, push = Rückstoß, speed in m/s. Fliegende Spieler sind sicher; Schüsse fliegen hindurch.",
 		"chance": 0.12,
@@ -2955,6 +2956,7 @@
 			],
 			"glow": 0.0
 		},
+		"flame_vent": {"name": "Flammen-Loch", "damage": 2, "size": [0.9, 0.9], "cycle": [3.5, 2.0], "look": "vent", "color": [1.0, 0.45, 0.1], "glow": 1.5},
 		"ember_crack": {
 			"name": "Glut-Riss",
 			"damage": 1,

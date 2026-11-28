@@ -320,6 +320,8 @@ func _build_room(cell: Vector2i) -> void:
 				add_exit()
 		FloorLayout.NORMAL when cell == guide_cell:
 			room.spawn_list.append(GUIDE_ENEMY)
+		FloorLayout.NORMAL when _rolls_fire_floor(room, _usable_doors(neighbours)):
+			pass
 		FloorLayout.NORMAL:
 			var chamber: bool = _rolls_chest_chamber(room)
 			if not chamber:
@@ -374,6 +376,8 @@ func _place_leader() -> void:
 	var best_gap: float = INF
 	for cell: Vector2i in layout.rooms:
 		if layout.get_type(cell) != FloorLayout.NORMAL or cell == guide_cell or layout.distance.get(cell, 0) < 2:
+			continue
+		if rooms.has(cell) and (rooms[cell] as DungeonRoom).fire_floor != null:
 			continue
 		var gap: float = absf(float(layout.distance.get(cell, 0)) - middle)
 		if gap < best_gap - 0.01:
@@ -827,6 +831,7 @@ func _physics_process(delta: float) -> void:
 	_check_chests(pos)
 	_tick_arrow_traps(delta)
 	_tick_spike_stones(delta)
+	_tick_fire_floor(delta)
 
 
 func _enter_room(cell: Vector2i) -> void:
@@ -1412,6 +1417,77 @@ func _falling_picture(id: String, at: Vector3, time: float) -> void:
 	var tween := sprite.create_tween()
 	tween.tween_property(sprite, "global_position", at + Vector3(0, height / 2.0, 0), time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tween.tween_callback(sprite.queue_free)
+
+
+# --- Burning rooms (floors.json "fire_floors") ---------------------------------------
+
+## Doors of a room the player can walk through (not the hidden ones of secret rooms).
+func _usable_doors(neighbours: Dictionary[Vector2i, String]) -> Array[Vector2i]:
+	var doors: Array[Vector2i] = []
+	for dir: Vector2i in neighbours:
+		if not String(neighbours[dir]).is_empty():
+			doors.append(dir)
+	return doors
+
+
+## Sometimes a normal room (from floor "from_floor", not next to the start) is a burning room:
+## the whole floor burns, only wandering slabs are safe (FireFloor). No enemies, rocks or traps
+## there. "chance" (a floor may set "fire_floor_chance"); 0 = only via the admin menu for now.
+func _rolls_fire_floor(room: DungeonRoom, doors: Array[Vector2i]) -> bool:
+	var rules: Dictionary = Content.floors_extra("fire_floors")
+	if rules.is_empty() or floor_index < int(rules.get("from_floor", 1)) or layout.distance.get(room.cell, 99) <= 1 or room.cell == guide_cell:
+		return false
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, floor_index, room.cell, "fire"])
+	if rng.randf() >= float(floor_data.get("fire_floor_chance", rules.get("chance", 0.0))):
+		return false
+	add_fire_floor(room, doors)
+	return true
+
+
+## Turns `room` into a burning room with slabs wandering between `doors`.
+func add_fire_floor(room: DungeonRoom, doors: Array[Vector2i]) -> FireFloor:
+	var fire := FireFloor.new()
+	fire.name = "FireFloor"
+	fire.setup(Content.floors_extra("fire_floors"), doors, hash([run.seed_value, floor_index, room.cell, "fire"]))
+	fire.player = player
+	fire.dungeon = self
+	room.add_child(fire)
+	room.fire_floor = fire
+	return fire
+
+
+func _tick_fire_floor(delta: float) -> void:
+	var room: DungeonRoom = rooms.get(current_cell)
+	if room == null or room.fire_floor == null or run.is_dead():
+		return
+	room.fire_floor.tick(delta)
+
+
+## Admin menu: the room the player is in burns (enemies, rocks and traps of it are removed).
+func admin_fire_floor() -> void:
+	var room: DungeonRoom = rooms.get(current_cell)
+	if room == null or room.fire_floor != null:
+		return
+	for rock: Rock in room.rocks.duplicate():
+		room.remove_rock(rock)
+		rock.queue_free()
+	for hazard: Hazard in room.hazards:
+		hazard.queue_free()
+	room.hazards.clear()
+	var doors: Array[Vector2i] = []
+	for dir: Vector2i in FloorLayout.DIRECTIONS:
+		if layout.rooms.has(current_cell + dir) and not layout.get_type(current_cell + dir) in FloorLayout.HIDDEN_TYPES:
+			doors.append(dir)
+	add_fire_floor(room, doors)
+
+
+## Admin menu: a few flame vents (floors.json hazard_types "flame_vent") in the current room.
+func admin_flame_vents() -> void:
+	var room: DungeonRoom = rooms.get(current_cell)
+	if room == null:
+		return
+	_place_hazards(room, [["flame_vent", [4, 6]]], randi())
 
 
 # --- Spiked stones (floors.json "spike_stones") --------------------------------------
