@@ -181,5 +181,12 @@ Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsi
 - ✅ Bereit-Check: die Warnung steht auf dem Dungeon-Brett, das offen bleibt; der zweite Klick („Trotzdem betreten“) startet.
 - ✅ Goldene Mysterium-Truhe: immer ein zerbrechlicher Schlüssel, zu 10 % dazu ein Eisenschlüssel (`chests.json` `keys`).
 - ✅ Geheimraum: 35 % zerbrechlicher Schlüssel, 5 % Eisenschlüssel (`loot.json` `secret_room`, Glück hilft).
+
+### Nachricht vom 2026-11-29 (`fix/rucksaecke`)
+
+- ✅ Dieselbe Rucksack-Art mehrmals anbauen (jeder angebaute Rucksack hat einen eigenen Namen, `key`).
+- ✅ Rucksäcke im Lager sind Behälter: Klick öffnet, Teile darauf ziehen = hineinlegen; beim Anbauen kommt der Inhalt auf seine Felder, beim Abnehmen kommt, was auf seinen Feldern liegt, hinein.
+- ✅ Angebaute Rucksäcke im Laden durchsichtiger (Bild 30 %).
+- ✅ Bezahlter Hebel: immer ein Heiltrank (rot) zusätzlich auf dem Tisch; Tränke zählen nicht zu den 3–4 Waren (`potions.json` `paid_pull_potion`).
 - ✅ Geister werden unsichtbar (flüstern, greifen unsichtbar nicht an, Treffer zeigt sie; `invisible`, `feature/geister-unsichtbar`).
 - ✅ Untote stehen wieder auf (jedes Mal mit 50 %, bis die Leiche zerstört ist; `revive` `times` 0, `feature/untote`).

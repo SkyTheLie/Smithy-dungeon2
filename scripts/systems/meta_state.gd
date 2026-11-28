@@ -149,15 +149,18 @@ static func buy_skill(id: String) -> bool:
 	# A new backpack comes into the stash (attached in the shop, tab Inventar).
 	var backpack: String = String((Skills.data(id).get("effect", {}) as Dictionary).get("backpack", ""))
 	if not backpack.is_empty():
-		_give_to_stash({"id": backpack, "count": 1, "backpack": true})
+		_give_to_stash(_owned({"id": backpack, "backpack": true}))
 	_save()
 	return true
 
 
 # --- Backpacks (data/backpacks.json, BagLayout) --------------------------------------
-# A backpack is a piece in the stash ({id, backpack: true}) until it is attached to the bag
-# (Inventar tab in the shop); then it is a placement {"id", "x", "y", "rot"} in "backpacks" and
-# not in the stash any more. Each backpack id can be attached once.
+# A backpack is a piece in the stash ({id, backpack: true, uid, items}) until it is attached to
+# the bag (Inventar tab in the shop); then it is a placement {"id", "key", "x", "y", "rot"} in
+# "backpacks" and not in the stash any more. The same kind may hang there more than once (each
+# its own key, BagLayout.new_key). In the stash a backpack is a container (container_put): what
+# lies in it goes onto its cells when it is attached, and what lies on its cells goes back into
+# it when it is taken off.
 
 ## The backpacks attached to the bag (an invalid save gives none).
 static func backpacks() -> Array:
@@ -187,15 +190,50 @@ static func attach_backpack(index: int, at: Vector2i, rot: bool) -> bool:
 	if index < 0 or index >= own.size() or not ShopGoods.is_backpack(own[index]) or not can_attach_backpack():
 		return false
 	var id: String = String(own[index]["id"])
-	var next: Array = backpacks()
-	next.append({"id": id, "x": at.x, "y": at.y, "rot": rot})
+	var before: Array = backpacks()
+	var key: String = BagLayout.new_key(before, id)
+	var next: Array = before.duplicate(true)
+	next.append({"id": id, "key": key, "x": at.x, "y": at.y, "rot": rot})
 	if not BagLayout.is_valid(next):
 		return false
+	# What lies in the backpack goes onto its cells (else anywhere in the bag); if something does
+	# not fit at all, everything stays as it was.
+	var saved_bag: Array = _read("bag", [])
+	_write("backpacks", next)
+	var bag: Bag = _bag_model()
+	var own_cells: Array[Vector2i] = BagLayout.cells_of(next.back())
+	for stored: Variant in own[index].get("items", []):
+		if not stored is Dictionary or not _put_in_bag(bag, _bag_piece(stored), own_cells):
+			_write("backpacks", before)
+			_write("bag", saved_bag)
+			return false
 	own.remove_at(index)
 	_write_stash(own)
-	_write("backpacks", next)
-	_save()
+	_save_bag(bag)
 	return true
+
+
+## Puts `piece` (as the bag holds it) into `bag`: first onto a cell of `prefer`, else anywhere
+## in the bag. false if it fits nowhere.
+static func _put_in_bag(bag: Bag, piece: Dictionary, prefer: Array[Vector2i]) -> bool:
+	if piece.is_empty():
+		return false
+	var span: Vector2i = Bag.size_of(piece)
+	var turns: Array[bool] = [false]
+	if span.x != span.y:
+		turns.append(true)
+	for rot: bool in turns:
+		for cell: Vector2i in prefer:
+			if bag.fits_piece(piece, cell, rot):
+				var placed: Dictionary = piece.duplicate()
+				placed.merge({"x": cell.x, "y": cell.y, "rot": rot}, true)
+				return bag.put_place(placed)
+	var spot: Dictionary = bag.free_spot_for(piece, Bag.MAIN)
+	if spot.is_empty():
+		return false
+	var anywhere: Dictionary = piece.duplicate()
+	anywhere.merge(spot, true)
+	return bag.put_place(anywhere)
 
 
 ## Attaches stash place `index` where it fits first (BagLayout.first_spot). false if nowhere.
@@ -207,15 +245,15 @@ static func attach_backpack_anywhere(index: int) -> bool:
 	return not spot.is_empty() and attach_backpack(index, Vector2i(int(spot["x"]), int(spot["y"])), bool(spot["rot"]))
 
 
-## Moves attached backpack `id` to `at` (turned `rot`). false if it is not attached or the bag
-## would not be allowed.
-static func place_backpack(id: String, at: Vector2i, rot: bool) -> bool:
-	if backpack_in_use(id):
+## Moves the attached backpack named `key` (BagLayout.key_of) to `at` (turned `rot`). false if it
+## is not attached, something lies on it or the bag would not be allowed.
+static func place_backpack(key: String, at: Vector2i, rot: bool) -> bool:
+	if backpack_in_use(key):
 		return false
 	var before: Array = backpacks()
-	if BagLayout.without(before, id).size() == before.size():
+	if BagLayout.without(before, key).size() == before.size():
 		return false
-	var next: Array = BagLayout.with_moved(before, id, at, rot)
+	var next: Array = BagLayout.with_moved(before, key, at, rot)
 	if not BagLayout.is_valid(next):
 		return false
 	_write("backpacks", next)
@@ -223,17 +261,30 @@ static func place_backpack(id: String, at: Vector2i, rot: bool) -> bool:
 	return true
 
 
-## Takes attached backpack `id` off into the stash: on `cell` (turned `rot`), or anywhere for
-## cell (-1, -1). false if it is not attached, others hang only on it, or there is no room.
-static func detach_backpack(id: String, cell: Vector2i = Vector2i(-1, -1), rot: bool = false) -> bool:
-	if backpack_in_use(id):
-		return false
+## Takes the attached backpack named `key` off into the stash: on `cell` (turned `rot`), or
+## anywhere for cell (-1, -1). What lies on its cells goes into it (a piece lying half on it
+## too). false if it is not attached, others hang only on it, there is no room, or something on
+## it cannot go into a backpack (a quest stone, gold).
+static func detach_backpack(key: String, cell: Vector2i = Vector2i(-1, -1), rot: bool = false) -> bool:
 	var before: Array = backpacks()
-	var next: Array = BagLayout.without(before, id)
-	if next.size() == before.size() or not BagLayout.is_valid(next):
+	var id: String = BagLayout.id_of_key(before, key)
+	var next: Array = BagLayout.without(before, key)
+	if id.is_empty() or next.size() == before.size() or not BagLayout.is_valid(next):
+		return false
+	var bag: Bag = _bag_model()
+	var items: Array = []
+	var on_it: Array[int] = _places_on_backpack(bag, key)
+	for i: int in on_it:
+		var place: Dictionary = bag.get_place(i).duplicate()
+		for field: String in ["x", "y", "rot"]:
+			place.erase(field)
+		if not ShopGoods.container_accepts(id, place):
+			return false
+		items.append(place)
+	if items.size() > ShopGoods.container_slots(id):
 		return false
 	var own: Array[Dictionary] = stash()
-	var piece: Dictionary = {"id": id, "count": 1, "backpack": true}
+	var piece: Dictionary = _owned({"id": id, "backpack": true, "items": items})
 	if cell == Vector2i(-1, -1):
 		var spot: Dictionary = ItemGrid.free_spot(own, stash_grid(), piece)
 		if spot.is_empty():
@@ -245,9 +296,25 @@ static func detach_backpack(id: String, cell: Vector2i = Vector2i(-1, -1), rot: 
 		return false
 	own.append(piece)
 	_write_stash(own)
+	on_it.sort()
+	on_it.reverse()
+	for i: int in on_it:
+		bag.take(i)
+	_write("bag", bag.contents())
 	_write("backpacks", next)
 	_save()
 	return true
+
+
+## Indices of the bag places lying (also partly) on the cells of the backpack named `key`.
+static func _places_on_backpack(bag: Bag, key: String) -> Array[int]:
+	var list: Array[int] = []
+	for i in bag.size():
+		for cell: Vector2i in Bag.cells_of_place(bag.get_place(i)):
+			if bag.cells.get(cell, "") == key:
+				list.append(i)
+				break
+	return list
 
 
 ## Puts `piece` into the stash (first free spot; no room: beside the grid).
@@ -473,7 +540,7 @@ static func pull_lever(rng: RandomNumberGenerator) -> bool:
 	if price > box():
 		return false
 	_write("box", box() - price)
-	_write("table", ShopGoods.roll(rng, pulls_today()))
+	_write("table", ShopGoods.roll(rng, pulls_today(), price > 0))
 	_write("pulls_today", pulls_today() + 1)
 	_save()
 	Progress.add_count("rerolls")
@@ -520,14 +587,14 @@ static func _owned(piece: Dictionary) -> Dictionary:
 		return {"id": String(piece["id"]), "count": 1, "relic": true, "left": int(piece.get("left", -1))}
 	if ShopGoods.is_potion(piece):
 		return {"id": String(piece["id"]), "count": 1, "potion": true}
-	if ShopGoods.is_backpack(piece):
-		return {"id": String(piece["id"]), "count": 1, "backpack": true}
-	if ShopGoods.is_container(piece):
+	if ShopGoods.is_box(piece):
+		# Containers and backpacks hold pieces (container_put); the shop finds one by its uid.
 		var uid: int = int(piece.get("uid", 0))
 		if uid <= 0:
 			uid = int(_read("next_uid", 1))
 			_write("next_uid", uid + 1)
-		return {"id": String(piece["id"]), "count": 1, "container": true, "uid": uid, "items": (piece.get("items", []) as Array).duplicate(true)}
+		var flag: String = "backpack" if ShopGoods.is_backpack(piece) else "container"
+		return {"id": String(piece["id"]), "count": 1, flag: true, "uid": uid, "items": (piece.get("items", []) as Array).duplicate(true)}
 	var gear: Dictionary = {"id": String(piece["id"]), "count": 1, "rarity": int(piece.get("rarity", 1))}
 	if not String(piece.get("type", "")).is_empty():
 		gear["type"] = String(piece["type"])
@@ -651,8 +718,8 @@ static func sell(index: int) -> int:
 	if Quests.is_stone(String(own[index].get("id", ""))) or bool(own[index].get("locked", false)):
 		return 0
 	var gold: int = ShopGoods.sell_price(own[index])
-	# A container with something in it is not for sale (sell_price 0).
-	if gold <= 0 and ShopGoods.is_container(own[index]):
+	# A container or backpack with something in it is not for sale (sell_price 0).
+	if gold <= 0 and ShopGoods.is_box(own[index]):
 		return 0
 	_remember_sold(own[index], gold)
 	own.remove_at(index)
@@ -851,11 +918,28 @@ static func _sort_keys(piece: Dictionary, mode: String) -> Array:
 
 # --- Containers in the stash (data/containers.json, rules in ShopGoods) -----------------
 
+## The uid of the container or backpack on stash place `index` (0 = none there). Older saves
+## have backpacks without one: it gets one now.
+static func box_uid(index: int) -> int:
+	var own: Array[Dictionary] = stash()
+	if index < 0 or index >= own.size() or not ShopGoods.is_box(own[index]):
+		return 0
+	if int(own[index].get("uid", 0)) <= 0:
+		var with_uid: Dictionary = _owned(own[index])
+		for field: String in ["x", "y", "rot", "locked"]:
+			if own[index].has(field):
+				with_uid[field] = own[index][field]
+		own[index] = with_uid
+		_write_stash(own)
+		_save()
+	return int(own[index].get("uid", 0))
+
+
 ## Stash place of the container with `uid`, -1 if there is none.
 static func container_index(uid: int) -> int:
 	var own: Array[Dictionary] = stash()
 	for i in own.size():
-		if ShopGoods.is_container(own[i]) and int(own[i].get("uid", 0)) == uid:
+		if ShopGoods.is_box(own[i]) and int(own[i].get("uid", 0)) == uid:
 			return i
 	return -1
 
@@ -892,7 +976,7 @@ static func _container_room(box: Dictionary, piece: Dictionary) -> int:
 	if ShopGoods.kind_of(piece) == "loot":
 		for i in items.size():
 			var other: Dictionary = items[i]
-			if String(other.get("id", "")) == String(piece.get("id", "")) and int(other.get("count", 1)) < ShopGoods.container_stack(id):
+			if String(other.get("id", "")) == String(piece.get("id", "")) and int(other.get("count", 1)) < ShopGoods.container_stack(id, String(piece.get("id", ""))):
 				return i
 	return -1 if items.size() < ShopGoods.container_slots(id) else -2
 
@@ -906,15 +990,26 @@ static func container_put(uid: int, index: int) -> bool:
 	var piece: Dictionary = own[index]
 	var items: Array = (box.get("items", []) as Array).duplicate(true)
 	var room: int = _container_room(box, piece)
+	# Loot goes in as far as the place's stack allows (the rest stays in the stash); one piece else.
+	var amount: int = 1
+	if _is_loot(piece):
+		var stack: int = ShopGoods.container_stack(String(box.get("id", "")), String(piece.get("id", "")))
+		var already: int = int(items[room].get("count", 1)) if room >= 0 else 0
+		amount = clampi(int(piece.get("count", 1)), 1, maxi(1, stack - already))
 	if room >= 0:
-		items[room]["count"] = int(items[room].get("count", 1)) + 1
+		items[room]["count"] = int(items[room].get("count", 1)) + amount
+	elif _is_loot(piece):
+		items.append({"id": String(piece.get("id", "")), "count": amount})
 	else:
 		var stored: Dictionary = _owned(piece)
 		for key: String in ["x", "y", "rot"]:
 			stored.erase(key)
 		items.append(stored)
 	box["items"] = items
-	own.remove_at(index)
+	if _is_loot(piece) and int(piece.get("count", 1)) > amount:
+		piece["count"] = int(piece.get("count", 1)) - amount
+	else:
+		own.remove_at(index)
 	_write_stash(own)
 	_save()
 	return true
@@ -956,7 +1051,7 @@ static func container_take(uid: int, slot: int, cell: Vector2i = Vector2i(-1, -1
 static func home_count(id: String) -> int:
 	var total: int = 0
 	for piece: Dictionary in stash():
-		if ShopGoods.is_container(piece):
+		if ShopGoods.is_box(piece):
 			for stored: Variant in piece.get("items", []):
 				if stored is Dictionary and String((stored as Dictionary).get("id", "")) == id and _is_loot(stored):
 					total += int((stored as Dictionary).get("count", 1))
@@ -1006,7 +1101,7 @@ static func trade(id: String) -> bool:
 		for piece: Dictionary in own:
 			if left <= 0:
 				break
-			if not ShopGoods.is_container(piece):
+			if not ShopGoods.is_box(piece):
 				continue
 			var items: Array = (piece.get("items", []) as Array).duplicate(true)
 			for i in range(items.size() - 1, -1, -1):
@@ -1584,15 +1679,9 @@ static func _last_index_of(id: String) -> int:
 	return -1
 
 
-## true while the cells of attached backpack `id` hold something of the bag at home.
-static func backpack_in_use(id: String) -> bool:
-	var bag: Bag = _bag_model()
-	for i in bag.size():
-		var place: Dictionary = bag.get_place(i)
-		for cell: Vector2i in Bag.cells_of_place(place):
-			if bag.cells.get(cell, "") == id:
-				return true
-	return false
+## true while the cells of the attached backpack named `key` hold something of the bag at home.
+static func backpack_in_use(key: String) -> bool:
+	return not _places_on_backpack(_bag_model(), key).is_empty()
 
 
 ## true if `id` is the ruby of Egon's first errand while he still waits for it (it goes into the

@@ -58,11 +58,16 @@ func run() -> void:
 	stash.call("_drop_data", Vector2(0.5, 0.5) * px, back)
 	check((meta.call("backpacks") as Array).is_empty(), "taken off again")
 	check_eq((meta.call("stash") as Array).size(), 2, "into the stash")
-	# A click on a backpack attaches it where it fits.
+	# A click on a backpack opens it like a container (attaching is by dragging).
 	var pouch: int = (meta.call("stash") as Array).find_custom(func(place: Dictionary) -> bool: return place.get("id") == "kraeutertasche")
 	stash.emit_signal("clicked", pouch)
 	await process_frame
-	check_eq((meta.call("backpacks") as Array).size(), 1, "a click attaches the pouch")
+	check((meta.call("backpacks") as Array).is_empty(), "a click does not attach the pouch")
+	var window: Control = shop.get("_container_window")
+	check(window.visible and int(window.get("uid")) > 0, "a click opens the pouch")
+	check_eq((window.call("get_slots") as Array).size(), 4, "a 2x2 pouch has four places")
+	window.call("close_box")
+	check(meta.call("attach_backpack_anywhere", pouch), "attached where it fits")
 
 	# No room: pieces lie under "Kein Platz", still in the stash list.
 	for i in 6:

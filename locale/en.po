@@ -2097,6 +2097,9 @@ msgstr "Click: put on this set · Right click: save what you wear as this set"
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Click: sort (T) · Right click: change sorting · Ctrl+click a piece: lock it"
 
+msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
+msgstr "Click: open, drag pieces onto it: put them in. Drag into the Inventory tab: attach (the contents come along)."
+
 msgid "Klick: öffnen. Teile darauf ziehen: hineinlegen."
 msgstr "Click: open. Drag pieces onto it: put them in."
 
@@ -3896,6 +3899,9 @@ msgstr "Wall Wraith"
 
 msgid "Wandspinne"
 msgstr "Wall Spider"
+
+msgid "Wandwurm"
+msgstr "Wall Worm"
 
 msgid "Warm und dicht."
 msgstr "Warm and thick."

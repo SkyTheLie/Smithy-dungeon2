@@ -2097,6 +2097,9 @@ msgstr "Клик: надеть набор · Правый клик: сохран
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Клик: сортировать (T) · Правый клик: другой порядок · Ctrl+клик по предмету: закрепить"
 
+msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
+msgstr "Клик: открыть, перетащить предметы на него: положить внутрь. Перетащить во вкладку «Инвентарь»: пристегнуть (содержимое тоже)."
+
 msgid "Klick: öffnen. Teile darauf ziehen: hineinlegen."
 msgstr "Клик: открыть. Перетащить вещи на него: положить внутрь."
 
@@ -3896,6 +3899,9 @@ msgstr "Стенной призрак"
 
 msgid "Wandspinne"
 msgstr "Стенной паук"
+
+msgid "Wandwurm"
+msgstr "Стенной червь"
 
 msgid "Warm und dicht."
 msgstr "Тёплая и густая."

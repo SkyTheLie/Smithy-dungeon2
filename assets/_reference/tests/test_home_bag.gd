@@ -69,15 +69,38 @@ func run() -> void:
 	table.call("_drop_data", Vector2(5, 5), sell)
 	check_eq(int(meta.call("box")), box + 3, "sold for its value")
 
-	# A backpack with loot in it stays.
+	# A backpack with loot on it does not move; taken off, the loot goes into it, and attached
+	# again it comes back onto its cells.
 	meta.call("give_piece", {"id": "kraeutertasche", "backpack": true})
 	var pouch: int = (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "kraeutertasche")
 	check(meta.call("attach_backpack", pouch, Vector2i(8, 0), false), "a pouch right of the bag")
-	var bag: Object = meta.call("_bag_model")
 	check(meta.call("move_in_bag", (meta.call("bag_places") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "rat_fur"), Vector2i(8, 0), false), "the fur goes into the pouch")
-	check(not meta.call("detach_backpack", "kraeutertasche"), "the pouch holds the fur: it stays")
-	check(not meta.call("place_backpack", "kraeutertasche", Vector2i(0, 3), false), "and does not move")
-	check(bag != null, "(bag model)")
+	check(not meta.call("place_backpack", "kraeutertasche", Vector2i(0, 3), false), "with the fur on it the pouch does not move")
+	check(meta.call("detach_backpack", "kraeutertasche"), "taken off, the fur goes with it")
+	check(not (meta.call("bag_places") as Array).any(func(p: Dictionary) -> bool: return p.get("id") == "rat_fur"), "the fur left the bag")
+	pouch = (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "kraeutertasche")
+	var uid: int = meta.call("box_uid", pouch)
+	check_eq((meta.call("container_items", uid) as Array).size(), 1, "the fur lies in the pouch in the stash")
+	check_eq(meta.call("sell", pouch), 0, "a full pouch is not for sale")
+	# Into the pouch in the stash: more loot.
+	meta.call("admin_give_loot", "copper_ore")
+	check(meta.call("container_put", uid, (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore")), "ore into the pouch")
+	pouch = (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "kraeutertasche")
+	check(meta.call("attach_backpack", pouch, Vector2i(8, 0), false), "attached again")
+	var places: Array = meta.call("bag_places")
+	check(places.any(func(p: Dictionary) -> bool: return p.get("id") == "rat_fur" and int(p["x"]) >= 8), "the fur lies on the pouch again")
+	check(places.any(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore"), "the ore is in the bag")
+	# The same kind twice (with a second strap).
+	meta.call("give_piece", {"id": "kraeutertasche", "backpack": true})
+	var second: int = (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "kraeutertasche")
+	var limit_before: int = meta.call("backpack_limit")
+	if limit_before < 2:
+		meta.call("_write", "skills", {"rucksack_riemen": 1})
+	check(int(meta.call("backpack_limit")) >= 2, "two backpacks allowed with the strap")
+	check(meta.call("attach_backpack", second, Vector2i(8, 2), false), "a second pouch of the same kind")
+	var keys: Array = (meta.call("backpacks") as Array).map(func(p: Dictionary) -> String: return String(p.get("key", p.get("id"))))
+	check(keys.has("kraeutertasche") and keys.has("kraeutertasche#2"), "each with its own name")
+	check(meta.call("detach_backpack", "kraeutertasche#2"), "the second comes off by its name")
 	shop.queue_free()
 	await process_frame
 	_keys_home(meta)

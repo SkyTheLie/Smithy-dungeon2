@@ -2097,6 +2097,9 @@ msgstr "点击：穿上此套装 · 右键：保存当前装备"
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "点击：整理（T）· 右键：切换排序 · Ctrl+点击物品：锁定"
 
+msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
+msgstr "点击：打开；把物品拖到上面：放进去。拖到“背包”页：挂上（里面的东西一起带上）。"
+
 msgid "Klick: öffnen. Teile darauf ziehen: hineinlegen."
 msgstr "点击：打开。把物品拖上去：放进去。"
 
@@ -3896,6 +3899,9 @@ msgstr "墙中幽灵"
 
 msgid "Wandspinne"
 msgstr "壁蛛"
+
+msgid "Wandwurm"
+msgstr "墙虫"
 
 msgid "Warm und dicht."
 msgstr "又暖又厚。"

@@ -2097,6 +2097,9 @@ msgstr "کلیک: پوشیدن این دست · کلیک راست: ذخیرهٔ 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "کلیک: مرتب‌سازی (T) · کلیک راست: تغییر ترتیب · Ctrl+کلیک روی یک تکه: قفل"
 
+msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
+msgstr "کلیک: باز کردن، کشیدن اشیا روی آن: گذاشتن داخلش. کشیدن به زبانه کوله: وصل کردن (محتوا هم می‌آید)."
+
 msgid "Klick: öffnen. Teile darauf ziehen: hineinlegen."
 msgstr "کلیک: باز کردن. کشیدن قطعه‌ها روی آن: گذاشتن داخلش."
 
@@ -3896,6 +3899,9 @@ msgstr "شبح دیوار"
 
 msgid "Wandspinne"
 msgstr "عنکبوت دیوار"
+
+msgid "Wandwurm"
+msgstr "کرم دیواری"
 
 msgid "Warm und dicht."
 msgstr "گرم و پرپشت."

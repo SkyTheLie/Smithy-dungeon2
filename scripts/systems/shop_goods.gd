@@ -17,7 +17,10 @@ extends RefCounted
 ## A new table: data/shop.json table_slots places, goods_count pieces (+ skill Mehr Ware,
 ## effect goods_extra) on random places, the rest {}. The rarities use the chances of pull number
 ## `pulls_today` (0 = the first pull today; every further pull is better, rarity_weights).
-static func roll(rng: RandomNumberGenerator, pulls_today: int = 0) -> Array[Dictionary]:
+## Potions do not count to goods_count: `paid` (gold was paid for the lever) always adds the
+## potion of potions.json paid_pull_potion (once Egon showed them), and sometimes one more lies
+## there (table_chance).
+static func roll(rng: RandomNumberGenerator, pulls_today: int = 0, paid: bool = false) -> Array[Dictionary]:
 	var rules: Dictionary = Content.shop()
 	var table: Array[Dictionary] = empty_table()
 	var range_count: Array = rules.get("goods_count", [1, 3])
@@ -45,6 +48,12 @@ static func roll(rng: RandomNumberGenerator, pulls_today: int = 0) -> Array[Dict
 		var cell: int = cells[rng.randi_range(0, cells.size() - 1)]
 		cells.erase(cell)
 		table[cell] = make_relic(relic)
+	# Paid for the lever: the red potion, always (after Egon showed the potions).
+	var paid_potion: String = String(Content.potions().get("paid_pull_potion", ""))
+	if paid and MetaState.potions_unlocked() and not Content.potion(paid_potion).is_empty() and not cells.is_empty():
+		var paid_cell: int = cells[rng.randi_range(0, cells.size() - 1)]
+		cells.erase(paid_cell)
+		table[paid_cell] = make_potion(paid_potion)
 	# After Egon showed them: sometimes a potion.
 	var potion: String = pick_potion(rng)
 	if not potion.is_empty() and not cells.is_empty() and rng.randf() < float(Content.potions().get("table_chance", 0.0)):
@@ -70,12 +79,28 @@ static func containers() -> Dictionary:
 	return Content.get_file("containers").get("containers", {})
 
 
+## A container of containers.json, or a backpack in the stash used as one (kind "bag": one place
+## per cell, holds everything the bag holds; loot stacks as in the bag).
 static func container_data(id: String) -> Dictionary:
-	return containers().get(id, {})
+	if containers().has(id):
+		return containers()[id]
+	var pack: Dictionary = BagLayout.backpack(id)
+	if pack.is_empty():
+		return {}
+	var cells: Vector2i = BagLayout.backpack_size(id)
+	var data: Dictionary = pack.duplicate()
+	data["kind"] = "bag"
+	data["slots"] = cells.x * cells.y
+	return data
 
 
 static func is_container(piece: Dictionary) -> bool:
 	return bool(piece.get("container", false))
+
+
+## Something that holds pieces in the stash: a container or a backpack lying there.
+static func is_box(piece: Dictionary) -> bool:
+	return is_container(piece) or is_backpack(piece)
 
 
 ## A container on the table: {id, container: true, price}.
@@ -97,8 +122,10 @@ static func container_slots(id: String) -> int:
 	return maxi(1, int(container_data(id).get("slots", 1)))
 
 
-## How many of one loot fit on one place of container `id`.
-static func container_stack(id: String) -> int:
+## How many of one loot (`loot_id`) fit on one place of container `id` (a backpack: as in the bag).
+static func container_stack(id: String, loot_id: String = "") -> int:
+	if String(container_data(id).get("kind", "")) == "bag":
+		return maxi(1, int(Content.material(loot_id).get("stack", Content.meta("bag").get("stack", 1))))
 	return maxi(1, int(container_data(id).get("stack", 1)))
 
 
@@ -120,6 +147,8 @@ static func kind_of(piece: Dictionary) -> String:
 ## true if container `id` takes `piece` (its kind).
 static func container_accepts(id: String, piece: Dictionary) -> bool:
 	var kind: String = kind_of(piece)
+	if String(container_data(id).get("kind", "")) == "bag":
+		return not kind.is_empty() or is_potion(piece)
 	return not kind.is_empty() and kind == String(container_data(id).get("kind", ""))
 
 
@@ -394,8 +423,9 @@ static func sell_price(piece: Dictionary) -> int:
 		return maxi(1, roundi(float(_tier(relic_tier(id)).get("price", 0)) * share))
 	if is_potion(piece):
 		return maxi(1, roundi(float(Content.potion(id).get("price", 0)) * share))
+	# A backpack, like a container, is only sold empty.
 	if is_backpack(piece):
-		return maxi(1, roundi(float(BagLayout.backpack(id).get("price", 0)) * share))
+		return 0 if not (piece.get("items", []) as Array).is_empty() else maxi(1, roundi(float(BagLayout.backpack(id).get("price", 0)) * share))
 	# A container is only sold empty.
 	if is_container(piece):
 		return 0 if not (piece.get("items", []) as Array).is_empty() else maxi(1, roundi(float(container_data(id).get("price", 0)) * share))

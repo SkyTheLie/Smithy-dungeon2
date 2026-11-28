@@ -75,6 +75,8 @@ func refresh() -> void:
 	var id: String = String(box.get("id", ""))
 	var items: Array[Dictionary] = MetaState.container_items(uid)
 	var places: int = ShopGoods.container_slots(id)
+	# A backpack shows its places in its own shape (as wide as it is).
+	_grid.columns = BagLayout.backpack_size(id).x if ShopGoods.is_backpack(box) else COLUMNS
 	_title.text = "%s  %d/%d" % [Language.translate(String(ShopGoods.container_data(id).get("name", id))), items.size(), places]
 	for child: Node in _grid.get_children():
 		child.queue_free()
