@@ -501,6 +501,9 @@ msgstr "Épaisseur"
 msgid "Dicke Haut"
 msgstr "Peau épaisse"
 
+msgid "Die Erde bebt!"
+msgstr "La terre tremble !"
+
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "La taille de la fenêtre ne s'applique qu'en mode fenêtré."
 

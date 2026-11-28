@@ -501,6 +501,9 @@ msgstr "太さ"
 msgid "Dicke Haut"
 msgstr "分厚い皮膚"
 
+msgid "Die Erde bebt!"
+msgstr "地面が揺れている！"
+
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "ウィンドウサイズはウィンドウモードでのみ有効です。"
 

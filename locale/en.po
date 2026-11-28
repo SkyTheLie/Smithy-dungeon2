@@ -501,6 +501,9 @@ msgstr "Thickness"
 msgid "Dicke Haut"
 msgstr "Thick skin"
 
+msgid "Die Erde bebt!"
+msgstr "The ground is shaking!"
+
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "The window size only applies in window mode."
 

@@ -421,6 +421,11 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - Eigener Zufall je Raum (`hash([Ebene, Zelle, "props"])`), damit Gegner, Steine und Beute denselben Zufall behalten wie vorher. Test: `test_room_props_play`.
 - **Zerbrechliche Deko** (2026-11-28, `feature/kaputte-deko`): Bilder aus `props.break.textures` (Bild -> Ton) werden ein `BreakableProp` (`scenes/objects/breakable_prop.gd`, StaticBody3D auf `LAYER_ROCKS`, Zylinder so hoch wie das Bild): blockiert Laufen und Schüsse wie ein kleiner Stein. Kaputt machen ihn Feuerbälle/Pfeile (`Projectile._move`, der Schuss endet dort), der Schwertschwung (`FireSlash._blocked`, geht weiter) und Bomben/Explosionen (`Dungeon.explode`). `Dungeon.break_prop`: Splitter (`Fx.shards`: Bild in 2×2 Teile, fliegen auseinander), Ton im Raum, mit `coin_chance` (+ Glück) Münzen `coins` [min, max]; die zählen zum Raum-Budget (`loot.json` `room_budget`), eine Kiste gibt also nie mehr her, als der Raum erlaubt. Der Raum kennt seine Kisten (`DungeonRoom.breakables`).
 
+## Erdbeben (Regel des Glutschlunds) – 2026-11-28 (`feature/erdbeben`)
+
+- `Quake` (`scenes/run/quake.gd`, Kind `Quake` des Dungeons in Themen mit `quake: true`): nur im Kampf (`is_fighting`), nie in den Hallen der Endbosse, alle `every` [min, max] Sekunden `shake()`: Sicht wackelt (`Player.shake`), Grollen (`voice`), Meldung „Die Erde bebt!“, `stones` Steine. Der erste landet neben dem Spieler, die anderen irgendwo im Raum.
+- Je Stein wächst ein dunkler Schatten (`warn` Sekunden), der Stein (`stone`) fällt im letzten Moment, `land()`: Staub, Ton `rock_fall`, `damage` halbe Herzen für den Spieler im Schatten (nicht beim Fliegen), `enemy_damage` für Gegner (nicht für Bosse). Alles läuft als eine Tween-Kette am Schatten (kein `await`). Test: `test_quake_play`.
+
 ## Glatteis und Eiswände (Regel des Frostgipfels) – 2026-11-28 (`feature/frost-eis`)
 
 - **Glatteis:** Falle `ice_floor` mit `slide` (Griff 0..1) tut nie weh (`Hazard.slides`, `hurts_at` = false), glänzt. `Player._physics_process` nimmt die Beschleunigung mal `Dungeon.floor_grip(pos)`: auf Glatteis dauert Anlaufen und Bremsen lange, man rutscht. Wer fliegt, rutscht nicht. In der Eishöhle 1–2, am Sturmgipfel 0–1 je Raum.

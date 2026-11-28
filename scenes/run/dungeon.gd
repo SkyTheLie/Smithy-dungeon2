@@ -170,6 +170,12 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	sounds.name = "RoomSounds"
 	add_child(sounds)
 	sounds.setup(self, floor_data.get("ambience", []), hash([run.seed_value, index, "ambience"]))
+	# Glutschlund: the ground shakes in fights, stones fall (theme "quake": true).
+	if bool(floor_data.get("quake", false)):
+		var quake := Quake.new()
+		quake.name = "Quake"
+		add_child(quake)
+		quake.setup(self, Content.floors_extra("quake"), hash([run.seed_value, index, "quake"]))
 	if guide:
 		for cell: Vector2i in layout.neighbours(FloorLayout.START):
 			if layout.get_type(cell) == FloorLayout.NORMAL:
