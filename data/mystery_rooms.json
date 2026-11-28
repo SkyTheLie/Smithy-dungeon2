@@ -1,0 +1,15 @@
+{
+	"_info": "Mysterium-Räume (scenes/run/mystery_room.gd, Dungeon._place_mystery): auf jeder Ebene mit chance höchstens ein normaler Raum (nicht neben dem Start, nicht der Raum des Anführers, kein brennender Raum, im ersten Dungeon erst ab Ebene first_dungeon_from_floor + 1, nicht im Tutorial). Auf der Karte ein ?, bis man ihn betritt. types = [[Art, Gewicht]]. waves: so viele Wellen Gegner nacheinander (wave_size = Gegner je weitere Welle, [min, max]). timed: die Belohnung schwebt schon sichtbar im Raum; sind die Gegner nach seconds noch nicht besiegt, verschwindet sie. dark: keine Fackeln, nur der eigene Feuerball macht Licht (ambient = Faktor fürs Umgebungslicht im Raum). cursed: ein Fluch für den Kampf in diesem Raum (curses = [[Fluch, Gewicht]]: fast = Gegner schneller um speed_mult, no_heal = kein Heilen, double = Gegner treffen doppelt), dafür ein Item obendrauf. choice: zwei Items auf Sockeln, nimmt man eins, versinkt das andere (keine Gegner). Belohnung (außer choice): eine Mysterium-Truhe in der Mitte (chests.json mystery).",
+	"chance": 0.3,
+	"first_dungeon_from_floor": 1,
+	"types": [["waves", 3], ["timed", 3], ["dark", 3], ["cursed", 2], ["choice", 2]],
+	"waves": 3,
+	"wave_size": [2, 4],
+	"seconds": 20,
+	"ambient": 0.25,
+	"speed_mult": 1.5,
+	"curses": [["fast", 1], ["no_heal", 1], ["double", 1]],
+	"tick": {"wave": "square", "freq": 1600, "slide": 1.0, "length": 0.05, "noise": 0.0, "rise": 0.02, "fade": 4.0},
+	"fail": {"wave": "sine", "freq": 520, "slide": 0.4, "length": 0.6, "noise": 0.2, "vibrato": 0.3, "rise": 0.05, "fade": 1.5},
+	"curse_sound": {"wave": "saw", "freq": 110, "slide": 0.7, "length": 1.0, "noise": 0.4, "vibrato": 0.6, "rise": 0.3, "fade": 1.0}
+}

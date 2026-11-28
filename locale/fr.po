@@ -480,6 +480,9 @@ msgstr "Le boss final du Marais des Feux Follets porte une opale follette. Appor
 msgid "Der Feuerstrahl biegt sich zum Gegner"
 msgstr "Le rayon de feu se courbe vers l'ennemi"
 
+msgid "Der Fluch ist gebrochen!"
+msgstr "La malédiction est brisée !"
+
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "Le rubis de braise ! Pour de vrai ! Enfin… je n'ai jamais douté."
 
@@ -545,6 +548,9 @@ msgstr "Les fleurs ? De la déco. Mais c'est en supplément si tu les regardes."
 
 msgid "Die Erde bebt!"
 msgstr "La terre tremble !"
+
+msgid "Die Fackeln flammen wieder auf."
+msgstr "Les torches se rallument."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "La taille de la fenêtre ne s'applique qu'en mode fenêtré."
@@ -816,6 +822,15 @@ msgstr "Un tonneau sans fond. Presque."
 msgid "Ein Feuerball kreist um dich und blockt Schüsse"
 msgstr "Une boule de feu tourne autour de toi et bloque les tirs"
 
+msgid "Ein Fluch: Die Gegner sind schneller!"
+msgstr "Une malédiction : les ennemis sont plus rapides !"
+
+msgid "Ein Fluch: Gegner treffen doppelt!"
+msgstr "Une malédiction : les ennemis frappent deux fois plus fort !"
+
+msgid "Ein Fluch: Hier heilt nichts!"
+msgstr "Une malédiction : rien ne soigne ici !"
+
 msgid "Ein Funke folgt dir und schießt"
 msgstr "Une étincelle te suit et tire"
 
@@ -875,6 +890,18 @@ msgstr "Une herbe en forme de cœur. Egon en fait du thé."
 
 msgid "Ein Licht für Egon"
 msgstr "Une lumière pour Egon"
+
+msgid "Ein Mysterium! Die Fackeln erlöschen …"
+msgstr "Un mystère ! Les torches s'éteignent…"
+
+msgid "Ein Mysterium! Gegner kommen in Wellen."
+msgstr "Un mystère ! Les ennemis arrivent par vagues."
+
+msgid "Ein Mysterium! Schnell, bevor der Schatz verschwindet!"
+msgstr "Un mystère ! Vite, avant que le trésor disparaisse !"
+
+msgid "Ein Mysterium! Wähle weise: nur eins."
+msgstr "Un mystère ! Choisis bien : un seul."
 
 msgid "Ein Platz mehr im Rucksack."
 msgstr "Un emplacement de plus dans le sac."
@@ -3861,6 +3888,9 @@ msgstr "Longue portée"
 msgid "Weiße Flügel"
 msgstr "Ailes blanches"
 
+msgid "Welle %d/%d"
+msgstr "Vague %d/%d"
+
 msgid "Weltenstab"
 msgstr "Bâton des mondes"
 
@@ -4028,6 +4058,9 @@ msgstr "Glisser : déplacer · Molette : zoom · Cadre doré : apprendre"
 
 msgid "Zombie"
 msgstr "Zombie"
+
+msgid "Zu spät! Der Schatz ist fort."
+msgstr "Trop tard ! Le trésor a disparu."
 
 msgid "Zu wenig Gold"
 msgstr "Pas assez d'or"

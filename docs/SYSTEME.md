@@ -463,6 +463,18 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `WispLure` (`scenes/objects/wisp_lure.gd`): `Dungeon._add_wisp` stellt in normale Räume von Themen mit `wisps: true` (Sumpfufer, Tiefes Moor) mit `chance` ein grünes Licht (Kugel, Lichthof, Licht, schwebt). Erst wenn der Raum geschafft ist und der Spieler näher als `lure_distance` kommt, fliegt es zur nächsten von `spots` Stellen (Ton `voice`). An der letzten ruft es `Dungeon.wisp_reached`: Schatz (`treasure_chance`: Münzen `coins` + `per_floor`, außerhalb des Raum-Budgets) oder Hinterhalt (Türen zu, Gegner `ambush`).
 - Eigener Zufall je Raum (`hash([Seed, Ebene, Zelle, "wisp"])`). Daten: `floors.json` `wisps`. Test: `test_wisps_play`.
 
+## Mysterium-Raum – 2026-11-28 (`feature/mysterium-raum`)
+
+- `data/mystery_rooms.json`: mit `chance` (30 %) wird auf einer Ebene **ein** normaler Raum zum Mysterium-Raum (`Dungeon._place_mystery`, eigener Zufall): nicht neben dem Start, nicht der Raum des Anführers, kein brennender Raum, keine Stein-Kammer, im ersten Dungeon erst ab Ebene 2, nie im Tutorial. Auf der großen Karte ein lila **?**, bis man ihn betritt (`Minimap._draw_big`).
+- `MysteryRoom` (`scenes/run/mystery_room.gd`, Kind des Raums, `DungeonRoom.mystery`) mit den Hooks `on_enter`, `on_fight`, `tick`, `next_wave`, `on_cleared`, `on_leave` aus dem Dungeon. Arten (`types` mit Gewicht):
+  - **Wellen** (`waves` 3, `wave_size`): ist der Raum leer, kommt nach 1,2 s die nächste Welle („Welle 2/3“, Grollen); `_clear_room` wartet so lange (`next_wave`).
+  - **Zeit** (`seconds` 20): die Truhe schwebt durchsichtig in der Mitte, darüber die Sekunden (ab 5 rot und Ticken); zu spät = „Zu spät!“, Truhe weg.
+  - **Dunkel:** Raumlicht, Fackeln und ihr Schein (Gruppe `room_light` in `RoomBuilder`) gehen aus, das Umgebungslicht sinkt (`ambient`, eigene Kopie des Environments, beim Verlassen zurück); nach dem Sieg wieder an.
+  - **Verflucht** (`curses`): lila Totenkopf-Zeichen; `fast` = Gegner schneller (`Enemy.hasten`, `speed_mult`), `no_heal` = `RunState.heal_blocked` (Herzen bleiben liegen, kein Trank), `double` = `Dungeon.curse_damage_mult` 2 (`Enemy.hit_damage`). Nach dem Sieg weg, dazu ein Item.
+  - **Altar der Wahl:** keine Gegner, zwei Items auf Sockeln; nimmt man eins, versinkt das andere.
+- Belohnung (außer Wahl und zu spät): **Mysterium-Truhe** in der Mitte (`chests.json` `mystery`, ohne Schlüssel, golden, 3–4 Dinge, 30 % Item); die normale Raum-Beute (Budget) bleibt.
+- Admin (P) → Reise → „Mysterium: waves/timed/dark/cursed/choice“ macht den aktuellen normalen Raum neu zum Mysterium-Raum. Test: `test_mystery_rooms_play`.
+
 ## Tod-Zusammenfassung – 2026-11-28 (`feature/tod-zusammenfassung`)
 
 - Jeder Treffer merkt sich seine Quelle (`Player.take_hit(halves, cause)` → `RunState.last_hit_cause`): `enemy:<id>` (Berührung, Schüsse, Strahlen, Bosse, Lava-Riss, Kugel), `trap`, `bomb`, `lava` (Drachenhort), `rock` (Erdbeben). `RunState.death_cause_text` macht daraus Worte.

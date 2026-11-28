@@ -480,6 +480,9 @@ msgstr "Финальный босс Болота блуждающих огней
 msgid "Der Feuerstrahl biegt sich zum Gegner"
 msgstr "Луч огня изгибается к врагу"
 
+msgid "Der Fluch ist gebrochen!"
+msgstr "Проклятие снято!"
+
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "Угольный рубин! Настоящий! Ну… я никогда не сомневался."
 
@@ -545,6 +548,9 @@ msgstr "Цветы? Для красоты. Но если смотришь — п
 
 msgid "Die Erde bebt!"
 msgstr "Земля дрожит!"
+
+msgid "Die Fackeln flammen wieder auf."
+msgstr "Факелы снова вспыхивают."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "Размер окна действует только в оконном режиме."
@@ -816,6 +822,15 @@ msgstr "Бочка без дна. Почти."
 msgid "Ein Feuerball kreist um dich und blockt Schüsse"
 msgstr "Огненный шар кружит вокруг и блокирует выстрелы"
 
+msgid "Ein Fluch: Die Gegner sind schneller!"
+msgstr "Проклятие: враги быстрее!"
+
+msgid "Ein Fluch: Gegner treffen doppelt!"
+msgstr "Проклятие: враги бьют вдвое сильнее!"
+
+msgid "Ein Fluch: Hier heilt nichts!"
+msgstr "Проклятие: здесь ничто не лечит!"
+
 msgid "Ein Funke folgt dir und schießt"
 msgstr "Искра следует за тобой и стреляет"
 
@@ -875,6 +890,18 @@ msgstr "Трава в форме сердца. Эгон заваривает и�
 
 msgid "Ein Licht für Egon"
 msgstr "Огонёк для Эгона"
+
+msgid "Ein Mysterium! Die Fackeln erlöschen …"
+msgstr "Тайна! Факелы гаснут…"
+
+msgid "Ein Mysterium! Gegner kommen in Wellen."
+msgstr "Тайна! Враги идут волнами."
+
+msgid "Ein Mysterium! Schnell, bevor der Schatz verschwindet!"
+msgstr "Тайна! Скорее, пока сокровище не исчезло!"
+
+msgid "Ein Mysterium! Wähle weise: nur eins."
+msgstr "Тайна! Выбирай с умом: только одно."
 
 msgid "Ein Platz mehr im Rucksack."
 msgstr "Ещё одна ячейка в рюкзаке."
@@ -3861,6 +3888,9 @@ msgstr "Дальнобойное"
 msgid "Weiße Flügel"
 msgstr "Белые крылья"
 
+msgid "Welle %d/%d"
+msgstr "Волна %d/%d"
+
 msgid "Weltenstab"
 msgstr "Посох миров"
 
@@ -4028,6 +4058,9 @@ msgstr "Тянуть: двигать · Колесо: масштаб · Золо
 
 msgid "Zombie"
 msgstr "Зомби"
+
+msgid "Zu spät! Der Schatz ist fort."
+msgstr "Слишком поздно! Сокровище исчезло."
 
 msgid "Zu wenig Gold"
 msgstr "Не хватает золота"

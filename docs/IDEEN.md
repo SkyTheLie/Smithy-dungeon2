@@ -199,7 +199,7 @@ Reihenfolge zum Bauen (zuerst, was schnell geht oder viel bringt; ✅ = gebaut a
 
 ## Besondere Räume und eigene Dungeons (Nachricht vom 2026-11-28)
 
-### Mysterium-Raum (als Nächstes)
+### Mysterium-Raum (gebaut 2026-11-28: Gerüst, Wellen, Zeit, Dunkel, Verflucht, Altar der Wahl; offen: Rätselraum, Spiegelraum, eigener Tür-Rahmen)
 
 - Auf jeder Ebene gibt es mit **30 %** Chance **einen** Mysterium-Raum (höchstens einen je Ebene). Auf der Karte hat er ein **?**, an der Tür einen eigenen Rahmen. Erst beim Betreten zeigt sich, welche Art er ist.
 - Die Art wird **zufällig** aus dieser Liste gezogen (Gewichte in den Daten, z. B. `data/mystery_rooms.json`: `"chance": 0.3`, `"types": [...]` mit `weight`, Belohnung, Werten wie Wellen-Anzahl oder Sekunden):

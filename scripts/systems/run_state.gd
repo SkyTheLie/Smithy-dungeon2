@@ -35,6 +35,8 @@ signal loot_overflow(id: String, count: int)
 signal loot_picked(id: String, count: int)
 
 var health: int = 6
+## A cursed Mysterium-Raum ("no_heal"): heal() does nothing while true.
+var heal_blocked: bool = false
 var max_hearts: int = 3
 ## Blue hearts in halves (on top of the red ones).
 var blue: int = 0
@@ -322,7 +324,7 @@ func note_best(key: String, value: int) -> void:
 
 ## Heals `halves`; false if already full (pickups then stay on the floor).
 func heal(halves: int) -> bool:
-	if halves <= 0 or health >= max_hearts * 2:
+	if halves <= 0 or health >= max_hearts * 2 or heal_blocked:
 		return false
 	health = mini(max_hearts * 2, health + halves)
 	compute_stats()
@@ -334,7 +336,7 @@ func heal(halves: int) -> bool:
 ## from the hero's potion place at home too (MetaState.use_potion). false (nothing happens)
 ## without a potion, when dead or at full life.
 func drink_potion() -> bool:
-	if potions.is_empty() or is_dead() or health >= max_hearts * 2:
+	if potions.is_empty() or is_dead() or health >= max_hearts * 2 or heal_blocked:
 		return false
 	var potion: Dictionary = potions.pop_front()
 	heal(maxi(1, int(Content.potion(String(potion["id"])).get("heal", 4))))

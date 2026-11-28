@@ -194,6 +194,12 @@ func _draw_big(alpha: float) -> void:
 			if icon:
 				var icon_size := (Vector2(16, 16) * fit).round()
 				draw_texture_rect(icon, Rect2(rect.get_center() - icon_size / 2.0, icon_size), false, _fade(Color.WHITE, alpha))
+			elif room.mystery != null and not room.visited:
+				# A Mysterium-Raum: only a "?" until the player walks in.
+				var font: Font = get_theme_default_font()
+				var font_size: int = maxi(8, roundi(18.0 * fit))
+				var text_size: Vector2 = font.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+				draw_string(font, rect.get_center() + Vector2(-text_size.x / 2.0, text_size.y * 0.35), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _fade(Color(0.85, 0.6, 1.0), alpha))
 			if room.visited:
 				_draw_loot_row(room, rect, fit, alpha)
 

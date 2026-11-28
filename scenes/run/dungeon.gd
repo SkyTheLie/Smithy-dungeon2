@@ -107,6 +107,10 @@ var effects: Node3D
 
 var _rng := RandomNumberGenerator.new()
 var _fighting: bool = false
+## A cursed Mysterium-Raum ("double"): enemies hit this many times as hard (Enemy.hit_damage).
+var curse_damage_mult: float = 1.0
+## The Mysterium-Raum the player was in last (its on_leave when walking on).
+var _mystery_room: DungeonRoom = null
 ## Locked door the player was told about (so the message comes once per approach).
 var _warned_door: Door = null
 ## Locked chest the player was told about (once per approach).
@@ -194,6 +198,7 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	_build_doors()
 	_add_writings()
 	_place_leader()
+	_place_mystery()
 	if guide:
 		for door: Door in doors_of(FloorLayout.START):
 			door.set_closed(true)
@@ -395,6 +400,68 @@ func _place_leader() -> void:
 	room.leader = Content.pick_weighted(table, rng)
 	room.spawn_list.resize(ceili(room.spawn_list.size() / 2.0))
 
+
+## On a floor with data/mystery_rooms.json chance: one normal room becomes a Mysterium-Raum (not the
+## leader's, no burning room, no stone chamber, not next to the start; in the first dungeon only
+## from floor first_dungeon_from_floor on, never in the tutorial). Own random numbers.
+func _place_mystery() -> void:
+	var rules: Dictionary = Content.get_file("mystery_rooms")
+	if rules.is_empty() or guide:
+		return
+	var first_dungeon: String = String(Content.dungeons().keys()[0]) if not Content.dungeons().is_empty() else ""
+	if Content.dungeon_id() == first_dungeon and floor_index < int(rules.get("first_dungeon_from_floor", 1)):
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, floor_index, "mystery"])
+	if rng.randf() >= float(rules.get("chance", 0.0)):
+		return
+	var options: Array[Vector2i] = []
+	for cell: Vector2i in layout.rooms:
+		if layout.get_type(cell) != FloorLayout.NORMAL or cell == guide_cell or layout.distance.get(cell, 0) < 2:
+			continue
+		var room: DungeonRoom = rooms[cell]
+		if not room.leader.is_empty() or room.fire_floor != null or room.chamber_radius > 0.0:
+			continue
+		options.append(cell)
+	if options.is_empty():
+		return
+	options.sort()
+	var chosen: DungeonRoom = rooms[options[rng.randi() % options.size()]]
+	make_mystery(chosen, Content.pick_weighted(rules.get("types", [["waves", 1]]), rng), rng.randi())
+
+
+## Makes `room` a Mysterium-Raum of `kind` (mystery_rooms.json types).
+func make_mystery(room: DungeonRoom, kind: String, seed_value: int) -> MysteryRoom:
+	if room.mystery != null:
+		room.mystery.queue_free()
+	var mystery := MysteryRoom.new()
+	mystery.setup(kind, Content.get_file("mystery_rooms"), self, room, seed_value)
+	room.add_child(mystery)
+	room.mystery = mystery
+	return mystery
+
+
+## A wave of `count` enemies of the floor (floors.json "enemies") in `room` (Mysterium-Raum).
+func spawn_wave(room: DungeonRoom, count: int, rng: RandomNumberGenerator) -> void:
+	for i in mini(count, MAX_ENEMIES - enemies.size()):
+		spawn_enemy(Content.pick_weighted(floor_data.get("enemies", []), rng), room.position + _spawn_spot(room))
+
+
+## An item (pool "item") on a pedestal at `at` in `room` (Mysterium-Raum rewards).
+func mystery_item(room: DungeonRoom, at: Vector3) -> Pedestal:
+	return _add_item_pedestal(room, at, "item", 0)
+
+
+## Admin menu: the current room becomes a fresh Mysterium-Raum of `kind` and the player walks in again.
+func admin_mystery(kind: String) -> void:
+	var room: DungeonRoom = rooms.get(current_cell)
+	if room == null or room.type != FloorLayout.NORMAL or _fighting:
+		return
+	room.cleared = false
+	room.spawn_list.clear()
+	_roll_enemies(room)
+	make_mystery(room, kind, randi())
+	_enter_room(current_cell)
 
 ## Moor: sometimes an Irrlicht floats in a normal room (theme "wisps": true, floors.json "wisps"
 ## chance). It leads to a treasure or an ambush (treasure_chance). Own random numbers.
@@ -834,6 +901,9 @@ func _physics_process(delta: float) -> void:
 	var cell: Vector2i = RoomBuilder.cell_at(pos)
 	if cell != current_cell and layout.rooms.has(cell) and RoomBuilder.inner_rect(cell, 0.4).has_point(Vector2(pos.x, pos.z)):
 		_enter_room(cell)
+	var here: DungeonRoom = rooms.get(current_cell)
+	if here and here.mystery != null:
+		here.mystery.tick(delta)
 	if _fighting and enemies.is_empty():
 		_clear_room(rooms[current_cell])
 	_check_locked_doors(pos)
@@ -848,10 +918,15 @@ func _enter_room(cell: Vector2i) -> void:
 	_show_near(cell)
 	run.refresh_mantle()
 	var room: DungeonRoom = rooms[cell]
+	if _mystery_room != null and _mystery_room != room and _mystery_room.mystery != null:
+		_mystery_room.mystery.on_leave()
+	_mystery_room = room if room.mystery != null else null
 	if room.type == FloorLayout.SHOP and not room.visited:
 		message.emit("Ein Händler! Geh hin und sprich ihn an.")
 	room.visited = true
 	room_entered.emit(cell)
+	if room.mystery != null:
+		room.mystery.on_enter()
 	if room.cleared:
 		return
 	match room.type:
@@ -866,6 +941,8 @@ func _enter_room(cell: Vector2i) -> void:
 				var leader := spawn_enemy(room.leader, room.position + _spawn_spot(room), true)
 				leader_appeared.emit(leader)
 				message.emit("Ein Anführer!")
+			if room.mystery != null:
+				room.mystery.on_fight()
 		FloorLayout.BOSS:
 			_start_fight(room)
 			var toward_player: Vector3 = (player.global_position - room.position) * Vector3(1, 0, 1)
@@ -1028,6 +1105,9 @@ func key_drop_chance() -> float:
 
 
 func _clear_room(room: DungeonRoom) -> void:
+	# A Mysterium-Raum with waves: the next one comes, the room stays shut.
+	if room.mystery != null and room.mystery.next_wave():
+		return
 	_fighting = false
 	room.cleared = true
 	for door: Door in doors_of(room.cell):
@@ -1056,6 +1136,8 @@ func _clear_room(room: DungeonRoom) -> void:
 		if _boss_beaten and MetaState.rope_due(Content.dungeon_id(), floor_index):
 			_drop_rope(room)
 		return
+	if room.mystery != null:
+		room.mystery.on_cleared()
 	var drops: Dictionary = Content.floors_extra("room_drops")
 	if room_drops_left(room) > 0 and _rng.randf() < float(drops.get("chance", 0.4)) + run.stats.luck * _luck_drop():
 		_drop(room, room.position, _roll_drop())

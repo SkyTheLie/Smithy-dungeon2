@@ -118,6 +118,8 @@ static func build_shell(room: Node3D, floor_texture: String, wall_texture: Strin
 	light.omni_range = 11.0
 	light.omni_attenuation = 1.2
 	light.position = Vector3(0, WALL_H - 0.4, 0)
+	# Group "room_light": the lights of a room (a dark Mysterium-Raum switches them off).
+	light.add_to_group(&"room_light")
 	room.add_child(light)
 	_torch(room, Vector3(-3.5, 1.9, -ROOM_D / 2.0 + WALL_T + 0.12), light_color)
 	_torch(room, Vector3(3.5, 1.9, ROOM_D / 2.0 - WALL_T - 0.12), light_color)
@@ -177,11 +179,14 @@ static func _torch(room: Node3D, pos: Vector3, color: Color) -> void:
 	light.light_energy = 0.8
 	light.omni_range = 5.0
 	light.position = pos + Vector3(0, 0.4, 0) - Vector3(signf(pos.x) * 0.0, 0, signf(pos.z) * 0.4)
+	light.add_to_group(&"room_light")
 	room.add_child(light)
 	# The torch flickers its own light (set before add_child, so its _ready sees it).
 	sprite.set("light", light)
+	sprite.add_to_group(&"room_light")
 	room.add_child(sprite)
 	# Soft shine around the flame (in front of the wall, so the wall does not cut it).
 	var halo := Fx.halo(Color(color.r, color.g * 0.8, color.b * 0.6, 0.6), 1.1)
 	halo.position = pos + Vector3(0, 0.2, 0) - Vector3(signf(pos.x) * 0.0, 0, signf(pos.z) * 0.15)
+	halo.add_to_group(&"room_light")
 	room.add_child(halo)
