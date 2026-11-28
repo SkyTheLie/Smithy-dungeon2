@@ -64,7 +64,7 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 4. ✅ (2026-11-26) **Relikt-Slot** (1 Platz; Haltbarkeit je Stufe statt immer 2, schwache für immer; Daten in `data/relics.json`): Relikte als Daten (`data/relics.json`: Wirkung wie Item-`flags`/`stats`, `durability` in Dungeons, `permanent`). Ausgerüstetes Relikt wirkt im Run wie ein Item (zählt für Synergien). Nach jedem Dungeon −1 Haltbarkeit, bei 0 kaputt.
 5. Erstes Relikt: Tod im zweiten Run → Händler verkauft Dreifach-Schuss (2 Dungeons) und erklärt den Slot.
 6. Relikte auf dem Glücksspiel-Tisch: sehr selten, anfangs nur 3 (Dreifach-Schuss, Suchend, Abprallen); später alle und dauerhafte.
-7. **10 Relikt-Stufen** als Pools (`tier` 1–10), jede Stufe mit starken und schwächeren Relikten; Stufe 1 offen, die anderen per Dungeon-Sieg, Abgabe beim Händler oder Quest freischalten.
+7. ✅ (2026-11-28, `feature/relikt-stufen`) **10 Relikt-Stufen** als Pools (`tier` 1–10), jede Stufe mit starken und schwächeren Relikten, eigene Farbe R1–R10; Stufe 1 offen, die anderen per Spielerstufe und Dungeon-Sieg. Offen: Abgabe beim Händler oder Quest als Freischaltung.
 
 ### Stufen und Skillbaum (2026-11-26, `feature/level-skillbaum`)
 
@@ -145,6 +145,7 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsichtbar → Kisten und Stein-Kammer → Pfeil-Wände → Stachelsteine → Monster-Falle → Boss-Phasen → Wand-Geist → Wurm-Boss → Vogel-Boss → Egons Umzug mit Gimmicks → UI-Komfort im Laden und Tab.
 
 - ✅ Schuss-Farben nach Schaden (`enemies.json` `shot_colors`, `feature/schuss-farben`).
+- ✅ Relikt-Stufen 1–10: die 177 Relikte neu verteilt (vorher 106 auf Stufe 3), Haltbarkeit 5 bis 1 Dungeon, Preis 40 bis 800, Farben R1–R10, Reliktschutz schützt 2 Stufen je Stufe (`feature/relikt-stufen`). Im Spiel testen: Lexikon → Relikt-Zeile „Stufe N“ in der Farbe → Laden: Maus auf den Chancen-Balken (offene Stufen) → Admin (P) Stufe hoch und Dungeons gewinnen → höhere Relikte auf dem Tisch.
 - ✅ Trank-Skills: Trankgürtel (zweiter Trank-Platz), Brauerkunst (Heiltränke heilen mehr), neuer Schutztrank (`feature/trank-skills`). Im Spiel testen: Laden → Skills → Gruppe „Tränke“ → Trankgürtel lernen → zwei Trank-Plätze an der Figur → Heiltrank und Schutztrank hineinlegen → Dungeon: Q bei vollem Leben trinkt den Schutztrank, verletzt den Heiltrank.
 - ✅ Mysterium-Raum: auf 30 % der Ebenen ein Raum mit „?“ auf der Karte: Wellen, Zeit, Dunkel, Verflucht oder Altar der Wahl, Belohnung goldene Truhe (`data/mystery_rooms.json`, `feature/mysterium-raum`). Offen: Rätselraum, Spiegelraum. Im Spiel testen: Admin (P) → Reise → „Mysterium: …“ je Art → Wellen durchkämpfen, Zeit ablaufen lassen, im Dunkeln kämpfen, Fluch spüren, beim Altar eins nehmen.
 - ✅ Tod-Zusammenfassung: wer dich getötet hat, was verloren ist, Zeit, neuer Rekord; Egon kommentiert den Tod beim nächsten Besuch (`feature/tod-zusammenfassung`). Im Spiel testen: an einer Ratte sterben → End-Bildschirm lesen → Laden: Egons Spruch; in eine Falle laufen und sterben → anderer Spruch.

@@ -1743,6 +1743,9 @@ msgstr "Bien joué ! Maintenant, au donjon."
 msgid "Gute Wahl! Ein Sammlerstück. Ehrlich!"
 msgstr "Bon choix ! Une pièce de collection. Honnêtement !"
 
+msgid "Göttlich"
+msgstr "Divin"
+
 msgid "Habe %d Herz-Container gleichzeitig"
 msgstr "Aie %d réceptacles de cœur à la fois"
 
@@ -2772,6 +2775,9 @@ msgstr "Reliques et survie"
 msgid "Relikte einer Stufe mehr gehen nie kaputt: erst Stufe 1, dann Stufe 2 und so weiter."
 msgstr "Les reliques d'un rang de plus ne se brisent jamais : d'abord le rang 1, puis le 2, etc."
 
+msgid "Relikte zweier Stufen mehr gehen nie kaputt: erst Stufe 1 und 2, dann 3 und 4 und so weiter."
+msgstr "Les reliques de deux rangs de plus ne se brisent jamais : d'abord les rangs 1 et 2, puis 3 et 4, et ainsi de suite."
+
 msgid "Relikte: %d %% pro Hebel, Stufen %s"
 msgstr "Reliques : %d %% par levier, niveaux %s"
 
@@ -3761,6 +3767,9 @@ msgstr "En bas, c'est ton sac. Tout ce que tu achètes ou rapportes du donjon va
 
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Entre nous, partenaire : le boss final des braises garde un rubis de braise. Apporte-le-moi et je te montre le chemin du marais. Promis !"
+
+msgid "Uralt"
+msgstr "Ancestral"
 
 msgid "Utility"
 msgstr "Utilitaire"

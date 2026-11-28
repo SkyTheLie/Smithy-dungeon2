@@ -153,8 +153,8 @@ func _effects() -> void:
 	var goods: Script = script("res://scripts/systems/shop_goods.gd")
 	check(not goods.call("relic_forever", forever), "tier 1 breaks without Reliktschutz")
 	check(meta.call("buy_skill", "reliktschutz"), "Reliktschutz 1")
-	check(goods.call("relic_forever", forever), "Reliktschutz 1: tier 1 never breaks")
-	check(not goods.call("relic_forever", relic), "but tier 4 still does")
+	check(goods.call("relic_forever", forever), "Reliktschutz 1: tiers 1 and 2 never break")
+	check(not goods.call("relic_forever", relic), "but tier 9 still does")
 	check(goods.call("relic_forever", {"id": "dreizack", "relic": true, "left": -1}), "for ever stays for ever")
 
 

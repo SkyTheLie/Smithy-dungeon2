@@ -38,7 +38,7 @@ func refresh() -> void:
 	_text.text = " · ".join(shown)
 	var tiers: Array[String] = []
 	for tier: int in ShopGoods.open_relic_tiers():
-		tiers.append("R%d" % tier)
+		tiers.append(str(tier))
 	lines.append(Language.translate("Relikte: %d %% pro Hebel, Stufen %s") % [roundi(float(Content.relics().get("table_chance", 0.0)) * 100.0), ", ".join(tiers)])
 	lines.append(Language.translate("Höhere Stufen kommen mit deiner Spielerstufe."))
 	var materials: Array[String] = []

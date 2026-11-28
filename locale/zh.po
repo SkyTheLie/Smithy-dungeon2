@@ -1743,6 +1743,9 @@ msgstr "干得好！现在进入地牢吧。"
 msgid "Gute Wahl! Ein Sammlerstück. Ehrlich!"
 msgstr "好眼光！收藏级好货。真的！"
 
+msgid "Göttlich"
+msgstr "神圣"
+
 msgid "Habe %d Herz-Container gleichzeitig"
 msgstr "同时拥有%d个心之容器"
 
@@ -2772,6 +2775,9 @@ msgstr "圣物与生存"
 msgid "Relikte einer Stufe mehr gehen nie kaputt: erst Stufe 1, dann Stufe 2 und so weiter."
 msgstr "再多一个等级的遗物永不损坏：先是 1 级，然后 2 级，依此类推。"
 
+msgid "Relikte zweier Stufen mehr gehen nie kaputt: erst Stufe 1 und 2, dann 3 und 4 und so weiter."
+msgstr "再多两个等级的遗物永不损坏：先是1级和2级，然后是3级和4级，依此类推。"
+
 msgid "Relikte: %d %% pro Hebel, Stufen %s"
 msgstr "圣物：每拉一次%d %%，等级 %s"
 
@@ -3761,6 +3767,9 @@ msgstr "下面是你的背包。买的东西和从地牢带回来的东西都放
 
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "跟你说句悄悄话，伙计：余烬的最终首领守着一颗余烬红宝石。拿来给我，我就告诉你去沼泽的路。真的！"
+
+msgid "Uralt"
+msgstr "远古"
 
 msgid "Utility"
 msgstr "辅助"

@@ -1743,6 +1743,9 @@ msgstr "Well done! Now into the dungeon."
 msgid "Gute Wahl! Ein Sammlerstück. Ehrlich!"
 msgstr "Good choice! A collector's item. Honestly!"
 
+msgid "Göttlich"
+msgstr "Divine"
+
 msgid "Habe %d Herz-Container gleichzeitig"
 msgstr "Have %d heart containers at once"
 
@@ -2772,6 +2775,9 @@ msgstr "Relics & survival"
 msgid "Relikte einer Stufe mehr gehen nie kaputt: erst Stufe 1, dann Stufe 2 und so weiter."
 msgstr "Relics of one more tier never break: first tier 1, then tier 2 and so on."
 
+msgid "Relikte zweier Stufen mehr gehen nie kaputt: erst Stufe 1 und 2, dann 3 und 4 und so weiter."
+msgstr "Relics of two more tiers never break: first tiers 1 and 2, then 3 and 4, and so on."
+
 msgid "Relikte: %d %% pro Hebel, Stufen %s"
 msgstr "Relics: %d %% per pull, tiers %s"
 
@@ -3761,6 +3767,9 @@ msgstr "Down there is your bag. Everything you buy or bring back from the dungeo
 
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Between us, partner: the final boss of the embers guards an ember ruby. Bring it to me and I'll show you the way to the moor. Honest!"
+
+msgid "Uralt"
+msgstr "Ancient"
 
 msgid "Utility"
 msgstr "Utility"

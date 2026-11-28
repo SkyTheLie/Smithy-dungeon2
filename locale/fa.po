@@ -1743,6 +1743,9 @@ msgstr "آفرین! حالا برو داخل سیاه‌چال."
 msgid "Gute Wahl! Ein Sammlerstück. Ehrlich!"
 msgstr "انتخاب خوبی بود! یه تیکه‌ی کلکسیونی. صادقانه!"
 
+msgid "Göttlich"
+msgstr "الهی"
+
 msgid "Habe %d Herz-Container gleichzeitig"
 msgstr "همزمان %d ظرف قلب داشته باش"
 
@@ -2772,6 +2775,9 @@ msgstr "یادگارها و بقا"
 msgid "Relikte einer Stufe mehr gehen nie kaputt: erst Stufe 1, dann Stufe 2 und so weiter."
 msgstr "یادگارهای یک سطح بیشتر هرگز نمی‌شکنند: اول سطح ۱، بعد سطح ۲ و همین‌طور."
 
+msgid "Relikte zweier Stufen mehr gehen nie kaputt: erst Stufe 1 und 2, dann 3 und 4 und so weiter."
+msgstr "یادگارهای دو سطح بیشتر هرگز نمی‌شکنند: اول سطح ۱ و ۲، بعد ۳ و ۴ و همین‌طور ادامه."
+
 msgid "Relikte: %d %% pro Hebel, Stufen %s"
 msgstr "یادگارها: %d %% برای هر اهرم، سطوح %s"
 
@@ -3761,6 +3767,9 @@ msgstr "پایین کیف توئه. هرچی بخری یا از سیاه‌چا�
 
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "بین خودمان باشد، رفیق: غول آخر اخگر از یک یاقوت اخگر نگهبانی می‌کند. برایم بیاورش تا راه مرداب را نشانت بدهم. راست می‌گویم!"
+
+msgid "Uralt"
+msgstr "باستانی"
 
 msgid "Utility"
 msgstr "کاربردی"
