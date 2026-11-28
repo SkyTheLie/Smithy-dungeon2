@@ -75,8 +75,14 @@ msgstr "هر چند دشمن که شکست دهی نیم قلب شفا می‌گ
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "همه چیز در مغازه نصف قیمت است"
 
+msgid "Alles zusammen: %d Gold"
+msgstr "همه با هم: %d سکه"
+
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "پس بهتره خرجش کنی، رفیق. ترجیحاً پیش من!"
+
+msgid "Alt: Wert von allem"
+msgstr "Alt: ارزش همه"
 
 msgid "Am Dungeon der Glut"
 msgstr "کنار سیاه‌چال اخگر"
@@ -366,6 +372,9 @@ msgstr "طلات برای این کافی نیست، رفیق. حیف، حیف."
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "در عوض، کالا با هر چرخش بهتر می‌شود. روی نوار نوشته، راست می‌گویم!"
 
+msgid "Danach sind nur noch %d Gold in der Dose. Nochmal ziehen, dann geht's los."
+msgstr "بعدش فقط %d سکه در قوطی می‌ماند. دوباره بکش، شروع می‌کنیم."
+
 msgid "Daran hängt noch ein anderer Rucksack."
 msgstr "کولهٔ دیگری هنوز به این وصل است."
 
@@ -467,6 +476,12 @@ msgstr "پرتو آتش به سمت دشمن خم می‌شود"
 
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "یاقوت اخگر! واقعی! خب… من هیچ‌وقت شک نکردم."
+
+msgid "Der Goldberg atmet. Fass nichts an."
+msgstr "کوه طلا نفس می‌کشد. به هیچ چیز دست نزن."
+
+msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
+msgstr "اژدهای گنج در دهانه اخگر روی کوهی از طلا خوابیده و قلبی از اخگر دارد. آن را برای اگون بیاور."
 
 msgid "Der Händler im Dungeon zahlt 2 Gold mehr für jede Beute."
 msgstr "فروشندهٔ سیاه‌چال برای هر غنیمت ۲ طلا بیشتر می‌دهد."
@@ -1854,6 +1869,9 @@ msgstr "در سیاه‌چال %s را فشار می‌دهی. قلپ، قلپ،
 msgid "Im Dungeon: %s trinkt ihn"
 msgstr "در سیاه‌چال: %s برای نوشیدن"
 
+msgid "Im Glutschlund schläft ein Drache auf einem Berg aus Gold. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
+msgstr "در دهانه اخگر اژدهایی روی کوهی از طلا خوابیده. قلبش می‌درخشد. برایم بیاورش و من … خیلی، خیلی ممنون می‌شوم. صادقانه!"
+
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "در گلوگاه آتش اژدهایی زندگی می‌کند. قلبش می‌درخشد. برایم بیاورش و من… خیلی خیلی ممنون می‌شوم. راست می‌گویم!"
 
@@ -3006,6 +3024,9 @@ msgstr "معجون کوچک‌شدن"
 msgid "Schuppig, schwer und sehr gefragt."
 msgstr "فلس‌دار، سنگین و بسیار پرطرفدار."
 
+msgid "Schuss-Formen (Farbenblind)"
+msgstr "شکل تیرها (کوررنگی)"
+
 msgid "Schusstempo"
 msgstr "سرعت تیر"
 
@@ -3098,6 +3119,9 @@ msgstr "پرنده روح"
 
 msgid "Seherbräu"
 msgstr "معجون پیشگو"
+
+msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
+msgstr "چشمش سبز است. بیشتر از این ندیدم."
 
 msgid "Seite %d von %d"
 msgstr "صفحه %d از %d"
@@ -3624,6 +3648,9 @@ msgstr "حاشیه"
 msgid "Umriss-Dicke"
 msgstr "ضخامت حاشیه"
 
+msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
+msgstr "و آن همه طلایی که آن‌جا ریخته بود؟ تو … نه؟ حیف. یعنی: خوب است. صادقانه."
+
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "و این اهرم منه. افتخار من. نگاه کن!"
 
@@ -3779,6 +3806,9 @@ msgstr "آنچه اینجاست با مرگت از دست نمی‌رود."
 
 msgid "Wasserstab"
 msgstr "عصای آب"
+
+msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
+msgstr "خیلی بلند بیدارش نکن، موقع بیدار شدن بداخلاق است. این‌طور شنیده‌ام. من هیچ‌وقت آن‌جا نبوده‌ام."
 
 msgid "Wegwerfen …"
 msgstr "دور انداختن …"

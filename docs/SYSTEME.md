@@ -463,6 +463,14 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `WispLure` (`scenes/objects/wisp_lure.gd`): `Dungeon._add_wisp` stellt in normale Räume von Themen mit `wisps: true` (Sumpfufer, Tiefes Moor) mit `chance` ein grünes Licht (Kugel, Lichthof, Licht, schwebt). Erst wenn der Raum geschafft ist und der Spieler näher als `lure_distance` kommt, fliegt es zur nächsten von `spots` Stellen (Ton `voice`). An der letzten ruft es `Dungeon.wisp_reached`: Schatz (`treasure_chance`: Münzen `coins` + `per_floor`, außerhalb des Raum-Budgets) oder Hinterhalt (Türen zu, Gegner `ambush`).
 - Eigener Zufall je Raum (`hash([Seed, Ebene, Zelle, "wisp"])`). Daten: `floors.json` `wisps`. Test: `test_wisps_play`.
 
+## Kleine Reste – 2026-11-28 (`feature/kleine-reste`)
+
+- **Rückfrage beim Hebel** (`MerchantShop.lever_warning`, `shop.json` `lever_confirm_below`): kostet ein Zug Gold und bleiben danach weniger als 100 Gold in der Dose, sagt Egon es einmal; nochmal ziehen = los.
+- **Alt = Wert von allem** (`ItemBoard.total_sell_value`): im Lager-Tooltip mit gedrückter Alt-Taste „Alles zusammen: N Gold“ (ohne Gesperrtes und Quest-Steine), sonst der Hinweis „Alt: Wert von allem“.
+- **Schuss-Formen (Farbenblind)** (Einstellungen, `ui/shot_shapes`): Gegner-Schüsse haben zusätzlich eine Form je Schaden (`enemies.json` `shot_colors` `shape`: ½ Punkt, 1 Kugel, 1½ Raute, 2 Stern, ab 2½ Kreuz; `Fx.colored_shape`, `EnemyShot.ball_for/ball_kind`).
+- **Glutschlund:** Flammen-Löcher in Glutstollen (0–1), Magmakammer und Höllentor (1–2 je Raum); brennende Räume ab Ebene 3 mit 10 % (`fire_floor_chance`).
+- **Egon zum Drachen:** neue Sätze in `quest_drachenherz_intro/_done` und Wand-Schriften im Glutschlund (`walls_vulkan`).
+
 ## Drachenhort: Endboss des Glutschlunds – 2026-11-28 (`feature/drachenhort`)
 
 - **Halle** (`DragonHoard`, `scenes/run/dragon_hoard.gd`, Daten `data/dragon_hoard.json`): `dungeons.json` vulkan `end_room: "dragon_hoard"`, Endboss `hoard_dragon` (Hortdrache, Bilder aus Smithy: `assets/sprites/npcs/dragon*`, nach vorn schauend, 256×192). Weit weg vom Raster (`Dungeon.HOARD_CELL`), wie Boss-Altar und Räderkluft (`in_end_hall`, `rect_of`, Portal, Admin „Drachenhort“ und „Drachen-Szene überspringen“). Fast dunkel (`ambient` dark 0,03): keine Fackeln, das Licht kommt vom Drachen (rotes `OmniLight3D`, flackert, heller beim Feuer), von Glut in der Luft, später aus den Rissen und vom Lavasee.

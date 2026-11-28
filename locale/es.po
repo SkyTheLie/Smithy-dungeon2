@@ -75,8 +75,14 @@ msgstr "Cada pocos enemigos derrotados curas medio corazón"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Todo en la tienda cuesta la mitad"
 
+msgid "Alles zusammen: %d Gold"
+msgstr "Todo junto: %d de oro"
+
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "Así que mejor gástalo, socio. ¡A ser posible, conmigo!"
+
+msgid "Alt: Wert von allem"
+msgstr "Alt: valor de todo"
 
 msgid "Am Dungeon der Glut"
 msgstr "Junto a la Mazmorra de las Brasas"
@@ -88,7 +94,7 @@ msgid "Am Frostgipfel"
 msgstr "En el Pico Helado"
 
 msgid "Am Glutschlund"
-msgstr "En las Fauces Ardientes"
+msgstr "En las Fauces de Brasa"
 
 msgid "Am Moor der Irrlichter"
 msgstr "Junto al Pantano de los Fuegos Fatuos"
@@ -366,6 +372,9 @@ msgstr "No te alcanza el oro, socio. Qué pena, qué pena."
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "Pero la mercancía mejora con cada giro. Lo pone en la barra, ¡de verdad!"
 
+msgid "Danach sind nur noch %d Gold in der Dose. Nochmal ziehen, dann geht's los."
+msgstr "Después solo quedan %d de oro en la lata. Tira otra vez y vamos."
+
 msgid "Daran hängt noch ein anderer Rucksack."
 msgstr "Otra mochila sigue colgada de esta."
 
@@ -468,6 +477,12 @@ msgstr "El rayo de fuego se curva hacia el enemigo"
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "¡El rubí de brasa! ¡De verdad! Bueno… nunca lo dudé."
 
+msgid "Der Goldberg atmet. Fass nichts an."
+msgstr "La montaña de oro respira. No toques nada."
+
+msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
+msgstr "El dragón del tesoro de las Fauces de Brasa duerme sobre una montaña de oro y tiene un corazón de brasas. Llévaselo a Egon."
+
 msgid "Der Händler im Dungeon zahlt 2 Gold mehr für jede Beute."
 msgstr "El mercader de la mazmorra paga 2 de oro más por cada botín."
 
@@ -490,7 +505,7 @@ msgid "Der Stein nimmt dein Opfer an"
 msgstr "La piedra acepta tu sacrificio"
 
 msgid "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon."
-msgstr "El dragón volcánico de las Fauces Ardientes tiene un corazón de brasas. Llévaselo a Egon."
+msgstr "El dragón volcánico de las Fauces de Brasa tiene un corazón de brasas. Llévaselo a Egon."
 
 msgid "Der Weg nach unten ist frei!"
 msgstr "¡El camino hacia abajo está libre!"
@@ -1854,8 +1869,11 @@ msgstr "En la mazmorra pulsas %s. Glu, glu, y vuelven dos corazones."
 msgid "Im Dungeon: %s trinkt ihn"
 msgstr "En la mazmorra: %s para beberla"
 
+msgid "Im Glutschlund schläft ein Drache auf einem Berg aus Gold. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
+msgstr "En las Fauces de Brasa duerme un dragón sobre una montaña de oro. Su corazón brilla. Tráemelo y estaré … muy, muy agradecido. ¡De verdad!"
+
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
-msgstr "En las Fauces Ardientes vive un dragón. Su corazón brilla. Tráemelo y yo… te estaré muy, muy agradecido. ¡En serio!"
+msgstr "En las Fauces de Brasa vive un dragón. Su corazón brilla. Tráemelo y yo… te estaré muy, muy agradecido. ¡En serio!"
 
 msgid "Im Moor trägt der Endboss einen Irrlicht-Opal. Hübsch. Sehr hübsch. Bring ihn mir, ich … verwahre ihn. Ganz legal!"
 msgstr "En el pantano el jefe final lleva un ópalo fatuo. Bonito. Muy bonito. Tráemelo, yo… lo guardo. ¡Totalmente legal!"
@@ -1921,7 +1939,7 @@ msgid "Jeder zweite Schuss ist viel stärker"
 msgstr "Cada segundo disparo es mucho más fuerte"
 
 msgid "Jetzt zum Glutschlund, Partner. Da ist es wenigstens warm."
-msgstr "Ahora a las Fauces Ardientes, socio. Al menos allí hace calor."
+msgstr "Ahora a las Fauces de Brasa, socio. Al menos allí hace calor."
 
 msgid "Kalt! Kalt! Aber schön. Wie meine Preise."
 msgstr "¡Frío! ¡Frío! Pero bonito. Como mis precios."
@@ -3006,6 +3024,9 @@ msgstr "Poción menguante"
 msgid "Schuppig, schwer und sehr gefragt."
 msgstr "Escamosa, pesada y muy buscada."
 
+msgid "Schuss-Formen (Farbenblind)"
+msgstr "Formas de disparo (daltonismo)"
+
 msgid "Schusstempo"
 msgstr "Velocidad de disparo"
 
@@ -3098,6 +3119,9 @@ msgstr "Pájaro del alma"
 
 msgid "Seherbräu"
 msgstr "Brebaje del vidente"
+
+msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
+msgstr "Su ojo es verde. No vi nada más."
 
 msgid "Seite %d von %d"
 msgstr "Página %d de %d"
@@ -3624,6 +3648,9 @@ msgstr "Contorno"
 msgid "Umriss-Dicke"
 msgstr "Grosor del contorno"
 
+msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
+msgstr "¿Y todo ese oro que había por ahí? ¿Has … no? Lástima. Quiero decir: bien. De verdad."
+
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "Y esta es mi palanca. Mi mayor orgullo. ¡Mira!"
 
@@ -3779,6 +3806,9 @@ msgstr "Lo que está aquí no se pierde al morir."
 
 msgid "Wasserstab"
 msgstr "Bastón de agua"
+
+msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
+msgstr "No lo despiertes muy fuerte, se pone gruñón. Eso he oído. Yo nunca estuve allí."
 
 msgid "Wegwerfen …"
 msgstr "Tirando …"

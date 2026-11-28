@@ -6,6 +6,8 @@
 	"container_chance": 0.12,
 	"goods_count": [1, 3],
 	"roll_prices": [0, 10, 20, 40, 80],
+	"_lever_confirm_info": "Rückfrage beim Hebel: kostet ein Zug Gold und hat die Dose danach weniger als lever_confirm_below Gold, sagt Egon es einmal; nochmal ziehen = los. 0 = nie fragen.",
+	"lever_confirm_below": 100,
 	"reroll_shift": 5,
 	"reroll_shift_max": 25,
 	"r1_min": 10,

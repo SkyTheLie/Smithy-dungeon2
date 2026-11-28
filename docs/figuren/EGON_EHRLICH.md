@@ -54,6 +54,7 @@ Frühere Abenteurer kratzen Sätze an die Wände (`data/story.json` `walls`, `wa
 - Seine „warmen Socken“ für den Frostgipfel sind eine Socke, für dreißig Gold.
 - Jemand hat zwanzigmal am Hebel gezogen und einen Löffel bekommen.
 - Im Glutschlund gibt es angesengte Stiefelspuren, obwohl Egon „nie dort war“.
+- Er weiß verdächtig viel über den Hortdrachen (schläft auf Gold, wird beim Aufwachen grantig) und fragt nach dem Sieg zuerst nach dem Gold, nicht nach dem Spieler (seit 2026-11-28, `story.json` `quest_drachenherz_*`).
 
 ## Was Egon nie tut
 

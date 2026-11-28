@@ -1101,6 +1101,13 @@
 						1,
 						2
 					]
+				],
+				[
+					"flame_vent",
+					[
+						0,
+						1
+					]
 				]
 			],
 			"props": [
@@ -1211,6 +1218,13 @@
 						2,
 						3
 					]
+				],
+				[
+					"flame_vent",
+					[
+						1,
+						2
+					]
 				]
 			],
 			"props": [
@@ -1315,6 +1329,13 @@
 				],
 				[
 					"spikes",
+					[
+						1,
+						2
+					]
+				],
+				[
+					"flame_vent",
 					[
 						1,
 						2
@@ -2730,6 +2751,7 @@
 				7
 			],
 			"hp_mult": 1.1,
+			"fire_floor_chance": 0.1,
 			"key_doors": [
 				"shop",
 				"item"
@@ -2743,6 +2765,7 @@
 				8
 			],
 			"hp_mult": 1.4,
+			"fire_floor_chance": 0.1,
 			"key_doors": [
 				"shop",
 				"item"
@@ -2756,6 +2779,7 @@
 				8
 			],
 			"hp_mult": 1.25,
+			"fire_floor_chance": 0.1,
 			"key_doors": [
 				"shop",
 				"item"
@@ -2769,6 +2793,7 @@
 				9
 			],
 			"hp_mult": 1.55,
+			"fire_floor_chance": 0.1,
 			"key_doors": [
 				"shop",
 				"item"

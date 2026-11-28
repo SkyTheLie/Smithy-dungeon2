@@ -75,8 +75,14 @@ msgstr "Каждые несколько побед лечат полсердца
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Всё в лавке за полцены"
 
+msgid "Alles zusammen: %d Gold"
+msgstr "Всё вместе: %d золота"
+
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "Так что лучше трать, партнёр. Желательно у меня!"
+
+msgid "Alt: Wert von allem"
+msgstr "Alt: стоимость всего"
 
 msgid "Am Dungeon der Glut"
 msgstr "У Подземелья углей"
@@ -366,6 +372,9 @@ msgstr "На это золота не хватит, партнёр. Увы, ув
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "Зато товар с каждым поворотом лучше. Так на полоске написано, честно!"
 
+msgid "Danach sind nur noch %d Gold in der Dose. Nochmal ziehen, dann geht's los."
+msgstr "После этого в банке останется всего %d золота. Дёрни ещё раз — и поехали."
+
 msgid "Daran hängt noch ein anderer Rucksack."
 msgstr "К нему ещё пристёгнут другой рюкзак."
 
@@ -467,6 +476,12 @@ msgstr "Луч огня изгибается к врагу"
 
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "Угольный рубин! Настоящий! Ну… я никогда не сомневался."
+
+msgid "Der Goldberg atmet. Fass nichts an."
+msgstr "Золотая гора дышит. Ничего не трогай."
+
+msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
+msgstr "Дракон сокровищницы в Огненной пасти спит на горе золота, и его сердце из углей. Принеси его Эгону."
 
 msgid "Der Händler im Dungeon zahlt 2 Gold mehr für jede Beute."
 msgstr "Торговец в подземелье платит на 2 золотых больше за каждую добычу."
@@ -1854,6 +1869,9 @@ msgstr "В подземелье жмёшь %s. Буль-буль — и два �
 msgid "Im Dungeon: %s trinkt ihn"
 msgstr "В подземелье: %s — выпить"
 
+msgid "Im Glutschlund schläft ein Drache auf einem Berg aus Gold. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
+msgstr "В Огненной пасти на горе золота спит дракон. Его сердце пылает. Принеси его мне, и я буду … очень, очень благодарен. Честно!"
+
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "В Огненной пасти живёт дракон. Его сердце пылает. Принеси его мне, и я… я буду очень-очень благодарен. Честно!"
 
@@ -3006,6 +3024,9 @@ msgstr "Зелье уменьшения"
 msgid "Schuppig, schwer und sehr gefragt."
 msgstr "Чешуйчатая, тяжёлая и очень востребованная."
 
+msgid "Schuss-Formen (Farbenblind)"
+msgstr "Формы выстрелов (дальтонизм)"
+
 msgid "Schusstempo"
 msgstr "Скорость выстрела"
 
@@ -3098,6 +3119,9 @@ msgstr "Птица души"
 
 msgid "Seherbräu"
 msgstr "Отвар провидца"
+
+msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
+msgstr "Глаз у него зелёный. Больше я ничего не видел."
 
 msgid "Seite %d von %d"
 msgstr "Страница %d из %d"
@@ -3624,6 +3648,9 @@ msgstr "Обводка"
 msgid "Umriss-Dicke"
 msgstr "Толщина обводки"
 
+msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
+msgstr "А всё то золото, что там валялось? Ты … нет? Жаль. То есть: и правильно. Честно."
+
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "А это мой рычаг. Моя гордость. Смотри!"
 
@@ -3779,6 +3806,9 @@ msgstr "То, что лежит здесь, не пропадёт после с�
 
 msgid "Wasserstab"
 msgstr "Посох воды"
+
+msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
+msgstr "Не буди его слишком громко, он просыпается злым. Так я слышал. Я там никогда не был."
 
 msgid "Wegwerfen …"
 msgstr "Выбрасываю …"

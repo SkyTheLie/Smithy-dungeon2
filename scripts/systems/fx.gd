@@ -43,6 +43,38 @@ static func colored_ball(kind: String, core: Color, color: Color) -> Texture2D:
 	return _make_ball(kind, colors)
 
 
+## Like colored_ball, but in a shape (for players who cannot tell the colours apart): "dot"
+## (small), "ball", "diamond", "star" (four points), "cross" (an x). Made once per kind.
+static func colored_shape(kind: String, shape: String, core: Color, color: Color) -> Texture2D:
+	if _textures.has(kind):
+		return _textures[kind]
+	var colors: Array[Color] = [core, core.lerp(color, 0.55), color, color.darkened(0.5)]
+	var image := Image.create(FIRE_SIZE, FIRE_SIZE, false, Image.FORMAT_RGBA8)
+	var center := Vector2(FIRE_SIZE, FIRE_SIZE) / 2.0 - Vector2(0.5, 0.5)
+	for y in FIRE_SIZE:
+		for x in FIRE_SIZE:
+			var p: Vector2 = (Vector2(x, y) - center) / (FIRE_SIZE / 2.0)
+			var d: float = p.length()
+			var edge: float = 1.0
+			match shape:
+				"dot":
+					edge = 0.55
+				"diamond":
+					d = absf(p.x) + absf(p.y)
+				"star":
+					edge = 1.0 - 0.62 * absf(sin(2.0 * p.angle()))
+				"cross":
+					if absf(p.x - p.y) > 0.42 and absf(p.x + p.y) > 0.42:
+						continue
+			if d > edge:
+				continue
+			var index: int = clampi(int(d / edge * 4.0), 0, 3)
+			image.set_pixel(x, y, colors[index])
+	var texture := ImageTexture.create_from_image(image)
+	_textures[kind] = texture
+	return texture
+
+
 static func _make_ball(kind: String, colors: Array[Color]) -> Texture2D:
 	var image := Image.create(FIRE_SIZE, FIRE_SIZE, false, Image.FORMAT_RGBA8)
 	var center := Vector2(FIRE_SIZE, FIRE_SIZE) / 2.0 - Vector2(0.5, 0.5)

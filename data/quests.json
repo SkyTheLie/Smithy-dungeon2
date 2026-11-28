@@ -58,7 +58,7 @@
 		},
 		"drachenherz": {
 			"name": "Das Herz des Drachen",
-			"desc": "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon.",
+			"desc": "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon.",
 			"dungeon": "vulkan",
 			"item": "drachenherz",
 			"moves_to": "",

@@ -134,6 +134,8 @@ var _key_help: Label
 var _gear_sets: HBoxContainer
 ## Readiness check before a run: warned once for this visit (the second click goes).
 var _ready_warned: bool = false
+## The lever question was asked (lever_warning); the next pull goes.
+var _lever_warned: bool = false
 ## Egon at his place (quests.json locations "egon"): where his picture stands, his gimmick
 ## (shiver, sweat, mosquitoes, sneeze) and its timer and little helpers (mosquitoes, drops).
 var _merchant_base: Vector2 = Vector2.ZERO
@@ -1262,6 +1264,14 @@ func _bark(key: String) -> void:
 func _on_lever_pressed() -> void:
 	if _locked:
 		return
+	# Expensive pull that leaves little in the box: Egon says it once, pulling again goes.
+	var warning: String = lever_warning()
+	if not warning.is_empty() and not _lever_warned:
+		_lever_warned = true
+		_dialog.bark(warning)
+		AudioManager.play_sound("denied", 1.2)
+		return
+	_lever_warned = false
 	if not await _pull_lever():
 		_bark("too_poor")
 		AudioManager.play_sound("denied")
@@ -1422,6 +1432,19 @@ func _on_hero_slot_clicked(slot: String) -> void:
 ## The lever goes down, the table flips over and comes back with the new goods. `kind`:
 ## "" = a normal pull (paid), "tutorial" = Egon's free first pull with his gifts, "potion" = his
 ## free potion show. false (nothing happens) without enough gold.
+## The question before an expensive lever pull (shop.json lever_confirm_below), "" = none: only
+## when the pull costs gold and the box would have less than that afterwards.
+func lever_warning() -> String:
+	var below: int = int(Content.shop().get("lever_confirm_below", 0))
+	var price: int = MetaState.lever_price()
+	if below <= 0 or price <= 0 or price > MetaState.box():
+		return ""
+	var left: int = MetaState.box() - price
+	if left >= below:
+		return ""
+	return Language.translate("Danach sind nur noch %d Gold in der Dose. Nochmal ziehen, dann geht's los.") % left
+
+
 func _pull_lever(kind: String = "") -> bool:
 	if kind.is_empty() and MetaState.lever_price() > MetaState.box():
 		return false

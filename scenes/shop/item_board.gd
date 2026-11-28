@@ -17,6 +17,7 @@ signal dropped(data: Dictionary, cell: Vector2i, rot: bool)
 const LOCK_COLOR := Color(1.0, 0.85, 0.3)
 ## Stash: the tooltip also says what Egon pays (and whether it is locked).
 var show_sell_value: bool = false
+var _alt_was: bool = false
 
 const CELL_COLOR := Color(0.18, 0.14, 0.12, 0.92)
 const CELL_LINE := Color(0.32, 0.27, 0.24)
@@ -110,6 +111,7 @@ func index_at(at: Vector2) -> int:
 
 
 func _process(delta: float) -> void:
+	_check_alt()
 	if not glowing.is_empty() and is_visible_in_tree():
 		_time += delta
 		queue_redraw()
@@ -178,7 +180,35 @@ func _tooltip(index: int) -> String:
 			text += "\n" + Language.translate("Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)")
 		elif not Quests.is_stone(String(piece.get("id", ""))) and ShopGoods.sell_price(piece) > 0:
 			text += "\n" + Language.translate("Egon zahlt: %d Gold") % ShopGoods.sell_price(piece)
+		# Alt held: what Egon would pay for everything here (not the locked pieces, no stones).
+		if Input.is_key_pressed(KEY_ALT):
+			text += "\n" + Language.translate("Alles zusammen: %d Gold") % total_sell_value()
+		else:
+			text += "\n" + Language.translate("Alt: Wert von allem")
 	return text
+
+
+## What Egon pays for every piece on this board together (locked pieces and stones not).
+func total_sell_value() -> int:
+	var total: int = 0
+	for piece: Variant in pieces:
+		if not piece is Dictionary:
+			continue
+		var entry: Dictionary = piece
+		if bool(entry.get("locked", false)) or Quests.is_stone(String(entry.get("id", ""))):
+			continue
+		total += ShopGoods.sell_price(entry)
+	return total
+
+
+## Alt pressed or let go while the mouse rests on a piece: the tooltip shows the total or not.
+func _check_alt() -> void:
+	if not show_sell_value or _hover < 0:
+		return
+	var alt: bool = Input.is_key_pressed(KEY_ALT)
+	if alt != _alt_was:
+		_alt_was = alt
+		tooltip_text = _tooltip(_hover)
 
 
 func _gui_input(event: InputEvent) -> void:

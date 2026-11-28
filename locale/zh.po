@@ -75,8 +75,14 @@ msgstr "每击败几个敌人恢复半颗心"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "商店所有东西半价"
 
+msgid "Alles zusammen: %d Gold"
+msgstr "全部加起来: %d 金币"
+
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "所以最好花掉，伙计。最好花在我这儿！"
+
+msgid "Alt: Wert von allem"
+msgstr "Alt: 全部的价值"
 
 msgid "Am Dungeon der Glut"
 msgstr "余烬地牢旁"
@@ -366,6 +372,9 @@ msgstr "你的金币不够，伙计。可惜，可惜。"
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "不过每转一次货就更好。条上写着呢，真的！"
 
+msgid "Danach sind nur noch %d Gold in der Dose. Nochmal ziehen, dann geht's los."
+msgstr "之后罐子里只剩 %d 金币了。再拉一次就开始。"
+
 msgid "Daran hängt noch ein anderer Rucksack."
 msgstr "上面还挂着另一个背包。"
 
@@ -467,6 +476,12 @@ msgstr "火焰光束会弯向敌人"
 
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "余烬红宝石！真的！嗯……我从没怀疑过。"
+
+msgid "Der Goldberg atmet. Fass nichts an."
+msgstr "金山在呼吸。什么都别碰。"
+
+msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
+msgstr "余烬之口的宝藏巨龙睡在金山上，有一颗余烬之心。把它带给埃贡。"
 
 msgid "Der Händler im Dungeon zahlt 2 Gold mehr für jede Beute."
 msgstr "地牢商人每件战利品多付2金币。"
@@ -1854,6 +1869,9 @@ msgstr "在地牢里按 %s。咕咚咕咚，两颗心就回来了。"
 msgid "Im Dungeon: %s trinkt ihn"
 msgstr "在地牢中：按 %s 喝下"
 
+msgid "Im Glutschlund schläft ein Drache auf einem Berg aus Gold. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
+msgstr "余烬之口里有条龙睡在金山上。它的心在发光。把它带给我，我会……非常、非常感激。真的！"
+
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "炽焰喉里住着一条龙。它的心在发光。拿来给我，我会……非常非常感激。真的！"
 
@@ -3006,6 +3024,9 @@ msgstr "缩小药水"
 msgid "Schuppig, schwer und sehr gefragt."
 msgstr "有鳞、沉重，抢手得很。"
 
+msgid "Schuss-Formen (Farbenblind)"
+msgstr "子弹形状（色盲）"
+
 msgid "Schusstempo"
 msgstr "弹速"
 
@@ -3098,6 +3119,9 @@ msgstr "灵魂之鸟"
 
 msgid "Seherbräu"
 msgstr "先知药剂"
+
+msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
+msgstr "它的眼睛是绿色的。别的我没看见。"
 
 msgid "Seite %d von %d"
 msgstr "第%d页，共%d页"
@@ -3624,6 +3648,9 @@ msgstr "轮廓"
 msgid "Umriss-Dicke"
 msgstr "轮廓粗细"
 
+msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
+msgstr "那些散在地上的金子呢？你……没拿？可惜。我是说：很好。真的。"
+
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "这是我的拉杆。我的骄傲。看好了！"
 
@@ -3779,6 +3806,9 @@ msgstr "放在这里的东西死后也不会丢。"
 
 msgid "Wasserstab"
 msgstr "水之杖"
+
+msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
+msgstr "别太大声吵醒它，它起床气很大。我听说的。我从没去过。"
 
 msgid "Wegwerfen …"
 msgstr "丢弃中…"

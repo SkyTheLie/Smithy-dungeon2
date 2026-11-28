@@ -75,8 +75,14 @@ msgstr "A cada poucos inimigos derrotados você cura meio coração"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Tudo na loja custa metade"
 
+msgid "Alles zusammen: %d Gold"
+msgstr "Tudo junto: %d de ouro"
+
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "Então é melhor gastar, parceiro. De preferência comigo!"
+
+msgid "Alt: Wert von allem"
+msgstr "Alt: valor de tudo"
 
 msgid "Am Dungeon der Glut"
 msgstr "Na Masmorra das Brasas"
@@ -366,6 +372,9 @@ msgstr "Seu ouro não dá pra isso, parceiro. Que pena, que pena."
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "Mas a mercadoria melhora a cada giro. Está escrito na barra, sério!"
 
+msgid "Danach sind nur noch %d Gold in der Dose. Nochmal ziehen, dann geht's los."
+msgstr "Depois só sobram %d de ouro na lata. Puxe de novo e vamos lá."
+
 msgid "Daran hängt noch ein anderer Rucksack."
 msgstr "Outra mochila ainda está presa nesta."
 
@@ -467,6 +476,12 @@ msgstr "O raio de fogo se curva até o inimigo"
 
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "O rubi de brasa! De verdade! Bem… eu nunca duvidei."
+
+msgid "Der Goldberg atmet. Fass nichts an."
+msgstr "A montanha de ouro respira. Não toque em nada."
+
+msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
+msgstr "O dragão do tesouro da Goela de Brasa dorme numa montanha de ouro e tem um coração de brasa. Leve-o ao Egon."
 
 msgid "Der Händler im Dungeon zahlt 2 Gold mehr für jede Beute."
 msgstr "O mercador da masmorra paga 2 de ouro a mais por cada espólio."
@@ -1854,6 +1869,9 @@ msgstr "Na masmorra você aperta %s. Glub, glub, e dois corações voltam."
 msgid "Im Dungeon: %s trinkt ihn"
 msgstr "Na masmorra: %s para beber"
 
+msgid "Im Glutschlund schläft ein Drache auf einem Berg aus Gold. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
+msgstr "Na Goela de Brasa dorme um dragão numa montanha de ouro. O coração dele brilha. Traga-o pra mim e eu fico … muito, muito grato. Sério!"
+
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "Na Goela Ardente vive um dragão. O coração dele brilha. Traga para mim e eu… vou ficar muito, muito grato. Sério!"
 
@@ -3006,6 +3024,9 @@ msgstr "Poção encolhedora"
 msgid "Schuppig, schwer und sehr gefragt."
 msgstr "Escamosa, pesada e muito procurada."
 
+msgid "Schuss-Formen (Farbenblind)"
+msgstr "Formas dos tiros (daltonismo)"
+
 msgid "Schusstempo"
 msgstr "Velocidade do tiro"
 
@@ -3098,6 +3119,9 @@ msgstr "Pássaro da alma"
 
 msgid "Seherbräu"
 msgstr "Poção do vidente"
+
+msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
+msgstr "O olho dele é verde. Não vi mais nada."
 
 msgid "Seite %d von %d"
 msgstr "Página %d de %d"
@@ -3624,6 +3648,9 @@ msgstr "Contorno"
 msgid "Umriss-Dicke"
 msgstr "Espessura do contorno"
 
+msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
+msgstr "E todo aquele ouro jogado por lá? Você … não? Pena. Quer dizer: ótimo. Sério."
+
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "E esta é a minha alavanca. Meu maior orgulho. Olha só!"
 
@@ -3779,6 +3806,9 @@ msgstr "O que está aqui não se perde quando você morre."
 
 msgid "Wasserstab"
 msgstr "Cajado de água"
+
+msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
+msgstr "Não o acorde alto demais, ele acorda ranzinza. Foi o que ouvi. Eu nunca estive lá."
 
 msgid "Wegwerfen …"
 msgstr "Jogando fora …"
