@@ -582,6 +582,9 @@ msgstr "پوست اژدها"
 msgid "Drachenherz"
 msgstr "قلب اژدها"
 
+msgid "Drachenhort"
+msgstr "گنجینهٔ اژدها"
+
 msgid "Drachenleder"
 msgstr "چرم اژدها"
 
@@ -1781,6 +1784,9 @@ msgstr "علف بلند"
 
 msgid "Holzstab"
 msgstr "عصای چوبی"
+
+msgid "Hortdrache"
+msgstr "اژدهای گنج"
 
 msgid "Hydraschuppe"
 msgstr "فلس هیدرا"

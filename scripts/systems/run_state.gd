@@ -188,6 +188,21 @@ func take_damage(halves: int) -> bool:
 	return true
 
 
+## Fell into the lava of the Drachenhort: dead at once, whatever shields or hearts are left (an
+## item with "extra_life" still saves the player).
+func fall_to_death() -> void:
+	if is_dead():
+		return
+	shield = 0
+	blue = 0
+	health = 0
+	if _use_extra_life():
+		return
+	compute_stats()
+	changed.emit()
+	died.emit()
+
+
 ## An item with "extra_life" is used up: full red hearts again. false if there is none.
 func _use_extra_life() -> bool:
 	for id: String in items:

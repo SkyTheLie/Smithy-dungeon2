@@ -79,6 +79,8 @@ const SACRIFICE_STEP: float = 0.7
 const ALTAR_CELL: Vector2i = Vector2i(-12, 12)
 ## The Räderkluft (GearChasm), also far away from the floor grid.
 const CHASM_CELL: Vector2i = Vector2i(14, -14)
+## The Drachenhort (DragonHoard), far away from the floor grid as well.
+const HOARD_CELL: Vector2i = Vector2i(16, 16)
 ## Walking this close to the portal in the boss room leads to the Boss-Altar.
 const PORTAL_TOUCH: float = 1.2
 ## Seconds of climbing up the rope (then RunScene fades out) and how high the player gets.
@@ -124,6 +126,8 @@ var _on_stone: bool = false
 var altar: BossAltar = null
 ## Räderkluft: built the first time the player is taken there (enter_gear_chasm).
 var chasm: GearChasm = null
+## Drachenhort (DragonHoard): built the first time the player is taken there (enter_dragon_hoard).
+var hoard: DragonHoard = null
 ## After the boss of the last floor (leads to the Boss-Altar); null before.
 var _portal: Portal = null
 ## After the very first boss: the way out (null else).
@@ -820,6 +824,11 @@ func _physics_process(delta: float) -> void:
 		if _fighting and enemies.is_empty():
 			_clear_room(chasm)
 		return
+	if in_dragon_hoard():
+		hoard.tick(delta)
+		if _fighting and enemies.is_empty():
+			_clear_room(hoard)
+		return
 	if _check_portal(pos):
 		return
 	var cell: Vector2i = RoomBuilder.cell_at(pos)
@@ -1022,6 +1031,11 @@ func _clear_room(room: DungeonRoom) -> void:
 		_boss_rewards(room, Vector3(0, 0, 4.5), true)
 		AudioManager.play_music(String(floor_data.get("music", "")))
 		return
+	if room == hoard:
+		hoard.on_cleared()
+		_boss_rewards(room, hoard.reward_spot(), true)
+		AudioManager.play_music(String(floor_data.get("music", "")))
+		return
 	if room == chasm:
 		chasm.on_cleared()
 		# On the center, in front of the dais: the golden light.
@@ -1082,7 +1096,7 @@ func _boss_rewards(room: DungeonRoom, base: Vector3, way_down: bool) -> void:
 			first.taken.connect(func(_p: Pedestal) -> void: second.show_item(""))
 			second.taken.connect(func(_p: Pedestal) -> void: first.show_item(""))
 	_drop(room, room.position + base + Vector3(2.0, 0, 0), "heart")
-	if room == altar or room == chasm:
+	if room == altar or room == chasm or room == hoard:
 		message.emit("Du hast den Dungeon bezwungen!")
 		return
 	_open_special_room()
@@ -1153,6 +1167,11 @@ func _drop_loot(room: DungeonRoom, at: Vector3, id: String, count: int, dropped:
 	pickup.global_position = Vector3(clampf(at.x, rect.position.x, rect.end.x), 0, clampf(at.z, rect.position.y, rect.end.y))
 	room.loot.append(pickup)
 	return pickup
+
+
+## Real coins lying in `room` at `at` (the gold of the dragon's hoard).
+func drop_gold(room: DungeonRoom, at: Vector3, count: int) -> Pickup:
+	return _drop_loot(room, at, Bag.GOLD, count, false)
 
 
 ## Bag window: place `index` is thrown on the floor in front of the player (to make room).
@@ -1853,6 +1872,8 @@ func rect_of(cell: Vector2i, margin: float) -> Rect2:
 		return altar.inner_rect(margin)
 	if chasm and cell == CHASM_CELL:
 		return chasm.inner_rect(margin)
+	if hoard and cell == HOARD_CELL:
+		return hoard.inner_rect(margin)
 	return RoomBuilder.inner_rect(cell, margin)
 
 
@@ -1867,6 +1888,8 @@ func room_size(cell: Vector2i) -> Vector2:
 		return (altar.half + Vector2(RoomBuilder.WALL_T, RoomBuilder.WALL_T)) * 2.0
 	if chasm and cell == CHASM_CELL:
 		return (chasm.half + Vector2(RoomBuilder.WALL_T, RoomBuilder.WALL_T)) * 2.0
+	if hoard and cell == HOARD_CELL:
+		return (hoard.half + Vector2(RoomBuilder.WALL_T, RoomBuilder.WALL_T)) * 2.0
 	return Vector2(RoomBuilder.ROOM_W, RoomBuilder.ROOM_D)
 
 
@@ -1890,6 +1913,8 @@ func _check_portal(pos: Vector3) -> bool:
 		return false
 	if String(Content.dungeon().get("end_room", "")) == GearChasm.TYPE:
 		enter_gear_chasm()
+	elif String(Content.dungeon().get("end_room", "")) == DragonHoard.TYPE:
+		enter_dragon_hoard()
 	else:
 		enter_boss_altar()
 	return true
@@ -2002,6 +2027,8 @@ func teleport_to_cell(cell: Vector2i) -> void:
 		altar.on_leave()
 	if in_gear_chasm():
 		chasm.on_leave()
+	if in_dragon_hoard():
+		hoard.on_leave()
 	_move_player(RoomBuilder.cell_center(cell) + Vector3(0, 0, 1.5))
 	_enter_room(cell)
 
@@ -2018,9 +2045,49 @@ func in_gear_chasm() -> bool:
 	return chasm != null and current_cell == CHASM_CELL
 
 
-## In the hall of the end boss (Boss-Altar or Räderkluft).
+## In the hall of the end boss (Boss-Altar, Räderkluft or Drachenhort).
 func in_end_hall() -> bool:
-	return in_boss_altar() or in_gear_chasm()
+	return in_boss_altar() or in_gear_chasm() or in_dragon_hoard()
+
+
+## Admin menu: the dragon's waking scene ends at once.
+func skip_dragon_scene() -> void:
+	if hoard:
+		hoard.skip_intro()
+
+
+func in_dragon_hoard() -> bool:
+	return hoard != null and current_cell == HOARD_CELL
+
+
+## Into the Drachenhort (built the first time), in front of its gate; the dragon wakes in its
+## scene (DragonHoard). From the portal of the last floor, or the admin menu (ends a fight first).
+func enter_dragon_hoard() -> void:
+	end_fight_now()
+	if in_boss_altar():
+		altar.on_leave()
+	if in_gear_chasm():
+		chasm.on_leave()
+	if end_boss_id.is_empty():
+		end_boss_id = Content.end_boss()
+	if end_boss_id.is_empty():
+		end_boss_id = boss_id
+	if hoard == null:
+		hoard = DragonHoard.new()
+		hoard.setup(self, player, HOARD_CELL)
+		add_child(hoard)
+		rooms[HOARD_CELL] = hoard
+		hoard.cutscene_changed.connect(cutscene_changed.emit)
+	current_cell = HOARD_CELL
+	hoard.visited = true
+	_show_near(HOARD_CELL)
+	_move_player(hoard.arrival_point())
+	player.rotation.y = 0.0
+	player.camera.rotation.x = 0.0
+	run.refresh_mantle()
+	room_entered.emit(HOARD_CELL)
+	message.emit(String(hoard.settings.get("name", "")))
+	hoard.on_enter()
 
 
 ## Into the Räderkluft (built the first time), on its south door platform, looking at the
@@ -2080,6 +2147,8 @@ func toggle_test_room() -> void:
 	run.record_progress = false
 	if in_gear_chasm():
 		chasm.on_leave()
+	if in_dragon_hoard():
+		hoard.on_leave()
 	_return_cell = current_cell
 	_return_position = player.global_position
 	current_cell = TEST_CELL

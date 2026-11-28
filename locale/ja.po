@@ -582,6 +582,9 @@ msgstr "竜の皮"
 msgid "Drachenherz"
 msgstr "竜の心臓"
 
+msgid "Drachenhort"
+msgstr "竜の宝物庫"
+
 msgid "Drachenleder"
 msgstr "竜の革"
 
@@ -1781,6 +1784,9 @@ msgstr "高い草むら"
 
 msgid "Holzstab"
 msgstr "木の杖"
+
+msgid "Hortdrache"
+msgstr "財宝竜"
 
 msgid "Hydraschuppe"
 msgstr "ヒドラの鱗"

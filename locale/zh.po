@@ -582,6 +582,9 @@ msgstr "龙皮"
 msgid "Drachenherz"
 msgstr "龙心"
 
+msgid "Drachenhort"
+msgstr "巨龙宝库"
+
 msgid "Drachenleder"
 msgstr "龙皮革"
 
@@ -1781,6 +1784,9 @@ msgstr "高草丛"
 
 msgid "Holzstab"
 msgstr "木杖"
+
+msgid "Hortdrache"
+msgstr "宝藏巨龙"
 
 msgid "Hydraschuppe"
 msgstr "九头蛇鳞"

@@ -582,6 +582,9 @@ msgstr "Dragon Hide"
 msgid "Drachenherz"
 msgstr "Dragon Heart"
 
+msgid "Drachenhort"
+msgstr "Dragon's Hoard"
+
 msgid "Drachenleder"
 msgstr "Dragon Leather"
 
@@ -1781,6 +1784,9 @@ msgstr "Tall Grass"
 
 msgid "Holzstab"
 msgstr "Wooden Staff"
+
+msgid "Hortdrache"
+msgstr "Hoard Dragon"
 
 msgid "Hydraschuppe"
 msgstr "Hydra Scale"

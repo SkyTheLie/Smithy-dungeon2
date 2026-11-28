@@ -41,6 +41,8 @@ extends CharacterBody3D
 ## fear makes it run away, daze makes it stagger around. With "thorns" touching the player hurts it.
 
 signal died(enemy: Enemy)
+## A boss entered phase 2 or 3 (BossBrain), after its roar started (DragonHoard reacts).
+signal phase_entered(phase: int)
 
 const FRAMES: int = 6
 const FRAME_SIZE: int = 48
@@ -391,6 +393,24 @@ func take_orb_hit(amount: float, push: Vector3, stun: float) -> void:
 	_orb_through = false
 	if alive and _brain:
 		_brain.orb_struck(stun)
+
+
+## Where fire comes out of its mouth (data "mouth" = height share of the picture, default 0.62).
+func mouth_point() -> Vector3:
+	return global_position + Vector3(0, _jump_y + height * float(data.get("mouth", 0.62)), 0)
+
+
+## The hoard dragon's glow (a child "DragonGlow", DragonHoard) climbs from the belly to the mouth
+## in `time` seconds before it breathes fire. Nothing for other enemies.
+func charge_glow(time: float) -> void:
+	var glow: Node = get_node_or_null("DragonGlow")
+	if glow:
+		glow.call("charge", time)
+
+
+## The picture (DragonHoard puts the glow on top of it, frame by frame).
+func picture() -> Sprite3D:
+	return _sprite
 
 
 ## Shows or hides the shield of "orb_guard" (a pale blue shimmer round the body).
@@ -977,7 +997,7 @@ func _physics_process(delta: float) -> void:
 	_turn_look(delta, move, toward)
 	_animate(move)
 	# "damage" 0 (the practice rat of the guide): touching does nothing.
-	if distance < radius + player.hit_radius() + 0.1 and _freeze_left <= 0.0 and not hidden_phase and not invisible and int(data.get("damage", 1)) > 0:
+	if distance < radius + player.hit_radius() + 0.1 and _freeze_left <= 0.0 and not hidden_phase and not invisible and _jump_y < 1.0 and int(data.get("damage", 1)) > 0:
 		var life_before: int = player.run.health + player.run.blue if player.run else 0
 		player.take_hit(hit_damage(int(data.get("damage", 1))))
 		# lifesteal: the boss heals when it hurts the player.
@@ -1127,6 +1147,7 @@ func fire_beam(direction: Vector3, options: Dictionary) -> EnemyBeam:
 	beam.damage = hit_damage(int(options.get("damage", 1)))
 	beam.sweep = float(options.get("sweep", 0.0))
 	beam.track = bool(options.get("track", false))
+	beam.flames = bool(options.get("flames", false))
 	beam.color = EnemyShot.color_for(beam.damage)
 	if options.has("color"):
 		beam.color = options["color"]
