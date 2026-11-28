@@ -173,5 +173,13 @@ Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsi
 - ✅ Stachelsteine auf festen Bahnen (`floors.json` `spike_stones`, `feature/stachelsteine`).
 - ✅ Pfeil-Wände (Takt, Reihe, Druckplatte; Vorwarnung + Klick; treffen auch Gegner; `floors.json` `arrow_traps`, `feature/pfeil-waende`).
 - ✅ Kisten (Holz, Schloss, Tresor) und Stein-Kammer (`data/chests.json`, `feature/kisten`).
+
+### Nachricht vom 2026-11-29 (`feature/schriftrolle-quest-hover`)
+
+- ✅ Fluchtrolle: im Moor fällt zu 30 % eine Rolle, sobald alle normalen Räume einer Ebene geräumt sind (einmal je Ebene); Rechtsklick im Tab = mit allem draußen (`loot.json` `escape_scroll`).
+- ✅ Quest oben rechts im Laden: nur das Wort „Quest“, der Quest-Platz klappt beim Darüberfahren auf (auch beim Ziehen eines Steins).
+- ✅ Bereit-Check: die Warnung steht auf dem Dungeon-Brett, das offen bleibt; der zweite Klick („Trotzdem betreten“) startet.
+- ✅ Goldene Mysterium-Truhe: immer ein zerbrechlicher Schlüssel, zu 10 % dazu ein Eisenschlüssel (`chests.json` `keys`).
+- ✅ Geheimraum: 35 % zerbrechlicher Schlüssel, 5 % Eisenschlüssel (`loot.json` `secret_room`, Glück hilft).
 - ✅ Geister werden unsichtbar (flüstern, greifen unsichtbar nicht an, Treffer zeigt sie; `invisible`, `feature/geister-unsichtbar`).
 - ✅ Untote stehen wieder auf (jedes Mal mit 50 %, bis die Leiche zerstört ist; `revive` `times` 0, `feature/untote`).

@@ -48,6 +48,8 @@ signal leader_defeated
 signal trapdoor_entered(final: bool)
 ## The player took hold of the rope after the first boss (RunScene then ends the day).
 signal rope_grabbed
+## The player read an escape scroll from the bag (use_from_bag): RunScene takes them out.
+signal escape_read
 ## The player stepped onto the way out in the start room.
 signal exit_entered
 ## A short text for the HUD (German key).
@@ -146,6 +148,8 @@ var merchant_relic: Dictionary = {}
 const ROPE_SPOT := Vector3(-2.6, 0, 1.6)
 ## true once the boss of this floor died in its room (only then the rope may come).
 var _boss_beaten: bool = false
+## true once this floor rolled for the escape scroll (data/loot.json escape_scroll).
+var _scroll_rolled: bool = false
 ## The guide of the first run is on (see above); its practice room (-1, -1 = none).
 var guide: bool = false
 var guide_cell := Vector2i(-1, -1)
@@ -933,6 +937,7 @@ func _enter_room(cell: Vector2i) -> void:
 		FloorLayout.NORMAL:
 			if room.spawn_list.is_empty() and room.leader.is_empty():
 				room.cleared = true
+				_check_floor_cleared(room)
 				return
 			_start_fight(room)
 			for id: String in room.spawn_list:
@@ -1142,6 +1147,47 @@ func _clear_room(room: DungeonRoom) -> void:
 	if room_drops_left(room) > 0 and _rng.randf() < float(drops.get("chance", 0.4)) + run.stats.luck * _luck_drop():
 		_drop(room, room.position, _roll_drop())
 		room.drops_left -= 1
+	if room.type == FloorLayout.NORMAL:
+		_check_floor_cleared(room)
+
+
+## Every normal room of the floor cleared (special rooms do not count): in the dungeons of
+## data/loot.json escape_scroll, once per floor, by chance an escape scroll falls in `room`.
+func _check_floor_cleared(room: DungeonRoom) -> void:
+	if _scroll_rolled or run.is_dead():
+		return
+	for other: DungeonRoom in rooms.values():
+		if other.type == FloorLayout.NORMAL and not other.cleared:
+			return
+	_scroll_rolled = true
+	var rules: Dictionary = Content.get_file("loot").get("escape_scroll", {})
+	if not Content.dungeon_id() in (rules.get("dungeons", []) as Array):
+		return
+	if _rng.randf() >= float(rules.get("chance", 0.0)):
+		return
+	var spot: Vector3 = room.position + Vector3(0, 0, 0.8)
+	if _drop_loot(room, spot, String(rules.get("item", "escape_scroll")), 1, false) != null:
+		AudioManager.play_sound_at("crystal_chime", spot, effects, 1.2)
+		message.emit("Alle Räume geräumt: eine Fluchtrolle!")
+
+
+## Right click on a piece in the bag (BagWindow, not at the merchant): loot with "use" does its
+## thing. "escape" (the escape scroll): it is used up and the player gets out (escape_read).
+## true if something happened.
+func use_from_bag(index: int) -> bool:
+	if run.is_dead():
+		return false
+	var place: Dictionary = run.bag.get_place(index)
+	if place.is_empty() or Bag.is_piece(place):
+		return false
+	var id: String = String(place.get("id", ""))
+	match String(Content.material(id).get("use", "")):
+		"escape":
+			if not run.bag.remove(id, 1):
+				return false
+			escape_read.emit()
+			return true
+	return false
 
 
 ## Extra drop chance per point of luck (data/player.json effects).
@@ -1762,7 +1808,7 @@ func _check_chests(pos: Vector3) -> void:
 
 
 ## Opens `chest` and lets its loot fall out around it (chests.json kinds: drops, table, coins,
-## item_chance). `how`: "touch", "key" or "bomb" (a bomb breaks it: bomb_loss things fewer).
+## item_chance, keys). `how`: "touch", "key" or "bomb" (a bomb breaks it: bomb_loss things fewer).
 ## Chest loot does not count against the room's budget: it costs a key or a bomb.
 func open_chest(room: DungeonRoom, chest: Chest, how: String) -> void:
 	if chest.opened:
@@ -1787,6 +1833,14 @@ func open_chest(room: DungeonRoom, chest: Chest, how: String) -> void:
 			_drop_loot(room, spot, Bag.GOLD, _rng.randi_range(int(coins[0]), int(coins[-1])), false)
 		else:
 			_drop(room, spot, kind)
+	# Extra keys (chests.json "keys", e.g. the golden mystery chest), each rolled on its own.
+	var key_index: int = 0
+	for entry: Array in data.get("keys", []):
+		if entry.size() < 2 or _rng.randf() >= float(entry[1]):
+			continue
+		var side: float = -0.5 + key_index * 1.0
+		key_index += 1
+		_drop_loot(room, base + Vector3(side, 0, 0.9), String(entry[0]), 1, false)
 	if _rng.randf() < float(data.get("item_chance", 0.0)):
 		# Towards the middle of the room (inside a stone chamber: just in front of the chest).
 		var inward: Vector3 = (room.global_position - base) * Vector3(1, 0, 1)
@@ -1796,7 +1850,7 @@ func open_chest(room: DungeonRoom, chest: Chest, how: String) -> void:
 
 # --- Extra rooms ---------------------------------------------------------------------
 
-## Secret room: a secret item (or, if none is left, a normal one) and some pickups.
+## Secret room: a secret item (or, if none is left, a normal one), some pickups and maybe a key.
 func _build_secret_room(room: DungeonRoom) -> void:
 	room.cleared = true
 	if run.pick_item("secret", _rng).is_empty():
@@ -1807,6 +1861,14 @@ func _build_secret_room(room: DungeonRoom) -> void:
 		_add_item_pedestal(room, Vector3.ZERO, "secret", 0)
 	for i in 3:
 		_drop(room, room.position + Vector3(-2.0 + i * 2.0, 0, 2.0), _roll_drop())
+	# Sometimes a key lies there too (data/loot.json secret_room keys; luck helps).
+	var luck_bonus: float = float(Content.get_file("loot").get("luck_bonus", 0.03)) * run.stats.luck
+	var key_index: int = 0
+	for entry: Array in (Content.get_file("loot").get("secret_room", {}) as Dictionary).get("keys", []):
+		if entry.size() < 2 or _rng.randf() >= float(entry[1]) + luck_bonus:
+			continue
+		_drop_loot(room, room.position + Vector3(-1.0 + key_index * 2.0, 0, -2.0), String(entry[0]), 1, false)
+		key_index += 1
 
 
 ## Sacrifice room: the Opferstein in the middle.

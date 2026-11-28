@@ -69,6 +69,9 @@ msgstr "Largar todos os itens"
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "Todas as mochilas estão presas. Há mais na árvore de habilidades."
 
+msgid "Alle Räume geräumt: eine Fluchtrolle!"
+msgstr "Todas as salas limpas: um pergaminho de fuga!"
+
 msgid "Alle Werte ein bisschen hoch"
 msgstr "Todos os atributos sobem um pouco"
 
@@ -1256,6 +1259,9 @@ msgstr "Fliperama"
 
 msgid "Fluchskelett"
 msgstr "Esqueleto amaldiçoado"
+
+msgid "Fluchtrolle"
+msgstr "Pergaminho de fuga"
 
 msgid "Flughaut"
 msgstr "Pele de morcego"
@@ -2724,8 +2730,14 @@ msgstr "À direita está sua lata. Arraste o saco de moedas para ela; até 200 d
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Clique com o botão direito em algo do inventário para colocá-lo aqui."
 
+msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
+msgstr "Clique direito no inventário (Tab): você o lê e sai na hora com tudo o que carrega."
+
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Clique direito: vender ao mercador · Arrastar: organizar · Tab: fechar"
+
+msgid "Rechtsklick: lesen"
+msgstr "Clique direito: ler"
 
 msgid "Rechtsklick: verkaufen für %d Gold"
 msgstr "Clique direito: vender por %d de ouro"
@@ -3713,6 +3725,9 @@ msgstr "Sangue de troll"
 
 msgid "Trollpanzer"
 msgstr "Armadura de troll"
+
+msgid "Trotzdem betreten"
+msgstr "Entrar mesmo assim"
 
 msgid "Truhenschlüssel"
 msgstr "Chave do baú"

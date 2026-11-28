@@ -69,6 +69,9 @@ msgstr "Drop all items"
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "All backpacks are attached. More in the skill tree."
 
+msgid "Alle Räume geräumt: eine Fluchtrolle!"
+msgstr "All rooms cleared: an escape scroll!"
+
 msgid "Alle Werte ein bisschen hoch"
 msgstr "All stats up a little"
 
@@ -1256,6 +1259,9 @@ msgstr "Pinball"
 
 msgid "Fluchskelett"
 msgstr "Cursed Skeleton"
+
+msgid "Fluchtrolle"
+msgstr "Escape Scroll"
 
 msgid "Flughaut"
 msgstr "Bat skin"
@@ -2724,8 +2730,14 @@ msgstr "On the right is your money box. Drag the coin bag onto it; up to 200 gol
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Right-click something in the inventory to put it here."
 
+msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
+msgstr "Right-click in the inventory (Tab): you read it and are out at once with everything you carry."
+
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Right click: sell to the merchant · Drag: sort · Tab: close"
+
+msgid "Rechtsklick: lesen"
+msgstr "Right-click: read"
 
 msgid "Rechtsklick: verkaufen für %d Gold"
 msgstr "Right click: sell for %d gold"
@@ -3713,6 +3725,9 @@ msgstr "Troll Blood"
 
 msgid "Trollpanzer"
 msgstr "Troll Armor"
+
+msgid "Trotzdem betreten"
+msgstr "Enter anyway"
 
 msgid "Truhenschlüssel"
 msgstr "Chest Key"

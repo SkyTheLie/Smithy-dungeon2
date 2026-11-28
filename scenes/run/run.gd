@@ -57,6 +57,7 @@ func _ready() -> void:
 	dungeon.trapdoor_entered.connect(_on_trapdoor_entered)
 	dungeon.exit_entered.connect(_ask_flee)
 	dungeon.rope_grabbed.connect(_on_rope_grabbed)
+	dungeon.escape_read.connect(_on_escape_read)
 	pause_menu.resumed.connect(_capture_mouse)
 	_capture_mouse()
 
@@ -168,6 +169,24 @@ func _on_flee_canceled() -> void:
 func _flee() -> void:
 	_leaving = true
 	player.controls_enabled = false
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
+	MetaState.end_run(0, Game.run.bag.contents(), rng)
+	end_screen.open(Game.run, false, true)
+
+
+## An escape scroll was read (Dungeon.use_from_bag): out at once like at the ladder (no fade, so
+## nothing can hit in between): the coins and the whole bag come home.
+func _on_escape_read() -> void:
+	if _leaving:
+		return
+	_leaving = true
+	player.controls_enabled = false
+	if bag_window.visible:
+		bag_window.close()
+	AudioManager.play_sound("portal", 1.3)
+	AudioManager.play_sound("crystal_chime", 0.8)
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
