@@ -171,6 +171,7 @@
 		"reed_warden": [{"id": "emerald", "chance": 0.25, "amount": [1, 1]}],
 		"crystal_colossus": [{"id": "sapphire", "chance": 1.0, "amount": [1, 2]}, {"id": "topaz", "chance": 0.6, "amount": [1, 2]}],
 		"wild_warden": [{"id": "wolf_leather", "chance": 1.0, "amount": [2, 3]}, {"id": "emerald", "chance": 0.7, "amount": [1, 1]}],
+		"hoard_dragon": [{"id": "diamond", "chance": 1.0, "amount": [1, 2]}, {"id": "dragon_hide", "chance": 1.0, "amount": [2, 4]}],
 		"volcano_dragon": [{"id": "dragon_hide", "chance": 1.0, "amount": [2, 3]}, {"id": "diamond", "chance": 1.0, "amount": [1, 2]}]
 	}
 }

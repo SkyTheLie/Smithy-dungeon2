@@ -23,6 +23,11 @@ var damage: int = 1
 var color: Color = Color(1.0, 0.25, 0.2)
 ## true while the aim line follows the player (a drawn bow); it stops when the beam fires.
 var track: bool = false
+## A stream of fire instead of a bright bar (the hoard dragon): flames pour out of the mouth
+## (Enemy.mouth_point) down along the beam, wider the farther they fly; a light runs along.
+var flames: bool = false
+var _flame_wait: float = 0.0
+var _flame_light: OmniLight3D
 
 var _time: float = 0.0
 var _mesh: MeshInstance3D
@@ -73,6 +78,8 @@ func _physics_process(delta: float) -> void:
 		if sweep != 0.0:
 			direction = direction.rotated(Vector3.UP, sweep * delta)
 	_update_shape()
+	if flames and firing():
+		_pour_flames(delta)
 	if firing() and player and _touches(player.global_position, player.hit_radius()):
 		player.take_hit(damage)
 
@@ -89,6 +96,9 @@ func _update_shape() -> void:
 	if firing():
 		thickness = width * (0.85 + 0.15 * sin(_time * 60.0))
 		_material.albedo_color = Color(lerpf(color.r, 1.0, 0.4), lerpf(color.g, 1.0, 0.4), lerpf(color.b, 1.0, 0.4), 0.85)
+		if flames:
+			# Only a faint hot core: the flames are the picture.
+			_material.albedo_color = Color(1.0, 0.75, 0.3, 0.12)
 	else:
 		# The warning line blinks faster just before it fires.
 		var speed: float = 10.0 if aim_time - _time > 0.3 else 30.0
@@ -96,6 +106,40 @@ func _update_shape() -> void:
 	_box.size = Vector3(thickness, thickness, _length)
 	global_position = _from + direction * _length / 2.0
 	global_basis = Basis.looking_at(direction, Vector3.UP)
+
+
+## Flames pour out of the mouth and along the beam: from the mouth down to beam height in the
+## first metres, wider and more spread out the farther they get; a light runs over the floor.
+func _pour_flames(delta: float) -> void:
+	var parent := get_parent() as Node3D
+	if parent == null:
+		return
+	if _flame_light == null:
+		_flame_light = OmniLight3D.new()
+		_flame_light.light_color = Color(1.0, 0.5, 0.15)
+		_flame_light.light_energy = 2.5
+		_flame_light.omni_range = 6.0
+		parent.add_child(_flame_light)
+	var mouth: Vector3 = source.mouth_point() if source.has_method("mouth_point") else _from
+	_flame_light.global_position = _from + direction * minf(_length, 4.0) + Vector3(0, 0.6, 0)
+	_flame_light.light_energy = 2.5 + 0.8 * sin(_time * 40.0)
+	_flame_wait -= delta
+	if _flame_wait > 0.0:
+		return
+	_flame_wait = 0.025
+	var side: Vector3 = direction.cross(Vector3.UP).normalized()
+	for i in 4:
+		var along: float = randf() * _length
+		var drop: float = clampf(along / 3.5, 0.0, 1.0)
+		var at: Vector3 = (mouth + direction * along).lerp(_from + direction * along, drop)
+		at += side * randf_range(-1.0, 1.0) * width * 0.35 * drop
+		at.y += randf_range(-0.15, 0.25)
+		Fx.puff(parent, at, "fire", lerpf(0.3, 0.8, clampf(along / 6.0, 0.0, 1.0)) * randf_range(0.8, 1.2))
+
+
+func _exit_tree() -> void:
+	if _flame_light and is_instance_valid(_flame_light):
+		_flame_light.queue_free()
 
 
 ## true if a body at `at` (radius `body`) stands in the beam.

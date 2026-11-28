@@ -582,6 +582,9 @@ msgstr "Pele de dragão"
 msgid "Drachenherz"
 msgstr "Coração de dragão"
 
+msgid "Drachenhort"
+msgstr "Tesouro do dragão"
+
 msgid "Drachenleder"
 msgstr "Couro de dragão"
 
@@ -1781,6 +1784,9 @@ msgstr "Capim Alto"
 
 msgid "Holzstab"
 msgstr "Cajado de madeira"
+
+msgid "Hortdrache"
+msgstr "Dragão do tesouro"
 
 msgid "Hydraschuppe"
 msgstr "Escama de hidra"

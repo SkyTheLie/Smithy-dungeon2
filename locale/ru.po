@@ -582,6 +582,9 @@ msgstr "Шкура дракона"
 msgid "Drachenherz"
 msgstr "Сердце дракона"
 
+msgid "Drachenhort"
+msgstr "Логово дракона"
+
 msgid "Drachenleder"
 msgstr "Драконья кожа"
 
@@ -1781,6 +1784,9 @@ msgstr "Высокая трава"
 
 msgid "Holzstab"
 msgstr "Деревянный посох"
+
+msgid "Hortdrache"
+msgstr "Дракон сокровищницы"
 
 msgid "Hydraschuppe"
 msgstr "Чешуя гидры"

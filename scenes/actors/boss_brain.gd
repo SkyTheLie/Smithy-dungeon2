@@ -41,6 +41,15 @@ extends RefCounted
 ##             flies slowly at the player. Batted with a fireball it flies off at the angle of
 ##             the hit (ReturnOrb); only that orb hurts the boss while its guard holds. One orb
 ##             at a time (if one is still out, it sprays instead).
+## Dragon (hoard_dragon, DragonHoard):
+##   fire_breath  the glow climbs from its belly to its mouth (charge_glow) while a thin line shows
+##             where it aims, then a wide stream of fire (from phase 2 it sweeps a little)
+##   dragon_flight  beats its wings and rises out of reach (its shadow follows the player), then a
+##             red circle where the player stands, it crashes down there (shock, fire ring) and
+##             lies dazed for a moment (double damage)
+##   lava_fissure  stomps: a glowing crack races over the floor at the player, then fire shoots
+##             up along it (FireFissure); in the rage three in a fan
+##   fire_rain  a wing beat, burning rocks fall around the player (red circles first)
 ## "orb_guard" {from_phase, …}: from that phase normal hits bounce off a shield (only its own orb
 ## gets through, then it is dazed: guard down, double damage). Values: enemies.json.
 ## "phase_sets" {"2": [...], "3": [...]}: the whole attack list for that phase (instead of one
@@ -110,6 +119,14 @@ const SKY_HEIGHT: float = 4.5
 const SKY_RISE: float = 0.5
 const METEOR_GAP: float = 0.35
 const METEOR_FALL: float = 1.0
+## dragon_flight: how high, rise time, how long it hovers, the red circle, the crash, dazed.
+const FLIGHT_HEIGHT: float = 7.0
+const FLIGHT_RISE: float = 0.7
+const FLIGHT_HOVER: float = 2.0
+const FLIGHT_MARK: float = 1.0
+const FLIGHT_FALL: float = 0.35
+const FLIGHT_DAZED: float = 1.3
+const BREATH_CHARGE: float = 1.1
 const WIND := {"wave": "noise", "freq": 380, "slide": 0.8, "length": 0.6, "noise": 1.0, "vibrato": 0.2}
 
 
@@ -185,7 +202,9 @@ func _enter_phase(new_phase: int) -> void:
 	if phase - 1 < music.size():
 		AudioManager.set_music_intensity(float(music[phase - 1]))
 	boss.hidden_phase = false
+	boss.set_jump(0.0)
 	boss.roar(_transition_left)
+	boss.phase_entered.emit(phase)
 	if guarded() and not _hinted:
 		_hinted = true
 		boss.dungeon.message.emit("Ein Schild! Schlag die Kugel zurück!")
@@ -340,6 +359,48 @@ func _sky_meteors(delta: float) -> Vector3:
 	# Hovers after the player, high above.
 	var toward: Vector3 = (boss.player.global_position - boss.global_position) * Vector3(1, 0, 1)
 	return toward.normalized() * boss.speed() * 0.6 if toward.length() > 1.0 else Vector3.ZERO
+
+
+## dragon_flight: up (out of reach, its shadow follows the player), a red circle where the player
+## stands, the crash onto it (shock, fire ring), dazed on the floor.
+func _dragon_flight(delta: float) -> Vector3:
+	var spent: float = FLIGHT_RISE + FLIGHT_HOVER + FLIGHT_MARK + FLIGHT_FALL + FLIGHT_DAZED - _left
+	var to_player: Vector3 = (boss.player.global_position - boss.global_position) * Vector3(1, 0, 1)
+	if spent < FLIGHT_RISE:
+		boss.set_jump(FLIGHT_HEIGHT * spent / FLIGHT_RISE)
+		return Vector3.ZERO
+	if spent < FLIGHT_RISE + FLIGHT_HOVER:
+		boss.set_jump(FLIGHT_HEIGHT + sin(spent * 3.0) * 0.3)
+		_dust_wait -= delta
+		if _dust_wait <= 0.0:
+			_dust_wait = 0.25
+			boss.mark(boss.global_position, 2.0, 0.25)
+		return to_player.normalized() * minf(to_player.length() / maxf(delta, 0.001), boss.speed() * 2.5) if to_player.length() > 0.5 else Vector3.ZERO
+	if _step == 0.0:
+		_step = 1.0
+		_target = boss.player.global_position
+		_from = boss.global_position
+		boss.mark(_target, 2.4, FLIGHT_MARK)
+		boss.cry("attack")
+		return Vector3.ZERO
+	if spent < FLIGHT_RISE + FLIGHT_HOVER + FLIGHT_MARK:
+		boss.set_jump(FLIGHT_HEIGHT + 0.5)
+		return Vector3.ZERO
+	if spent < FLIGHT_RISE + FLIGHT_HOVER + FLIGHT_MARK + FLIGHT_FALL:
+		var t: float = (spent - FLIGHT_RISE - FLIGHT_HOVER - FLIGHT_MARK) / FLIGHT_FALL
+		boss.move_to(_from.lerp(_target, t))
+		boss.set_jump((FLIGHT_HEIGHT + 0.5) * (1.0 - t * t))
+		return Vector3.ZERO
+	if _step == 1.0:
+		_step = 2.0
+		boss.set_jump(0.0)
+		boss.shake(0.7)
+		Fx.explosion(boss.dungeon.effects, boss.global_position, 2.6)
+		Fx.puff(boss.dungeon.effects, boss.global_position + Vector3(0, 0.3, 0), "dust", 3.0)
+		boss.hurt_player_near(2.2)
+		_ring(10 if angry() else 8, 0.0, 0.9)
+		boss.stun_left = FLIGHT_DAZED
+	return Vector3.ZERO
 
 
 ## worm_dive: under the floor towards the player, the mark, a short rumble, then the jump.
@@ -524,6 +585,30 @@ func _start(toward: Vector3) -> void:
 		"cross":
 			_left = 1.1
 			boss.shoot_pattern("cross", {"speed": 0.9})
+		"fire_breath":
+			var fire: float = float(boss.data.get("breath_time", 1.4))
+			_left = BREATH_CHARGE + fire
+			boss.charge_glow(BREATH_CHARGE)
+			boss.wobble(BREATH_CHARGE)
+			boss.cry("attack")
+			var way: float = 1.0 if boss.rng.randf() < 0.5 else -1.0
+			var sweep: float = way * 0.45 if angry() else 0.0
+			boss.fire_beam(toward.rotated(Vector3.UP, -sweep * fire * 0.5), {"aim": BREATH_CHARGE, "fire": fire, "width": float(boss.data.get("breath_width", 1.1)), "damage": 2, "sweep": sweep, "color": Color(1.0, 0.45, 0.1), "flames": true})
+		"dragon_flight":
+			_left = FLIGHT_RISE + FLIGHT_HOVER + FLIGHT_MARK + FLIGHT_FALL + FLIGHT_DAZED
+			_from = boss.global_position
+			_step = 0.0
+			boss.cry("attack")
+			AudioManager.play_stream_at(SoundSynth.make(WIND, "cry"), boss.global_position, boss.dungeon.effects, 0.6, 2.0)
+		"lava_fissure":
+			_left = 1.4
+			boss.wobble(0.5)
+			boss.cry("attack")
+		"fire_rain":
+			_left = 2.2
+			_turn = 0.0
+			boss.wobble(0.6)
+			AudioManager.play_stream_at(SoundSynth.make(WIND, "cry"), boss.global_position, boss.dungeon.effects, 0.7, 0.0)
 		"return_orb":
 			if _orb != null and is_instance_valid(_orb):
 				_attack = "spray"
@@ -543,6 +628,46 @@ func _start(toward: Vector3) -> void:
 
 func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 	match _attack:
+		"fire_breath":
+			# Sparks out of the mouth while it breathes fire.
+			if _left < float(boss.data.get("breath_time", 1.4)):
+				_dust_wait -= delta
+				if _dust_wait <= 0.0:
+					_dust_wait = 0.06
+					var mouth: Vector3 = boss.mouth_point()
+					Fx.puff(boss.dungeon.effects, mouth + toward * 0.6, "fire", 0.9)
+			return Vector3.ZERO
+		"dragon_flight":
+			return _dragon_flight(delta)
+		"lava_fissure":
+			if _left <= 0.9 and not _done_once:
+				_done_once = true
+				boss.shake(0.4)
+				var angles: Array[float] = [0.0]
+				if phase >= 3:
+					angles = [-25.0, 0.0, 25.0]
+				for angle: float in angles:
+					var aim: Vector3 = toward.rotated(Vector3.UP, deg_to_rad(angle))
+					var fissure := FireFissure.new()
+					fissure.player = boss.player
+					fissure.damage = boss.hit_damage(int(boss.data.get("damage", 2)))
+					var start: Vector3 = boss.global_position + aim * (boss.radius + 0.4)
+					fissure.setup(start, start + aim, 18.0)
+					fissure.clip(boss.room_rect(0.3))
+					if fissure.points().size() >= 2:
+						boss.dungeon.effects.add_child(fissure)
+					else:
+						fissure.free()
+			return Vector3.ZERO
+		"fire_rain":
+			var rocks: int = int(boss.data.get("meteors", 5)) + (3 if angry() else 0)
+			if _left <= 1.6 and int(_turn) < rocks and _left <= 1.6 - _turn * (1.4 / rocks):
+				var spot: Vector3 = boss.player.global_position
+				if _turn > 0.0:
+					spot += Vector3.FORWARD.rotated(Vector3.UP, boss.rng.randf() * TAU) * boss.rng.randf_range(0.8, 3.5)
+				boss.drop_meteor(spot, METEOR_FALL)
+				_turn += 1.0
+			return Vector3.ZERO
 		"worm_dive":
 			return _worm_dive(delta, toward)
 		"sky_meteors":

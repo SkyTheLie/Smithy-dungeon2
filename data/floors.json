@@ -1201,7 +1201,8 @@
 			],
 			"bosses": [
 				"earth_elemental",
-				"dragon"
+				"dragon",
+				"volcano_dragon"
 			],
 			"hazards": [
 				[

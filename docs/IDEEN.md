@@ -436,3 +436,11 @@ Heute zieht Egon nach einer Quest schon um (`quests.json` `locations`: anderer H
 - ✅ Der ganze Boden brennt, 3 sichere Steinplatten wandern in einem Muster von Tür zu Tür; man muss auf ihnen laufen.
 - ✅ Kleine Löcher im Boden, aus denen ab und zu für 2 Sekunden eine Flamme schießt.
 - Für den Vulkan-Dungeon gedacht: später `fire_floors` `chance` und `flame_vent` im Thema eintragen. Denkbar: Belohnung in der Mitte, fliegende Gegner im Feuer-Raum, Platten, die kurz absinken.
+
+## Drachenhort (Nachricht vom 2026-11-28) ✅
+
+- ✅ Endboss Drache im Feuer-Dungeon (Glutschlund): schläft im Gold, Auge geht auf, erwacht, Gold verteilt sich, Leuchten vom Bauch zum Maul; dunkler Raum, der Drache ist das Licht.
+- ✅ Phase 2: Wut, Schrei, Beben, Risse im Boden leuchten von unten. Eigene Idee: Lava-Riss, der auf den Spieler zurast und dann aufflammt, und Feuerregen.
+- ✅ Phase 3: der Boden bricht ein, nur ein Teil ist begehbar, darunter Lava; hineinfallen = Tod.
+- ✅ Feuerkugeln, Feuerstrahl, Fliegen und Landen auf dem Spieler (Phase 1 und 2).
+- Später denkbar: eigene Drachen-Musik (LMMS), Kamerafahrt um den Drachen beim Sieg, Gold einsammeln nach dem Kampf, Drachenei als seltene Beute.
