@@ -294,6 +294,9 @@ msgstr "Fire Oil"
 msgid "Braucht: %s"
 msgstr "Needs: %s"
 
+msgid "Brauerkunst"
+msgstr "Brewing"
+
 msgid "Brennend und langsam: mehr Schaden"
 msgstr "Burning and slow: more damage"
 
@@ -995,6 +998,12 @@ msgstr "A rare stone! Egon will be amazed."
 
 msgid "Ein sicherer Platz mehr im Rucksack."
 msgstr "One more safe slot in the backpack."
+
+msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
+msgstr "A white shield heart for the run. Smells of iron and a little of courage."
+
+msgid "Ein zweiter Trank-Platz an der Figur."
+msgstr "A second potion slot on the hero."
 
 msgid "Ein zweites Leben"
 msgstr "A second life"
@@ -1784,6 +1793,9 @@ msgstr "Heals two hearts. Tastes of cherry. And a little of sock."
 
 msgid "Heiltrank"
 msgstr "Healing Potion"
+
+msgid "Heiltränke heilen ein halbes Herz mehr."
+msgstr "Healing potions heal half a heart more."
 
 msgid "Heiß hier, Partner. Die Preise schmelzen… nach oben."
 msgstr "Hot here, partner. The prices are melting… upwards."
@@ -2988,6 +3000,9 @@ msgstr "Shoots fireballs"
 msgid "Schild-Herzen"
 msgstr "Shield hearts"
 
+msgid "Schild-Herzen +%s"
+msgstr "Shield hearts +%s"
+
 msgid "Schildwache"
 msgstr "Shield Guard"
 
@@ -3080,6 +3095,9 @@ msgstr "Shot shapes (colour-blind)"
 
 msgid "Schusstempo"
 msgstr "Shot speed"
+
+msgid "Schutztrank"
+msgstr "Shield potion"
 
 msgid "Schwarz und hart wie Lava, die nachgedacht hat."
 msgstr "Black and hard, like lava that thought things over."
@@ -3666,6 +3684,9 @@ msgstr "Drink potion"
 msgid "Trank-Platz: im Dungeon mit %s trinken"
 msgstr "Potion slot: drink it in the dungeon with %s"
 
+msgid "Trankgürtel"
+msgstr "Potion belt"
+
 msgid "Treffer zerplatzen, Schüsse fliegen durch Steine"
 msgstr "Hits burst, shots fly through rocks"
 
@@ -3689,6 +3710,9 @@ msgstr "Troll Armor"
 
 msgid "Truhenschlüssel"
 msgstr "Chest Key"
+
+msgid "Tränke"
+msgstr "Potions"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "Potions go here, right next to the feet. That way you can reach them fast in the dungeon."

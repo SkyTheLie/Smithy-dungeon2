@@ -33,7 +33,7 @@ func _data() -> void:
 		var data: Dictionary = content.call("potion", id)
 		check(ResourceLoader.exists(String(data.get("icon", ""))), "potion %s picture" % id)
 		check(not String(data.get("name", "")).is_empty() and not String(data.get("desc", "")).is_empty(), "potion %s name and text" % id)
-		check(int(data.get("heal", 0)) > 0 and int(data.get("price", 0)) > 0, "potion %s heals and has a price" % id)
+		check((int(data.get("heal", 0)) > 0 or int(data.get("shield", 0)) > 0) and int(data.get("price", 0)) > 0, "potion %s heals or shields and has a price" % id)
 
 
 func _rules() -> void:

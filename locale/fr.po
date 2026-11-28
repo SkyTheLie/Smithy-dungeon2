@@ -294,6 +294,9 @@ msgstr "Huile de feu"
 msgid "Braucht: %s"
 msgstr "Nécessite : %s"
 
+msgid "Brauerkunst"
+msgstr "Art du brasseur"
+
 msgid "Brennend und langsam: mehr Schaden"
 msgstr "En feu et ralenti : plus de dégâts"
 
@@ -995,6 +998,12 @@ msgstr "Une pierre rare ! Egon va être épaté."
 
 msgid "Ein sicherer Platz mehr im Rucksack."
 msgstr "Un emplacement sûr de plus dans le sac."
+
+msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
+msgstr "Un cœur de bouclier blanc pour la partie. Sent le fer et un peu le courage."
+
+msgid "Ein zweiter Trank-Platz an der Figur."
+msgstr "Un deuxième emplacement de potion sur le héros."
 
 msgid "Ein zweites Leben"
 msgstr "Une seconde vie"
@@ -1784,6 +1793,9 @@ msgstr "Soigne deux cœurs. Goût cerise. Et un peu chaussette."
 
 msgid "Heiltrank"
 msgstr "Potion de soin"
+
+msgid "Heiltränke heilen ein halbes Herz mehr."
+msgstr "Les potions de soin rendent un demi-cœur de plus."
 
 msgid "Heiß hier, Partner. Die Preise schmelzen… nach oben."
 msgstr "Il fait chaud ici, partenaire. Les prix fondent… vers le haut."
@@ -2988,6 +3000,9 @@ msgstr "Tire des boules de feu"
 msgid "Schild-Herzen"
 msgstr "Cœurs-boucliers"
 
+msgid "Schild-Herzen +%s"
+msgstr "Cœurs de bouclier +%s"
+
 msgid "Schildwache"
 msgstr "Garde au bouclier"
 
@@ -3080,6 +3095,9 @@ msgstr "Formes des tirs (daltonisme)"
 
 msgid "Schusstempo"
 msgstr "Vitesse des tirs"
+
+msgid "Schutztrank"
+msgstr "Potion de bouclier"
 
 msgid "Schwarz und hart wie Lava, die nachgedacht hat."
 msgstr "Noir et dur, comme de la lave qui a réfléchi."
@@ -3666,6 +3684,9 @@ msgstr "Boire une potion"
 msgid "Trank-Platz: im Dungeon mit %s trinken"
 msgstr "Emplacement de potion : à boire dans le donjon avec %s"
 
+msgid "Trankgürtel"
+msgstr "Ceinture à potions"
+
 msgid "Treffer zerplatzen, Schüsse fliegen durch Steine"
 msgstr "Les impacts éclatent, les tirs traversent les rochers"
 
@@ -3689,6 +3710,9 @@ msgstr "Armure de troll"
 
 msgid "Truhenschlüssel"
 msgstr "Clé du coffre"
+
+msgid "Tränke"
+msgstr "Potions"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "Les potions vont ici, juste à côté des pieds. Comme ça tu les attrapes vite dans le donjon."

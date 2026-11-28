@@ -294,6 +294,9 @@ msgstr "روغن آتش"
 msgid "Braucht: %s"
 msgstr "نیاز دارد: %s"
 
+msgid "Brauerkunst"
+msgstr "هنر معجون‌سازی"
+
 msgid "Brennend und langsam: mehr Schaden"
 msgstr "سوزان و کند: آسیب بیشتر"
 
@@ -995,6 +998,12 @@ msgstr "یک سنگ کمیاب! اگون شگفت‌زده می‌شود."
 
 msgid "Ein sicherer Platz mehr im Rucksack."
 msgstr "یک خانه‌ی امن بیشتر در کوله."
+
+msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
+msgstr "یک قلب سپر سفید برای این دور. بوی آهن و کمی شجاعت می‌دهد."
+
+msgid "Ein zweiter Trank-Platz an der Figur."
+msgstr "یک جای معجون دوم روی قهرمان."
 
 msgid "Ein zweites Leben"
 msgstr "زندگی دوم"
@@ -1784,6 +1793,9 @@ msgstr "دو قلب را شفا می‌دهد. طعم گیلاس می‌دهد. 
 
 msgid "Heiltrank"
 msgstr "معجون شفا"
+
+msgid "Heiltränke heilen ein halbes Herz mehr."
+msgstr "معجون‌های شفا نیم قلب بیشتر شفا می‌دهند."
 
 msgid "Heiß hier, Partner. Die Preise schmelzen… nach oben."
 msgstr "اینجا داغه، رفیق. قیمت‌ها دارن آب می‌شن… رو به بالا."
@@ -2988,6 +3000,9 @@ msgstr "گلوله آتشین شلیک می‌کند"
 msgid "Schild-Herzen"
 msgstr "قلب‌های سپر"
 
+msgid "Schild-Herzen +%s"
+msgstr "قلب سپر +%s"
+
 msgid "Schildwache"
 msgstr "نگهبان سپردار"
 
@@ -3080,6 +3095,9 @@ msgstr "شکل تیرها (کوررنگی)"
 
 msgid "Schusstempo"
 msgstr "سرعت تیر"
+
+msgid "Schutztrank"
+msgstr "معجون محافظ"
 
 msgid "Schwarz und hart wie Lava, die nachgedacht hat."
 msgstr "سیاه و سخت، مثل گدازه‌ای که فکرهایش را کرده."
@@ -3666,6 +3684,9 @@ msgstr "نوشیدن معجون"
 msgid "Trank-Platz: im Dungeon mit %s trinken"
 msgstr "جای معجون: در سیاه‌چال با %s بنوش"
 
+msgid "Trankgürtel"
+msgstr "کمربند معجون"
+
 msgid "Treffer zerplatzen, Schüsse fliegen durch Steine"
 msgstr "برخوردها می‌ترکند، تیرها از سنگ‌ها عبور می‌کنند"
 
@@ -3689,6 +3710,9 @@ msgstr "زره ترول"
 
 msgid "Truhenschlüssel"
 msgstr "کلید صندوق"
+
+msgid "Tränke"
+msgstr "معجون‌ها"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "معجون‌ها اینجا می‌روند، درست کنار پاها. اینطوری در سیاه‌چال سریع به آن‌ها می‌رسی."

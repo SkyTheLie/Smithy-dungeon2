@@ -332,18 +332,36 @@ func heal(halves: int) -> bool:
 	return true
 
 
-## Q in the dungeon: drinks the first potion (data/potions.json "heal" half hearts); it is gone
-## from the hero's potion place at home too (MetaState.use_potion). false (nothing happens)
-## without a potion, when dead or at full life.
+## Q in the dungeon: drinks the first potion that helps now: a healing one (data/potions.json
+## "heal" half hearts, more with the skill Brauerkunst "potion_heal") only when hurt and healing
+## is not cursed, a shield one ("shield": white shield halves) always. It is gone from the hero's
+## potion place at home too (MetaState.use_potion). false (nothing happens) if none helps or dead.
 func drink_potion() -> bool:
-	if potions.is_empty() or is_dead() or health >= max_hearts * 2 or heal_blocked:
+	if is_dead():
 		return false
-	var potion: Dictionary = potions.pop_front()
-	heal(maxi(1, int(Content.potion(String(potion["id"])).get("heal", 4))))
+	var chosen: int = -1
+	for i in potions.size():
+		var data: Dictionary = Content.potion(String(potions[i]["id"]))
+		if int(data.get("shield", 0)) > 0 or (int(data.get("heal", 0)) > 0 and health < max_hearts * 2 and not heal_blocked):
+			chosen = i
+			break
+	if chosen < 0:
+		return false
+	var potion: Dictionary = potions.pop_at(chosen)
+	var values: Dictionary = Content.potion(String(potion["id"]))
+	if int(values.get("heal", 0)) > 0:
+		heal(potion_heal(String(potion["id"])))
+	shield += maxi(0, int(values.get("shield", 0)))
 	MetaState.use_potion(String(potion["slot"]))
 	count("potions")
 	changed.emit()
 	return true
+
+
+## Half hearts potion `id` heals (potions.json "heal" plus the skill Brauerkunst); 0 = none.
+static func potion_heal(id: String) -> int:
+	var base: int = int(Content.potion(id).get("heal", 0))
+	return 0 if base <= 0 else base + int(Skills.bonus("potion_heal"))
 
 
 ## A kill: its EXP (a boss more, data/levels.json), times the dungeon's exp_mult.

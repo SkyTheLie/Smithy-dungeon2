@@ -294,6 +294,9 @@ msgstr "Горючее масло"
 msgid "Braucht: %s"
 msgstr "Нужно: %s"
 
+msgid "Brauerkunst"
+msgstr "Искусство зельевара"
+
 msgid "Brennend und langsam: mehr Schaden"
 msgstr "Горит и медлит: больше урона"
 
@@ -995,6 +998,12 @@ msgstr "Редкий камень! Эгон обомлеет."
 
 msgid "Ein sicherer Platz mehr im Rucksack."
 msgstr "Ещё одна надёжная ячейка в рюкзаке."
+
+msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
+msgstr "Белое сердце-щит на забег. Пахнет железом и чуточку смелостью."
+
+msgid "Ein zweiter Trank-Platz an der Figur."
+msgstr "Второе место для зелья у героя."
 
 msgid "Ein zweites Leben"
 msgstr "Вторая жизнь"
@@ -1784,6 +1793,9 @@ msgstr "Лечит два сердца. На вкус как вишня. И не
 
 msgid "Heiltrank"
 msgstr "Лечебное зелье"
+
+msgid "Heiltränke heilen ein halbes Herz mehr."
+msgstr "Лечебные зелья лечат на полсердца больше."
 
 msgid "Heiß hier, Partner. Die Preise schmelzen… nach oben."
 msgstr "Жарко тут, напарник. Цены тают… вверх."
@@ -2988,6 +3000,9 @@ msgstr "Стреляет огненными шарами"
 msgid "Schild-Herzen"
 msgstr "Сердца-щиты"
 
+msgid "Schild-Herzen +%s"
+msgstr "Сердца-щиты +%s"
+
 msgid "Schildwache"
 msgstr "Щитоносец"
 
@@ -3080,6 +3095,9 @@ msgstr "Формы выстрелов (дальтонизм)"
 
 msgid "Schusstempo"
 msgstr "Скорость выстрела"
+
+msgid "Schutztrank"
+msgstr "Зелье защиты"
 
 msgid "Schwarz und hart wie Lava, die nachgedacht hat."
 msgstr "Чёрный и твёрдый, как лава, которая передумала."
@@ -3666,6 +3684,9 @@ msgstr "Выпить зелье"
 msgid "Trank-Platz: im Dungeon mit %s trinken"
 msgstr "Ячейка зелья: выпить в подземелье — %s"
 
+msgid "Trankgürtel"
+msgstr "Пояс для зелий"
+
 msgid "Treffer zerplatzen, Schüsse fliegen durch Steine"
 msgstr "Попадания разлетаются, выстрелы летят сквозь камни"
 
@@ -3689,6 +3710,9 @@ msgstr "Броня тролля"
 
 msgid "Truhenschlüssel"
 msgstr "Ключ от сундука"
+
+msgid "Tränke"
+msgstr "Зелья"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "Зелья кладут сюда, прямо у ног. Так в подземелье до них быстро добраться."

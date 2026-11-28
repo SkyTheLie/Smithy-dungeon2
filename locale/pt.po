@@ -294,6 +294,9 @@ msgstr "Óleo incendiário"
 msgid "Braucht: %s"
 msgstr "Precisa de: %s"
 
+msgid "Brauerkunst"
+msgstr "Arte da poção"
+
 msgid "Brennend und langsam: mehr Schaden"
 msgstr "Queimando e lento: mais dano"
 
@@ -995,6 +998,12 @@ msgstr "Uma pedra rara! Egon vai ficar maravilhado."
 
 msgid "Ein sicherer Platz mehr im Rucksack."
 msgstr "Mais um espaço seguro na mochila."
+
+msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
+msgstr "Um coração de escudo branco para a partida. Cheira a ferro e um pouco a coragem."
+
+msgid "Ein zweiter Trank-Platz an der Figur."
+msgstr "Um segundo espaço de poção no herói."
 
 msgid "Ein zweites Leben"
 msgstr "Uma segunda vida"
@@ -1784,6 +1793,9 @@ msgstr "Cura dois corações. Tem gosto de cereja. E um pouco de meia."
 
 msgid "Heiltrank"
 msgstr "Poção de cura"
+
+msgid "Heiltränke heilen ein halbes Herz mehr."
+msgstr "Poções de cura curam meio coração a mais."
 
 msgid "Heiß hier, Partner. Die Preise schmelzen… nach oben."
 msgstr "Quente aqui, parceiro. Os preços estão derretendo… pra cima."
@@ -2988,6 +3000,9 @@ msgstr "Atira bolas de fogo"
 msgid "Schild-Herzen"
 msgstr "Corações de escudo"
 
+msgid "Schild-Herzen +%s"
+msgstr "Corações de escudo +%s"
+
 msgid "Schildwache"
 msgstr "Guarda de escudo"
 
@@ -3080,6 +3095,9 @@ msgstr "Formas dos tiros (daltonismo)"
 
 msgid "Schusstempo"
 msgstr "Velocidade do tiro"
+
+msgid "Schutztrank"
+msgstr "Poção de escudo"
 
 msgid "Schwarz und hart wie Lava, die nachgedacht hat."
 msgstr "Preto e duro, como lava que pensou melhor."
@@ -3666,6 +3684,9 @@ msgstr "Beber poção"
 msgid "Trank-Platz: im Dungeon mit %s trinken"
 msgstr "Espaço de poção: beba na masmorra com %s"
 
+msgid "Trankgürtel"
+msgstr "Cinto de poções"
+
 msgid "Treffer zerplatzen, Schüsse fliegen durch Steine"
 msgstr "Acertos explodem, tiros atravessam pedras"
 
@@ -3689,6 +3710,9 @@ msgstr "Armadura de troll"
 
 msgid "Truhenschlüssel"
 msgstr "Chave do baú"
+
+msgid "Tränke"
+msgstr "Poções"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "Poções ficam aqui, bem ao lado dos pés. Assim você as pega rápido na masmorra."

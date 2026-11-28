@@ -294,6 +294,9 @@ msgstr "火炎油"
 msgid "Braucht: %s"
 msgstr "必要：%s"
 
+msgid "Brauerkunst"
+msgstr "醸造の技"
+
 msgid "Brennend und langsam: mehr Schaden"
 msgstr "燃えて遅い：ダメージ増加"
 
@@ -995,6 +998,12 @@ msgstr "珍しい石だ！エゴンが驚くぞ。"
 
 msgid "Ein sicherer Platz mehr im Rucksack."
 msgstr "リュックの安全枠が1つ増える。"
+
+msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
+msgstr "冒険中の白い盾ハート。鉄と少しの勇気の匂いがする。"
+
+msgid "Ein zweiter Trank-Platz an der Figur."
+msgstr "主人公に2つ目の薬スロット。"
 
 msgid "Ein zweites Leben"
 msgstr "2つ目の命"
@@ -1784,6 +1793,9 @@ msgstr "ハートを2つ回復。さくらんぼ味。ちょっと靴下味。"
 
 msgid "Heiltrank"
 msgstr "回復薬"
+
+msgid "Heiltränke heilen ein halbes Herz mehr."
+msgstr "回復薬の回復量がハート半分増える。"
 
 msgid "Heiß hier, Partner. Die Preise schmelzen… nach oben."
 msgstr "ここは暑いな、相棒。値段が溶けていく…上の方にな。"
@@ -2988,6 +3000,9 @@ msgstr "火の玉を撃つ"
 msgid "Schild-Herzen"
 msgstr "シールドハート"
 
+msgid "Schild-Herzen +%s"
+msgstr "盾ハート +%s"
+
 msgid "Schildwache"
 msgstr "盾の衛兵"
 
@@ -3080,6 +3095,9 @@ msgstr "弾の形（色覚サポート）"
 
 msgid "Schusstempo"
 msgstr "弾速"
+
+msgid "Schutztrank"
+msgstr "守りの薬"
 
 msgid "Schwarz und hart wie Lava, die nachgedacht hat."
 msgstr "黒くて硬い。考え直した溶岩のよう。"
@@ -3666,6 +3684,9 @@ msgstr "薬を飲む"
 msgid "Trank-Platz: im Dungeon mit %s trinken"
 msgstr "薬スロット：ダンジョンで %s で飲む"
 
+msgid "Trankgürtel"
+msgstr "薬ベルト"
+
 msgid "Treffer zerplatzen, Schüsse fliegen durch Steine"
 msgstr "命中で弾け、岩を貫通する"
 
@@ -3689,6 +3710,9 @@ msgstr "トロールの鎧"
 
 msgid "Truhenschlüssel"
 msgstr "宝箱の鍵"
+
+msgid "Tränke"
+msgstr "薬"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "薬はここ、足のすぐ横だ。ダンジョンですぐ取り出せる。"

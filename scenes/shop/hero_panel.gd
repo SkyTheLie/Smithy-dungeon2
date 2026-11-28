@@ -22,12 +22,15 @@ const DOLL_OFFSET := Vector2(14, 8)
 const AREA_SIZE := Vector2(124, 146)
 const HINT_PATH: String = "res://assets/sprites/ui/slot_hints/equip_%s.png"
 const RELIC_HINT: String = "necklace"
-## Top left of the potion corner (label + places) inside the figure area.
+## Top left of the potion corner (label + places) inside the figure area; a second potion place
+## (skill Trankgürtel) sits in the right corner, mirrored.
 const POTION_AT := Vector2(3, 97)
+const POTION_RIGHT_AT := Vector2(87, 97)
 
 var _slots: Dictionary = {}
 var _relic_row: HBoxContainer
 var _potion_row: VBoxContainer
+var _potion_area: Control
 
 
 func _ready() -> void:
@@ -88,23 +91,18 @@ func _ready() -> void:
 	potion_title.add_theme_font_size_override("font_size", 9)
 	potion_title.add_theme_color_override("font_color", Color(1, 0.86, 0.55))
 	_potion_row.add_child(potion_title)
-	var potion_hint: String = String(Content.potions().get("hint", ""))
-	for slot: String in MetaState.potion_slot_names():
-		var place := ShopSlot.new()
-		place.name = "Slot_" + slot
-		place.hint = load(potion_hint) as Texture2D if ResourceLoader.exists(potion_hint) else null
-		place.hint_name = Language.translate("Trank-Platz: im Dungeon mit %s trinken") % Controls.key_name(Controls.get_key(Controls.POTION))
-		place.clicked.connect(slot_clicked.emit.bind(slot))
-		_wire(place, slot)
-		_potion_row.add_child(place)
-		_slots[slot] = place
+	_potion_area = area
 	refresh()
 
 
 ## Shows what MetaState says the hero wears.
 func refresh() -> void:
 	_build_relic_places()
+	_build_potion_places()
 	_potion_row.visible = MetaState.potions_unlocked()
+	var right: Control = _potion_area.get_node_or_null("PotionRowRight") as Control
+	if right:
+		right.visible = _potion_row.visible
 	var worn: Dictionary = MetaState.equipment()
 	for slot: String in _slots:
 		(_slots[slot] as ShopSlot).show_entry(worn.get(slot, {}))
@@ -135,6 +133,52 @@ func get_potion_row() -> Control:
 
 
 ## One place per relic place the player has (more after the skill); kept when the number is the same.
+## The potion places (MetaState.potion_slot_names: 1, 2 with the skill Trankgürtel), built again
+## when their number changed; the first left of the feet, the second right of them.
+func _build_potion_places() -> void:
+	var names: Array[String] = MetaState.potion_slot_names()
+	var count: int = 0
+	for slot: String in _slots.keys():
+		if slot.begins_with("potion_"):
+			count += 1
+	if count == names.size():
+		return
+	for slot: String in _slots.keys():
+		if slot.begins_with("potion_"):
+			(_slots[slot] as Node).queue_free()
+			_slots.erase(slot)
+	var old_right: Node = _potion_area.get_node_or_null("PotionRowRight")
+	if old_right:
+		_potion_area.remove_child(old_right)
+		old_right.queue_free()
+	var potion_hint: String = String(Content.potions().get("hint", ""))
+	for i in names.size():
+		var slot: String = names[i]
+		var line: VBoxContainer = _potion_row
+		if i > 0:
+			# The second place: in the right corner beside the feet, with its own small title.
+			line = VBoxContainer.new()
+			line.name = "PotionRowRight"
+			line.position = POTION_RIGHT_AT
+			line.add_theme_constant_override("separation", 0)
+			_potion_area.add_child(line)
+			var title := Label.new()
+			title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			title.text = Language.translate("Trank")
+			title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			title.add_theme_font_size_override("font_size", 9)
+			title.add_theme_color_override("font_color", Color(1, 0.86, 0.55))
+			line.add_child(title)
+		var place := ShopSlot.new()
+		place.name = "Slot_" + slot
+		place.hint = load(potion_hint) as Texture2D if ResourceLoader.exists(potion_hint) else null
+		place.hint_name = Language.translate("Trank-Platz: im Dungeon mit %s trinken") % Controls.key_name(Controls.get_key(Controls.POTION))
+		place.clicked.connect(slot_clicked.emit.bind(slot))
+		_wire(place, slot)
+		line.add_child(place)
+		_slots[slot] = place
+
+
 func _build_relic_places() -> void:
 	var names: Array[String] = MetaState.relic_slot_names()
 	var count: int = 0

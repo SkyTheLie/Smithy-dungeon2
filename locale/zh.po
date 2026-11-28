@@ -294,6 +294,9 @@ msgstr "燃油"
 msgid "Braucht: %s"
 msgstr "需要：%s"
 
+msgid "Brauerkunst"
+msgstr "酿药术"
+
 msgid "Brennend und langsam: mehr Schaden"
 msgstr "燃烧又减速：伤害更高"
 
@@ -995,6 +998,12 @@ msgstr "稀有的石头！埃贡会大吃一惊。"
 
 msgid "Ein sicherer Platz mehr im Rucksack."
 msgstr "背包多一个安全格。"
+
+msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
+msgstr "本次冒险获得一颗白色护盾心。闻起来有铁味，还有一点勇气。"
+
+msgid "Ein zweiter Trank-Platz an der Figur."
+msgstr "英雄身上的第二个药水栏位。"
 
 msgid "Ein zweites Leben"
 msgstr "第二条命"
@@ -1784,6 +1793,9 @@ msgstr "恢复两颗心。樱桃味。还有点袜子味。"
 
 msgid "Heiltrank"
 msgstr "治疗药水"
+
+msgid "Heiltränke heilen ein halbes Herz mehr."
+msgstr "治疗药水多恢复半颗心。"
 
 msgid "Heiß hier, Partner. Die Preise schmelzen… nach oben."
 msgstr "这儿真热，伙计。价格都在融化……往上涨。"
@@ -2988,6 +3000,9 @@ msgstr "发射火球"
 msgid "Schild-Herzen"
 msgstr "护盾之心"
 
+msgid "Schild-Herzen +%s"
+msgstr "护盾心 +%s"
+
 msgid "Schildwache"
 msgstr "持盾卫兵"
 
@@ -3080,6 +3095,9 @@ msgstr "子弹形状（色盲）"
 
 msgid "Schusstempo"
 msgstr "弹速"
+
+msgid "Schutztrank"
+msgstr "护盾药水"
 
 msgid "Schwarz und hart wie Lava, die nachgedacht hat."
 msgstr "又黑又硬，像想通了的熔岩。"
@@ -3666,6 +3684,9 @@ msgstr "喝药水"
 msgid "Trank-Platz: im Dungeon mit %s trinken"
 msgstr "药水栏：在地牢中按 %s 喝下"
 
+msgid "Trankgürtel"
+msgstr "药水腰带"
+
 msgid "Treffer zerplatzen, Schüsse fliegen durch Steine"
 msgstr "命中后爆裂，射击穿过岩石"
 
@@ -3689,6 +3710,9 @@ msgstr "巨魔铠甲"
 
 msgid "Truhenschlüssel"
 msgstr "宝箱钥匙"
+
+msgid "Tränke"
+msgstr "药水"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "药水放这儿，就在脚边。在地牢里能马上拿到。"

@@ -294,6 +294,9 @@ msgstr "Aceite ardiente"
 msgid "Braucht: %s"
 msgstr "Necesita: %s"
 
+msgid "Brauerkunst"
+msgstr "Arte cervecera"
+
 msgid "Brennend und langsam: mehr Schaden"
 msgstr "Ardiendo y lento: más daño"
 
@@ -995,6 +998,12 @@ msgstr "¡Una piedra rara! Egon se quedará asombrado."
 
 msgid "Ein sicherer Platz mehr im Rucksack."
 msgstr "Un espacio seguro más en la mochila."
+
+msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
+msgstr "Un corazón de escudo blanco para la partida. Huele a hierro y un poco a valor."
+
+msgid "Ein zweiter Trank-Platz an der Figur."
+msgstr "Una segunda ranura de poción en el héroe."
 
 msgid "Ein zweites Leben"
 msgstr "Una segunda vida"
@@ -1784,6 +1793,9 @@ msgstr "Cura dos corazones. Sabe a cereza. Y un poco a calcetín."
 
 msgid "Heiltrank"
 msgstr "Poción curativa"
+
+msgid "Heiltränke heilen ein halbes Herz mehr."
+msgstr "Las pociones curativas curan medio corazón más."
 
 msgid "Heiß hier, Partner. Die Preise schmelzen… nach oben."
 msgstr "Hace calor aquí, socio. Los precios se derriten… hacia arriba."
@@ -2988,6 +3000,9 @@ msgstr "Dispara bolas de fuego"
 msgid "Schild-Herzen"
 msgstr "Corazones de escudo"
 
+msgid "Schild-Herzen +%s"
+msgstr "Corazones de escudo +%s"
+
 msgid "Schildwache"
 msgstr "Guardia con escudo"
 
@@ -3080,6 +3095,9 @@ msgstr "Formas de disparo (daltonismo)"
 
 msgid "Schusstempo"
 msgstr "Velocidad de disparo"
+
+msgid "Schutztrank"
+msgstr "Poción de escudo"
 
 msgid "Schwarz und hart wie Lava, die nachgedacht hat."
 msgstr "Negro y duro, como lava que se lo ha pensado."
@@ -3666,6 +3684,9 @@ msgstr "Beber poción"
 msgid "Trank-Platz: im Dungeon mit %s trinken"
 msgstr "Hueco de poción: bébela en la mazmorra con %s"
 
+msgid "Trankgürtel"
+msgstr "Cinturón de pociones"
+
 msgid "Treffer zerplatzen, Schüsse fliegen durch Steine"
 msgstr "Los impactos estallan, los disparos atraviesan rocas"
 
@@ -3689,6 +3710,9 @@ msgstr "Armadura de trol"
 
 msgid "Truhenschlüssel"
 msgstr "Llave del cofre"
+
+msgid "Tränke"
+msgstr "Pociones"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "Las pociones van aquí, junto a los pies. Así las alcanzas rápido en la mazmorra."

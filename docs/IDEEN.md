@@ -157,7 +157,7 @@ Beantwortet am 2026-11-26: Dungeon bleibt 1 : 1 wie Dungeon Smithy (3D), ein Tag
   - End-Boss mit Phasen (Kugelmuster, Laser, Beschwörungen im Wechsel).
   - Neue Muster auch in den alten Gebieten mischen (z. B. Wandspinnen in der Totengruft), damit Raum-Kombinationen schwierig werden.
   - Gras, das sich im Wind wiegt und beim Durchlaufen zur Seite biegt.
-  - Trank-Skills „Mehr Tränke“, „Stärkere Tränke“; weitere Trank-Arten (Tempo, Schild).
+  - ✅ Trank-Skills Trankgürtel und Brauerkunst, Schutztrank (2026-11-28); offen: Tempo-Trank.
 
 ## Eigene Fallen (Nachricht vom 2026-11-27) – Logik fertig, Inhalt offen
 
