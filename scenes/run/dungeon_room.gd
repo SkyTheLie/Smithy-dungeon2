@@ -22,6 +22,8 @@ var arrow_traps: Array[ArrowTrap] = []
 var plates: Array[PressurePlate] = []
 ## Stones with spikes moving on paths (floors.json "spike_stones").
 var spike_stones: Array[SpikeStone] = []
+## A burning room (floors.json "fire_floors"), or null.
+var fire_floor: FireFloor = null
 ## Chests (data/chests.json; Dungeon opens them).
 var chests: Array[Chest] = []
 ## Stone chamber: radius of its outer ring of rocks around the middle (0 = none), kept free of

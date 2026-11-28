@@ -21,6 +21,9 @@ extends Node3D
 ## smaller value = slower to speed up and to stop). Shiny like ice.
 ## "look": "crack" = glowing cracks in the floor instead of spikes (Glut-Risse): with a "cycle"
 ## they are dark and harmless while closed, flicker just before, and glow and burn while open.
+## "look": "vent" = a small hole in the floor (Flammen-Loch): with a "cycle" [off, on] it smokes
+## and hisses just before, then a column of fire shoots up for the "on" seconds (roar, light) and
+## goes out again. Hurts only while the flame burns.
 ## Built in code, no scene. Timers run with _process, so they stop while the game is paused.
 
 const SPIKE_ROWS: int = 3
@@ -60,6 +63,14 @@ var _decor_time: float = 0.0
 var _decor_away: float = 0.0
 ## Crack picture (look "crack"), made once (read-only cache).
 static var _crack_texture: Texture2D = null
+## Vent (look "vent"): the flame column, its light; 0 = off, 1 = warning, 2 = burning.
+var _flame: Node3D
+var _flame_light: OmniLight3D
+var _vent_state: int = 0
+var _smoke_wait: float = 0.0
+const VENT_HISS := {"wave": "noise", "freq": 1400, "slide": 1.3, "length": 0.6, "noise": 1.0, "rough": 1, "rise": 0.7, "fade": 2.0}
+const VENT_ROAR := {"wave": "noise", "freq": 260, "slide": 0.7, "length": 1.2, "noise": 1.0, "rough": 4, "rise": 0.05, "fade": 1.2}
+const FLAME_HEIGHT: float = 2.2
 
 
 ## `type_data` = floors.json hazard_types[kind]; `side` = edge length in metres; `offset` = where
@@ -81,6 +92,9 @@ func _ready() -> void:
 		_build_decor(data["decor"])
 	if holds():
 		_build_snare(color)
+		return
+	if is_vent():
+		_build_vent(color)
 		return
 	var patch := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
@@ -122,6 +136,11 @@ func has_cycle() -> bool:
 ## A snare: holds the player ("hold" seconds) instead of hurting again and again.
 func holds() -> bool:
 	return float(data.get("hold", 0.0)) > 0.0
+
+
+## A flame vent (data "look": "vent").
+func is_vent() -> bool:
+	return String(data.get("look", "")) == "vent"
 
 
 ## Glowing cracks instead of spikes (data "look": "crack").
@@ -248,12 +267,101 @@ func _process(delta: float) -> void:
 		fade.tween_callback(_vanish)
 	if holds() or _floor_mat == null:
 		return
-	if is_crack():
+	if is_vent():
+		_animate_vent(delta)
+	elif is_crack():
 		_glow_crack()
 	elif has_cycle():
 		_move_spikes()
 	elif _floor_mat.emission_enabled:
 		_floor_mat.emission_energy_multiplier = float(data.get("glow", 0.0)) * (0.8 + 0.2 * sin(_time * 2.5))
+
+
+## A dark round hole with a glowing rim, and the (hidden) flame column above it.
+func _build_vent(color: Color) -> void:
+	var hole := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = size * 0.32
+	disc.bottom_radius = size * 0.32
+	disc.height = 0.03
+	disc.radial_segments = 12
+	hole.mesh = disc
+	_floor_mat = StandardMaterial3D.new()
+	_floor_mat.albedo_color = Color(0.06, 0.04, 0.04)
+	_floor_mat.emission_enabled = true
+	_floor_mat.emission = color
+	_floor_mat.emission_energy_multiplier = 0.1
+	hole.material_override = _floor_mat
+	hole.position.y = 0.02
+	add_child(hole)
+	var rim := MeshInstance3D.new()
+	var ring := TorusMesh.new()
+	ring.inner_radius = size * 0.32
+	ring.outer_radius = size * 0.42
+	ring.rings = 12
+	ring.ring_segments = 4
+	rim.mesh = ring
+	rim.material_override = RoomBuilder.color_material(Color(0.28, 0.24, 0.22))
+	rim.scale = Vector3(1.0, 0.25, 1.0)
+	rim.position.y = 0.02
+	add_child(rim)
+	_flame = Node3D.new()
+	add_child(_flame)
+	var parts: Array[float] = [0.55, 0.45, 0.32]
+	for i in parts.size():
+		var sprite := Fx.billboard(Fx.ball_texture("fire"), size * parts[i] * 2.2)
+		sprite.position.y = 0.35 + i * FLAME_HEIGHT * 0.3
+		_flame.add_child(sprite)
+	_flame.add_child(Fx.halo(Color(color.r, color.g, color.b, 0.5), size * 2.2))
+	_flame_light = OmniLight3D.new()
+	_flame_light.light_color = color
+	_flame_light.light_energy = 1.4
+	_flame_light.omni_range = 3.5
+	_flame_light.position.y = 1.0
+	_flame.add_child(_flame_light)
+	_flame.visible = false
+
+
+## Off: dark. Warning (just before): smoke, flickering glow, a hiss. On: the flame column roars
+## up, flickers, and sinks down again at the end.
+func _animate_vent(delta: float) -> void:
+	if not has_cycle():
+		return
+	var at: float = fmod(_time, _period())
+	var off: float = float(_cycle[0])
+	var state: int = 2 if at >= off else (1 if at >= off - WARN_TIME * 2.0 else 0)
+	if state != _vent_state:
+		_vent_state = state
+		if state == 1:
+			_vent_sound(VENT_HISS, -8.0)
+		elif state == 2:
+			_vent_sound(VENT_ROAR, -3.0)
+	_flame.visible = state == 2
+	match state:
+		0:
+			_floor_mat.emission_energy_multiplier = 0.1
+		1:
+			_floor_mat.emission_energy_multiplier = 0.6 + 0.5 * sin(_time * 45.0)
+			_smoke_wait -= delta
+			if _smoke_wait <= 0.0 and get_parent() is Node3D:
+				_smoke_wait = 0.12
+				Fx.puff(get_parent() as Node3D, global_position + Vector3(randf_range(-0.1, 0.1), 0.2, randf_range(-0.1, 0.1)), "dust", 0.35)
+		2:
+			_floor_mat.emission_energy_multiplier = 2.0
+			var burned: float = at - off
+			var left: float = float(_cycle[1]) - burned
+			# Shoots up fast, sinks at the end.
+			var height: float = clampf(burned / 0.15, 0.0, 1.0) * clampf(left / 0.3, 0.0, 1.0)
+			_flame.scale = Vector3(1.0 + 0.1 * sin(_time * 30.0), maxf(0.05, height) * (1.0 + 0.08 * sin(_time * 23.0)), 1.0)
+			_flame_light.light_energy = 1.4 * height
+
+
+## A vent sound from here, only if the camera is near (far vents stay quiet).
+func _vent_sound(voice: Dictionary, volume_db: float) -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	if camera == null or camera.global_position.distance_to(global_position) > 14.0:
+		return
+	AudioManager.play_stream_at(SoundSynth.make(voice, "vent"), global_position + Vector3(0, 0.5, 0), self, randf_range(0.9, 1.1), volume_db)
 
 
 ## Used up: harmless and hidden.

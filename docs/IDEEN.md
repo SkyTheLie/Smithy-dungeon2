@@ -430,3 +430,9 @@ Heute zieht Egon nach einer Quest schon um (`quests.json` `locations`: anderer H
 
 - ✅ Ein Boss schießt eine große Kugel; man muss sie im richtigen Winkel abschießen, damit sie zu ihm zurückfliegt; sonst nimmt er keinen Schaden (erst ab seiner 2. Phase). Gebaut als Torwächter (`gate_warden`).
 - Später denkbar: Kugel-Ping-Pong mit mehreren Kugeln, Spiegel an den Wänden, die die Kugel umlenken; ein Item, das die Kugel stärker zurückschlägt.
+
+## Brennender Raum (Nachricht vom 2026-11-28) ✅ gebaut, noch nicht im Spiel
+
+- ✅ Der ganze Boden brennt, 3 sichere Steinplatten wandern in einem Muster von Tür zu Tür; man muss auf ihnen laufen.
+- ✅ Kleine Löcher im Boden, aus denen ab und zu für 2 Sekunden eine Flamme schießt.
+- Für den Vulkan-Dungeon gedacht: später `fire_floors` `chance` und `flame_vent` im Thema eintragen. Denkbar: Belohnung in der Mitte, fliegende Gegner im Feuer-Raum, Platten, die kurz absinken.
