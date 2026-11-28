@@ -793,8 +793,13 @@ func _next_vanish(cfg: Dictionary) -> float:
 func hit_damage(halves: int) -> int:
 	if halves <= 0:
 		return 0
-	var mult: float = float(dungeon.floor_data.get("damage_mult", 1.0)) if dungeon else 1.0
+	var mult: float = float(dungeon.floor_data.get("damage_mult", 1.0)) * dungeon.curse_damage_mult if dungeon else 1.0
 	return maxi(1, roundi(halves * mult))
+
+
+## A cursed Mysterium-Raum: this enemy moves `mult` times as fast.
+func hasten(mult: float) -> void:
+	_speed *= maxf(0.1, mult)
 
 
 ## Height above the floor of its picture (a boss jumping in an arc).

@@ -480,6 +480,9 @@ msgstr "El jefe final del Pantano de los Fuegos Fatuos lleva un ópalo fatuo. Ll
 msgid "Der Feuerstrahl biegt sich zum Gegner"
 msgstr "El rayo de fuego se curva hacia el enemigo"
 
+msgid "Der Fluch ist gebrochen!"
+msgstr "¡La maldición se ha roto!"
+
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "¡El rubí de brasa! ¡De verdad! Bueno… nunca lo dudé."
 
@@ -545,6 +548,9 @@ msgstr "¿Las flores? Decoración. Pero cuestan extra si las miras."
 
 msgid "Die Erde bebt!"
 msgstr "¡La tierra tiembla!"
+
+msgid "Die Fackeln flammen wieder auf."
+msgstr "Las antorchas vuelven a arder."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "El tamaño de ventana solo se aplica en modo ventana."
@@ -816,6 +822,15 @@ msgstr "Un barril sin fondo. Casi."
 msgid "Ein Feuerball kreist um dich und blockt Schüsse"
 msgstr "Una bola de fuego gira a tu alrededor y bloquea disparos"
 
+msgid "Ein Fluch: Die Gegner sind schneller!"
+msgstr "Una maldición: ¡los enemigos son más rápidos!"
+
+msgid "Ein Fluch: Gegner treffen doppelt!"
+msgstr "Una maldición: ¡los enemigos golpean el doble!"
+
+msgid "Ein Fluch: Hier heilt nichts!"
+msgstr "Una maldición: ¡aquí nada cura!"
+
 msgid "Ein Funke folgt dir und schießt"
 msgstr "Una chispa te sigue y dispara"
 
@@ -875,6 +890,18 @@ msgstr "Una hierba con forma de corazón. Egon hace té con ella."
 
 msgid "Ein Licht für Egon"
 msgstr "Una luz para Egon"
+
+msgid "Ein Mysterium! Die Fackeln erlöschen …"
+msgstr "¡Un misterio! Las antorchas se apagan…"
+
+msgid "Ein Mysterium! Gegner kommen in Wellen."
+msgstr "¡Un misterio! Los enemigos llegan en oleadas."
+
+msgid "Ein Mysterium! Schnell, bevor der Schatz verschwindet!"
+msgstr "¡Un misterio! ¡Rápido, antes de que el tesoro desaparezca!"
+
+msgid "Ein Mysterium! Wähle weise: nur eins."
+msgstr "¡Un misterio! Elige bien: solo uno."
 
 msgid "Ein Platz mehr im Rucksack."
 msgstr "Un espacio más en la mochila."
@@ -3861,6 +3888,9 @@ msgstr "De largo alcance"
 msgid "Weiße Flügel"
 msgstr "Alas blancas"
 
+msgid "Welle %d/%d"
+msgstr "Oleada %d/%d"
+
 msgid "Weltenstab"
 msgstr "Bastón del mundo"
 
@@ -4028,6 +4058,9 @@ msgstr "Arrastrar: mover · Rueda: zoom · Marco dorado: aprender"
 
 msgid "Zombie"
 msgstr "Zombi"
+
+msgid "Zu spät! Der Schatz ist fort."
+msgstr "¡Demasiado tarde! El tesoro se ha ido."
 
 msgid "Zu wenig Gold"
 msgstr "No tienes suficiente oro"

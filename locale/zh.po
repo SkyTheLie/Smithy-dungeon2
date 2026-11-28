@@ -480,6 +480,9 @@ msgstr "鬼火沼泽的最终首领带着一颗鬼火蛋白石。带给埃贡。
 msgid "Der Feuerstrahl biegt sich zum Gegner"
 msgstr "火焰光束会弯向敌人"
 
+msgid "Der Fluch ist gebrochen!"
+msgstr "诅咒解除了！"
+
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "余烬红宝石！真的！嗯……我从没怀疑过。"
 
@@ -545,6 +548,9 @@ msgstr "花？装饰而已。不过你要是看了，得另外付钱。"
 
 msgid "Die Erde bebt!"
 msgstr "大地在震动！"
+
+msgid "Die Fackeln flammen wieder auf."
+msgstr "火把重新燃起。"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "窗口大小仅在窗口模式下生效。"
@@ -816,6 +822,15 @@ msgstr "无底的桶。差不多吧。"
 msgid "Ein Feuerball kreist um dich und blockt Schüsse"
 msgstr "一颗火球环绕着你并阻挡子弹"
 
+msgid "Ein Fluch: Die Gegner sind schneller!"
+msgstr "诅咒：敌人更快了！"
+
+msgid "Ein Fluch: Gegner treffen doppelt!"
+msgstr "诅咒：敌人伤害翻倍！"
+
+msgid "Ein Fluch: Hier heilt nichts!"
+msgstr "诅咒：这里无法治疗！"
+
 msgid "Ein Funke folgt dir und schießt"
 msgstr "一个火花跟随你并射击"
 
@@ -875,6 +890,18 @@ msgstr "心形的草药。埃贡拿它泡茶。"
 
 msgid "Ein Licht für Egon"
 msgstr "给埃贡的光"
+
+msgid "Ein Mysterium! Die Fackeln erlöschen …"
+msgstr "谜之房间！火把熄灭了……"
+
+msgid "Ein Mysterium! Gegner kommen in Wellen."
+msgstr "谜之房间！敌人一波接一波地来。"
+
+msgid "Ein Mysterium! Schnell, bevor der Schatz verschwindet!"
+msgstr "谜之房间！快，趁宝藏还没消失！"
+
+msgid "Ein Mysterium! Wähle weise: nur eins."
+msgstr "谜之房间！慎重选择：只能拿一个。"
 
 msgid "Ein Platz mehr im Rucksack."
 msgstr "背包多一个格子。"
@@ -3861,6 +3888,9 @@ msgstr "远程"
 msgid "Weiße Flügel"
 msgstr "白色之翼"
 
+msgid "Welle %d/%d"
+msgstr "第%d/%d波"
+
 msgid "Weltenstab"
 msgstr "世界之杖"
 
@@ -4028,6 +4058,9 @@ msgstr "拖动：移动 · 滚轮：缩放 · 金框：学习"
 
 msgid "Zombie"
 msgstr "僵尸"
+
+msgid "Zu spät! Der Schatz ist fort."
+msgstr "太迟了！宝藏消失了。"
 
 msgid "Zu wenig Gold"
 msgstr "金币不足"

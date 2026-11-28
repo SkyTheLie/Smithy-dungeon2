@@ -480,6 +480,9 @@ msgstr "鬼火の沼の最後のボスが鬼火のオパールを持っている
 msgid "Der Feuerstrahl biegt sich zum Gegner"
 msgstr "火炎ビームが敵へ曲がる"
 
+msgid "Der Fluch ist gebrochen!"
+msgstr "呪いが解けた！"
+
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "残り火のルビー！本物だ！いや…疑ってなんかいなかったよ。"
 
@@ -545,6 +548,9 @@ msgstr "花か？飾りだ。だが見るなら別料金だぞ。"
 
 msgid "Die Erde bebt!"
 msgstr "地面が揺れている！"
+
+msgid "Die Fackeln flammen wieder auf."
+msgstr "松明が再び燃え上がった。"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "ウィンドウサイズはウィンドウモードでのみ有効です。"
@@ -816,6 +822,15 @@ msgstr "底なしの樽。ほぼ。"
 msgid "Ein Feuerball kreist um dich und blockt Schüsse"
 msgstr "火の玉が周りを回り、弾を防ぐ"
 
+msgid "Ein Fluch: Die Gegner sind schneller!"
+msgstr "呪い：敵が速くなる！"
+
+msgid "Ein Fluch: Gegner treffen doppelt!"
+msgstr "呪い：敵の攻撃が2倍！"
+
+msgid "Ein Fluch: Hier heilt nichts!"
+msgstr "呪い：ここでは回復できない！"
+
 msgid "Ein Funke folgt dir und schießt"
 msgstr "火花がついてきて撃つ"
 
@@ -875,6 +890,18 @@ msgstr "ハート形の薬草。エゴンはお茶にする。"
 
 msgid "Ein Licht für Egon"
 msgstr "エゴンに光を"
+
+msgid "Ein Mysterium! Die Fackeln erlöschen …"
+msgstr "ミステリー！松明が消えていく…"
+
+msgid "Ein Mysterium! Gegner kommen in Wellen."
+msgstr "ミステリー！敵が波のように押し寄せる。"
+
+msgid "Ein Mysterium! Schnell, bevor der Schatz verschwindet!"
+msgstr "ミステリー！宝が消える前に急げ！"
+
+msgid "Ein Mysterium! Wähle weise: nur eins."
+msgstr "ミステリー！よく選べ、ひとつだけだ。"
 
 msgid "Ein Platz mehr im Rucksack."
 msgstr "リュックの枠が1つ増える。"
@@ -3861,6 +3888,9 @@ msgstr "長射程"
 msgid "Weiße Flügel"
 msgstr "白い翼"
 
+msgid "Welle %d/%d"
+msgstr "ウェーブ %d/%d"
+
 msgid "Weltenstab"
 msgstr "世界の杖"
 
@@ -4028,6 +4058,9 @@ msgstr "ドラッグ：移動 · ホイール：ズーム · 金の枠：習得"
 
 msgid "Zombie"
 msgstr "ゾンビ"
+
+msgid "Zu spät! Der Schatz ist fort."
+msgstr "遅すぎた！宝は消えてしまった。"
 
 msgid "Zu wenig Gold"
 msgstr "ゴールドが足りない"

@@ -480,6 +480,9 @@ msgstr "O chefe final do Pântano dos Fogos-Fátuos carrega uma opala fátua. Le
 msgid "Der Feuerstrahl biegt sich zum Gegner"
 msgstr "O raio de fogo se curva até o inimigo"
 
+msgid "Der Fluch ist gebrochen!"
+msgstr "A maldição foi quebrada!"
+
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "O rubi de brasa! De verdade! Bem… eu nunca duvidei."
 
@@ -545,6 +548,9 @@ msgstr "As flores? Decoração. Mas custam extra se você olhar."
 
 msgid "Die Erde bebt!"
 msgstr "A terra está tremendo!"
+
+msgid "Die Fackeln flammen wieder auf."
+msgstr "As tochas voltam a arder."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "O tamanho da janela só vale no modo janela."
@@ -816,6 +822,15 @@ msgstr "Um barril sem fundo. Quase."
 msgid "Ein Feuerball kreist um dich und blockt Schüsse"
 msgstr "Uma bola de fogo gira ao seu redor e bloqueia tiros"
 
+msgid "Ein Fluch: Die Gegner sind schneller!"
+msgstr "Uma maldição: os inimigos são mais rápidos!"
+
+msgid "Ein Fluch: Gegner treffen doppelt!"
+msgstr "Uma maldição: os inimigos acertam em dobro!"
+
+msgid "Ein Fluch: Hier heilt nichts!"
+msgstr "Uma maldição: nada cura aqui!"
+
 msgid "Ein Funke folgt dir und schießt"
 msgstr "Uma faísca te segue e atira"
 
@@ -875,6 +890,18 @@ msgstr "Uma erva em forma de coração. Egon faz chá com ela."
 
 msgid "Ein Licht für Egon"
 msgstr "Uma luz para Egon"
+
+msgid "Ein Mysterium! Die Fackeln erlöschen …"
+msgstr "Um mistério! As tochas se apagam…"
+
+msgid "Ein Mysterium! Gegner kommen in Wellen."
+msgstr "Um mistério! Os inimigos vêm em ondas."
+
+msgid "Ein Mysterium! Schnell, bevor der Schatz verschwindet!"
+msgstr "Um mistério! Rápido, antes que o tesouro desapareça!"
+
+msgid "Ein Mysterium! Wähle weise: nur eins."
+msgstr "Um mistério! Escolha bem: só um."
 
 msgid "Ein Platz mehr im Rucksack."
 msgstr "Mais um espaço na mochila."
@@ -3861,6 +3888,9 @@ msgstr "Longo alcance"
 msgid "Weiße Flügel"
 msgstr "Asas brancas"
 
+msgid "Welle %d/%d"
+msgstr "Onda %d/%d"
+
 msgid "Weltenstab"
 msgstr "Cajado dos mundos"
 
@@ -4028,6 +4058,9 @@ msgstr "Arrastar: mover · Roda: zoom · Moldura dourada: aprender"
 
 msgid "Zombie"
 msgstr "Zumbi"
+
+msgid "Zu spät! Der Schatz ist fort."
+msgstr "Tarde demais! O tesouro sumiu."
 
 msgid "Zu wenig Gold"
 msgstr "Ouro insuficiente"

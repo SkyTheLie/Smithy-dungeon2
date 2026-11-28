@@ -480,6 +480,9 @@ msgstr "The final boss of the Moor of Wisps carries a wisp opal. Bring it to Ego
 msgid "Der Feuerstrahl biegt sich zum Gegner"
 msgstr "The fire beam bends toward enemies"
 
+msgid "Der Fluch ist gebrochen!"
+msgstr "The curse is broken!"
+
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "The ember ruby! For real! Well… I never doubted you."
 
@@ -545,6 +548,9 @@ msgstr "The flowers? Decoration. But they cost extra if you look at them."
 
 msgid "Die Erde bebt!"
 msgstr "The ground is shaking!"
+
+msgid "Die Fackeln flammen wieder auf."
+msgstr "The torches flare up again."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "The window size only applies in window mode."
@@ -816,6 +822,15 @@ msgstr "A bottomless barrel. Almost."
 msgid "Ein Feuerball kreist um dich und blockt Schüsse"
 msgstr "A fireball circles you and blocks shots"
 
+msgid "Ein Fluch: Die Gegner sind schneller!"
+msgstr "A curse: the enemies are faster!"
+
+msgid "Ein Fluch: Gegner treffen doppelt!"
+msgstr "A curse: enemies hit twice as hard!"
+
+msgid "Ein Fluch: Hier heilt nichts!"
+msgstr "A curse: nothing heals here!"
+
 msgid "Ein Funke folgt dir und schießt"
 msgstr "A spark follows you and shoots"
 
@@ -875,6 +890,18 @@ msgstr "A heart-shaped herb. Egon makes tea from it."
 
 msgid "Ein Licht für Egon"
 msgstr "A Light for Egon"
+
+msgid "Ein Mysterium! Die Fackeln erlöschen …"
+msgstr "A mystery! The torches go out …"
+
+msgid "Ein Mysterium! Gegner kommen in Wellen."
+msgstr "A mystery! Enemies come in waves."
+
+msgid "Ein Mysterium! Schnell, bevor der Schatz verschwindet!"
+msgstr "A mystery! Quick, before the treasure vanishes!"
+
+msgid "Ein Mysterium! Wähle weise: nur eins."
+msgstr "A mystery! Choose wisely: only one."
 
 msgid "Ein Platz mehr im Rucksack."
 msgstr "One more backpack slot."
@@ -3861,6 +3888,9 @@ msgstr "Long-range"
 msgid "Weiße Flügel"
 msgstr "White Wings"
 
+msgid "Welle %d/%d"
+msgstr "Wave %d/%d"
+
 msgid "Weltenstab"
 msgstr "World Staff"
 
@@ -4028,6 +4058,9 @@ msgstr "Drag: move · Wheel: zoom · Golden frame: learn"
 
 msgid "Zombie"
 msgstr "Zombie"
+
+msgid "Zu spät! Der Schatz ist fort."
+msgstr "Too late! The treasure is gone."
 
 msgid "Zu wenig Gold"
 msgstr "Not enough gold"

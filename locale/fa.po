@@ -480,6 +480,9 @@ msgstr "غول آخر مرداب شبتاب‌ها یک عقیق شبتاب دا
 msgid "Der Feuerstrahl biegt sich zum Gegner"
 msgstr "پرتو آتش به سمت دشمن خم می‌شود"
 
+msgid "Der Fluch ist gebrochen!"
+msgstr "نفرین شکسته شد!"
+
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "یاقوت اخگر! واقعی! خب… من هیچ‌وقت شک نکردم."
 
@@ -545,6 +548,9 @@ msgstr "گل‌ها؟ تزئینی‌اند. ولی اگر نگاهشان کنی
 
 msgid "Die Erde bebt!"
 msgstr "زمین می‌لرزد!"
+
+msgid "Die Fackeln flammen wieder auf."
+msgstr "مشعل‌ها دوباره شعله‌ور می‌شوند."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "اندازه‌ی پنجره فقط در حالت پنجره‌ای اعمال می‌شود."
@@ -816,6 +822,15 @@ msgstr "بشکه‌ای بی‌ته. تقریباً."
 msgid "Ein Feuerball kreist um dich und blockt Schüsse"
 msgstr "یک گوی آتش دورت می‌چرخد و گلوله‌ها را دفع می‌کند"
 
+msgid "Ein Fluch: Die Gegner sind schneller!"
+msgstr "نفرین: دشمن‌ها سریع‌ترند!"
+
+msgid "Ein Fluch: Gegner treffen doppelt!"
+msgstr "نفرین: دشمن‌ها دو برابر ضربه می‌زنند!"
+
+msgid "Ein Fluch: Hier heilt nichts!"
+msgstr "نفرین: اینجا هیچ چیز شفا نمی‌دهد!"
+
 msgid "Ein Funke folgt dir und schießt"
 msgstr "جرقه‌ای دنبالت می‌آید و شلیک می‌کند"
 
@@ -875,6 +890,18 @@ msgstr "گیاهی قلبی‌شکل. اگون از آن چای درست می‌
 
 msgid "Ein Licht für Egon"
 msgstr "نوری برای اگون"
+
+msgid "Ein Mysterium! Die Fackeln erlöschen …"
+msgstr "یک راز! مشعل‌ها خاموش می‌شوند…"
+
+msgid "Ein Mysterium! Gegner kommen in Wellen."
+msgstr "یک راز! دشمن‌ها موج‌موج می‌آیند."
+
+msgid "Ein Mysterium! Schnell, bevor der Schatz verschwindet!"
+msgstr "یک راز! زود باش، قبل از اینکه گنج ناپدید شود!"
+
+msgid "Ein Mysterium! Wähle weise: nur eins."
+msgstr "یک راز! عاقلانه انتخاب کن: فقط یکی."
 
 msgid "Ein Platz mehr im Rucksack."
 msgstr "یک خانه‌ی بیشتر در کوله."
@@ -3861,6 +3888,9 @@ msgstr "دوربرد"
 msgid "Weiße Flügel"
 msgstr "بال‌های سفید"
 
+msgid "Welle %d/%d"
+msgstr "موج %d/%d"
+
 msgid "Weltenstab"
 msgstr "عصای جهان"
 
@@ -4028,6 +4058,9 @@ msgstr "کشیدن: جابجایی · چرخ: بزرگنمایی · قاب طل�
 
 msgid "Zombie"
 msgstr "زامبی"
+
+msgid "Zu spät! Der Schatz ist fort."
+msgstr "خیلی دیر شد! گنج از بین رفت."
 
 msgid "Zu wenig Gold"
 msgstr "طلای کافی نداری"
