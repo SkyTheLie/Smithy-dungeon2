@@ -565,10 +565,13 @@ static func _first_free(names: Array[String]) -> String:
 
 # --- Potions (data/potions.json) -------------------------------------------------------
 
-## The potion places on the hero: "potion_1" … (potions.json slots).
+## The potion places on the hero: "potion_1" … (potions.json slots, more with the skill
+## Trankgürtel "potion_slots", at most slots_max).
 static func potion_slot_names() -> Array[String]:
 	var names: Array[String] = []
-	for i in maxi(0, int(Content.potions().get("slots", 1))):
+	var base: int = maxi(0, int(Content.potions().get("slots", 1)))
+	var count: int = clampi(base + int(Skills.bonus("potion_slots")), base, maxi(base, int(Content.potions().get("slots_max", base))))
+	for i in count:
 		names.append("potion_%d" % (i + 1))
 	return names
 

@@ -8,7 +8,7 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 | 0 | Projekt angelegt: Kopie von Dungeon Smithy (Stand 2026-11-26, mit Startwaffen-Items), alle Smithy-Assets, Smithy-Logik als Nachschlage-Bibliothek, Ideen sortiert | erledigt (2026-11-26) |
 | 1 | Dauerhafter Spielstand und Laden | Beute, Inventar, Spielstand, Dose, Spielstand-Plätze, Ausrüstung, Laden mit Hebel/Kaufen/Anlegen, Dungeon-Brett: erledigt (2026-11-26); Verkaufen, Dose im Laden offen |
 | 2 | Intro und Händler-Story | Intro mit Dialog, geführter erster Laden-Besuch: erledigt (2026-11-26); Klassen-Frage offen |
-| 3 | Ausrüstung wirkt im Run, Tränke | Schild-Herzen, Waffen-Schaden, Relikte: erledigt (2026-11-26); Trank-Platz, Q trinkt, Egons Trank-Vorführung nach dem 2. Tod: erledigt (2026-11-27); Trank-Skills offen |
+| 3 | Ausrüstung wirkt im Run, Tränke | Schild-Herzen, Waffen-Schaden, Relikte: erledigt (2026-11-26); Trank-Platz, Q trinkt, Egons Trank-Vorführung nach dem 2. Tod: erledigt (2026-11-27); Trank-Skills und Schutztrank: erledigt (2026-11-28) |
 | 4 | Fortschritt: Materialien, Gussformen, neue Ware, mehrere Dungeons | offen |
 | 5 | Schmieden (Smithy-Minispiele), Zauberstab-Relikte | später |
 | 6 | Koop (LAN) | später |
@@ -70,7 +70,7 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 
 - ✅ EXP pro Kill, Stufen bis 30, Skillpunkte.
 - ✅ Skillbaum wie Smithy Defense (12 Skills), Relikt-Plätze unter der Ausrüstung.
-- ✅ Tränke (Trank-Platz, Q trinkt). Offen: die Skills „Mehr Tränke“, „Stärkere Tränke“.
+- ✅ Tränke (Trank-Platz, Q trinkt). ✅ Skills Trankgürtel und Brauerkunst, Schutztrank (2026-11-28).
 
 ## Phase 4 – Fortschritt
 
@@ -145,6 +145,7 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsichtbar → Kisten und Stein-Kammer → Pfeil-Wände → Stachelsteine → Monster-Falle → Boss-Phasen → Wand-Geist → Wurm-Boss → Vogel-Boss → Egons Umzug mit Gimmicks → UI-Komfort im Laden und Tab.
 
 - ✅ Schuss-Farben nach Schaden (`enemies.json` `shot_colors`, `feature/schuss-farben`).
+- ✅ Trank-Skills: Trankgürtel (zweiter Trank-Platz), Brauerkunst (Heiltränke heilen mehr), neuer Schutztrank (`feature/trank-skills`). Im Spiel testen: Laden → Skills → Gruppe „Tränke“ → Trankgürtel lernen → zwei Trank-Plätze an der Figur → Heiltrank und Schutztrank hineinlegen → Dungeon: Q bei vollem Leben trinkt den Schutztrank, verletzt den Heiltrank.
 - ✅ Mysterium-Raum: auf 30 % der Ebenen ein Raum mit „?“ auf der Karte: Wellen, Zeit, Dunkel, Verflucht oder Altar der Wahl, Belohnung goldene Truhe (`data/mystery_rooms.json`, `feature/mysterium-raum`). Offen: Rätselraum, Spiegelraum. Im Spiel testen: Admin (P) → Reise → „Mysterium: …“ je Art → Wellen durchkämpfen, Zeit ablaufen lassen, im Dunkeln kämpfen, Fluch spüren, beim Altar eins nehmen.
 - ✅ Tod-Zusammenfassung: wer dich getötet hat, was verloren ist, Zeit, neuer Rekord; Egon kommentiert den Tod beim nächsten Besuch (`feature/tod-zusammenfassung`). Im Spiel testen: an einer Ratte sterben → End-Bildschirm lesen → Laden: Egons Spruch; in eine Falle laufen und sterben → anderer Spruch.
 - ✅ Treffer-Gefühl: kurzer Stillstand bei starken Treffern/Kills/Boss-Kill, Wackeln beim Getroffenwerden, Beute fliegt das letzte Stück zu dir, Münzen klingen nacheinander höher; abschaltbar (`feature/treffer-gefuehl`). Im Spiel testen: Ratten töten (kurzes Stocken), getroffen werden (Wackeln), Münzen nacheinander aufheben (Pling steigt), Einstellungen → aus.

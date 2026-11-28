@@ -76,7 +76,7 @@ func _learning() -> void:
 	check_eq(skills.call("problem", "leichtfuss"), "Erst den Skill davor lernen", "Leichtfuß needs Kraft first (same group)")
 	check_eq(skills.call("problem", "rucksack"), "Zu wenig Gold", "no gold yet")
 	var starts: Array = (skills.call("all") as Dictionary).keys().filter(func(id: String) -> bool: return not (skills.call("data", id) as Dictionary).has("requires"))
-	check_eq(starts.size(), 5, "five chains, each with its own start")
+	check_eq(starts.size(), 6, "six chains, each with its own start")
 	# Left only skill points, growing to the left; right only gold, growing to the right.
 	for id: String in (skills.call("all") as Dictionary):
 		var x: float = float(((skills.call("data", id) as Dictionary)["pos"] as Array)[0])

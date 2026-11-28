@@ -463,6 +463,13 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `WispLure` (`scenes/objects/wisp_lure.gd`): `Dungeon._add_wisp` stellt in normale Räume von Themen mit `wisps: true` (Sumpfufer, Tiefes Moor) mit `chance` ein grünes Licht (Kugel, Lichthof, Licht, schwebt). Erst wenn der Raum geschafft ist und der Spieler näher als `lure_distance` kommt, fliegt es zur nächsten von `spots` Stellen (Ton `voice`). An der letzten ruft es `Dungeon.wisp_reached`: Schatz (`treasure_chance`: Münzen `coins` + `per_floor`, außerhalb des Raum-Budgets) oder Hinterhalt (Türen zu, Gegner `ambush`).
 - Eigener Zufall je Raum (`hash([Seed, Ebene, Zelle, "wisp"])`). Daten: `floors.json` `wisps`. Test: `test_wisps_play`.
 
+## Trank-Skills und Schutztrank – 2026-11-28 (`feature/trank-skills`)
+
+- Neue Gold-Skill-Gruppe **Tränke** (`skills.json` `traenke`): **Trankgürtel** (600 Gold, ab Stufe 6, Effekt `potion_slots`) gibt einen zweiten Trank-Platz (`MetaState.potion_slot_names`, höchstens `potions.json` `slots_max` 2); **Brauerkunst** (2 Stufen, Effekt `potion_heal`) lässt Heiltränke je Stufe ein halbes Herz mehr heilen (`RunState.potion_heal`, auch im Tooltip).
+- Die Helden-Figur baut die Trank-Plätze bei jedem `refresh` neu, wenn sich ihre Zahl ändert (der zweite rechts neben den Füßen, `HeroPanel._build_potion_places`).
+- **Schutztrank** (`potions.json` `shield_potion`, ab Moor-Sieg auf dem Tisch): `shield` 2 = ein weißes Schild-Herz; geht auch bei vollem Leben.
+- Q trinkt den ersten Trank, der gerade hilft (`RunState.drink_potion`): Heiltrank nur verletzt und ohne Fluch „Kein Heilen“, Schutztrank immer. Test: `test_potion_skills`.
+
 ## Mysterium-Raum – 2026-11-28 (`feature/mysterium-raum`)
 
 - `data/mystery_rooms.json`: mit `chance` (30 %) wird auf einer Ebene **ein** normaler Raum zum Mysterium-Raum (`Dungeon._place_mystery`, eigener Zufall): nicht neben dem Start, nicht der Raum des Anführers, kein brennender Raum, keine Stein-Kammer, im ersten Dungeon erst ab Ebene 2, nie im Tutorial. Auf der großen Karte ein lila **?**, bis man ihn betritt (`Minimap._draw_big`).
