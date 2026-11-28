@@ -867,6 +867,9 @@ msgstr "Una mochila de 4×2 casillas. Acóplala a tu inventario con Egon."
 msgid "Ein Rucksack mit 4×3 Feldern. Bei Egon an dein Inventar anbauen."
 msgstr "Una mochila de 4×3 casillas. Acóplala a tu inventario con Egon."
 
+msgid "Ein Schild! Schlag die Kugel zurück!"
+msgstr "¡Un escudo! ¡Devuelve la esfera!"
+
 msgid "Ein Schnäppchen! Für mich. Äh… für dich! Ehrlich!"
 msgstr "¡Una ganga! Para mí. Eh… ¡para ti! ¡De verdad!"
 
@@ -3551,6 +3554,9 @@ msgstr "Topacio"
 
 msgid "Topasjuwel"
 msgstr "Joya de topacio"
+
+msgid "Torwächter"
+msgstr "Guardián de la puerta"
 
 msgid "Totenbeschwörer"
 msgstr "Nigromante"

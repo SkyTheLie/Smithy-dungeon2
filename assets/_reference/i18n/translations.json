@@ -1367,5 +1367,7 @@
 	"Zünde %d Bomben": {"en": "Light %d bombs", "es": "Enciende %d bombas", "fr": "Allume %d bombes", "pt": "Acenda %d bombas", "ru": "Подожги %d бомб", "ja": "爆弾を%d個使う", "zh": "点燃%d颗炸弹", "fa": "%d بمب روشن کن"},
 	"Zünde eine Bombe": {"en": "Light a bomb", "es": "Enciende una bomba", "fr": "Allume une bombe", "pt": "Acenda uma bomba", "ru": "Подожги бомбу", "ja": "爆弾を使う", "zh": "点燃一颗炸弹", "fa": "یک بمب روشن کن"},
 	"Öffne %d Kisten": {"en": "Open %d chests", "es": "Abre %d cofres", "fr": "Ouvre %d coffres", "pt": "Abra %d baús", "ru": "Открой %d сундуков", "ja": "宝箱を%d個開ける", "zh": "打开%d个箱子", "fa": "%d صندوق باز کن"},
-	"Öffne eine Kiste": {"en": "Open a chest", "es": "Abre un cofre", "fr": "Ouvre un coffre", "pt": "Abra um baú", "ru": "Открой сундук", "ja": "宝箱を開ける", "zh": "打开一个箱子", "fa": "یک صندوق باز کن"}
+	"Öffne eine Kiste": {"en": "Open a chest", "es": "Abre un cofre", "fr": "Ouvre un coffre", "pt": "Abra um baú", "ru": "Открой сундук", "ja": "宝箱を開ける", "zh": "打开一个箱子", "fa": "یک صندوق باز کن"},
+	"Torwächter": {"en": "Gatekeeper", "es": "Guardián de la puerta", "fr": "Gardien de la porte", "pt": "Guardião do portão", "ru": "Привратник", "ja": "門番", "zh": "守门人", "fa": "دروازه‌بان"},
+	"Ein Schild! Schlag die Kugel zurück!": {"en": "A shield! Knock the orb back!", "es": "¡Un escudo! ¡Devuelve la esfera!", "fr": "Un bouclier ! Renvoie l'orbe !", "pt": "Um escudo! Rebata a esfera!", "ru": "Щит! Отбей шар обратно!", "ja": "盾だ！球を打ち返せ！", "zh": "有护盾！把球打回去！", "fa": "یک سپر! گوی را برگردان!"}
 }

@@ -37,6 +37,14 @@ extends RefCounted
 ##   dive      screeches and aims (mark where the player stands), then dives down onto that spot
 ##             and lies dazed on the floor for a moment (double damage, the moment to hit it)
 ##   gust      a wing beat (shakes first, wind sound) that pushes the player far away
+##   return_orb  (bosses with "orb_guard") a big orb grows in front of it (hum, it shakes), then
+##             flies slowly at the player. Batted with a fireball it flies off at the angle of
+##             the hit (ReturnOrb); only that orb hurts the boss while its guard holds. One orb
+##             at a time (if one is still out, it sprays instead).
+## "orb_guard" {from_phase, …}: from that phase normal hits bounce off a shield (only its own orb
+## gets through, then it is dazed: guard down, double damage). Values: enemies.json.
+## "phase_sets" {"2": [...], "3": [...]}: the whole attack list for that phase (instead of one
+## new attack).
 ## Trait "underground": between attacks it stays under the floor (cannot be hurt, a dust mound
 ## shows where it is), so it can only be hit while it is out (jumping, spitting).
 ## Traits ("traits"): regen (heals when not hit for a while), lifesteal (heals when it hits you),
@@ -92,6 +100,9 @@ var _transition_left: float = 0.0
 ## worm_dive: where the jump starts; dust mound timer.
 var _from: Vector3 = Vector3.ZERO
 var _dust_wait: float = 0.0
+## orb_guard: the orb that is out (one at a time); the hint was shown.
+var _orb: ReturnOrb = null
+var _hinted: bool = false
 const DIVE_JUMP: float = 0.6
 const DIVE_HEIGHT: float = 2.4
 ## sky_meteors: how high it flies, rise/sink time, seconds between meteors.
@@ -156,7 +167,11 @@ func _enter_phase(new_phase: int) -> void:
 		boss.set_phase_tint(Color(float(tint[0]), float(tint[1]), float(tint[2])))
 	var own: Array = boss.data.get("phase_attacks", [])
 	var extra: String = ""
-	if phase - 2 < own.size():
+	var sets: Dictionary = boss.data.get("phase_sets", {})
+	if sets.has(str(phase)):
+		_attacks = (sets[str(phase)] as Array).duplicate()
+		_index = 0
+	elif phase - 2 < own.size():
 		extra = String(own[phase - 2])
 	elif phase == 2:
 		for candidate: Variant in rules.get("extra_attacks", []):
@@ -171,6 +186,38 @@ func _enter_phase(new_phase: int) -> void:
 		AudioManager.set_music_intensity(float(music[phase - 1]))
 	boss.hidden_phase = false
 	boss.roar(_transition_left)
+	if guarded() and not _hinted:
+		_hinted = true
+		boss.dungeon.message.emit("Ein Schild! Schlag die Kugel zurück!")
+
+
+## enemies.json "orb_guard" of this boss ({} = none).
+func orb_rules() -> Dictionary:
+	return boss.data.get("orb_guard", {})
+
+
+## true while the shield of "orb_guard" holds: from its phase on, not while dazed.
+func guarded() -> bool:
+	var rules: Dictionary = orb_rules()
+	return not rules.is_empty() and phase >= int(rules.get("from_phase", 2)) and boss.stun_left <= 0.0
+
+
+## A shot bounced off the shield: the first time, the hint again (in case it was missed).
+func note_blocked() -> void:
+	if not _hinted:
+		_hinted = true
+		boss.dungeon.message.emit("Ein Schild! Schlag die Kugel zurück!")
+
+
+## Its own orb hit it: the attack stops, it stands dazed for `stun` seconds (guard down).
+func orb_struck(stun: float) -> void:
+	if not _attack.is_empty():
+		_finish()
+	boss.stun_left = stun
+	_wait = maxf(_wait, stun + 0.4)
+	boss.shake(0.4)
+	boss.sound("boss_land", 0.8)
+	boss.set_guard_look(false)
 
 
 ## Movement of this frame.
@@ -184,6 +231,11 @@ func update(delta: float, toward: Vector3, distance: float) -> Vector3:
 	if due > phase:
 		_enter_phase(due)
 		return Vector3.ZERO
+	if not orb_rules().is_empty():
+		boss.set_guard_look(guarded())
+		# Hit by its own orb: dazed, does nothing.
+		if boss.stun_left > 0.0 and _attack.is_empty():
+			return Vector3.ZERO
 	_traits(delta)
 	_evade_wait = maxf(0.0, _evade_wait - delta)
 	if _evade_left > 0.0:
@@ -472,6 +524,21 @@ func _start(toward: Vector3) -> void:
 		"cross":
 			_left = 1.1
 			boss.shoot_pattern("cross", {"speed": 0.9})
+		"return_orb":
+			if _orb != null and is_instance_valid(_orb):
+				_attack = "spray"
+				_start(toward)
+				return
+			var rules: Dictionary = orb_rules()
+			var charge: float = float(rules.get("charge", 1.1))
+			_left = charge + 0.3
+			_orb = ReturnOrb.new()
+			_orb.setup(boss, rules, phase)
+			boss.dungeon.effects.add_child(_orb)
+			_orb.global_position = boss.global_position + Vector3(0, ReturnOrb.HEIGHT, 0)
+			boss.wobble(charge)
+			boss.swell(charge)
+			boss.cry("attack")
 
 
 func _run(delta: float, toward: Vector3, distance: float) -> Vector3:

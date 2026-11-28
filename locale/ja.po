@@ -867,6 +867,9 @@ msgstr "4×2マスのリュック。エゴンの店で持ち物に取り付け�
 msgid "Ein Rucksack mit 4×3 Feldern. Bei Egon an dein Inventar anbauen."
 msgstr "4×3マスのリュック。エゴンの店で持ち物に取り付けよう。"
 
+msgid "Ein Schild! Schlag die Kugel zurück!"
+msgstr "盾だ！球を打ち返せ！"
+
 msgid "Ein Schnäppchen! Für mich. Äh… für dich! Ehrlich!"
 msgstr "掘り出し物だ！俺にとって。いや…君にとって！正直に！"
 
@@ -3551,6 +3554,9 @@ msgstr "トパーズ"
 
 msgid "Topasjuwel"
 msgstr "トパーズの宝石"
+
+msgid "Torwächter"
+msgstr "門番"
 
 msgid "Totenbeschwörer"
 msgstr "死霊術師"

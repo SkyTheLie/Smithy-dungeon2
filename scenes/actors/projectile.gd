@@ -275,6 +275,16 @@ func _on_enemy(enemy: Enemy) -> void:
 		_end(false)
 
 
+## true once it ended (hit something, went out).
+func used_up() -> bool:
+	return _done
+
+
+## Something caught it (the Torwächter's orb, ReturnOrb): it ends here without a hit.
+func use_up() -> void:
+	_end(false)
+
+
 ## Four sparks flying apart (left, right, back-left, back-right).
 func _split() -> void:
 	var forward: Vector3 = Vector3(velocity.x, 0, velocity.z).normalized()
