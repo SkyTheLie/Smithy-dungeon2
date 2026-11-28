@@ -17,6 +17,8 @@ extends Node3D
 ## (touch_enemy): "damage_mult" x the damage of the player's shot, at most every "every" seconds
 ## per enemy; with "hold" it snaps shut on the first enemy and stuns it that long. World traps
 ## (all others) never hurt enemies.
+## "slide": grip 0..1 = Glatteis: never hurts, the player slides on it (Dungeon.floor_grip, a
+## smaller value = slower to speed up and to stop). Shiny like ice.
 ## "look": "crack" = glowing cracks in the floor instead of spikes (Glut-Risse): with a "cycle"
 ## they are dark and harmless while closed, flicker just before, and glow and burn while open.
 ## Built in code, no scene. Timers run with _process, so they stop while the game is paused.
@@ -100,6 +102,10 @@ func _ready() -> void:
 		_floor_mat.emission_enabled = true
 		_floor_mat.emission = color
 		_floor_mat.emission_energy_multiplier = glow
+	if slides():
+		_floor_mat.roughness = 0.05
+		_floor_mat.metallic = 0.35
+		_floor_mat.metallic_specular = 1.0
 	patch.material_override = _floor_mat
 	patch.position.y = 0.02
 	add_child(patch)
@@ -140,7 +146,17 @@ func is_dangerous() -> bool:
 ## true if the player standing at `at` (world position, height ignored) gets hurt: a dangerous
 ## world trap under them (the player's own traps never hurt the player).
 func hurts_at(at: Vector3) -> bool:
-	return not from_player and is_dangerous() and covers(at, 0.0)
+	return not from_player and not slides() and is_dangerous() and covers(at, 0.0)
+
+
+## Glatteis (data "slide"): the player slides on it instead of getting hurt.
+func slides() -> bool:
+	return data.has("slide")
+
+
+## How well the feet grip on it (data "slide", 1 = normal floor).
+func grip() -> float:
+	return clampf(float(data.get("slide", 1.0)), 0.02, 1.0)
 
 
 ## true if a body at `at` with `reach` radius touches the square (height ignored).

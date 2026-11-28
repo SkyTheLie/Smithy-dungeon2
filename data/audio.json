@@ -55,6 +55,8 @@
 		],
 		"prop_soft": "res://assets/audio/sfx/kenney/chop.ogg",
 		"prop_crystal": "res://assets/audio/sfx/rock_break.wav",
+		"ice_hit": "res://assets/audio/sfx/kenney/impactMining_003.ogg",
+		"ice_melt": "res://assets/audio/sfx/quench_hiss.wav",
 		"unlock": "res://assets/audio/sfx/unlock.wav",
 		"explosion": "res://assets/audio/sfx/rock_break.wav",
 		"boss_die": "res://assets/audio/sfx/level_up.wav",
@@ -104,6 +106,8 @@
 		"prop_wood": -6,
 		"prop_soft": -6,
 		"prop_crystal": -8,
+		"ice_hit": -8,
+		"ice_melt": -6,
 		"denied": -8
 	}
 }

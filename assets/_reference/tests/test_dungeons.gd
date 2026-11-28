@@ -127,6 +127,10 @@ func _hazards() -> void:
 			check(float(types[kind].get("damage_mult", 0.0)) > 0.0, "own trap %s hurts enemies" % kind)
 			check(float(types[kind].get("life", 0.0)) > 0.0, "own trap %s goes away again" % kind)
 			continue
+		if types[kind].has("slide"):
+			# Glatteis: never hurts, makes the player slide.
+			check(float(types[kind]["slide"]) > 0.0 and float(types[kind]["slide"]) < 1.0, "trap %s: grip between 0 and 1" % kind)
+			continue
 		check(int(types[kind].get("damage", 0)) > 0, "trap %s hurts" % kind)
 		if types[kind].has("decor"):
 			check(ResourceLoader.exists(String(types[kind]["decor"].get("sprite", ""))), "trap %s: its decor picture exists" % kind)

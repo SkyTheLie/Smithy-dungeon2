@@ -522,6 +522,7 @@ func _add_rocks(room: DungeonRoom) -> void:
 func _place_rock(room: DungeonRoom, spot: Vector3, settings: Dictionary) -> void:
 	var rock := Rock.new()
 	rock.texture_path = String(floor_data.get("rock_texture", settings.get("texture", "")))
+	rock.melt_hits = int(floor_data.get("rock_melt", 0))
 	room.add_child(rock)
 	rock.position = spot
 	room.rocks.append(rock)
@@ -1709,6 +1710,31 @@ func explode(at: Vector3, radius: float, damage: float, hurts_player: bool) -> v
 		to_player.y = 0.0
 		if to_player.length() < radius * 0.8:
 			player.take_hit(2)
+
+
+## A fireball (or the fire swing) hits an ice rock: it melts a bit, after its last hit it is gone.
+func melt_rock(rock: Rock) -> void:
+	if not is_instance_valid(rock) or rock.is_queued_for_deletion():
+		return
+	var at: Vector3 = rock.global_position
+	Fx.puff(effects, at + Vector3(0, 1.0, 0), "spark", 0.6)
+	var room: DungeonRoom = rooms.get(RoomBuilder.cell_at(at))
+	if rock.melt() and room:
+		AudioManager.play_sound_at("ice_melt", at, effects)
+		_break_rock(room, rock)
+	else:
+		AudioManager.play_sound_at("ice_hit", at, effects, randf_range(0.9, 1.1))
+
+
+## How well the player's feet grip at `at`: Glatteis in the room (hazard "slide") makes it less;
+## flying players never slide. 1 = normal floor.
+func floor_grip(at: Vector3) -> float:
+	if not rooms.has(current_cell) or player.flying():
+		return 1.0
+	for hazard: Hazard in (rooms[current_cell] as DungeonRoom).hazards:
+		if hazard.slides() and hazard.covers(at, 0.0):
+			return hazard.grip()
+	return 1.0
 
 
 func _break_rock(room: DungeonRoom, rock: Rock) -> void:

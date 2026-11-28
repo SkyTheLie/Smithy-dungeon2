@@ -224,6 +224,9 @@ func _move(motion: Vector3) -> bool:
 	if hit.is_empty():
 		global_position = from + motion
 		return false
+	# Fire melts an ice rock a bit (arrows, bread and stars do not).
+	if hit.get("collider") is Rock and (hit["collider"] as Rock).melt_hits > 0 and not is_bomb 			and not _has("arrow") and not _has("bread") and not _has("shuriken"):
+		dungeon.melt_rock(hit["collider"] as Rock)
 	# A crate or barrel breaks, the shot ends there like at a rock.
 	if hit.get("collider") is BreakableProp:
 		dungeon.break_prop(hit["collider"] as BreakableProp)

@@ -121,6 +121,9 @@ func _blocked(step: float) -> bool:
 	var mask: int = RoomBuilder.LAYER_WORLD if _flags.has("spectral") else RoomBuilder.LAYER_WORLD | RoomBuilder.LAYER_ROCKS
 	var query := PhysicsRayQueryParameters3D.create(from, from + _forward * (step + 0.1), mask)
 	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	# The fire swing melts an ice rock a bit (and stops there).
+	if hit.get("collider") is Rock and (hit["collider"] as Rock).melt_hits > 0:
+		dungeon.melt_rock(hit["collider"] as Rock)
 	# The swing smashes a crate or barrel and goes on.
 	if hit.get("collider") is BreakableProp:
 		dungeon.break_prop(hit["collider"] as BreakableProp)

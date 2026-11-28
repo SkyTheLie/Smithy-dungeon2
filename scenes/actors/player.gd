@@ -97,7 +97,9 @@ func _physics_process(delta: float) -> void:
 	camera.h_offset = randf_range(-0.06, 0.06) * minf(1.0, _shake_left * 3.0)
 	camera.v_offset = randf_range(-0.06, 0.06) * minf(1.0, _shake_left * 3.0)
 	var wanted: Vector3 = (global_basis * Vector3(input.x, 0, input.y)) * speed
-	velocity = velocity.move_toward(wanted, ACCELERATION * delta)
+	# Glatteis (Dungeon.floor_grip): slow to speed up and to stop.
+	var grip: float = dungeon.floor_grip(global_position) if dungeon else 1.0
+	velocity = velocity.move_toward(wanted, ACCELERATION * grip * delta)
 	_update_dash(delta, wanted)
 	_hold_left = maxf(0.0, _hold_left - delta)
 	if _hold_left > 0.0:

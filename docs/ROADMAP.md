@@ -129,6 +129,7 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 - ✅ Treffer-Blitz (Gegner kurz weiß), Fackeln flackern, Lichthof um Feuerbälle und Fackeln statt Glow (`feature/stimmung`).
 - ✅ Deko in den Räumen: 2–5 Bilder je Raum an den Wänden, je Thema eigene (`floors.json` `props`, `feature/deko`).
 - ✅ In der Luft je Thema: Staub, Grabstaub, Sporen, Schnee, Schneesturm, Glut, Asche-Glut, Glühwürmchen (`floors.json` `air`/`air_types`, `feature/luft`).
+- ✅ Frostgipfel: Glatteis zum Rutschen, Eiswände schmelzen durch Feuerbälle (`ice_floor`, `rock_melt`, `feature/frost-eis`).
 - ✅ Irrlichter im Moor: führen zu Schatz oder Hinterhalt (`floors.json` `wisps`, `feature/irrlichter`).
 - ✅ Glut-Risse im Dungeon der Glut ab Ebene 3: gehen auf und zu (`hazard_types` `ember_crack`, `feature/glut-risse`).
 - ✅ Anführer (Mini-Boss) in der Mitte jeder Ebene ab Ebene 2: groß, golden, eigener Balken, eigene Belohnung (`floors.json` `mini_boss`, `feature/mini-boss`).
