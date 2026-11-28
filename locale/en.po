@@ -393,6 +393,9 @@ msgstr "The grass rustles. The grass always rustles. Until it bites."
 msgid "Das Herz des Drachen"
 msgstr "The Dragon's Heart"
 
+msgid "Das Irrlicht zeigt dir einen Schatz!"
+msgstr "The will-o'-wisp shows you a treasure!"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "The storage gets %d more columns. Forever."
 
@@ -518,6 +521,9 @@ msgstr "Thick skin"
 
 msgid "Die Blumen? Dekoration. Kosten aber extra, wenn du hinsiehst."
 msgstr "The flowers? Decoration. But they cost extra if you look at them."
+
+msgid "Die Erde bebt!"
+msgstr "The ground is shaking!"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "The window size only applies in window mode."
@@ -944,6 +950,9 @@ msgstr "A second life!"
 
 msgid "Eine Falle!"
 msgstr "A trap!"
+
+msgid "Eine Falle! Die Irrlichter greifen an!"
+msgstr "A trap! The will-o'-wisps attack!"
 
 msgid "Eine Sache mehr auf Egons Tisch."
 msgstr "One more item on Egon's table."
@@ -2402,6 +2411,9 @@ msgstr "After the quest: %s"
 
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "Two items to choose from after every boss"
+
+msgid "Nacht"
+msgstr "Night"
 
 msgid "Nachtschatten"
 msgstr "Nightshade"

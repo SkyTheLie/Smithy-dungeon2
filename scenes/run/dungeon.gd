@@ -167,11 +167,19 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	effects = Node3D.new()
 	effects.name = "Effects"
 	add_child(effects)
+	if bool(floor_data.get("night", false)):
+		_darken_sky()
 	# Quiet sounds of the place (floors.json theme "ambience").
 	var sounds := RoomSounds.new()
 	sounds.name = "RoomSounds"
 	add_child(sounds)
 	sounds.setup(self, floor_data.get("ambience", []), hash([run.seed_value, index, "ambience"]))
+	# Glutschlund: the ground shakes in fights, stones fall (theme "quake": true).
+	if bool(floor_data.get("quake", false)):
+		var quake := Quake.new()
+		quake.name = "Quake"
+		add_child(quake)
+		quake.setup(self, Content.floors_extra("quake"), hash([run.seed_value, index, "quake"]))
 	if guide:
 		for cell: Vector2i in layout.neighbours(FloorLayout.START):
 			if layout.get_type(cell) == FloorLayout.NORMAL:
@@ -324,6 +332,7 @@ func _build_room(cell: Vector2i) -> void:
 			if not chamber:
 				_maybe_add_spike_stones(room)
 				_maybe_add_ceiling_trap(room)
+			_add_wisp(room)
 		FloorLayout.ITEM:
 			_add_item_pedestal(room, Vector3.ZERO, "item", 0)
 		FloorLayout.SHOP:
@@ -377,6 +386,62 @@ func _place_leader() -> void:
 	var room: DungeonRoom = rooms[best[rng.randi() % best.size()]]
 	room.leader = Content.pick_weighted(table, rng)
 	room.spawn_list.resize(ceili(room.spawn_list.size() / 2.0))
+
+
+## Moor: sometimes an Irrlicht floats in a normal room (theme "wisps": true, floors.json "wisps"
+## chance). It leads to a treasure or an ambush (treasure_chance). Own random numbers.
+func _add_wisp(room: DungeonRoom) -> void:
+	var rules: Dictionary = Content.floors_extra("wisps")
+	if not bool(floor_data.get("wisps", false)) or room.cell == guide_cell:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, floor_index, room.cell, "wisp"])
+	if rng.randf() >= float(rules.get("chance", 0.0)):
+		return
+	var rect: Rect2 = RoomBuilder.inner_rect(room.cell, 1.2)
+	var spots: Array[Vector3] = []
+	for i in int(rules.get("spots", 3)):
+		spots.append(Vector3(rng.randf_range(rect.position.x, rect.end.x), 0.0, rng.randf_range(rect.position.y, rect.end.y)))
+	var lure := WispLure.new()
+	lure.setup(self, room, spots, rng.randf() < float(rules.get("treasure_chance", 0.5)), rules)
+	room.add_child(lure)
+	lure.global_position = Vector3(rng.randf_range(rect.position.x, rect.end.x), 0.0, rng.randf_range(rect.position.y, rect.end.y))
+
+
+## The Irrlicht reached its last spot: a treasure (coins, on top of the room's budget) or an
+## ambush (doors shut, enemies of "ambush" around it).
+func wisp_reached(lure: WispLure) -> void:
+	var rules: Dictionary = Content.floors_extra("wisps")
+	var at: Vector3 = lure.global_position
+	Fx.puff(effects, at + Vector3(0, WispLure.HOVER, 0), "heal", 1.2)
+	lure.queue_free()
+	if run.is_dead():
+		return
+	if lure.treasure:
+		var range_of: Array = rules.get("coins", [3, 8])
+		_drop_loot(lure.room, at, Bag.GOLD, _rng.randi_range(int(range_of[0]), int(range_of[-1])) + int(rules.get("per_floor", 0)) * floor_index, false)
+		AudioManager.play_sound("coin")
+		message.emit("Das Irrlicht zeigt dir einen Schatz!")
+		return
+	message.emit("Eine Falle! Die Irrlichter greifen an!")
+	_start_fight(lure.room)
+	for id: Variant in rules.get("ambush", ["will_o_wisp"]):
+		var away := Vector3.FORWARD.rotated(Vector3.UP, _rng.randf() * TAU) * 1.5
+		var rect: Rect2 = rect_of(lure.room.cell, 0.8)
+		spawn_enemy(String(id), Vector3(clampf(at.x + away.x, rect.position.x, rect.end.x), 0, clampf(at.z + away.z, rect.position.y, rect.end.y)))
+
+
+## Night floor: the light of the whole view (WorldEnvironment ambient and fog) gets darker and bluer
+## (floors.json "night" ambient_mult, ambient_tint). Its own copy, the scene's stays as it is.
+func _darken_sky() -> void:
+	var holder := get_parent().get_node_or_null("Environment") as WorldEnvironment
+	if holder == null or holder.environment == null:
+		return
+	var night: Dictionary = Content.floors_extra("night")
+	holder.environment = holder.environment.duplicate() as Environment
+	var tint: Array = night.get("ambient_tint", [1.0, 1.0, 1.0])
+	holder.environment.ambient_light_energy *= float(night.get("ambient_mult", 1.0))
+	holder.environment.ambient_light_color *= Color(float(tint[0]), float(tint[1]), float(tint[2]))
 
 
 ## The wall picture of the room at `cell` (room style or floor).
@@ -488,6 +553,7 @@ func _add_rocks(room: DungeonRoom) -> void:
 func _place_rock(room: DungeonRoom, spot: Vector3, settings: Dictionary) -> void:
 	var rock := Rock.new()
 	rock.texture_path = String(floor_data.get("rock_texture", settings.get("texture", "")))
+	rock.melt_hits = int(floor_data.get("rock_melt", 0))
 	room.add_child(rock)
 	rock.position = spot
 	room.rocks.append(rock)
@@ -2084,6 +2150,31 @@ func explode(at: Vector3, radius: float, damage: float, hurts_player: bool, caus
 		to_player.y = 0.0
 		if to_player.length() < radius * 0.8:
 			player.take_hit(2, cause)
+
+
+## A fireball (or the fire swing) hits an ice rock: it melts a bit, after its last hit it is gone.
+func melt_rock(rock: Rock) -> void:
+	if not is_instance_valid(rock) or rock.is_queued_for_deletion():
+		return
+	var at: Vector3 = rock.global_position
+	Fx.puff(effects, at + Vector3(0, 1.0, 0), "spark", 0.6)
+	var room: DungeonRoom = rooms.get(RoomBuilder.cell_at(at))
+	if rock.melt() and room:
+		AudioManager.play_sound_at("ice_melt", at, effects)
+		_break_rock(room, rock)
+	else:
+		AudioManager.play_sound_at("ice_hit", at, effects, randf_range(0.9, 1.1))
+
+
+## How well the player's feet grip at `at`: Glatteis in the room (hazard "slide") makes it less;
+## flying players never slide. 1 = normal floor.
+func floor_grip(at: Vector3) -> float:
+	if not rooms.has(current_cell) or player.flying():
+		return 1.0
+	for hazard: Hazard in (rooms[current_cell] as DungeonRoom).hazards:
+		if hazard.slides() and hazard.covers(at, 0.0):
+			return hazard.grip()
+	return 1.0
 
 
 func _break_rock(room: DungeonRoom, rock: Rock) -> void:

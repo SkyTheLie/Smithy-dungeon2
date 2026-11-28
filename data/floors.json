@@ -1,5 +1,5 @@
 {
-	"_info": "Ebenen der Reihe nach; jede nennt ein theme (Aussehen, Musik, Gegner, Bosse) und hat eigene Zahlen: rooms = Anzahl normaler Räume (dazu Start, Item-Raum, Shop, Boss), enemy_count [min, max] je Raum, hp_mult = Leben aller Gegner mal diesem Wert, first_room_enemies = feste Gegner neben dem Start, key_doors = Raumarten mit Schlüssel-Tür, item_room: false = diese Ebene hat keinen Item-Raum (wird ein normaler Raum), shop_room: false = kein Shop (und kein Raum dafür), secret_room / special_room: false = kein Geheimraum / kein Sonderraum hinter dem Boss, sacrifice_chance = Chance auf den Opferraum (sonst sacrifice.room_chance). Erste Ebene: rooms 2 + Item-Raum als normaler Raum = 3 normale Räume, mit Start, Boss und sicherem Opferraum 6 Räume. Felder der Ebene überschreiben das Thema. themes: name, Texturen (32x32 Boden, 32x48 Wand), music (Id aus audio.json), light, enemies [Id, Gewicht], bosses (einer wird zufällig gewählt). Die letzte Ebene endet mit dem Sieg. props = Deko an den Wänden [Bild, Gewicht, Höhe in Metern] (Menge: props oben). air = was in der Luft schwebt (Id aus air_types). mini_bosses = Anführer der Ebene [[Id, Gewicht], …] (Regeln in mini_boss), mini_boss: false = keiner. ambience = leise Geräusche im Raum [[Art, Gewicht], …] (Arten in ambience_types). rock_patterns: [Muster, Gewicht] (scatter, walls, pillars, ring, corners, columns, checker), rock_texture. floors = die Ebenen des ersten Dungeons; floors_<dungeon> = die Ebenen weiterer Dungeons (dungeons.json floors). hazards = Fallen in normalen Räumen ([Art, [min, max]], Arten in hazard_types). shop.floor_step = Run-Shop je Ebene so viel teurer (mal dungeons.json shop_mult); talk_distance = so nah muss man an den Händler, um ihn mit F anzusprechen (erst dann kauft er Beute); relic_chance = Chance, dass er ein Relikt anbietet (ein schon gefundenes Item, relics.json), relic_price_mult = dessen Preis mal diesem Wert (Gold aus der Tasche; gekauft liegt es danach zu Hause im Inventar). grass = hohes Gras auf dem Boden (Höhe in Metern, per_m2 Büschel je Quadratmeter, color, spread = wie unterschiedlich), verdeckt kleine Gegner und Fallen (scenes/run/meadow.gd). exit.chance = Chance, dass im Startraum einer Ebene die Leiter nach draußen steht (Flucht); eine Ebene kann exit_chance selbst setzen.",
+	"_info": "Ebenen der Reihe nach; jede nennt ein theme (Aussehen, Musik, Gegner, Bosse) und hat eigene Zahlen: rooms = Anzahl normaler Räume (dazu Start, Item-Raum, Shop, Boss), enemy_count [min, max] je Raum, hp_mult = Leben aller Gegner mal diesem Wert, first_room_enemies = feste Gegner neben dem Start, key_doors = Raumarten mit Schlüssel-Tür, item_room: false = diese Ebene hat keinen Item-Raum (wird ein normaler Raum), shop_room: false = kein Shop (und kein Raum dafür), secret_room / special_room: false = kein Geheimraum / kein Sonderraum hinter dem Boss, sacrifice_chance = Chance auf den Opferraum (sonst sacrifice.room_chance). Erste Ebene: rooms 2 + Item-Raum als normaler Raum = 3 normale Räume, mit Start, Boss und sicherem Opferraum 6 Räume. Felder der Ebene überschreiben das Thema. themes: name, Texturen (32x32 Boden, 32x48 Wand), music (Id aus audio.json), light, enemies [Id, Gewicht], bosses (einer wird zufällig gewählt). Die letzte Ebene endet mit dem Sieg. props = Deko an den Wänden [Bild, Gewicht, Höhe in Metern] (Menge: props oben). air = was in der Luft schwebt (Id aus air_types). rock_melt = Steine sind Eis und schmelzen nach so vielen Feuerbällen (Pfeile nicht). night (in der Ebene): true = Nacht (Regeln in night), night_enemies = Gegner nachts. quake: true = Erdbeben im Kampf, Steine fallen (Regeln in quake). wisps: true = Irrlichter locken zu Schatz oder Hinterhalt (Regeln in wisps). mini_bosses = Anführer der Ebene [[Id, Gewicht], …] (Regeln in mini_boss), mini_boss: false = keiner. ambience = leise Geräusche im Raum [[Art, Gewicht], …] (Arten in ambience_types). rock_patterns: [Muster, Gewicht] (scatter, walls, pillars, ring, corners, columns, checker), rock_texture. floors = die Ebenen des ersten Dungeons; floors_<dungeon> = die Ebenen weiterer Dungeons (dungeons.json floors). hazards = Fallen in normalen Räumen ([Art, [min, max]], Arten in hazard_types). shop.floor_step = Run-Shop je Ebene so viel teurer (mal dungeons.json shop_mult); talk_distance = so nah muss man an den Händler, um ihn mit F anzusprechen (erst dann kauft er Beute); relic_chance = Chance, dass er ein Relikt anbietet (ein schon gefundenes Item, relics.json), relic_price_mult = dessen Preis mal diesem Wert (Gold aus der Tasche; gekauft liegt es danach zu Hause im Inventar). grass = hohes Gras auf dem Boden (Höhe in Metern, per_m2 Büschel je Quadratmeter, color, spread = wie unterschiedlich), verdeckt kleine Gegner und Fallen (scenes/run/meadow.gd). exit.chance = Chance, dass im Startraum einer Ebene die Leiter nach draußen steht (Flucht); eine Ebene kann exit_chance selbst setzen.",
 	"themes": {
 		"rattenkeller": {
 			"name": "Rattenkeller",
@@ -217,6 +217,15 @@
 					"goblin_shaman",
 					1
 				]
+			],
+			"hazards": [
+				[
+					"ember_crack",
+					[
+						0,
+						2
+					]
+				]
 			]
 		},
 		"totengruft": {
@@ -335,6 +344,15 @@
 					"skeleton_knight",
 					1
 				]
+			],
+			"hazards": [
+				[
+					"ember_crack",
+					[
+						1,
+						2
+					]
+				]
 			]
 		},
 		"sumpfufer": {
@@ -443,7 +461,8 @@
 					"mire_toad",
 					1
 				]
-			]
+			],
+			"wisps": true
 		},
 		"banditenlager": {
 			"name": "Banditenlager",
@@ -670,7 +689,8 @@
 					"swamp_shaman",
 					1
 				]
-			]
+			],
+			"wisps": true
 		},
 		"wolfswald": {
 			"name": "Wolfswald",
@@ -795,7 +815,7 @@
 				0.85,
 				1.0
 			],
-			"rock_texture": "res://assets/sprites/rocks/silver_rock.png",
+			"rock_texture": "res://assets/sprites/ice_wall/ice_pillar_2.png",
 			"enemies": [
 				[
 					"ice_wolf",
@@ -826,8 +846,15 @@
 				[
 					"ice_spikes",
 					[
+						0,
+						2
+					]
+				],
+				[
+					"ice_floor",
+					[
 						1,
-						3
+						2
 					]
 				]
 			],
@@ -882,6 +909,21 @@
 					"ice_elemental",
 					1
 				]
+			],
+			"rock_melt": 3,
+			"rock_patterns": [
+				[
+					"walls",
+					3
+				],
+				[
+					"pillars",
+					1
+				],
+				[
+					"scatter",
+					1
+				]
 			]
 		},
 		"sturmgipfel": {
@@ -894,7 +936,7 @@
 				0.85,
 				1.0
 			],
-			"rock_texture": "res://assets/sprites/rocks/platinum_rock.png",
+			"rock_texture": "res://assets/sprites/ice_wall/ice_pillar_2.png",
 			"enemies": [
 				[
 					"harpy",
@@ -932,6 +974,13 @@
 					[
 						1,
 						2
+					]
+				],
+				[
+					"ice_floor",
+					[
+						0,
+						1
 					]
 				]
 			],
@@ -994,6 +1043,17 @@
 				[
 					"stone_golem",
 					1
+				]
+			],
+			"rock_melt": 3,
+			"rock_patterns": [
+				[
+					"walls",
+					2
+				],
+				[
+					"scatter",
+					2
 				]
 			]
 		},
@@ -1099,7 +1159,8 @@
 					"fire_salamander",
 					1
 				]
-			]
+			],
+			"quake": true
 		},
 		"magmakammer": {
 			"name": "Magmakammer",
@@ -1202,7 +1263,8 @@
 					"magma_brute",
 					1
 				]
-			]
+			],
+			"quake": true
 		},
 		"hoellentor": {
 			"name": "Höllentor",
@@ -1319,7 +1381,8 @@
 					"demon_hound",
 					1
 				]
-			]
+			],
+			"quake": true
 		},
 		"hohes_gras": {
 			"name": "Hohes Gras",
@@ -1411,7 +1474,7 @@
 					0.6
 				]
 			],
-			"air": "fireflies",
+			"air": "spores",
 			"ambience": [
 				[
 					"cricket",
@@ -1433,6 +1496,24 @@
 				],
 				[
 					"wasp_bear",
+					1
+				]
+			],
+			"night_enemies": [
+				[
+					"meadow_mole",
+					2
+				],
+				[
+					"giant_bat",
+					2
+				],
+				[
+					"grass_viper",
+					2
+				],
+				[
+					"meadow_wasp",
 					1
 				]
 			]
@@ -1544,6 +1625,20 @@
 					"split_slime",
 					1
 				]
+			],
+			"night_enemies": [
+				[
+					"wall_spider",
+					3
+				],
+				[
+					"crystal_eye",
+					2
+				],
+				[
+					"ghost",
+					1
+				]
 			]
 		},
 		"jagdgrund": {
@@ -1633,7 +1728,7 @@
 					0.4
 				]
 			],
-			"air": "fireflies",
+			"air": "spores",
 			"ambience": [
 				[
 					"bird",
@@ -1655,6 +1750,24 @@
 				],
 				[
 					"poacher",
+					1
+				]
+			],
+			"night_enemies": [
+				[
+					"scarecrow",
+					3
+				],
+				[
+					"black_wolf",
+					2
+				],
+				[
+					"poacher",
+					1
+				],
+				[
+					"thistle_crow",
 					1
 				]
 			]
@@ -2108,6 +2221,75 @@
 		],
 		"exp_share": 0.5,
 		"heart_chance": 0.5
+	},
+	"wisps": {
+		"_info": "Irrlichter im Moor (Thema wisps: true; scenes/objects/wisp_lure.gd): chance = Chance je normalem Raum, spots = so viele Stellen fliegt es an, lure_distance = so nah muss man kommen (erst wenn der Raum geschafft ist), speed = Tempo. Am Ende: mit treasure_chance ein Schatz (coins [min, max] + per_floor je Ebene, zusätzlich zum Raum-Budget), sonst ein Hinterhalt (Türen zu, Gegner aus ambush). voice = Ton beim Wegfliegen (SoundSynth).",
+		"chance": 0.35,
+		"spots": 3,
+		"lure_distance": 3.2,
+		"speed": 2.4,
+		"treasure_chance": 0.55,
+		"coins": [
+			4,
+			9
+		],
+		"per_floor": 1,
+		"ambush": [
+			"will_o_wisp",
+			"will_o_wisp",
+			"will_o_wisp"
+		],
+		"voice": {
+			"wave": "sine",
+			"freq": 900,
+			"slide": 1.6,
+			"length": 0.35,
+			"noise": 0.0,
+			"vibrato": 0.8,
+			"fade": 2.0,
+			"volume": -12
+		}
+	},
+	"quake": {
+		"_info": "Erdbeben im Glutschlund (Thema quake: true; scenes/run/quake.gd): nur im Kampf, alle every [min, max] Sekunden. Dann wackelt die Sicht, und stones [min, max] Steine fallen (der erste neben den Spieler): warn = so lange wächst vorher der Schatten, radius = Größe in Metern, damage = halbe Herzen für den Spieler, enemy_damage = Schaden an Gegnern (nicht an Bossen). stone = Bild, voice = Grollen (SoundSynth).",
+		"every": [
+			10.0,
+			16.0
+		],
+		"stones": [
+			3,
+			5
+		],
+		"warn": 1.3,
+		"radius": 0.8,
+		"damage": 1,
+		"enemy_damage": 3.0,
+		"stone": "res://assets/sprites/props/volcano_rocks.png",
+		"voice": {
+			"wave": "noise",
+			"freq": 60,
+			"length": 1.4,
+			"rough": 18,
+			"rise": 0.15,
+			"fade": 1.0,
+			"volume": -4
+		}
+	},
+	"night": {
+		"_info": "Nacht-Ebenen (Ebene night: true, z. B. jede zweite der Wiese): light_mult und tint machen das Licht der Räume dunkler und blauer, ambient_mult und ambient_tint das Licht der ganzen Sicht, air = was in der Luft schwebt (statt dem Thema), statt enemies kommen die night_enemies des Themas. Im Banner steht Nacht.",
+		"light_mult": 0.55,
+		"tint": [
+			0.6,
+			0.75,
+			1.15
+		],
+		"ambient_mult": 0.45,
+		"ambient_tint": [
+			0.6,
+			0.7,
+			1.1
+		],
+		"air": "fireflies"
 	},
 	"air_types": {
 		"_info": "Was in der Luft schwebt (scenes/run/room_air.gd), gewählt mit air im Thema: color [r, g, b, Deckkraft], amount = Teilchen je Raum, size in Metern, glow = leuchtet (addiert sich, ohne Nebel), gravity [x, y, z] (y > 0 steigt, < 0 fällt), speed [min, max] Startgeschwindigkeit in alle Richtungen, damping = Bremsen, lifetime in Sekunden (jedes Teilchen blendet ein und aus).",
@@ -2624,7 +2806,7 @@
 		"spread": [1.8, 3.0]
 	},
 	"hazard_types": {
-		"_info": "Fallen auf dem Boden der normalen Räume (Gebiet/Ebene \"hazards\": [Art, [min, max] je Raum]). Drüberlaufen kostet damage halbe Herzen (dann kurz unverwundbar wie bei jedem Treffer). size [min, max] = Seitenlänge in Metern. cycle [unten, oben] = Stacheln fahren aus und ein, Schaden nur wenn oben (fehlt = immer gefährlich). color = Farbe (RGB), glow = Leuchten. hold = Sekunden, die eine Falle (Fangeisen) den Spieler festhält; sie schnappt einmal zu und ist dann weg. hidden: true = kaum zu sehen (im hohen Gras fast unsichtbar). snare_thrown = das Fangeisen, das ein Boss wirft (enemies.json snare). decor = etwas, das auf einer sichtbaren Falle sitzt (sprite = Bildstreifen, frames, fps, height in m, count, return = Sekunden, bis es nach dem Aufscheuchen wiederkommt); die Tauben fliegen auf, wenn man hineintritt. owner = player: eine eigene Falle des Spielers (von Items/Relikten traps [{kind, chance}]: der Schuss legt sie, wo er endet); sie trifft nur Gegner (nicht fliegende): damage_mult x Schuss-Schaden, höchstens alle every Sekunden je Gegner, mit hold schnappt sie einmal zu und betäubt; life = Sekunden, bis sie weg ist.",
+		"_info": "Fallen auf dem Boden der normalen Räume (Gebiet/Ebene \"hazards\": [Art, [min, max] je Raum]). Drüberlaufen kostet damage halbe Herzen (dann kurz unverwundbar wie bei jedem Treffer). size [min, max] = Seitenlänge in Metern. cycle [unten, oben] = Stacheln fahren aus und ein, Schaden nur wenn oben (fehlt = immer gefährlich). color = Farbe (RGB), glow = Leuchten. hold = Sekunden, die eine Falle (Fangeisen) den Spieler festhält; sie schnappt einmal zu und ist dann weg. hidden: true = kaum zu sehen (im hohen Gras fast unsichtbar). snare_thrown = das Fangeisen, das ein Boss wirft (enemies.json snare). decor = etwas, das auf einer sichtbaren Falle sitzt (sprite = Bildstreifen, frames, fps, height in m, count, return = Sekunden, bis es nach dem Aufscheuchen wiederkommt); die Tauben fliegen auf, wenn man hineintritt. owner = player: eine eigene Falle des Spielers (von Items/Relikten traps [{kind, chance}]: der Schuss legt sie, wo er endet); sie trifft nur Gegner (nicht fliegende): damage_mult x Schuss-Schaden, höchstens alle every Sekunden je Gegner, mit hold schnappt sie einmal zu und betäubt; life = Sekunden, bis sie weg ist. look: crack = glühende Risse statt Stacheln (mit cycle: zu = dunkel und harmlos, kurz vorher flackern sie, offen = sie glühen und brennen). slide = Glatteis: tut nicht weh, man rutscht (Griff 0..1, kleiner = rutschiger; wer fliegt, rutscht nicht).",
 		"lava": {
 			"name": "Lava",
 			"damage": 2,
@@ -2773,6 +2955,40 @@
 			],
 			"glow": 0.0
 		},
+		"ember_crack": {
+			"name": "Glut-Riss",
+			"damage": 1,
+			"size": [
+				1.2,
+				2.0
+			],
+			"cycle": [
+				2.6,
+				1.0
+			],
+			"look": "crack",
+			"color": [
+				1.0,
+				0.45,
+				0.1
+			],
+			"glow": 1.8
+		},
+		"ice_floor": {
+			"name": "Glatteis",
+			"damage": 0,
+			"slide": 0.12,
+			"size": [
+				2.4,
+				3.6
+			],
+			"color": [
+				0.78,
+				0.92,
+				1.0
+			],
+			"glow": 0.15
+		},
 		"player_spikes": {
 			"name": "Krähenfüße",
 			"owner": "player",
@@ -2855,7 +3071,8 @@
 			"key_doors": [
 				"shop",
 				"item"
-			]
+			],
+			"night": true
 		},
 		{
 			"theme": "kristallwiese",
@@ -2881,7 +3098,8 @@
 			"key_doors": [
 				"shop",
 				"item"
-			]
+			],
+			"night": true
 		},
 		{
 			"theme": "jagdgrund",
@@ -2915,7 +3133,8 @@
 			"bosses": [
 				"wild_warden",
 				"crystal_colossus"
-			]
+			],
+			"night": true
 		}
 	]
 }

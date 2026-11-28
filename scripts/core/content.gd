@@ -79,6 +79,8 @@ static func floor_data(index: int, id: String = "") -> Dictionary:
 	var floor_entry: Dictionary = list[index]
 	var result: Dictionary = (get_file("floors").get("themes", {}) as Dictionary).get(String(floor_entry.get("theme", "")), {}).duplicate()
 	result.merge(floor_entry, true)
+	if bool(result.get("night", false)):
+		_make_night(result)
 	var info: Dictionary = dungeon(id)
 	result["hp_mult"] = float(result.get("hp_mult", 1.0)) * float(info.get("hp_mult", 1.0))
 	result["exp_mult"] = float(info.get("exp_mult", 1.0))
@@ -86,6 +88,20 @@ static func floor_data(index: int, id: String = "") -> Dictionary:
 	var step: float = float((floors_extra("shop") as Dictionary).get("floor_step", 0.0))
 	result["shop_mult"] = float(info.get("shop_mult", 1.0)) * (1.0 + step * index)
 	return result
+
+
+## A night floor (floor "night": true, rules in floors.json "night"): darker, tinted light, its own
+## air (fireflies) and the theme's "night_enemies" instead of its enemies.
+static func _make_night(result: Dictionary) -> void:
+	var night: Dictionary = floors_extra("night")
+	var light: Array = result.get("light", [1.0, 0.75, 0.5])
+	var tint: Array = night.get("tint", [1.0, 1.0, 1.0])
+	var mult: float = float(night.get("light_mult", 1.0))
+	result["light"] = [float(light[0]) * float(tint[0]) * mult, float(light[1]) * float(tint[1]) * mult, float(light[2]) * float(tint[2]) * mult]
+	if night.has("air"):
+		result["air"] = night["air"]
+	if result.has("night_enemies"):
+		result["enemies"] = result["night_enemies"]
 
 
 static func floors_extra(key: String) -> Variant:

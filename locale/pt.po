@@ -393,6 +393,9 @@ msgstr "A grama farfalha. A grama sempre farfalha. Até morder."
 msgid "Das Herz des Drachen"
 msgstr "O coração do dragão"
 
+msgid "Das Irrlicht zeigt dir einen Schatz!"
+msgstr "O fogo-fátuo mostra um tesouro para você!"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "O depósito ganha mais %d colunas. Para sempre."
 
@@ -518,6 +521,9 @@ msgstr "Pele grossa"
 
 msgid "Die Blumen? Dekoration. Kosten aber extra, wenn du hinsiehst."
 msgstr "As flores? Decoração. Mas custam extra se você olhar."
+
+msgid "Die Erde bebt!"
+msgstr "A terra está tremendo!"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "O tamanho da janela só vale no modo janela."
@@ -944,6 +950,9 @@ msgstr "Uma segunda vida!"
 
 msgid "Eine Falle!"
 msgstr "Uma armadilha!"
+
+msgid "Eine Falle! Die Irrlichter greifen an!"
+msgstr "Uma armadilha! Os fogos-fátuos atacam!"
 
 msgid "Eine Sache mehr auf Egons Tisch."
 msgstr "Um item a mais na mesa do Egon."
@@ -2402,6 +2411,9 @@ msgstr "Após a missão: %s"
 
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "Dois itens para escolher após cada chefe"
+
+msgid "Nacht"
+msgstr "Noite"
 
 msgid "Nachtschatten"
 msgstr "Erva-moura"

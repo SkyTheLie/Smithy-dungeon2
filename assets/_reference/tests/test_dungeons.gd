@@ -127,6 +127,10 @@ func _hazards() -> void:
 			check(float(types[kind].get("damage_mult", 0.0)) > 0.0, "own trap %s hurts enemies" % kind)
 			check(float(types[kind].get("life", 0.0)) > 0.0, "own trap %s goes away again" % kind)
 			continue
+		if types[kind].has("slide"):
+			# Glatteis: never hurts, makes the player slide.
+			check(float(types[kind]["slide"]) > 0.0 and float(types[kind]["slide"]) < 1.0, "trap %s: grip between 0 and 1" % kind)
+			continue
 		check(int(types[kind].get("damage", 0)) > 0, "trap %s hurts" % kind)
 		if types[kind].has("decor"):
 			check(ResourceLoader.exists(String(types[kind]["decor"].get("sprite", ""))), "trap %s: its decor picture exists" % kind)
@@ -145,8 +149,23 @@ func _hazards() -> void:
 	check(await wait_until(func() -> bool: return spikes.call("is_dangerous"), float(cycle[0]) + 1.0), "then they come out")
 	check(spikes.call("hurts_at", spikes.global_position), "and hurt")
 	check(await wait_until(func() -> bool: return not spikes.call("is_dangerous"), float(cycle[1]) + 1.0), "and go in again")
+	# Glut-Risse (look "crack"): no spikes, dark and harmless while closed, burn while open.
+	var crack: Node3D = script("res://scenes/objects/hazard.gd").new()
+	crack.call("setup", "ember_crack", types["ember_crack"], 1.5, 0.0)
+	root.add_child(crack)
+	crack.global_position = Vector3(-10, 0, -10)
+	check(crack.call("is_crack"), "ember cracks look like cracks")
+	check(crack.get("_spikes") == null, "cracks have no spikes")
+	check(not crack.call("hurts_at", crack.global_position), "closed cracks are harmless")
+	var crack_cycle: Array = types["ember_crack"]["cycle"]
+	check(await wait_until(func() -> bool: return crack.call("hurts_at", crack.global_position), float(crack_cycle[0]) + 1.0), "open cracks burn")
+	check(await wait_until(func() -> bool: return not crack.call("is_dangerous"), float(crack_cycle[1]) + 1.0), "and close again")
+	var glut_first: Dictionary = content.call("floor_data", 0, "glut")
+	check((glut_first.get("hazards", []) as Array).is_empty(), "no traps in the beginners' cellar")
+	check(_ids(content.call("floor_data", 2, "glut").get("hazards", [])).has("ember_crack"), "ember cracks from floor 3 of the Glut")
 	lava.queue_free()
 	spikes.queue_free()
+	crack.queue_free()
 
 
 func _ids(parts: Array) -> Array:

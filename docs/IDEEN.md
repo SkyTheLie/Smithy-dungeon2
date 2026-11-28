@@ -228,11 +228,11 @@ Reihenfolge zum Bauen (zuerst, was schnell geht oder viel bringt; ✅ = gebaut a
 
 ### Eine Regel je Dungeon
 
-- **Glut:** Lava-Risse gehen auf und zu; in manchen Räumen wird es heißer, je länger man bleibt.
-- **Moor:** Irrlichter locken zu falschen Türen oder versteckten Schätzen.
-- **Frostgipfel:** Eisboden, auf dem man rutscht; Feuerbälle schmelzen Eiswände (neue Wege).
-- **Glutschlund:** Der Boden bebt ab und zu, Steine fallen von der Decke (Schatten zeigt, wo).
-- **Wiese:** Tag und Nacht wechseln im Run; nachts andere Gegner und Glühwürmchen.
+- ✅ (`feature/glut-risse`) **Glut:** Glut-Risse im Boden gehen auf und zu (ab Ebene 3, der Rattenkeller bleibt frei). Offen: in manchen Räumen wird es heißer, je länger man bleibt.
+- ✅ (`feature/irrlichter`) **Moor:** Irrlichter locken zu falschen Türen oder versteckten Schätzen.
+- ✅ (`feature/frost-eis`) **Frostgipfel:** Eisboden, auf dem man rutscht; Feuerbälle schmelzen Eiswände (neue Wege).
+- ✅ (`feature/erdbeben`) **Glutschlund:** Der Boden bebt ab und zu, Steine fallen von der Decke (Schatten zeigt, wo).
+- ✅ (`feature/wiese-nacht`, je Ebene) **Wiese:** Tag und Nacht wechseln im Run; nachts andere Gegner und Glühwürmchen.
 
 ### Kleine Dinge
 

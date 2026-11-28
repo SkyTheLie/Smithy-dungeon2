@@ -107,7 +107,8 @@ func _floor(content: Script, id: String, index: int) -> void:
 	# Onto a trap that is dangerous now: one hit, then a moment of safety.
 	var lava: Node3D = null
 	for trap: Node3D in traps:
-		if trap.call("is_dangerous"):
+		# Glatteis (slides) never hurts; test a trap that does.
+		if trap.call("is_dangerous") and not trap.call("slides"):
 			lava = trap
 			break
 	if lava:

@@ -393,6 +393,9 @@ msgstr "Трава шуршит. Трава всегда шуршит. Пока 
 msgid "Das Herz des Drachen"
 msgstr "Сердце дракона"
 
+msgid "Das Irrlicht zeigt dir einen Schatz!"
+msgstr "Блуждающий огонёк показывает тебе сокровище!"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "На складе станет на %d столбцов больше. Навсегда."
 
@@ -518,6 +521,9 @@ msgstr "Толстая кожа"
 
 msgid "Die Blumen? Dekoration. Kosten aber extra, wenn du hinsiehst."
 msgstr "Цветы? Для красоты. Но если смотришь — плати отдельно."
+
+msgid "Die Erde bebt!"
+msgstr "Земля дрожит!"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "Размер окна действует только в оконном режиме."
@@ -944,6 +950,9 @@ msgstr "Вторая жизнь!"
 
 msgid "Eine Falle!"
 msgstr "Ловушка!"
+
+msgid "Eine Falle! Die Irrlichter greifen an!"
+msgstr "Ловушка! Блуждающие огоньки нападают!"
 
 msgid "Eine Sache mehr auf Egons Tisch."
 msgstr "На столе Эгона на одну вещь больше."
@@ -2402,6 +2411,9 @@ msgstr "После задания: %s"
 
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "После каждого босса два предмета на выбор"
+
+msgid "Nacht"
+msgstr "Ночь"
 
 msgid "Nachtschatten"
 msgstr "Паслён"
