@@ -290,7 +290,7 @@ Ergänzt Punkt 8 „Komfort“ oben (Shift+Klick, „Alle Beute verkaufen“, Ve
 
 ### Laden (Egon)
 
-Gebaut (`feature/laden-komfort`): 1 Auto-Sortieren, 2 Sperren, 4 Wert im Tooltip (ohne Alt-Gesamtwert), 6 Hebel-Kosten (standen schon da; Rückfrage noch offen), 7 Bereit-Check. 5 „Kann ich mir leisten“/grüner Pfeil: gebaut (`feature/laden-leisten`). 3 Rückkauf: gebaut (`feature/rueckkauf`). 8 Ausrüstungs-Sets: gebaut (`feature/ausruestungs-sets`). Offen: Alt-Gesamtwert, Rückfrage beim Hebel.
+Gebaut (`feature/laden-komfort`): 1 Auto-Sortieren, 2 Sperren, 4 Wert im Tooltip (ohne Alt-Gesamtwert), 6 Hebel-Kosten (standen schon da; Rückfrage noch offen), 7 Bereit-Check. 5 „Kann ich mir leisten“/grüner Pfeil: gebaut (`feature/laden-leisten`). 3 Rückkauf: gebaut (`feature/rueckkauf`). 8 Ausrüstungs-Sets: gebaut (`feature/ausruestungs-sets`). Alt-Gesamtwert und Rückfrage beim Hebel: gebaut (`feature/kleine-reste`).
 
 1. **Auto-Sortieren:** Knopf (oder Taste **T**) packt Lager und Inventar dicht; sortiert nach Art, Seltenheit oder Wert (Auswahl merkt sich das Spiel). Gesperrte Teile bleiben liegen.
 2. **Sperren:** **Strg+Klick** setzt ein Schloss auf ein Teil. Gesperrtes wird nie verkauft (auch nicht bei „Alle Beute verkaufen“), nicht weggeworfen und nicht vom Sortieren bewegt.
@@ -316,7 +316,7 @@ Gebaut (`feature/laden-komfort`): 1 Auto-Sortieren, 2 Sperren, 4 Wert im Tooltip
 
 ## Gegner, Bosse, Schuss-Farben (Nachricht vom 2026-11-28)
 
-### Schuss-Farbe = Schaden – ✅ gebaut (`feature/schuss-farben`; Farbenblind-Formen noch offen)
+### Schuss-Farbe = Schaden – ✅ gebaut (`feature/schuss-farben`; Farbenblind-Formen: `feature/kleine-reste`)
 
 Jeder Gegner-Schuss bekommt seine Farbe **aus dem Schaden** (eine Tabelle in den Daten, z. B. `enemies.json` `shot_colors`; nie je Gegner von Hand). So sieht man sofort, wie gefährlich ein Schuss ist.
 

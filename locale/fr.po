@@ -75,8 +75,14 @@ msgstr "Tous les quelques ennemis vaincus, tu soignes un demi-cœur"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Tout coûte moitié prix au magasin"
 
+msgid "Alles zusammen: %d Gold"
+msgstr "Le tout : %d or"
+
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "Alors dépense-le plutôt, partenaire. De préférence chez moi !"
+
+msgid "Alt: Wert von allem"
+msgstr "Alt : valeur de tout"
 
 msgid "Am Dungeon der Glut"
 msgstr "Au Donjon des Braises"
@@ -366,6 +372,9 @@ msgstr "Ton or ne suffit pas pour ça, partenaire. Hélas, hélas."
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "Mais la marchandise s'améliore à chaque tour. C'est écrit sur la barre, honnêtement !"
 
+msgid "Danach sind nur noch %d Gold in der Dose. Nochmal ziehen, dann geht's los."
+msgstr "Après, il ne reste que %d or dans la boîte. Tire encore et c'est parti."
+
 msgid "Daran hängt noch ein anderer Rucksack."
 msgstr "Un autre sac y est encore accroché."
 
@@ -467,6 +476,12 @@ msgstr "Le rayon de feu se courbe vers l'ennemi"
 
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "Le rubis de braise ! Pour de vrai ! Enfin… je n'ai jamais douté."
+
+msgid "Der Goldberg atmet. Fass nichts an."
+msgstr "La montagne d'or respire. Ne touche à rien."
+
+msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
+msgstr "Le dragon du trésor de la Gueule de Braise dort sur une montagne d'or et a un cœur de braise. Apporte-le à Egon."
 
 msgid "Der Händler im Dungeon zahlt 2 Gold mehr für jede Beute."
 msgstr "Le marchand du donjon paie 2 pièces d'or de plus pour chaque butin."
@@ -1854,6 +1869,9 @@ msgstr "Dans le donjon, tu appuies sur %s. Glou, glou, et deux cœurs reviennent
 msgid "Im Dungeon: %s trinkt ihn"
 msgstr "Dans le donjon : %s pour la boire"
 
+msgid "Im Glutschlund schläft ein Drache auf einem Berg aus Gold. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
+msgstr "Dans la Gueule de Braise, un dragon dort sur une montagne d'or. Son cœur brille. Apporte-le-moi et je serai … très, très reconnaissant. Promis !"
+
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "Un dragon vit dans la Gueule de Braise. Son cœur brûle. Apporte-le-moi, et je… je serai très, très reconnaissant. Promis !"
 
@@ -3006,6 +3024,9 @@ msgstr "Potion de rétrécissement"
 msgid "Schuppig, schwer und sehr gefragt."
 msgstr "Écailleuse, lourde et très demandée."
 
+msgid "Schuss-Formen (Farbenblind)"
+msgstr "Formes des tirs (daltonisme)"
+
 msgid "Schusstempo"
 msgstr "Vitesse des tirs"
 
@@ -3098,6 +3119,9 @@ msgstr "Oiseau de l'âme"
 
 msgid "Seherbräu"
 msgstr "Breuvage du voyant"
+
+msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
+msgstr "Son œil est vert. Je n'ai rien vu d'autre."
 
 msgid "Seite %d von %d"
 msgstr "Page %d sur %d"
@@ -3624,6 +3648,9 @@ msgstr "Contour"
 msgid "Umriss-Dicke"
 msgstr "Épaisseur du contour"
 
+msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
+msgstr "Et tout cet or qui traînait ? Tu as … non ? Dommage. Je veux dire : tant mieux. Promis."
+
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "Et voici mon levier. Toute ma fierté. Regarde bien !"
 
@@ -3779,6 +3806,9 @@ msgstr "Ce qui est ici n'est pas perdu si tu meurs."
 
 msgid "Wasserstab"
 msgstr "Bâton d'eau"
+
+msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
+msgstr "Ne le réveille pas trop fort, il est grincheux au réveil. C'est ce qu'on dit. Je n'y suis jamais allé."
 
 msgid "Wegwerfen …"
 msgstr "Jeter …"

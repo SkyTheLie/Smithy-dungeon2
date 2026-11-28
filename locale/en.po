@@ -75,8 +75,14 @@ msgstr "Every few kills heal half a heart"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Everything in the shop costs half"
 
+msgid "Alles zusammen: %d Gold"
+msgstr "All together: %d gold"
+
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "So better spend it, partner. Preferably with me!"
+
+msgid "Alt: Wert von allem"
+msgstr "Alt: value of everything"
 
 msgid "Am Dungeon der Glut"
 msgstr "At the Dungeon of Embers"
@@ -366,6 +372,9 @@ msgstr "You don't have enough gold for that, partner. Such a shame."
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "But the goods get better with every spin. It says so on the bar, honest!"
 
+msgid "Danach sind nur noch %d Gold in der Dose. Nochmal ziehen, dann geht's los."
+msgstr "That leaves only %d gold in the jar. Pull again and off we go."
+
 msgid "Daran hängt noch ein anderer Rucksack."
 msgstr "Another backpack still hangs on this one."
 
@@ -467,6 +476,12 @@ msgstr "The fire beam bends toward enemies"
 
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "The ember ruby! For real! Well… I never doubted you."
+
+msgid "Der Goldberg atmet. Fass nichts an."
+msgstr "The gold mountain breathes. Touch nothing."
+
+msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
+msgstr "The hoard dragon in the Ember Maw sleeps on a mountain of gold and has a heart of embers. Bring it to Egon."
 
 msgid "Der Händler im Dungeon zahlt 2 Gold mehr für jede Beute."
 msgstr "The merchant in the dungeon pays 2 gold more for each piece of loot."
@@ -1854,6 +1869,9 @@ msgstr "In the dungeon you press %s. Glug, glug, and two hearts are back."
 msgid "Im Dungeon: %s trinkt ihn"
 msgstr "In the dungeon: %s drinks it"
 
+msgid "Im Glutschlund schläft ein Drache auf einem Berg aus Gold. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
+msgstr "In the Ember Maw a dragon sleeps on a mountain of gold. Its heart glows. Bring it to me, and I'll be … very, very grateful. Honest!"
+
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "A dragon lives in the Ember Maw. Its heart glows. Bring it to me, and I'll… I'll be very, very grateful. Honest!"
 
@@ -3006,6 +3024,9 @@ msgstr "Shrinking Potion"
 msgid "Schuppig, schwer und sehr gefragt."
 msgstr "Scaly, heavy and much in demand."
 
+msgid "Schuss-Formen (Farbenblind)"
+msgstr "Shot shapes (colour-blind)"
+
 msgid "Schusstempo"
 msgstr "Shot speed"
 
@@ -3098,6 +3119,9 @@ msgstr "Soul Bird"
 
 msgid "Seherbräu"
 msgstr "Seer's Brew"
+
+msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
+msgstr "Its eye is green. That's all I saw."
 
 msgid "Seite %d von %d"
 msgstr "Page %d of %d"
@@ -3624,6 +3648,9 @@ msgstr "Outline"
 msgid "Umriss-Dicke"
 msgstr "Outline thickness"
 
+msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
+msgstr "And all that gold lying around? Did you … no? Pity. I mean: good. Honest."
+
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "And this is my lever. My pride and joy. Watch this!"
 
@@ -3779,6 +3806,9 @@ msgstr "What lies here is not lost when you die."
 
 msgid "Wasserstab"
 msgstr "Water Staff"
+
+msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
+msgstr "Don't wake him too loudly, he gets grumpy. So I've heard. I was never there."
 
 msgid "Wegwerfen …"
 msgstr "Dropping …"

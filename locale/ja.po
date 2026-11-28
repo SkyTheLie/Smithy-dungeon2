@@ -75,8 +75,14 @@ msgstr "数体倒すごとにハート半分回復"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "店の品が半額"
 
+msgid "Alles zusammen: %d Gold"
+msgstr "全部で: %dゴールド"
+
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "だから使っちまいな、相棒。できればオレの店でな！"
+
+msgid "Alt: Wert von allem"
+msgstr "Alt: 全部の価値"
 
 msgid "Am Dungeon der Glut"
 msgstr "残り火のダンジョン前"
@@ -88,7 +94,7 @@ msgid "Am Frostgipfel"
 msgstr "霜の峰のふもと"
 
 msgid "Am Glutschlund"
-msgstr "灼熱の喉のそば"
+msgstr "残り火の顎のそば"
 
 msgid "Am Moor der Irrlichter"
 msgstr "鬼火の沼のほとり"
@@ -366,6 +372,9 @@ msgstr "それには金が足りないな、相棒。残念、残念。"
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "その代わり、回すたびに品物が良くなる。バーに書いてあるだろ、正直に！"
 
+msgid "Danach sind nur noch %d Gold in der Dose. Nochmal ziehen, dann geht's los."
+msgstr "その後、缶には%dゴールドしか残らない。もう一度引けば始めるぞ。"
+
 msgid "Daran hängt noch ein anderer Rucksack."
 msgstr "まだ別のリュックがつながっている。"
 
@@ -468,6 +477,12 @@ msgstr "火炎ビームが敵へ曲がる"
 msgid "Der Glutrubin! Echt! Also … ich hab nie gezweifelt."
 msgstr "残り火のルビー！本物だ！いや…疑ってなんかいなかったよ。"
 
+msgid "Der Goldberg atmet. Fass nichts an."
+msgstr "金の山が息をしている。何も触るな。"
+
+msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
+msgstr "残り火の顎の財宝竜は金の山の上で眠り、残り火の心臓を持つ。エゴンに届けろ。"
+
 msgid "Der Händler im Dungeon zahlt 2 Gold mehr für jede Beute."
 msgstr "ダンジョンの商人が戦利品1つにつき2ゴールド多く払う。"
 
@@ -490,7 +505,7 @@ msgid "Der Stein nimmt dein Opfer an"
 msgstr "石が生贄を受け入れた"
 
 msgid "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon."
-msgstr "灼熱の喉の火山竜は残り火の心臓を持っている。エゴンに届けよう。"
+msgstr "残り火の顎の火山竜は残り火の心臓を持っている。エゴンに届けよう。"
 
 msgid "Der Weg nach unten ist frei!"
 msgstr "下への道が開いた！"
@@ -1854,8 +1869,11 @@ msgstr "ダンジョンで %s を押す。ゴクゴク、ハートが2つ戻る�
 msgid "Im Dungeon: %s trinkt ihn"
 msgstr "ダンジョンで：%s で飲む"
 
+msgid "Im Glutschlund schläft ein Drache auf einem Berg aus Gold. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
+msgstr "残り火の顎で竜が金の山の上に眠っている。その心臓は燃えている。持ってきてくれたら……すごく、すごく感謝する。正直に！"
+
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
-msgstr "灼熱の喉には竜が住んでいる。その心臓は燃えている。持ってきてくれたら…すごく、すごく感謝するよ。本当さ！"
+msgstr "残り火の顎には竜が住んでいる。その心臓は燃えている。持ってきてくれたら…すごく、すごく感謝するよ。本当さ！"
 
 msgid "Im Moor trägt der Endboss einen Irrlicht-Opal. Hübsch. Sehr hübsch. Bring ihn mir, ich … verwahre ihn. Ganz legal!"
 msgstr "沼では最後のボスが鬼火のオパールを持っている。きれいだ。とてもきれいだ。持ってきてくれ、俺が…預かっておく。完全に合法さ！"
@@ -1921,7 +1939,7 @@ msgid "Jeder zweite Schuss ist viel stärker"
 msgstr "2発に1発がとても強い"
 
 msgid "Jetzt zum Glutschlund, Partner. Da ist es wenigstens warm."
-msgstr "次は灼熱の喉だ、相棒。少なくとも暖かい。"
+msgstr "次は残り火の顎だ、相棒。少なくとも暖かい。"
 
 msgid "Kalt! Kalt! Aber schön. Wie meine Preise."
 msgstr "冷たい！冷たい！でもきれいだ。俺の値段みたいに。"
@@ -3006,6 +3024,9 @@ msgstr "縮小の薬"
 msgid "Schuppig, schwer und sehr gefragt."
 msgstr "鱗だらけで重く、引く手あまた。"
 
+msgid "Schuss-Formen (Farbenblind)"
+msgstr "弾の形（色覚サポート）"
+
 msgid "Schusstempo"
 msgstr "弾速"
 
@@ -3098,6 +3119,9 @@ msgstr "魂の鳥"
 
 msgid "Seherbräu"
 msgstr "予言者の薬"
+
+msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
+msgstr "奴の目は緑だ。それ以上は見ていない。"
 
 msgid "Seite %d von %d"
 msgstr "%d / %d ページ"
@@ -3624,6 +3648,9 @@ msgstr "アウトライン"
 msgid "Umriss-Dicke"
 msgstr "アウトラインの太さ"
 
+msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
+msgstr "そこらに転がってた金は？まさか……ない？残念。いや、それでいい。正直に。"
+
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "そしてこれが俺のレバー。自慢の品だ。見てな！"
 
@@ -3779,6 +3806,9 @@ msgstr "ここに置いた物は死んでも失わない。"
 
 msgid "Wasserstab"
 msgstr "水の杖"
+
+msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
+msgstr "大声で起こすなよ、寝起きは機嫌が悪い。そう聞いた。俺は行ったことないけど。"
 
 msgid "Wegwerfen …"
 msgstr "捨てる…"

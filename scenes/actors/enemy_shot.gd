@@ -86,10 +86,26 @@ static func glow_color(half_hearts: int) -> Color:
 	return main
 
 
-## The pixel ball of a shot with that damage (made once per step).
+## Name of the picture ball_for made (for the puff when the shot ends).
+static func ball_kind(half_hearts: int) -> String:
+	var look: Dictionary = look_for(half_hearts)
+	var kind: String = "shot_%d" % int(look.get("damage", 1))
+	if shapes_on() and look.has("shape"):
+		kind += "_" + String(look["shape"])
+	return kind
+
+
+## Settings: shots also differ in shape (enemies.json shot_colors "shape"), for colour blindness.
+static func shapes_on() -> bool:
+	return bool(WindowLayout.get_setting("ui", "shot_shapes", false))
+
+
+## The pixel ball of a shot with that damage (made once per step); with shapes_on() its shape.
 static func ball_for(half_hearts: int) -> Texture2D:
 	var look: Dictionary = look_for(half_hearts)
 	var kind: String = "shot_%d" % int(look.get("damage", 1))
+	if shapes_on() and look.has("shape"):
+		return Fx.colored_shape(kind + "_" + String(look["shape"]), String(look["shape"]), _color(look.get("core", [1, 1, 1])), _color(look.get("color", [0.95, 0.2, 0.15])))
 	return Fx.colored_ball(kind, _color(look.get("core", [1, 1, 1])), _color(look.get("color", [0.95, 0.2, 0.15])))
 
 
@@ -211,7 +227,7 @@ func pop() -> void:
 		return
 	var parent := get_parent() as Node3D
 	EnemyShot.ball_for(damage)
-	Fx.puff(parent, global_position, "shot_%d" % int(EnemyShot.look_for(damage).get("damage", 1)), 0.4 * size)
+	Fx.puff(parent, global_position, EnemyShot.ball_kind(damage), 0.4 * size)
 	if burst > 0 and parent:
 		for i in burst:
 			var shot := EnemyShot.new()

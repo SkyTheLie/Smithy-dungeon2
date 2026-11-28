@@ -122,6 +122,13 @@ func _build_graphics() -> Control:
 	key_help.button_pressed = BagWindow.key_help_on()
 	key_help.toggled.connect(func(on: bool) -> void: WindowLayout.set_setting("ui", "key_help", on))
 	grid.add_child(key_help)
+	grid.add_child(_label(Language.translate("Schuss-Formen (Farbenblind)")))
+	var shapes := CheckBox.new()
+	shapes.name = "ShotShapes"
+	shapes.focus_mode = Control.FOCUS_NONE
+	shapes.button_pressed = EnemyShot.shapes_on()
+	shapes.toggled.connect(func(on: bool) -> void: WindowLayout.set_setting("ui", "shot_shapes", on))
+	grid.add_child(shapes)
 	grid.add_child(_label(Language.translate("Sichtfeld")))
 	grid.add_child(_slider(DisplaySettings.FOV_MIN, DisplaySettings.FOV_MAX, DisplaySettings.get_fov(), DisplaySettings.set_fov, "%d°"))
 	_size_hint = _label(Language.translate("Die Fenstergröße gilt nur im Fenster-Modus."), COLOR_HINT, 10)
