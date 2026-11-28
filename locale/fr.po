@@ -378,6 +378,9 @@ msgstr "L'herbe bruisse. L'herbe bruisse toujours. Jusqu'à ce qu'elle morde."
 msgid "Das Herz des Drachen"
 msgstr "Le cœur du dragon"
 
+msgid "Das Irrlicht zeigt dir einen Schatz!"
+msgstr "Le feu follet te montre un trésor !"
+
 msgid "Das kann man nicht anziehen, Partner. Glaub mir, ich hab's versucht."
 msgstr "Ça ne se porte pas, partenaire. Crois-moi, j'ai essayé."
 
@@ -908,6 +911,9 @@ msgstr "Une seconde vie et une étincelle"
 
 msgid "Ein zweites Leben!"
 msgstr "Une seconde vie !"
+
+msgid "Eine Falle! Die Irrlichter greifen an!"
+msgstr "Un piège ! Les feux follets attaquent !"
 
 msgid "Eine Sache mehr auf Egons Tisch."
 msgstr "Un objet de plus sur la table d'Egon."

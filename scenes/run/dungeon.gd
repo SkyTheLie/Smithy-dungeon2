@@ -314,6 +314,7 @@ func _build_room(cell: Vector2i) -> void:
 			_add_rocks(room)
 			_roll_enemies(room)
 			_add_hazards(room)
+			_add_wisp(room)
 		FloorLayout.ITEM:
 			_add_item_pedestal(room, Vector3.ZERO, "item", 0)
 		FloorLayout.SHOP:
@@ -367,6 +368,49 @@ func _place_leader() -> void:
 	var room: DungeonRoom = rooms[best[rng.randi() % best.size()]]
 	room.leader = Content.pick_weighted(table, rng)
 	room.spawn_list.resize(ceili(room.spawn_list.size() / 2.0))
+
+
+## Moor: sometimes an Irrlicht floats in a normal room (theme "wisps": true, floors.json "wisps"
+## chance). It leads to a treasure or an ambush (treasure_chance). Own random numbers.
+func _add_wisp(room: DungeonRoom) -> void:
+	var rules: Dictionary = Content.floors_extra("wisps")
+	if not bool(floor_data.get("wisps", false)) or room.cell == guide_cell:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, floor_index, room.cell, "wisp"])
+	if rng.randf() >= float(rules.get("chance", 0.0)):
+		return
+	var rect: Rect2 = RoomBuilder.inner_rect(room.cell, 1.2)
+	var spots: Array[Vector3] = []
+	for i in int(rules.get("spots", 3)):
+		spots.append(Vector3(rng.randf_range(rect.position.x, rect.end.x), 0.0, rng.randf_range(rect.position.y, rect.end.y)))
+	var lure := WispLure.new()
+	lure.setup(self, room, spots, rng.randf() < float(rules.get("treasure_chance", 0.5)), rules)
+	room.add_child(lure)
+	lure.global_position = Vector3(rng.randf_range(rect.position.x, rect.end.x), 0.0, rng.randf_range(rect.position.y, rect.end.y))
+
+
+## The Irrlicht reached its last spot: a treasure (coins, on top of the room's budget) or an
+## ambush (doors shut, enemies of "ambush" around it).
+func wisp_reached(lure: WispLure) -> void:
+	var rules: Dictionary = Content.floors_extra("wisps")
+	var at: Vector3 = lure.global_position
+	Fx.puff(effects, at + Vector3(0, WispLure.HOVER, 0), "heal", 1.2)
+	lure.queue_free()
+	if run.is_dead():
+		return
+	if lure.treasure:
+		var range_of: Array = rules.get("coins", [3, 8])
+		_drop_loot(lure.room, at, Bag.GOLD, _rng.randi_range(int(range_of[0]), int(range_of[-1])) + int(rules.get("per_floor", 0)) * floor_index, false)
+		AudioManager.play_sound("coin")
+		message.emit("Das Irrlicht zeigt dir einen Schatz!")
+		return
+	message.emit("Eine Falle! Die Irrlichter greifen an!")
+	_start_fight(lure.room)
+	for id: Variant in rules.get("ambush", ["will_o_wisp"]):
+		var away := Vector3.FORWARD.rotated(Vector3.UP, _rng.randf() * TAU) * 1.5
+		var rect: Rect2 = rect_of(lure.room.cell, 0.8)
+		spawn_enemy(String(id), Vector3(clampf(at.x + away.x, rect.position.x, rect.end.x), 0, clampf(at.z + away.z, rect.position.y, rect.end.y)))
 
 
 ## The wall picture of the room at `cell` (room style or floor).
