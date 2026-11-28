@@ -463,6 +463,12 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `WispLure` (`scenes/objects/wisp_lure.gd`): `Dungeon._add_wisp` stellt in normale Räume von Themen mit `wisps: true` (Sumpfufer, Tiefes Moor) mit `chance` ein grünes Licht (Kugel, Lichthof, Licht, schwebt). Erst wenn der Raum geschafft ist und der Spieler näher als `lure_distance` kommt, fliegt es zur nächsten von `spots` Stellen (Ton `voice`). An der letzten ruft es `Dungeon.wisp_reached`: Schatz (`treasure_chance`: Münzen `coins` + `per_floor`, außerhalb des Raum-Budgets) oder Hinterhalt (Türen zu, Gegner `ambush`).
 - Eigener Zufall je Raum (`hash([Seed, Ebene, Zelle, "wisp"])`). Daten: `floors.json` `wisps`. Test: `test_wisps_play`.
 
+## Treffer-Gefühl – 2026-11-28 (`feature/treffer-gefuehl`)
+
+- `HitFeel` (`scripts/systems/hit_feel.gd`, Werte `player.json` `feel`): starker Treffer 0,03 s, Kill 0,045 s, Boss-Kill 0,2 s Stillstand (`Engine.time_scale` 0,05, Echtzeit-Timer; nur das Ende des letzten Stillstands lässt weiterlaufen). Aufruf in `Dungeon.on_enemy_damaged`; starker Treffer dazu ein dumpfer Schlag (`melee_hit` tief) und kurzes Wackeln, Boss-Kill starkes Wackeln.
+- Getroffen werden wackelt die Sicht (`hurt_shake`). Einstellung „Treffer-Gefühl (Stillstand, Wackeln)“ (`ui/hit_feel`) schaltet beides ab (`Player.shake` fragt `HitFeel.enabled`).
+- Beute in `loot_pull` Metern fliegt von selbst zum Spieler (nach der kurzen Pause beim Fallen); Münzen kurz nacheinander klingen immer höher (`HitFeel.coin_pitch`). Test: `test_hit_feel_play`.
+
 ## Kleine Reste – 2026-11-28 (`feature/kleine-reste`)
 
 - **Rückfrage beim Hebel** (`MerchantShop.lever_warning`, `shop.json` `lever_confirm_below`): kostet ein Zug Gold und bleiben danach weniger als 100 Gold in der Dose, sagt Egon es einmal; nochmal ziehen = los.

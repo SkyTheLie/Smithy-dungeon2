@@ -1013,6 +1013,13 @@ func on_enemy_damaged(enemy: Enemy, amount: float, killed: bool) -> void:
 	var big: bool = amount >= run.stats.damage * 1.6
 	Fx.damage_number(effects, enemy.aim_point() + Vector3(0, enemy.height * 0.4, 0), amount, big, killed)
 	enemy_damaged.emit(enemy, amount, killed)
+	# Hit feel: a tiny freeze on strong hits and kills, a dull thump and a little shake on strong ones.
+	HitFeel.on_enemy_hit(get_tree(), big, killed, enemy.is_boss)
+	if big and not killed:
+		enemy.sound("melee_hit", randf_range(0.6, 0.7))
+		player.shake(float(HitFeel.rules().get("big_shake", 0.06)))
+	if killed and enemy.is_boss:
+		player.shake(0.6)
 
 
 ## Chance that a normal enemy drops a key (data/loot.json "key_chance", one value for all).

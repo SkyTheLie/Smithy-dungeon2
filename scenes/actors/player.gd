@@ -218,6 +218,7 @@ func take_hit(halves: int, cause: String = "") -> void:
 		invulnerable = INVULNERABLE_TIME + run.stats.guard_time
 		AudioManager.play_sound("player_hurt")
 		AudioManager.play_stream(SoundSynth.make(Content.player().get("voice", {}), "hit"), randf_range(0.95, 1.05))
+		shake(float(HitFeel.rules().get("hurt_shake", 0.2)))
 		hurt.emit()
 
 
@@ -249,6 +250,9 @@ func slow_down(time: float) -> void:
 
 ## Shakes the camera for `time` seconds (a boss lands).
 func shake(time: float) -> void:
+	# Settings "Treffer-Gefühl" off: the view stays still.
+	if not HitFeel.enabled():
+		return
 	_shake_left = maxf(_shake_left, time)
 
 

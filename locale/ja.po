@@ -3618,6 +3618,9 @@ msgstr "薬スロット：ダンジョンで %s で飲む"
 msgid "Treffer zerplatzen, Schüsse fliegen durch Steine"
 msgstr "命中で弾け、岩を貫通する"
 
+msgid "Treffer-Gefühl (Stillstand, Wackeln)"
+msgstr "ヒット感（停止・揺れ）"
+
 msgid "Treue Funken"
 msgstr "忠実な火花"
 
