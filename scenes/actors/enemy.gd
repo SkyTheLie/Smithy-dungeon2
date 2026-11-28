@@ -837,6 +837,62 @@ func lob_acid(at: Vector3, time: float) -> void:
 	tween.tween_callback(land)
 
 
+## Moormutter (wall_toss): throws up to `count` helpers ("summon", an "ai": "wall" enemy) in arcs
+## onto free spots of the walls (not the doors). A red mark under each spot shows where it lands,
+## after `time` seconds it sticks there with a splat. Returns how many were thrown (0 = the
+## helper limit is reached).
+func toss_to_walls(count: int, time: float) -> int:
+	if dungeon == null:
+		return 0
+	var free: int = mini(Dungeon.summon_max() - dungeon.helper_count(), Dungeon.MAX_ENEMIES - dungeon.enemies.size())
+	count = mini(count, free)
+	if count <= 0:
+		return 0
+	var helper_id: String = String(data.get("summon", "rat"))
+	var helper: Dictionary = Content.enemy(helper_id)
+	var sheet := load(String(helper.get("sprite", "")) + "_walk.png") as Texture2D
+	var frame_size: Array = helper.get("frame", [48, 48])
+	var worm_picture := AtlasTexture.new()
+	worm_picture.atlas = sheet
+	worm_picture.region = Rect2(0, 0, float(frame_size[0]), float(frame_size[1]))
+	var climb: float = float(helper.get("climb", 1.2))
+	var rect: Rect2 = room_rect(EnemyMoves.WALL_GAP)
+	var mid: Vector2 = rect.get_center()
+	var perimeter: float = 2.0 * (rect.size.x + rect.size.y)
+	var effects: Node3D = dungeon.effects
+	var the_dungeon: Dungeon = dungeon
+	for i in count:
+		# A spot along the walls, away from the middle of each wall (the doors are there).
+		var spot: Vector2 = mid
+		for attempt in 12:
+			spot = EnemyMoves.point_along(rect, rng.randf_range(0.0, perimeter))
+			if absf(spot.x - mid.x) > 1.6 and absf(spot.y - mid.y) > 1.6:
+				break
+		var target := Vector3(spot.x, climb, spot.y)
+		var floor_spot: Vector2 = spot.lerp(mid, 0.6 / maxf(0.6, spot.distance_to(mid)))
+		var land_time: float = time + 0.12 * i
+		mark(Vector3(floor_spot.x, 0.0, floor_spot.y), 0.7, land_time)
+		var worm := Fx.billboard(worm_picture, 0.7)
+		effects.add_child(worm)
+		var from: Vector3 = aim_point()
+		worm.global_position = from
+		sound("swing", 0.6 + 0.08 * i)
+		var fly := func(t: float) -> void:
+			worm.global_position = from.lerp(target, t) + Vector3(0, sin(PI * t) * 2.0, 0)
+			worm.rotation.z = t * TAU * 2.0
+		var land := func() -> void:
+			worm.queue_free()
+			if not is_instance_valid(effects) or not effects.is_inside_tree() or not is_instance_valid(the_dungeon):
+				return
+			Fx.puff(effects, target, "shot_1", 0.8)
+			AudioManager.play_sound_at("prop_soft", target, effects, 0.7)
+			the_dungeon.summon(helper_id, Vector3(target.x, 0.0, target.z))
+		var tween := worm.create_tween()
+		tween.tween_method(fly, 0.0, 1.0, land_time)
+		tween.tween_callback(land)
+	return count
+
+
 ## A meteor falls on `at` in `time` seconds (a red circle shows where first): hurts the player
 ## within 1.1 m (flying too: it comes from above), embers lie there a moment.
 func drop_meteor(at: Vector3, time: float) -> void:

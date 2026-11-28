@@ -92,6 +92,7 @@
 		"vampire": [{"id": "ruby", "chance": 1.0, "amount": [1, 2]}, {"id": "soul_shard", "chance": 0.5, "amount": [1, 1]}],
 		"lich": [{"id": "soul_shard", "chance": 1.0, "amount": [2, 3]}, {"id": "ruby", "chance": 0.5, "amount": [1, 1]}],
 		"bog_leech": [{"id": "swamp_hide", "chance": 0.3, "amount": [1, 1]}],
+		"wall_worm": [{"id": "swamp_hide", "chance": 0.15, "amount": [1, 1]}],
 		"mire_toad": [{"id": "swamp_hide", "chance": 0.35, "amount": [1, 1]}],
 		"swamp_slime": [{"id": "heartleaf", "chance": 0.4, "amount": [1, 1]}],
 		"wild_boar": [{"id": "wolf_fur", "chance": 0.4, "amount": [1, 1]}],

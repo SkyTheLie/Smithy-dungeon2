@@ -5,6 +5,9 @@ extends RefCounted
 ##   dash      wind-up, then a rush at the player
 ##   charge    rushes in a straight line until it hits a wall, then stands dazed (double damage)
 ##   summon    calls helpers ("summon")            rat_wave  a row of helpers along a wall
+##   wall_toss shakes, then throws "toss" helpers ("summon", an "ai": "wall" enemy) in arcs onto the
+##             walls (red marks below first, a splat); they stick there and shoot. At the helper
+##             limit it sprays instead.
 ##   ring      shots all around ("ring")           spray     a fan at the player ("spray")
 ##   spiral    a turning stream of shots for a while
 ##   burrow    sinks into the floor, comes up under the player (red mark first), shock ring
@@ -476,6 +479,10 @@ func _start(toward: Vector3) -> void:
 			_left = 0.6
 			for i in (3 if angry() else 2):
 				boss.summon_near(Vector3(boss.rng.randf_range(-1.5, 1.5), 0, boss.rng.randf_range(-1.5, 1.5)))
+		"wall_toss":
+			_left = 1.7
+			boss.wobble(0.5)
+			boss.cry("attack")
 		"rat_wave":
 			_left = 0.8
 			var rect: Rect2 = boss.room_rect(1.0)
@@ -659,6 +666,13 @@ func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 						boss.dungeon.effects.add_child(fissure)
 					else:
 						fissure.free()
+			return Vector3.ZERO
+		"wall_toss":
+			if _left <= 1.2 and not _done_once:
+				_done_once = true
+				var count: int = int(boss.data.get("toss", 2)) + (1 if angry() else 0)
+				if boss.toss_to_walls(count, 0.9) == 0:
+					boss.shoot_spray(int(boss.data.get("spray", 3)), 12.0, {})
 			return Vector3.ZERO
 		"fire_rain":
 			var rocks: int = int(boss.data.get("meteors", 5)) + (3 if angry() else 0)

@@ -428,13 +428,8 @@ func _refresh_run() -> void:
 			Language.translate("Angriffstempo"), PauseMenu.format_number(1.0 / s.fire_delay),
 			Language.translate("Tempo"), PauseMenu.format_number(s.move_speed),
 			Language.translate("Glück"), PauseMenu.format_number(s.luck)]
-	# Active synergies: how many, their names as tooltip.
-	var names: PackedStringArray = []
-	for id: String in run.synergies:
-		names.append(Language.translate(String((Content.synergies().get(id, {}) as Dictionary).get("name", id))))
-	_stats.text += "\n%s: %d" % [Language.translate("Synergien"), names.size()]
-	_stats.tooltip_text = "\n".join(names)
-	_stats.mouse_filter = Control.MOUSE_FILTER_STOP
+	# How far the shots fly (metres).
+	_stats.text += "\n%s: %s m" % [Language.translate("Reichweite"), PauseMenu.format_number(s.reach)]
 	for child: Node in _items.get_children():
 		child.queue_free()
 	var counts: Dictionary[String, int] = {}
