@@ -96,7 +96,10 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	for id: String in run.items:
 		_add_item_icon(id)
 	var number: int = run.floor_index + 1
-	show_banner(Language.translate("Ebene %d") % number, Language.translate(String(dungeon.floor_data.get("name", ""))))
+	var area: String = Language.translate(String(dungeon.floor_data.get("name", "")))
+	if bool(dungeon.floor_data.get("night", false)):
+		area = "%s · %s" % [area, Language.translate("Nacht")]
+	show_banner(Language.translate("Ebene %d") % number, area)
 	_fade.color.a = 1.0
 	create_tween().tween_property(_fade, "color:a", 0.0, 0.6)
 

@@ -421,6 +421,11 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - Eigener Zufall je Raum (`hash([Ebene, Zelle, "props"])`), damit Gegner, Steine und Beute denselben Zufall behalten wie vorher. Test: `test_room_props_play`.
 - **Zerbrechliche Deko** (2026-11-28, `feature/kaputte-deko`): Bilder aus `props.break.textures` (Bild -> Ton) werden ein `BreakableProp` (`scenes/objects/breakable_prop.gd`, StaticBody3D auf `LAYER_ROCKS`, Zylinder so hoch wie das Bild): blockiert Laufen und Schüsse wie ein kleiner Stein. Kaputt machen ihn Feuerbälle/Pfeile (`Projectile._move`, der Schuss endet dort), der Schwertschwung (`FireSlash._blocked`, geht weiter) und Bomben/Explosionen (`Dungeon.explode`). `Dungeon.break_prop`: Splitter (`Fx.shards`: Bild in 2×2 Teile, fliegen auseinander), Ton im Raum, mit `coin_chance` (+ Glück) Münzen `coins` [min, max]; die zählen zum Raum-Budget (`loot.json` `room_budget`), eine Kiste gibt also nie mehr her, als der Raum erlaubt. Der Raum kennt seine Kisten (`DungeonRoom.breakables`).
 
+## Tag und Nacht (Regel der Wiese) – 2026-11-28 (`feature/wiese-nacht`)
+
+- Ebene `night: true` (Wiese: Ebene 2, 4, 6): `Content.floor_data` → `_make_night` mit `floors.json` `night`: Licht der Räume mal `light_mult` und `tint` (dunkler, blauer), `air` (Glühwürmchen) statt der Luft des Themas, statt `enemies` die `night_enemies` des Themas. Tagsüber schweben auf der Wiese Sporen.
+- `Dungeon._darken_sky`: eigene Kopie des WorldEnvironment, Umgebungslicht mal `ambient_mult` und `ambient_tint` (die Szene selbst bleibt unverändert, der nächste Tag ist wieder hell). HUD-Banner: „Gebiet · Nacht“. Test: `test_night_play`.
+
 ## Erdbeben (Regel des Glutschlunds) – 2026-11-28 (`feature/erdbeben`)
 
 - `Quake` (`scenes/run/quake.gd`, Kind `Quake` des Dungeons in Themen mit `quake: true`): nur im Kampf (`is_fighting`), nie in den Hallen der Endbosse, alle `every` [min, max] Sekunden `shake()`: Sicht wackelt (`Player.shake`), Grollen (`voice`), Meldung „Die Erde bebt!“, `stones` Steine. Der erste landet neben dem Spieler, die anderen irgendwo im Raum.

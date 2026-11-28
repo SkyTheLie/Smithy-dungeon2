@@ -2304,6 +2304,9 @@ msgstr "クエスト後：%s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "ボスの後にアイテムを2つから選べる"
 
+msgid "Nacht"
+msgstr "夜"
+
 msgid "Nachtschatten"
 msgstr "ナイトシェード"
 

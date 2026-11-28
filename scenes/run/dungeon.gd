@@ -165,6 +165,8 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	effects = Node3D.new()
 	effects.name = "Effects"
 	add_child(effects)
+	if bool(floor_data.get("night", false)):
+		_darken_sky()
 	# Quiet sounds of the place (floors.json theme "ambience").
 	var sounds := RoomSounds.new()
 	sounds.name = "RoomSounds"
@@ -417,6 +419,19 @@ func wisp_reached(lure: WispLure) -> void:
 		var away := Vector3.FORWARD.rotated(Vector3.UP, _rng.randf() * TAU) * 1.5
 		var rect: Rect2 = rect_of(lure.room.cell, 0.8)
 		spawn_enemy(String(id), Vector3(clampf(at.x + away.x, rect.position.x, rect.end.x), 0, clampf(at.z + away.z, rect.position.y, rect.end.y)))
+
+
+## Night floor: the light of the whole view (WorldEnvironment ambient and fog) gets darker and bluer
+## (floors.json "night" ambient_mult, ambient_tint). Its own copy, the scene's stays as it is.
+func _darken_sky() -> void:
+	var holder := get_parent().get_node_or_null("Environment") as WorldEnvironment
+	if holder == null or holder.environment == null:
+		return
+	var night: Dictionary = Content.floors_extra("night")
+	holder.environment = holder.environment.duplicate() as Environment
+	var tint: Array = night.get("ambient_tint", [1.0, 1.0, 1.0])
+	holder.environment.ambient_light_energy *= float(night.get("ambient_mult", 1.0))
+	holder.environment.ambient_light_color *= Color(float(tint[0]), float(tint[1]), float(tint[2]))
 
 
 ## The wall picture of the room at `cell` (room style or floor).

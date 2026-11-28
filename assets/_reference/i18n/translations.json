@@ -1284,5 +1284,6 @@
 	"Anführer: %s": {"en": "Leader: %s", "es": "Cabecilla: %s", "fr": "Chef : %s", "pt": "Líder: %s", "ru": "Вожак: %s", "ja": "リーダー：%s", "zh": "首领：%s", "fa": "سرکرده: %s"},
 	"Das Irrlicht zeigt dir einen Schatz!": {"en": "The will-o'-wisp shows you a treasure!", "es": "¡El fuego fatuo te muestra un tesoro!", "fr": "Le feu follet te montre un trésor !", "pt": "O fogo-fátuo mostra um tesouro para você!", "ru": "Блуждающий огонёк показывает тебе сокровище!", "ja": "鬼火が宝のありかを教えてくれた！", "zh": "鬼火为你指出了宝藏！", "fa": "شعله‌ی سرگردان گنجی به تو نشان می‌دهد!"},
 	"Eine Falle! Die Irrlichter greifen an!": {"en": "A trap! The will-o'-wisps attack!", "es": "¡Una trampa! ¡Los fuegos fatuos atacan!", "fr": "Un piège ! Les feux follets attaquent !", "pt": "Uma armadilha! Os fogos-fátuos atacam!", "ru": "Ловушка! Блуждающие огоньки нападают!", "ja": "罠だ！鬼火たちが襲ってくる！", "zh": "是陷阱！鬼火们发起了攻击！", "fa": "تله است! شعله‌های سرگردان حمله می‌کنند!"},
-	"Die Erde bebt!": {"en": "The ground is shaking!", "es": "¡La tierra tiembla!", "fr": "La terre tremble !", "pt": "A terra está tremendo!", "ru": "Земля дрожит!", "ja": "地面が揺れている！", "zh": "大地在震动！", "fa": "زمین می‌لرزد!"}
+	"Die Erde bebt!": {"en": "The ground is shaking!", "es": "¡La tierra tiembla!", "fr": "La terre tremble !", "pt": "A terra está tremendo!", "ru": "Земля дрожит!", "ja": "地面が揺れている！", "zh": "大地在震动！", "fa": "زمین می‌لرزد!"},
+	"Nacht": {"en": "Night", "es": "Noche", "fr": "Nuit", "pt": "Noite", "ru": "Ночь", "ja": "夜", "zh": "夜晚", "fa": "شب"}
 }

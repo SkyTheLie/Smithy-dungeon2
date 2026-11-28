@@ -129,6 +129,7 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 - ✅ Treffer-Blitz (Gegner kurz weiß), Fackeln flackern, Lichthof um Feuerbälle und Fackeln statt Glow (`feature/stimmung`).
 - ✅ Deko in den Räumen: 2–5 Bilder je Raum an den Wänden, je Thema eigene (`floors.json` `props`, `feature/deko`).
 - ✅ In der Luft je Thema: Staub, Grabstaub, Sporen, Schnee, Schneesturm, Glut, Asche-Glut, Glühwürmchen (`floors.json` `air`/`air_types`, `feature/luft`).
+- ✅ Wiese: Tag und Nacht wechseln je Ebene, nachts dunkel, Glühwürmchen, andere Gegner (`floors.json` `night`, `feature/wiese-nacht`).
 - ✅ Glutschlund: Erdbeben im Kampf, Steine fallen, Schatten zeigt wo (`floors.json` `quake`, `feature/erdbeben`).
 - ✅ Frostgipfel: Glatteis zum Rutschen, Eiswände schmelzen durch Feuerbälle (`ice_floor`, `rock_melt`, `feature/frost-eis`).
 - ✅ Irrlichter im Moor: führen zu Schatz oder Hinterhalt (`floors.json` `wisps`, `feature/irrlichter`).

@@ -232,7 +232,7 @@ Reihenfolge zum Bauen (zuerst, was schnell geht oder viel bringt; ✅ = gebaut a
 - ✅ (`feature/irrlichter`) **Moor:** Irrlichter locken zu falschen Türen oder versteckten Schätzen.
 - ✅ (`feature/frost-eis`) **Frostgipfel:** Eisboden, auf dem man rutscht; Feuerbälle schmelzen Eiswände (neue Wege).
 - ✅ (`feature/erdbeben`) **Glutschlund:** Der Boden bebt ab und zu, Steine fallen von der Decke (Schatten zeigt, wo).
-- **Wiese:** Tag und Nacht wechseln im Run; nachts andere Gegner und Glühwürmchen.
+- ✅ (`feature/wiese-nacht`, je Ebene) **Wiese:** Tag und Nacht wechseln im Run; nachts andere Gegner und Glühwürmchen.
 
 ### Kleine Dinge
 
