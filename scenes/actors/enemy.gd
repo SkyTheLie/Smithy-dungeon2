@@ -164,6 +164,10 @@ var _swell_left: float = 0.0
 var _downed_left: float = 0.0
 ## true if it died lying on the ground (an undead finished off), for Dungeon.
 var finished_on_ground: bool = false
+## A hit of its own orb is being dealt (gets through the "orb_guard").
+var _orb_through: bool = false
+## The shimmering shield around a boss with "orb_guard" while it holds.
+var _guard_bubble: MeshInstance3D
 var _downs: int = 0
 ## "revive": the glow under the body that grows until it stands up; the groan before it did.
 var _rise_glow: MeshInstance3D
@@ -337,6 +341,13 @@ func take_damage(amount: float, push: Vector3, confuse: bool) -> void:
 	if _brain and _brain.in_transition() and amount < FORCED_DAMAGE:
 		sound("blocked", randf_range(0.7, 0.8))
 		return
+	# "orb_guard": from its guard phase only its own orb, batted back, gets through (ReturnOrb).
+	if _brain and _brain.guarded() and not _orb_through and amount < FORCED_DAMAGE:
+		_flash = 0.0
+		sound("blocked", randf_range(1.1, 1.3))
+		Fx.puff(dungeon.effects, aim_point(), "spark", 0.4)
+		_brain.note_blocked()
+		return
 	# The boss died: its helpers go too, without their death tricks.
 	_forced = amount >= FORCED_DAMAGE
 	if armored and not _forced:
@@ -368,6 +379,31 @@ func take_damage(amount: float, push: Vector3, confuse: bool) -> void:
 		dungeon.on_enemy_damaged(self, amount, hp <= 0.0)
 	if hp <= 0.0:
 		_out_of_life()
+
+
+## Its own orb, batted back by the player, hit it (ReturnOrb): `amount` gets through the guard,
+## then it stands dazed for `stun` seconds (guard down, double damage).
+func take_orb_hit(amount: float, push: Vector3, stun: float) -> void:
+	if not alive:
+		return
+	_orb_through = true
+	take_damage(amount, push, false)
+	_orb_through = false
+	if alive and _brain:
+		_brain.orb_struck(stun)
+
+
+## Shows or hides the shield of "orb_guard" (a pale blue shimmer round the body).
+func set_guard_look(on: bool) -> void:
+	if _guard_bubble == null:
+		if not on:
+			return
+		_guard_bubble = Fx.halo(Color(0.45, 0.7, 1.0, 0.4), (radius + 0.5) * 2.4)
+		_guard_bubble.position.y = height * 0.5
+		add_child(_guard_bubble)
+	_guard_bubble.visible = on
+	if on:
+		_guard_bubble.scale = Vector3.ONE * (1.0 + 0.05 * sin(_anim_time * 6.0))
 
 
 ## A player hit with these `flags` (ShotStats.roll_flags) for `amount`: adds the effects.

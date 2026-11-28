@@ -425,3 +425,8 @@ Heute zieht Egon nach einer Quest schon um (`quests.json` `locations`: anderer H
 - ✅ Etwa die Hälfte der 156 freien Relikt-Items wird gesperrt; erst freigeschaltet tauchen sie im Dungeon (und danach bei Egon) auf. Liste: `docs/FREISCHALTUNGEN.md`.
 - ✅ Bedingungen passend zum Item: bestimmte Gegner so oft besiegen, geheime Räume finden, 20 Bomben oder 3 Rubine gleichzeitig dabei, durch eine Falle sterben, 20 und 50 Herzen am Opferstein, die ersten 20 Items entdecken, x-mal sterben, Egons Hebel (5./20. Zug), seltene Käufe bei Egon, Tausch, Kisten, Steine, Tränke.
 - Später denkbar: Freischaltungen für Egons Tisch (Ausrüstung, Behälter), Freischaltungen je Held (mit dem Bogenschützen gewinnen), ein Bildschirm „Fortschritt“ mit allen offenen Bedingungen.
+
+## Kugel-Boss (Nachricht vom 2026-11-28) ✅
+
+- ✅ Ein Boss schießt eine große Kugel; man muss sie im richtigen Winkel abschießen, damit sie zu ihm zurückfliegt; sonst nimmt er keinen Schaden (erst ab seiner 2. Phase). Gebaut als Torwächter (`gate_warden`).
+- Später denkbar: Kugel-Ping-Pong mit mehreren Kugeln, Spiegel an den Wänden, die die Kugel umlenken; ein Item, das die Kugel stärker zurückschlägt.

@@ -1239,7 +1239,8 @@
 			],
 			"bosses": [
 				"shadow_lord",
-				"hellhound_lord"
+				"hellhound_lord",
+				"gate_warden"
 			],
 			"hazards": [
 				[

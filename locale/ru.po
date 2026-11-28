@@ -867,6 +867,9 @@ msgstr "Рюкзак на 4×2 клетки. Пристегни к инвент�
 msgid "Ein Rucksack mit 4×3 Feldern. Bei Egon an dein Inventar anbauen."
 msgstr "Рюкзак на 4×3 клетки. Пристегни к инвентарю у Эгона."
 
+msgid "Ein Schild! Schlag die Kugel zurück!"
+msgstr "Щит! Отбей шар обратно!"
+
 msgid "Ein Schnäppchen! Für mich. Äh… für dich! Ehrlich!"
 msgstr "Выгодная сделка! Для меня. Э-э… для тебя! Честно!"
 
@@ -3551,6 +3554,9 @@ msgstr "Топаз"
 
 msgid "Topasjuwel"
 msgstr "Топазовый самоцвет"
+
+msgid "Torwächter"
+msgstr "Привратник"
 
 msgid "Totenbeschwörer"
 msgstr "Некромант"

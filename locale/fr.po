@@ -867,6 +867,9 @@ msgstr "Un sac de 4×2 cases. À attacher à ton inventaire chez Egon."
 msgid "Ein Rucksack mit 4×3 Feldern. Bei Egon an dein Inventar anbauen."
 msgstr "Un sac de 4×3 cases. À attacher à ton inventaire chez Egon."
 
+msgid "Ein Schild! Schlag die Kugel zurück!"
+msgstr "Un bouclier ! Renvoie l'orbe !"
+
 msgid "Ein Schnäppchen! Für mich. Äh… für dich! Ehrlich!"
 msgstr "Une affaire ! Pour moi. Euh… pour toi ! Honnêtement !"
 
@@ -3551,6 +3554,9 @@ msgstr "Topaze"
 
 msgid "Topasjuwel"
 msgstr "Joyau de topaze"
+
+msgid "Torwächter"
+msgstr "Gardien de la porte"
 
 msgid "Totenbeschwörer"
 msgstr "Nécromancien"

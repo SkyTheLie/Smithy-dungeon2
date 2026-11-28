@@ -867,6 +867,9 @@ msgstr "Uma mochila de 4×2 casas. Prenda no inventário com o Egon."
 msgid "Ein Rucksack mit 4×3 Feldern. Bei Egon an dein Inventar anbauen."
 msgstr "Uma mochila de 4×3 casas. Prenda no inventário com o Egon."
 
+msgid "Ein Schild! Schlag die Kugel zurück!"
+msgstr "Um escudo! Rebata a esfera!"
+
 msgid "Ein Schnäppchen! Für mich. Äh… für dich! Ehrlich!"
 msgstr "Uma pechincha! Pra mim. É… pra você! Sério!"
 
@@ -3551,6 +3554,9 @@ msgstr "Topázio"
 
 msgid "Topasjuwel"
 msgstr "Joia de topázio"
+
+msgid "Torwächter"
+msgstr "Guardião do portão"
 
 msgid "Totenbeschwörer"
 msgstr "Necromante"

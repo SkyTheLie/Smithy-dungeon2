@@ -867,6 +867,9 @@ msgstr "A backpack with 4×2 cells. Attach it to your inventory at Egon's."
 msgid "Ein Rucksack mit 4×3 Feldern. Bei Egon an dein Inventar anbauen."
 msgstr "A backpack with 4×3 cells. Attach it to your inventory at Egon's."
 
+msgid "Ein Schild! Schlag die Kugel zurück!"
+msgstr "A shield! Knock the orb back!"
+
 msgid "Ein Schnäppchen! Für mich. Äh… für dich! Ehrlich!"
 msgstr "A bargain! For me. Er… for you! Honestly!"
 
@@ -3551,6 +3554,9 @@ msgstr "Topaz"
 
 msgid "Topasjuwel"
 msgstr "Topaz Jewel"
+
+msgid "Torwächter"
+msgstr "Gatekeeper"
 
 msgid "Totenbeschwörer"
 msgstr "Necromancer"

@@ -867,6 +867,9 @@ msgstr "کوله‌ای با ۴×۲ خانه. پیش اگون به کیفت وص
 msgid "Ein Rucksack mit 4×3 Feldern. Bei Egon an dein Inventar anbauen."
 msgstr "کوله‌ای با ۴×۳ خانه. پیش اگون به کیفت وصلش کن."
 
+msgid "Ein Schild! Schlag die Kugel zurück!"
+msgstr "یک سپر! گوی را برگردان!"
+
 msgid "Ein Schnäppchen! Für mich. Äh… für dich! Ehrlich!"
 msgstr "یه معامله‌ی خوب! برای من. اِه… برای تو! صادقانه!"
 
@@ -3551,6 +3554,9 @@ msgstr "توپاز"
 
 msgid "Topasjuwel"
 msgstr "جواهر توپاز"
+
+msgid "Torwächter"
+msgstr "دروازه‌بان"
 
 msgid "Totenbeschwörer"
 msgstr "احضارگر مردگان"

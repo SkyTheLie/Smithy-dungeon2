@@ -867,6 +867,9 @@ msgstr "4×2格的背包。在埃贡那里装到你的背包栏上。"
 msgid "Ein Rucksack mit 4×3 Feldern. Bei Egon an dein Inventar anbauen."
 msgstr "4×3格的背包。在埃贡那里装到你的背包栏上。"
 
+msgid "Ein Schild! Schlag die Kugel zurück!"
+msgstr "有护盾！把球打回去！"
+
 msgid "Ein Schnäppchen! Für mich. Äh… für dich! Ehrlich!"
 msgstr "真划算！对我来说。呃…对你来说！真的！"
 
@@ -3551,6 +3554,9 @@ msgstr "黄玉"
 
 msgid "Topasjuwel"
 msgstr "黄玉宝石"
+
+msgid "Torwächter"
+msgstr "守门人"
 
 msgid "Totenbeschwörer"
 msgstr "死灵法师"
