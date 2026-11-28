@@ -122,6 +122,13 @@ func _build_graphics() -> Control:
 	key_help.button_pressed = BagWindow.key_help_on()
 	key_help.toggled.connect(func(on: bool) -> void: WindowLayout.set_setting("ui", "key_help", on))
 	grid.add_child(key_help)
+	grid.add_child(_label(Language.translate("Treffer-Gefühl (Stillstand, Wackeln)")))
+	var feel := CheckBox.new()
+	feel.name = "HitFeel"
+	feel.focus_mode = Control.FOCUS_NONE
+	feel.button_pressed = HitFeel.enabled()
+	feel.toggled.connect(func(on: bool) -> void: WindowLayout.set_setting("ui", "hit_feel", on))
+	grid.add_child(feel)
 	grid.add_child(_label(Language.translate("Schuss-Formen (Farbenblind)")))
 	var shapes := CheckBox.new()
 	shapes.name = "ShotShapes"

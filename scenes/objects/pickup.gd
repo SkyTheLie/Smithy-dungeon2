@@ -91,6 +91,11 @@ func _physics_process(delta: float) -> void:
 		var effects: Dictionary = Content.player().get("effects", {})
 		if offset.length() < float(effects.get("magnet_range", 4.0)):
 			global_position += offset.normalized() * minf(offset.length(), float(effects.get("magnet_speed", 7.0)) * delta)
+	elif kind == LOOT and not _warned:
+		# Loot close by flies the last bit to the player by itself (player.json feel loot_pull).
+		var feel: Dictionary = HitFeel.rules()
+		if offset.length() < float(feel.get("loot_pull", 1.6)):
+			global_position += offset.normalized() * minf(offset.length(), float(feel.get("loot_pull_speed", 4.0)) * delta)
 	if offset.length() < PICK_DISTANCE and _take():
 		Fx.puff(get_parent() as Node3D, global_position + Vector3(0, 0.3, 0), "spark", 0.3)
 		queue_free()
@@ -116,7 +121,8 @@ func _take() -> bool:
 					bag_full.emit()
 				return false
 			if material_id == Bag.GOLD:
-				AudioManager.play_sound("coin")
+				# Coins one after another: each one a little higher.
+				AudioManager.play_sound("coin", HitFeel.coin_pitch())
 				return true
 	AudioManager.play_sound("pickup")
 	return true
