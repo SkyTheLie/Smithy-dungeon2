@@ -108,7 +108,7 @@ func land(at: Vector3) -> void:
 		return
 	var to_player: Vector3 = (dungeon.player.global_position - at) * Vector3(1, 0, 1)
 	if to_player.length() < radius + Player.RADIUS and not dungeon.player.flying():
-		dungeon.player.take_hit(int(_rules.get("damage", 1)))
+		dungeon.player.take_hit(int(_rules.get("damage", 1)), "rock")
 	for enemy: Enemy in dungeon.get_enemies().duplicate():
 		var to_enemy: Vector3 = (enemy.global_position - at) * Vector3(1, 0, 1)
 		if to_enemy.length() < radius + enemy.radius and not enemy.is_boss:

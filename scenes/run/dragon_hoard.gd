@@ -900,7 +900,7 @@ func _fall_into_lava() -> void:
 	_sound("roar", player.global_position, -2.0)
 	falling = false
 	var run: RunState = dungeon.run
-	run.last_hit_cause = "trap"
+	run.last_hit_cause = "lava"
 	run.fall_to_death()
 	if run.is_dead():
 		return

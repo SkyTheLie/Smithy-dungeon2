@@ -12,6 +12,9 @@ msgstr "%d cœurs"
 msgid "%d Skillpunkte"
 msgstr "%d points de compétence"
 
+msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
+msgstr "%s t'a eu ? La honte. Je ne le dirai à personne. Contre un petit pourboire."
+
 msgid "%s: ab Stufe %d"
 msgstr "%s : dès le niveau %d"
 
@@ -459,6 +462,9 @@ msgstr "La barre au-dessus du levier montre ce qui peut tomber : gris commun, ve
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "Le boss en avait un, je le sais ! Apporte-le-moi si tu en trouves un. J'attends. Avec impatience."
 
+msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
+msgstr "Le boss, hein ? La prochaine fois, tu l'auras. Ou tu achètes d'abord quelque chose de bien. Chez moi, par exemple."
+
 msgid "Der Endboss am Frostgipfel hat einen Frost-Aquamarin. Bring ihn Egon."
 msgstr "Le boss final du Pic du Givre a une aigue-marine de givre. Apporte-la à Egon."
 
@@ -557,6 +563,9 @@ msgstr "L'arme du guerrier : un coup d'épée frappe tous ceux devant toi"
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "L'arme du mage : lance des boules de feu"
+
+msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
+msgstr "Ta propre bombe, l'ami ? On la lance loin. Loin de soi. Petit conseil, gratuit. Exceptionnel."
 
 msgid "Diebeshand"
 msgstr "Main de voleur"
@@ -914,6 +923,9 @@ msgstr "Un minerai d'argent, chance accrue"
 
 msgid "Ein Stab mit Feuer-Spitze. Für Magier."
 msgstr "Une baguette à pointe de feu. Pour les mages."
+
+msgid "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast."
+msgstr "Une pierre du plafond ? J'ai des casques. Avec une remise. Presque."
 
 msgid "Ein Wolfsfell, drei Bomben, drei Schlüssel"
 msgstr "Une peau de loup, trois bombes, trois clés"
@@ -1415,6 +1427,9 @@ msgstr "Les ennemis touchés ralentissent"
 
 msgid "Getroffene Gegner werden vergiftet"
 msgstr "Les ennemis touchés sont empoisonnés"
+
+msgid "Getötet von: %s"
+msgstr "Tué par : %s"
 
 msgid "Gewinne %d Runs"
 msgstr "Gagne %d parties"
@@ -2193,6 +2208,9 @@ msgstr "Marche avec Z Q S D (W A S D)."
 msgid "Lautstärke"
 msgstr "Volume"
 
+msgid "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen."
+msgstr "La lave, c'est chaud, l'ami. Ce n'est écrit nulle part, je sais. J'aurais un panneau … à vendre."
+
 msgid "Lavagolem"
 msgstr "Golem de lave"
 
@@ -2447,6 +2465,9 @@ msgstr "Graines de morelle"
 
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "Les nouvelles reliques durent un donjon de plus."
+
+msgid "Neuer Rekord: Ebene %d!"
+msgstr "Nouveau record : étage %d !"
 
 msgid "Neuer Run"
 msgstr "Nouvelle tentative"
@@ -3011,6 +3032,9 @@ msgstr "Déjà terminé !"
 
 msgid "Schon getauscht"
 msgstr "Déjà échangé"
+
+msgid "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens."
+msgstr "Encore un piège ? Je te vends des bottes. Chères. Mais bonnes. La plupart du temps."
 
 msgid "Schreckensbrief"
 msgstr "Lettre d'effroi"
@@ -3714,6 +3738,9 @@ msgstr "Vendre : va voir le marchand et appuie sur %s · Tab : fermer"
 msgid "Verkauft für %d Gold"
 msgstr "Vendu pour %d or"
 
+msgid "Verloren: %d Gold, %d Beute"
+msgstr "Perdu : %d or, %d butin"
+
 msgid "Viel größere Bomben"
 msgstr "Bombes bien plus grosses"
 
@@ -3966,6 +3993,9 @@ msgstr "Dix bombes"
 msgid "Zehn Münzen, Glück hoch"
 msgstr "Dix pièces, chance en hausse"
 
+msgid "Zeit: %d:%02d"
+msgstr "Temps : %d:%02d"
+
 msgid "Zerbrechlicher Schlüssel"
 msgstr "Clé fragile"
 
@@ -4097,6 +4127,21 @@ msgstr "ta relique ne tiendra qu'une expédition de plus"
 
 msgid "dein Trank-Platz ist leer"
 msgstr "ton emplacement de potion est vide"
+
+msgid "deine eigene Bombe"
+msgstr "ta propre bombe"
+
+msgid "der Lavasee"
+msgstr "le lac de lave"
+
+msgid "ein Gegner"
+msgstr "un ennemi"
+
+msgid "ein Stein von der Decke"
+msgstr "une pierre du plafond"
+
+msgid "eine Falle"
+msgstr "un piège"
 
 msgid "hält %d Runs"
 msgstr "dure %d parties"

@@ -176,6 +176,10 @@ func _ready() -> void:
 		MetaState.clear_broken_relic()
 	elif not _new_quest().is_empty():
 		_announce_quest(_new_quest())
+	elif not MetaState.last_death_cause().is_empty():
+		_dialog.bark(death_line(MetaState.last_death_cause()))
+	# Egon comments a death only at the next visit.
+	MetaState.set_last_death_cause("")
 
 
 # --- Building ---------------------------------------------------------------------
@@ -1253,6 +1257,20 @@ func _refresh_money_box() -> void:
 
 func get_money_box() -> ShopSlot:
 	return _box_slot
+
+
+## What Egon says about the last death (story.json death_lines: trap, bomb, lava, rock, boss,
+## enemy with the enemy's name).
+func death_line(cause: String) -> String:
+	var lines: Dictionary = Content.story("death_lines") if Content.story("death_lines") is Dictionary else {}
+	var key: String = cause
+	var enemy_name: String = ""
+	if cause.begins_with("enemy:"):
+		var enemy: Dictionary = Content.enemy(cause.substr(6))
+		enemy_name = Language.translate(String(enemy.get("name", "")))
+		key = "boss" if String(enemy.get("ai", "")) == "boss" else "enemy"
+	var line: String = Language.translate(String(lines.get(key, lines.get("enemy", ""))))
+	return line % enemy_name if line.contains("%s") else line
 
 
 func _bark(key: String) -> void:

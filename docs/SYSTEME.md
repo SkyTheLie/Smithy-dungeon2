@@ -463,6 +463,12 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `WispLure` (`scenes/objects/wisp_lure.gd`): `Dungeon._add_wisp` stellt in normale Räume von Themen mit `wisps: true` (Sumpfufer, Tiefes Moor) mit `chance` ein grünes Licht (Kugel, Lichthof, Licht, schwebt). Erst wenn der Raum geschafft ist und der Spieler näher als `lure_distance` kommt, fliegt es zur nächsten von `spots` Stellen (Ton `voice`). An der letzten ruft es `Dungeon.wisp_reached`: Schatz (`treasure_chance`: Münzen `coins` + `per_floor`, außerhalb des Raum-Budgets) oder Hinterhalt (Türen zu, Gegner `ambush`).
 - Eigener Zufall je Raum (`hash([Seed, Ebene, Zelle, "wisp"])`). Daten: `floors.json` `wisps`. Test: `test_wisps_play`.
 
+## Tod-Zusammenfassung – 2026-11-28 (`feature/tod-zusammenfassung`)
+
+- Jeder Treffer merkt sich seine Quelle (`Player.take_hit(halves, cause)` → `RunState.last_hit_cause`): `enemy:<id>` (Berührung, Schüsse, Strahlen, Bosse, Lava-Riss, Kugel), `trap`, `bomb`, `lava` (Drachenhort), `rock` (Erdbeben). `RunState.death_cause_text` macht daraus Worte.
+- End-Bildschirm nach dem Tod: „Getötet von: …“, „Verloren: N Gold, M Beute“ (was nicht im sicheren Platz lag, `Run._count_losses`), „Zeit: m:ss“, „Neuer Rekord: Ebene N!“ (tiefer als `Progress` best floor vor dem Run).
+- Egon kommentiert den Tod einmal beim nächsten Besuch (`MetaState.last_death_cause`, `MerchantShop.death_line`, `story.json` `death_lines`: trap, bomb, lava, rock, boss, enemy mit Namen), nach Tutorial, Rubin, Tränken, Relikt und Quest. Test: `test_death_summary_play`.
+
 ## Treffer-Gefühl – 2026-11-28 (`feature/treffer-gefuehl`)
 
 - `HitFeel` (`scripts/systems/hit_feel.gd`, Werte `player.json` `feel`): starker Treffer 0,03 s, Kill 0,045 s, Boss-Kill 0,2 s Stillstand (`Engine.time_scale` 0,05, Echtzeit-Timer; nur das Ende des letzten Stillstands lässt weiterlaufen). Aufruf in `Dungeon.on_enemy_damaged`; starker Treffer dazu ein dumpfer Schlag (`melee_hit` tief) und kurzes Wackeln, Boss-Kill starkes Wackeln.

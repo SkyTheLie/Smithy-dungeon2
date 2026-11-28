@@ -584,6 +584,17 @@ static func add_death() -> void:
 	_save()
 
 
+## What killed the player last (RunState.last_hit_cause: "trap", "bomb", "lava", "rock",
+## "enemy:<id>"); Egon comments it once at the next visit (story.json death_lines). "" = nothing.
+static func last_death_cause() -> String:
+	return String(_read("last_death", ""))
+
+
+static func set_last_death_cause(cause: String) -> void:
+	_write("last_death", cause)
+	_save()
+
+
 ## true once Egon showed the potions (then potions come on the table and the potion place shows).
 static func potions_unlocked() -> bool:
 	return bool(_read("potions_unlocked", false))

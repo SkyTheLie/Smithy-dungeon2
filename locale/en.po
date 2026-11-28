@@ -12,6 +12,9 @@ msgstr "%d hearts"
 msgid "%d Skillpunkte"
 msgstr "%d skill points"
 
+msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
+msgstr "%s got you? Embarrassing. I won't tell anyone. For a small tip."
+
 msgid "%s: ab Stufe %d"
 msgstr "%s: from level %d"
 
@@ -459,6 +462,9 @@ msgstr "The bar above the lever shows what can come: grey is common, green solid
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "The boss had one, I know it! Bring it to me if you find one. I'll wait. Impatiently."
 
+msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
+msgstr "The boss, huh? Next time you'll beat him. Or you buy something proper first. From me, for example."
+
 msgid "Der Endboss am Frostgipfel hat einen Frost-Aquamarin. Bring ihn Egon."
 msgstr "The final boss of Frost Peak has a frost aquamarine. Bring it to Egon."
 
@@ -557,6 +563,9 @@ msgstr "The warrior's weapon: a sword swing hits everyone in front of you"
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "The mage's weapon: shoots fireballs"
+
+msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
+msgstr "Your own bomb, partner? You throw it away. Away from you. Small tip, free. Just this once."
 
 msgid "Diebeshand"
 msgstr "Thief's hand"
@@ -914,6 +923,9 @@ msgstr "A silver ore, luck up"
 
 msgid "Ein Stab mit Feuer-Spitze. Für Magier."
 msgstr "A wand with a fiery tip. For mages."
+
+msgid "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast."
+msgstr "A rock from the ceiling? I've got helmets. With a discount. Almost."
 
 msgid "Ein Wolfsfell, drei Bomben, drei Schlüssel"
 msgstr "A wolf pelt, three bombs, three keys"
@@ -1415,6 +1427,9 @@ msgstr "Hit enemies slow down"
 
 msgid "Getroffene Gegner werden vergiftet"
 msgstr "Hit enemies are poisoned"
+
+msgid "Getötet von: %s"
+msgstr "Killed by: %s"
 
 msgid "Gewinne %d Runs"
 msgstr "Win %d runs"
@@ -2193,6 +2208,9 @@ msgstr "Walk with W A S D."
 msgid "Lautstärke"
 msgstr "Volume"
 
+msgid "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen."
+msgstr "Lava is hot, partner. It doesn't say so anywhere, I know. I'd have a sign … for sale."
+
 msgid "Lavagolem"
 msgstr "Lava Golem"
 
@@ -2447,6 +2465,9 @@ msgstr "Nightshade Seeds"
 
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "New relics last one dungeon longer."
+
+msgid "Neuer Rekord: Ebene %d!"
+msgstr "New record: floor %d!"
 
 msgid "Neuer Run"
 msgstr "New Run"
@@ -3011,6 +3032,9 @@ msgstr "Beaten before!"
 
 msgid "Schon getauscht"
 msgstr "Already traded"
+
+msgid "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens."
+msgstr "A trap again? I'll sell you boots. Expensive ones. But good. Mostly."
 
 msgid "Schreckensbrief"
 msgstr "Letter of Dread"
@@ -3714,6 +3738,9 @@ msgstr "To sell: go to the merchant and press %s · Tab: close"
 msgid "Verkauft für %d Gold"
 msgstr "Sold for %d gold"
 
+msgid "Verloren: %d Gold, %d Beute"
+msgstr "Lost: %d gold, %d loot"
+
 msgid "Viel größere Bomben"
 msgstr "Much bigger bombs"
 
@@ -3966,6 +3993,9 @@ msgstr "Ten bombs"
 msgid "Zehn Münzen, Glück hoch"
 msgstr "Ten coins, luck up"
 
+msgid "Zeit: %d:%02d"
+msgstr "Time: %d:%02d"
+
 msgid "Zerbrechlicher Schlüssel"
 msgstr "Fragile key"
 
@@ -4097,6 +4127,21 @@ msgstr "your relic lasts only one more run"
 
 msgid "dein Trank-Platz ist leer"
 msgstr "your potion slot is empty"
+
+msgid "deine eigene Bombe"
+msgstr "your own bomb"
+
+msgid "der Lavasee"
+msgstr "the lava lake"
+
+msgid "ein Gegner"
+msgstr "an enemy"
+
+msgid "ein Stein von der Decke"
+msgstr "a rock from the ceiling"
+
+msgid "eine Falle"
+msgstr "a trap"
 
 msgid "hält %d Runs"
 msgstr "lasts %d runs"

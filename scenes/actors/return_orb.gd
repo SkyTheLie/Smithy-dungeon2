@@ -110,7 +110,7 @@ func _physics_process(delta: float) -> void:
 	if batted:
 		_hit_enemies()
 	elif player and player.is_hit_by(global_position, radius()):
-		player.take_hit(boss.hit_damage(int(_rules.get("damage", 3))))
+		player.take_hit(boss.hit_damage(int(_rules.get("damage", 3))), "enemy:" + boss.id)
 		pop(false)
 
 

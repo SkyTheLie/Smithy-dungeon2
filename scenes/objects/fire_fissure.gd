@@ -20,6 +20,8 @@ const ROAR := {"wave": "noise", "freq": 220, "slide": 0.7, "length": 1.0, "noise
 
 var player: Player
 var damage: int = 2
+## For Player.take_hit (who made it, for the death summary).
+var cause: String = ""
 var color: Color = Color(1.0, 0.45, 0.08)
 
 var _points: Array[Vector3] = []
@@ -147,5 +149,5 @@ func _burn_player(erupt_at: float) -> void:
 		var offset := Vector2(player.global_position.x - _points[i].x, player.global_position.z - _points[i].z)
 		if offset.length() < REACH:
 			_hit = true
-			player.take_hit(damage)
+			player.take_hit(damage, cause)
 			return

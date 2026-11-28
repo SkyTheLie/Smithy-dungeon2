@@ -12,6 +12,9 @@ msgstr "%d corazones"
 msgid "%d Skillpunkte"
 msgstr "%d puntos de habilidad"
 
+msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
+msgstr "¿Te pilló %s? Qué vergüenza. No se lo diré a nadie. Por una pequeña propina."
+
 msgid "%s: ab Stufe %d"
 msgstr "%s: desde el nivel %d"
 
@@ -459,6 +462,9 @@ msgstr "La barra sobre la palanca muestra lo que puede salir: gris es común, ve
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "¡El jefe tenía uno, lo sé! Tráemelo si encuentras uno. Esperaré. Con impaciencia."
 
+msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
+msgstr "El jefe, ¿eh? La próxima vez le ganas. O compras antes algo decente. A mí, por ejemplo."
+
 msgid "Der Endboss am Frostgipfel hat einen Frost-Aquamarin. Bring ihn Egon."
 msgstr "El jefe final del Pico Helado tiene una aguamarina helada. Llévasela a Egon."
 
@@ -557,6 +563,9 @@ msgstr "El arma del guerrero: un tajo golpea a todos frente a ti"
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "El arma del mago: dispara bolas de fuego"
+
+msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
+msgstr "¿Tu propia bomba, socio? Se lanza lejos. Lejos de ti. Pequeño consejo, gratis. Solo esta vez."
 
 msgid "Diebeshand"
 msgstr "Mano de ladrón"
@@ -914,6 +923,9 @@ msgstr "Una mena de plata, más suerte"
 
 msgid "Ein Stab mit Feuer-Spitze. Für Magier."
 msgstr "Una varita con punta de fuego. Para magos."
+
+msgid "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast."
+msgstr "¿Una piedra del techo? Tengo cascos. Con descuento. Casi."
 
 msgid "Ein Wolfsfell, drei Bomben, drei Schlüssel"
 msgstr "Una piel de lobo, tres bombas, tres llaves"
@@ -1415,6 +1427,9 @@ msgstr "Los enemigos alcanzados se ralentizan"
 
 msgid "Getroffene Gegner werden vergiftet"
 msgstr "Los enemigos alcanzados se envenenan"
+
+msgid "Getötet von: %s"
+msgstr "Muerto por: %s"
 
 msgid "Gewinne %d Runs"
 msgstr "Gana %d partidas"
@@ -2193,6 +2208,9 @@ msgstr "Camina con W A S D."
 msgid "Lautstärke"
 msgstr "Volumen"
 
+msgid "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen."
+msgstr "La lava quema, socio. No lo pone en ninguna parte, lo sé. Tendría un cartel … a la venta."
+
 msgid "Lavagolem"
 msgstr "Gólem de lava"
 
@@ -2447,6 +2465,9 @@ msgstr "Semillas de belladona"
 
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "Las nuevas reliquias duran una mazmorra más."
+
+msgid "Neuer Rekord: Ebene %d!"
+msgstr "¡Nuevo récord: piso %d!"
 
 msgid "Neuer Run"
 msgstr "Nueva partida"
@@ -3011,6 +3032,9 @@ msgstr "¡Ya superado!"
 
 msgid "Schon getauscht"
 msgstr "Ya cambiado"
+
+msgid "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens."
+msgstr "¿Otra trampa? Te vendo botas. Caras. Pero buenas. Casi siempre."
 
 msgid "Schreckensbrief"
 msgstr "Carta del terror"
@@ -3714,6 +3738,9 @@ msgstr "Vender: ve al mercader y pulsa %s · Tab: cerrar"
 msgid "Verkauft für %d Gold"
 msgstr "Vendido por %d de oro"
 
+msgid "Verloren: %d Gold, %d Beute"
+msgstr "Perdido: %d de oro, %d botín"
+
 msgid "Viel größere Bomben"
 msgstr "Bombas mucho más grandes"
 
@@ -3966,6 +3993,9 @@ msgstr "Diez bombas"
 msgid "Zehn Münzen, Glück hoch"
 msgstr "Diez monedas, más suerte"
 
+msgid "Zeit: %d:%02d"
+msgstr "Tiempo: %d:%02d"
+
 msgid "Zerbrechlicher Schlüssel"
 msgstr "Llave frágil"
 
@@ -4097,6 +4127,21 @@ msgstr "tu reliquia solo aguanta una incursión más"
 
 msgid "dein Trank-Platz ist leer"
 msgstr "tu hueco de poción está vacío"
+
+msgid "deine eigene Bombe"
+msgstr "tu propia bomba"
+
+msgid "der Lavasee"
+msgstr "el lago de lava"
+
+msgid "ein Gegner"
+msgstr "un enemigo"
+
+msgid "ein Stein von der Decke"
+msgstr "una piedra del techo"
+
+msgid "eine Falle"
+msgstr "una trampa"
 
 msgid "hält %d Runs"
 msgstr "dura %d partidas"

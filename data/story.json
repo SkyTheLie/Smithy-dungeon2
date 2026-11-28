@@ -87,6 +87,7 @@
 	"walls_wiese": ["Das Gras raschelt. Das Gras raschelt immer. Bis es beißt.", "Vorsicht, Fangeisen! Woher ich das weiß? Frag mein Bein."],
 	"walls_frost": ["Warme Socken von Egon: eine Socke. Für dreißig Gold.", "Wenn du das lesen kannst, ist deine Nase noch dran."],
 	"walls_vulkan": ["Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?", "Heiß. Heiß. Heiß. Ich hätte Bäcker werden sollen.", "Der Goldberg atmet. Fass nichts an.", "Sein Auge ist grün. Mehr hab ich nicht gesehen."],
+	"death_lines": {"trap": "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens.", "bomb": "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig.", "lava": "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen.", "rock": "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast.", "boss": "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel.", "enemy": "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."},
 	"barks": {
 		"too_poor": "Dafür reicht dein Gold nicht, Partner. Leider, leider.",
 		"bought": "Gute Wahl! Ein Sammlerstück. Ehrlich!",

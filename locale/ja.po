@@ -12,6 +12,9 @@ msgstr "ハート%d個"
 msgid "%d Skillpunkte"
 msgstr "スキルポイント %d"
 
+msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
+msgstr "%sにやられた？恥ずかしいな。誰にも言わないよ。ちょっとしたチップでな。"
+
 msgid "%s: ab Stufe %d"
 msgstr "%s：レベル%dから"
 
@@ -459,6 +462,9 @@ msgstr "レバーの上のバーで何が出るか分かる：灰色は普通、
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "ボスが持ってたはずだ！見つけたら持ってきてくれ。待ってるぞ。じりじりとな。"
 
+msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
+msgstr "ボスか？次は勝てるさ。それか先にまともな物を買うんだな。たとえば俺の店で。"
+
 msgid "Der Endboss am Frostgipfel hat einen Frost-Aquamarin. Bring ihn Egon."
 msgstr "霜の峰の最後のボスが霜のアクアマリンを持っている。エゴンに届けよう。"
 
@@ -557,6 +563,9 @@ msgstr "戦士の武器：剣のひと振りで前方の敵すべてに当たる
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "魔法使いの武器：火の玉を撃つ"
+
+msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
+msgstr "自分の爆弾か、相棒？投げるんだよ。自分から遠くへ。ちょっとした助言、無料。今回だけな。"
 
 msgid "Diebeshand"
 msgstr "盗賊の手"
@@ -914,6 +923,9 @@ msgstr "銀鉱石1つ、運アップ"
 
 msgid "Ein Stab mit Feuer-Spitze. Für Magier."
 msgstr "炎の先端を持つ杖。魔法使い用。"
+
+msgid "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast."
+msgstr "天井から石？兜ならあるぞ。割引付きで。ほぼ。"
 
 msgid "Ein Wolfsfell, drei Bomben, drei Schlüssel"
 msgstr "狼の毛皮1つ、爆弾3つ、鍵3つ"
@@ -1415,6 +1427,9 @@ msgstr "当たった敵は遅くなる"
 
 msgid "Getroffene Gegner werden vergiftet"
 msgstr "当たった敵が毒を受ける"
+
+msgid "Getötet von: %s"
+msgstr "倒した相手: %s"
 
 msgid "Gewinne %d Runs"
 msgstr "%d回クリアする"
@@ -2193,6 +2208,9 @@ msgstr "W A S D で歩こう。"
 msgid "Lautstärke"
 msgstr "音量"
 
+msgid "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen."
+msgstr "溶岩は熱いぞ、相棒。どこにも書いてないけどな。看板なら……売ってるぞ。"
+
 msgid "Lavagolem"
 msgstr "溶岩ゴーレム"
 
@@ -2447,6 +2465,9 @@ msgstr "ナイトシェードの種"
 
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "新しいレリックが1ダンジョン長く持つ。"
+
+msgid "Neuer Rekord: Ebene %d!"
+msgstr "新記録: %d階！"
 
 msgid "Neuer Run"
 msgstr "もう一度"
@@ -3011,6 +3032,9 @@ msgstr "攻略済み！"
 
 msgid "Schon getauscht"
 msgstr "交換済み"
+
+msgid "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens."
+msgstr "また罠か？ブーツを売ってやるよ。高いけどな。でも良い物だ。たいていは。"
 
 msgid "Schreckensbrief"
 msgstr "恐怖の手紙"
@@ -3714,6 +3738,9 @@ msgstr "売る: 商人のところで %s を押す · Tab: 閉じる"
 msgid "Verkauft für %d Gold"
 msgstr "%dゴールドで売った"
 
+msgid "Verloren: %d Gold, %d Beute"
+msgstr "失ったもの: %dゴールド、戦利品%d個"
+
 msgid "Viel größere Bomben"
 msgstr "爆弾が大幅に大きい"
 
@@ -3966,6 +3993,9 @@ msgstr "爆弾10個"
 msgid "Zehn Münzen, Glück hoch"
 msgstr "コイン10枚、運上昇"
 
+msgid "Zeit: %d:%02d"
+msgstr "時間: %d:%02d"
+
 msgid "Zerbrechlicher Schlüssel"
 msgstr "壊れやすい鍵"
 
@@ -4097,6 +4127,21 @@ msgstr "レリックはあと1回で壊れる"
 
 msgid "dein Trank-Platz ist leer"
 msgstr "ポーション枠が空だ"
+
+msgid "deine eigene Bombe"
+msgstr "自分の爆弾"
+
+msgid "der Lavasee"
+msgstr "溶岩の湖"
+
+msgid "ein Gegner"
+msgstr "敵"
+
+msgid "ein Stein von der Decke"
+msgstr "天井からの石"
+
+msgid "eine Falle"
+msgstr "罠"
 
 msgid "hält %d Runs"
 msgstr "%d 回の探索で持つ"

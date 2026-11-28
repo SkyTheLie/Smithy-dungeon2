@@ -86,8 +86,14 @@ var mantle_ready: bool = true
 var guided: bool = false
 ## false after the test room was used: then nothing of this run counts for the Lexikon/unlocks.
 var record_progress: bool = true
-## What hit the player last ("trap", "bomb", "fall", "" = an enemy): Run counts deaths by it.
+## What hit the player last ("trap", "bomb", "lava", "rock", "enemy:<id>"): Run counts deaths by
+## it, the end screen and Egon name it.
 var last_hit_cause: String = ""
+## The deepest floor reached before this run (Progress best "floor"), for "new record".
+var best_floor_before: int = 0
+## Lost at death: loot pieces and gold outside the safe place (Run fills them in).
+var lost_loot: int = 0
+var lost_gold: int = 0
 ## Seconds played in this run (pause not counted).
 var time: float = 0.0
 ## Hits taken on this floor (fury) and whether red hearts were lost (special room chance).
@@ -123,6 +129,7 @@ func _init(run_seed: int = 0, character_id: String = "magier") -> void:
 	health = max_hearts * 2
 	# Gold in the bag changes the coins (Goldglut items count them).
 	bag.changed.connect(_coins_changed)
+	best_floor_before = Progress.best("floor")
 	top_up_start()
 	compute_stats()
 	_add_start_items()
@@ -186,6 +193,29 @@ func take_damage(halves: int) -> bool:
 	if is_dead():
 		died.emit()
 	return true
+
+
+## What killed the player, as words for the end screen (translated): an enemy's name, a trap …
+func death_cause_text() -> String:
+	if last_hit_cause.begins_with("enemy:"):
+		var enemy: Dictionary = Content.enemy(last_hit_cause.substr(6))
+		if not enemy.is_empty():
+			return Language.translate(String(enemy.get("name", "")))
+	match last_hit_cause:
+		"trap":
+			return Language.translate("eine Falle")
+		"bomb":
+			return Language.translate("deine eigene Bombe")
+		"lava":
+			return Language.translate("der Lavasee")
+		"rock":
+			return Language.translate("ein Stein von der Decke")
+	return Language.translate("ein Gegner")
+
+
+## true if this run reached a deeper floor than ever before (counts from the second floor on).
+func new_floor_record() -> bool:
+	return floor_index + 1 > best_floor_before and floor_index > 0
 
 
 ## Fell into the lava of the Drachenhort: dead at once, whatever shields or hearts are left (an
