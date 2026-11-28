@@ -486,10 +486,14 @@ static func key_help_on() -> bool:
 	return bool(WindowLayout.get_setting("ui", "key_help", true))
 
 
-## Right click on a piece: in the trade window the merchant buys it.
+## Right click on a piece: in the trade window the merchant buys it; elsewhere loot with a use
+## (the escape scroll) is used (Dungeon.use_from_bag).
 func _on_right_click(index: int) -> void:
 	if _in_shop():
 		sell(index)
+	elif dungeon != null:
+		# RunScene closes the window when the scroll takes the player out.
+		dungeon.use_from_bag(index)
 
 
 ## Sells place `index` to the merchant (only in the shop room). Returns the gold.
@@ -528,6 +532,8 @@ func _show_info(index: int) -> void:
 	var worth: String = Language.translate("Wert: %d Gold") % int(data.get("value", 0))
 	if _in_shop() and run.sell_price(index) > 0:
 		worth = Language.translate("Rechtsklick: verkaufen für %d Gold") % run.sell_price(index)
+	elif not _in_shop() and String(data.get("use", "")) == "escape":
+		worth = Language.translate("Rechtsklick: lesen")
 	_info_text.text = "%s · %d×%d · %s\n%s" % [Rarity.label(tier), cells.x, cells.y, worth, Language.translate(String(data.get("desc", "")))]
 
 

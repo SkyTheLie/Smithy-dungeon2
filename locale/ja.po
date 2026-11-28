@@ -69,6 +69,9 @@ msgstr "全アイテムを外す"
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "リュックはすべて取り付け済み。スキルツリーでもっと手に入る。"
 
+msgid "Alle Räume geräumt: eine Fluchtrolle!"
+msgstr "全部屋クリア：脱出の巻物だ！"
+
 msgid "Alle Werte ein bisschen hoch"
 msgstr "全ステータスが少し上昇"
 
@@ -1256,6 +1259,9 @@ msgstr "ピンボール"
 
 msgid "Fluchskelett"
 msgstr "呪われた骸骨"
+
+msgid "Fluchtrolle"
+msgstr "脱出の巻物"
 
 msgid "Flughaut"
 msgstr "コウモリの皮"
@@ -2724,8 +2730,14 @@ msgstr "右にあるのが君のカンだ。コイン袋をドラッグしな。
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "インベントリの物を右クリックするとここに置ける。"
 
+msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
+msgstr "インベントリ（Tab）で右クリック：読むと持ち物すべてと一緒にすぐ外へ出られる。"
+
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "右クリック：商人に売る · ドラッグ：並べ替え · Tab：閉じる"
+
+msgid "Rechtsklick: lesen"
+msgstr "右クリック：読む"
 
 msgid "Rechtsklick: verkaufen für %d Gold"
 msgstr "右クリック：%dゴールドで売る"
@@ -3713,6 +3725,9 @@ msgstr "トロールの血"
 
 msgid "Trollpanzer"
 msgstr "トロールの鎧"
+
+msgid "Trotzdem betreten"
+msgstr "それでも入る"
 
 msgid "Truhenschlüssel"
 msgstr "宝箱の鍵"

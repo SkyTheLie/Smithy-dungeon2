@@ -69,6 +69,9 @@ msgstr "丢弃所有物品"
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "所有背包都已装上。技能树里还有更多。"
 
+msgid "Alle Räume geräumt: eine Fluchtrolle!"
+msgstr "所有房间已清空：一张逃脱卷轴！"
+
 msgid "Alle Werte ein bisschen hoch"
 msgstr "所有属性略微提升"
 
@@ -1256,6 +1259,9 @@ msgstr "弹珠台"
 
 msgid "Fluchskelett"
 msgstr "诅咒骷髅"
+
+msgid "Fluchtrolle"
+msgstr "逃脱卷轴"
 
 msgid "Flughaut"
 msgstr "蝙蝠皮"
@@ -2724,8 +2730,14 @@ msgstr "右边是你的罐子。把钱袋拖上去，200金币以内都很安全
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "右键点击背包中的物品放到这里。"
 
+msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
+msgstr "在背包（Tab）中右键：阅读后立刻带着身上所有东西离开。"
+
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "右键：卖给商人 · 拖动：整理 · Tab：关闭"
+
+msgid "Rechtsklick: lesen"
+msgstr "右键：阅读"
 
 msgid "Rechtsklick: verkaufen für %d Gold"
 msgstr "右键：以%d金币出售"
@@ -3713,6 +3725,9 @@ msgstr "巨魔之血"
 
 msgid "Trollpanzer"
 msgstr "巨魔铠甲"
+
+msgid "Trotzdem betreten"
+msgstr "仍然进入"
 
 msgid "Truhenschlüssel"
 msgstr "宝箱钥匙"

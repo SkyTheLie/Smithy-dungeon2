@@ -69,6 +69,9 @@ msgstr "Сбросить все предметы"
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "Все рюкзаки пристёгнуты. Больше — в древе навыков."
 
+msgid "Alle Räume geräumt: eine Fluchtrolle!"
+msgstr "Все комнаты зачищены: свиток побега!"
+
 msgid "Alle Werte ein bisschen hoch"
 msgstr "Все характеристики немного выше"
 
@@ -1256,6 +1259,9 @@ msgstr "Пинбол"
 
 msgid "Fluchskelett"
 msgstr "Проклятый скелет"
+
+msgid "Fluchtrolle"
+msgstr "Свиток побега"
 
 msgid "Flughaut"
 msgstr "Перепонка"
@@ -2724,8 +2730,14 @@ msgstr "Справа твоя банка. Перетащи на неё мешо�
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "ПКМ по предмету в инвентаре кладёт его сюда."
 
+msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
+msgstr "ПКМ в инвентаре (Tab): прочитай его — и ты сразу снаружи со всем, что несёшь."
+
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Правый клик: продать торговцу · Перетащить: сортировать · Tab: закрыть"
+
+msgid "Rechtsklick: lesen"
+msgstr "ПКМ: прочитать"
 
 msgid "Rechtsklick: verkaufen für %d Gold"
 msgstr "Правый клик: продать за %d золотых"
@@ -3713,6 +3725,9 @@ msgstr "Кровь тролля"
 
 msgid "Trollpanzer"
 msgstr "Броня тролля"
+
+msgid "Trotzdem betreten"
+msgstr "Всё равно войти"
 
 msgid "Truhenschlüssel"
 msgstr "Ключ от сундука"

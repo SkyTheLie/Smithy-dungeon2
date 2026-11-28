@@ -69,6 +69,9 @@ msgstr "رها کردن همه آیتم‌ها"
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "همه کوله‌ها وصل شده‌اند. بیشترش در درخت مهارت."
 
+msgid "Alle Räume geräumt: eine Fluchtrolle!"
+msgstr "همه اتاق‌ها پاک شد: یک طومار فرار!"
+
 msgid "Alle Werte ein bisschen hoch"
 msgstr "همه ویژگی‌ها کمی بالاتر"
 
@@ -1256,6 +1259,9 @@ msgstr "پین‌بال"
 
 msgid "Fluchskelett"
 msgstr "اسکلت نفرین‌شده"
+
+msgid "Fluchtrolle"
+msgstr "طومار فرار"
 
 msgid "Flughaut"
 msgstr "پوست خفاش"
@@ -2724,8 +2730,14 @@ msgstr "سمت راست قوطی توست. کیسه‌ی سکه را رویش ب
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "روی چیزی در کوله راست‌کلیک کن تا اینجا گذاشته شود."
 
+msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
+msgstr "کلیک راست در کوله (Tab): آن را می‌خوانی و با هرچه همراه داری فوراً بیرون هستی."
+
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "کلیک راست: فروش به فروشنده · کشیدن: مرتب کردن · Tab: بستن"
+
+msgid "Rechtsklick: lesen"
+msgstr "کلیک راست: خواندن"
 
 msgid "Rechtsklick: verkaufen für %d Gold"
 msgstr "کلیک راست: فروش به %d طلا"
@@ -3713,6 +3725,9 @@ msgstr "خون ترول"
 
 msgid "Trollpanzer"
 msgstr "زره ترول"
+
+msgid "Trotzdem betreten"
+msgstr "با این حال وارد شو"
 
 msgid "Truhenschlüssel"
 msgstr "کلید صندوق"

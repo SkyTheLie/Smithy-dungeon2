@@ -20,8 +20,10 @@ extends Control
 ##   table = sell (MetaState.sell), from the stash onto a hero place = put on, from a hero place
 ##   into the stash = take off. While dragging the picture is under the mouse and the cells or
 ##   places below show green (it goes there) or red.
-##   Top right the quest place: drag the stone of an open quest there (MetaState.deliver_quest);
-##   Egon talks, pays, and moves on with his shop (MetaState.location: another background).
+##   Top right only the word "Quest": with the mouse over it (also while dragging) the quest place
+##   pops up below it; drag the stone of an open quest there or onto the word
+##   (MetaState.deliver_quest); Egon talks, pays, and moves on with his shop (MetaState.location:
+##   another background).
 ##   "Quests" (bottom): the quest window (QuestWindow).
 ##   "Skills" (bottom right): the skill tree (SkillTreeWindow); the day, the player level and the
 ##   EXP at the top left.
@@ -97,6 +99,9 @@ var _spot_tween: Tween
 var _gold_row: Control
 var _box_panel: Control
 var _quest_panel: Control
+## The word "Quest" top right (hover = _quest_popup shows) and the popup with the quest place.
+var _quest_title: Label
+var _quest_popup: PanelContainer
 var _quest_slot: ShopSlot
 var _quest_label: Label
 var _quest_window: QuestWindow
@@ -317,6 +322,8 @@ func _build() -> void:
 	_key_help.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_key_help.visible = BagWindow.key_help_on()
 	_frame.add_child(_key_help)
+	# The quest popup over everything else on the frame (drawn last, gets the mouse first).
+	_frame.move_child(_quest_popup, -1)
 
 	var windows := CanvasLayer.new()
 	add_child(windows)
@@ -993,21 +1000,35 @@ func _build_quest_place() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 4)
 	panel.add_child(column)
-	var title := _label(Language.translate("Quest"), 12, GOLD_COLOR)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(title)
+	_quest_title = _label(Language.translate("Quest"), 12, GOLD_COLOR)
+	_quest_title.name = "QuestTitle"
+	_quest_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_quest_title.mouse_filter = Control.MOUSE_FILTER_STOP
+	_quest_title.set_drag_forwarding(Callable(), _can_drop_on_quest, _drop_on_quest)
+	_quest_title.gui_input.connect(func(event: InputEvent) -> void:
+			if event is InputEventMouseButton and event.is_pressed() and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+				_open_quests())
+	column.add_child(_quest_title)
+	# The quest place itself only pops up while the mouse is over the word (_update_quest_popup).
+	_quest_popup = _panel(Vector2.ZERO)
+	_quest_popup.name = "QuestPopup"
+	_quest_popup.z_index = 10
+	_quest_popup.hide()
+	var popup_column := VBoxContainer.new()
+	popup_column.add_theme_constant_override("separation", 4)
+	_quest_popup.add_child(popup_column)
 	_quest_slot = ShopSlot.new()
 	_quest_slot.name = "QuestSlot"
 	_quest_slot.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_quest_slot.clicked.connect(_open_quests)
 	_quest_slot.set_drag_forwarding(Callable(), _can_drop_on_quest, _drop_on_quest)
-	column.add_child(_quest_slot)
+	popup_column.add_child(_quest_slot)
 	_quest_label = _label("", 9, Color(0.85, 0.8, 0.75))
 	_quest_label.add_theme_constant_override("outline_size", 0)
 	_quest_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_quest_label.custom_minimum_size = Vector2(110, 0)
-	column.add_child(_quest_label)
+	popup_column.add_child(_quest_label)
 	# Buying back: the last sales of today, for the same price.
 	var back_title := _label(Language.translate("Zurückkaufen"), 9, GOLD_COLOR)
 	back_title.add_theme_constant_override("outline_size", 0)
@@ -1067,6 +1088,7 @@ func _refresh_quest_place() -> void:
 	var ready_now: bool = Quests.deliverable_index() >= 0 or Quests.stone_in_bag() >= 0
 	_quest_slot.set_glow(ready_now)
 	_quests_button.text = Language.translate("Quests") + (" !" if ready_now else "")
+	_quest_title.text = Language.translate("Quest") + (" !" if ready_now else "")
 	_location.text = "  " + Language.translate(String(Quests.location_data(MetaState.location()).get("name", "")))
 
 
@@ -1091,6 +1113,30 @@ func _drop_on_quest(_at: Vector2, data: Variant) -> void:
 
 func get_quest_slot() -> ShopSlot:
 	return _quest_slot
+
+
+func get_quest_popup() -> PanelContainer:
+	return _quest_popup
+
+
+## The quest place shows while the mouse is over the word "Quest" or over the open popup
+## (also while dragging a stone), right under the word, inside the screen.
+func _update_quest_popup() -> void:
+	if _quest_title == null or not _quest_title.is_visible_in_tree():
+		return
+	var mouse: Vector2 = _frame.get_global_mouse_position()
+	var window_open: bool = _board.visible or _skill_window.visible or _quest_window.visible
+	var show_it: bool = not window_open and (_quest_title.get_global_rect().grow(2).has_point(mouse) 			or (_quest_popup.visible and _quest_popup.get_global_rect().grow(2).has_point(mouse)))
+	if show_it == _quest_popup.visible:
+		return
+	_quest_popup.visible = show_it
+	if show_it:
+		_quest_popup.reset_size()
+		var title_rect: Rect2 = Rect2(_quest_title.global_position - _frame.global_position, _quest_title.size)
+		var width: float = _quest_popup.get_combined_minimum_size().x
+		var x: float = minf(title_rect.get_center().x - width / 2.0, _frame.size.x - width - 2.0)
+		# Overlapping the word a little: moving the mouse down never leaves both.
+		_quest_popup.position = Vector2(maxf(2.0, x), title_rect.end.y - 2.0)
 
 
 func get_quest_window() -> QuestWindow:
@@ -1339,6 +1385,7 @@ func _apply_place_look() -> void:
 
 ## The gimmick moves every frame; now and then it does its thing (with a sound).
 func _process(delta: float) -> void:
+	_update_quest_popup()
 	if _merchant == null or _gimmick.is_empty():
 		return
 	_gimmick_time += delta
@@ -1847,12 +1894,12 @@ func _open_board() -> void:
 func _on_dungeon_entered(id: String) -> void:
 	if not MetaState.is_dungeon_open(id):
 		return
-	# Readiness check: Egon mentions what is missing once; going again starts the run.
+	# Readiness check: Egon mentions what is missing once (on the board, which stays open);
+	# the next click on "Trotzdem betreten" starts the run.
 	var warning: String = readiness_warning()
 	if not warning.is_empty() and not _ready_warned:
 		_ready_warned = true
-		_board.hide()
-		_dialog.bark(warning)
+		_board.show_warning(warning)
 		AudioManager.play_sound("denied", 1.2)
 		return
 	_board.hide()

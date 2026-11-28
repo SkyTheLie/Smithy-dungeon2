@@ -27,6 +27,8 @@ var _desc_label: Label
 ## The enemies of the chosen dungeon (Content.dungeon_enemies).
 var _enemies: HFlowContainer
 var _enter_button: Button
+## Egon's readiness warning (show_warning), red above "Betreten"; empty = hidden.
+var _warning_label: Label
 var _group := ButtonGroup.new()
 
 
@@ -73,6 +75,11 @@ func _ready() -> void:
 	_enemies.add_theme_constant_override("h_separation", 2)
 	_enemies.add_theme_constant_override("v_separation", 2)
 	details.add_child(_enemies)
+	_warning_label = _label("", Color(1, 0.5, 0.4), FONT_SIZE)
+	_warning_label.name = "Warning"
+	_warning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_warning_label.hide()
+	details.add_child(_warning_label)
 	_enter_button = _button(Language.translate("Betreten"))
 	_enter_button.add_theme_font_size_override("font_size", 16)
 	_enter_button.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -87,12 +94,25 @@ func _ready() -> void:
 func open(must_go: bool = false) -> void:
 	forced = must_go
 	_close_button.visible = not forced
+	show_warning("")
 	_build_regions()
 	if _selected.is_empty() or not MetaState.is_dungeon_open(_selected):
 		var open_ones: Array[String] = open_dungeons()
 		_selected = open_ones.back() if not open_ones.is_empty() else ""
 	_show_dungeon()
 	show()
+
+
+## Egon's warning before the run (Shop.readiness_warning) stays on the board; "Betreten" becomes
+## "Trotzdem betreten", the next click starts. "" = no warning.
+func show_warning(text: String) -> void:
+	_warning_label.text = text
+	_warning_label.visible = not text.is_empty()
+	_enter_button.text = Language.translate("Betreten") if text.is_empty() else Language.translate("Trotzdem betreten")
+
+
+func get_warning() -> String:
+	return _warning_label.text
 
 
 func get_selected() -> String:

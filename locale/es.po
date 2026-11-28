@@ -69,6 +69,9 @@ msgstr "Soltar todos los objetos"
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "Todas las mochilas están acopladas. Hay más en el árbol de habilidades."
 
+msgid "Alle Räume geräumt: eine Fluchtrolle!"
+msgstr "¡Todas las salas despejadas: un pergamino de huida!"
+
 msgid "Alle Werte ein bisschen hoch"
 msgstr "Todas las estadísticas suben un poco"
 
@@ -1256,6 +1259,9 @@ msgstr "Pinball"
 
 msgid "Fluchskelett"
 msgstr "Esqueleto maldito"
+
+msgid "Fluchtrolle"
+msgstr "Pergamino de huida"
 
 msgid "Flughaut"
 msgstr "Membrana de murciélago"
@@ -2724,8 +2730,14 @@ msgstr "A la derecha está tu lata. Arrastra la bolsa encima; hasta 200 de oro e
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Clic derecho en algo del inventario para ponerlo aquí."
 
+msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
+msgstr "Clic derecho en el inventario (Tab): la lees y sales al instante con todo lo que llevas."
+
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Clic derecho: vender al mercader · Arrastrar: ordenar · Tab: cerrar"
+
+msgid "Rechtsklick: lesen"
+msgstr "Clic derecho: leer"
 
 msgid "Rechtsklick: verkaufen für %d Gold"
 msgstr "Clic derecho: vender por %d de oro"
@@ -3713,6 +3725,9 @@ msgstr "Sangre de trol"
 
 msgid "Trollpanzer"
 msgstr "Armadura de trol"
+
+msgid "Trotzdem betreten"
+msgstr "Entrar de todos modos"
 
 msgid "Truhenschlüssel"
 msgstr "Llave del cofre"
