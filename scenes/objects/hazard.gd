@@ -17,6 +17,8 @@ extends Node3D
 ## (touch_enemy): "damage_mult" x the damage of the player's shot, at most every "every" seconds
 ## per enemy; with "hold" it snaps shut on the first enemy and stuns it that long. World traps
 ## (all others) never hurt enemies.
+## "look": "crack" = glowing cracks in the floor instead of spikes (Glut-Risse): with a "cycle"
+## they are dark and harmless while closed, flicker just before, and glow and burn while open.
 ## Built in code, no scene. Timers run with _process, so they stop while the game is paused.
 
 const SPIKE_ROWS: int = 3
@@ -54,6 +56,8 @@ var _decor_sprites: Array[Sprite3D] = []
 var _decor_time: float = 0.0
 ## Seconds until scared pigeons come back (0 = they sit there).
 var _decor_away: float = 0.0
+## Crack picture (look "crack"), made once (read-only cache).
+static var _crack_texture: Texture2D = null
 
 
 ## `type_data` = floors.json hazard_types[kind]; `side` = edge length in metres; `offset` = where
@@ -82,6 +86,11 @@ func _ready() -> void:
 	patch.mesh = plane
 	_floor_mat = StandardMaterial3D.new()
 	_floor_mat.albedo_color = color.darkened(0.45) if has_cycle() else color
+	if is_crack():
+		_floor_mat.albedo_texture = crack_texture()
+		_floor_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		_floor_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		_floor_mat.albedo_color = color
 	if is_hidden():
 		# Hard to see: a faint, see-through patch.
 		_floor_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -94,8 +103,10 @@ func _ready() -> void:
 	patch.material_override = _floor_mat
 	patch.position.y = 0.02
 	add_child(patch)
-	if has_cycle():
+	if has_cycle() and not is_crack():
 		_build_spikes(color)
+	elif is_crack():
+		_glow_crack()
 
 
 func has_cycle() -> bool:
@@ -105,6 +116,11 @@ func has_cycle() -> bool:
 ## A snare: holds the player ("hold" seconds) instead of hurting again and again.
 func holds() -> bool:
 	return float(data.get("hold", 0.0)) > 0.0
+
+
+## Glowing cracks instead of spikes (data "look": "crack").
+func is_crack() -> bool:
+	return String(data.get("look", "")) == "crack"
 
 
 func is_hidden() -> bool:
@@ -216,7 +232,9 @@ func _process(delta: float) -> void:
 		fade.tween_callback(_vanish)
 	if holds() or _floor_mat == null:
 		return
-	if has_cycle():
+	if is_crack():
+		_glow_crack()
+	elif has_cycle():
 		_move_spikes()
 	elif _floor_mat.emission_enabled:
 		_floor_mat.emission_energy_multiplier = float(data.get("glow", 0.0)) * (0.8 + 0.2 * sin(_time * 2.5))
@@ -313,6 +331,47 @@ func _build_snare(color: Color) -> void:
 		var angle: float = TAU * i / SNARE_TEETH
 		spike.position = Vector3(cos(angle), 0, sin(angle)) * size * 0.38 + Vector3(0, 0.11, 0)
 		_teeth.add_child(spike)
+
+
+## Cracks: closed = dark, a flicker just before they open, open = bright glow.
+func _glow_crack() -> void:
+	var glow: float = float(data.get("glow", 1.0))
+	_floor_mat.emission_enabled = true
+	_floor_mat.emission = _floor_mat.albedo_color
+	if not has_cycle() or is_dangerous():
+		_floor_mat.emission_energy_multiplier = glow * (0.85 + 0.15 * sin(_time * 9.0))
+		_floor_mat.albedo_color.v = 1.0
+		return
+	var at: float = fmod(_time, _period())
+	var down: float = float(_cycle[0])
+	var warn: bool = at >= down - WARN_TIME * 2.0
+	_floor_mat.emission_energy_multiplier = glow * (0.5 + 0.4 * sin(_time * 50.0) if warn else 0.05)
+	_floor_mat.albedo_color.v = 0.55 if warn else 0.3
+
+
+## A pattern of zigzag cracks with a few branches (white on clear, tinted by the material).
+static func crack_texture() -> Texture2D:
+	if _crack_texture:
+		return _crack_texture
+	const SIDE: int = 32
+	var image := Image.create(SIDE, SIDE, false, Image.FORMAT_RGBA8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for line in 3:
+		var at := Vector2(rng.randi_range(2, SIDE - 3), 0 if line % 2 == 0 else rng.randi_range(4, SIDE - 4))
+		var heading: float = PI / 2.0 + rng.randf_range(-0.6, 0.6) if line % 2 == 0 else rng.randf_range(-0.5, 0.5)
+		for step in 40:
+			heading += rng.randf_range(-0.7, 0.7)
+			at += Vector2.from_angle(heading)
+			var x: int = clampi(int(at.x), 0, SIDE - 1)
+			var y: int = clampi(int(at.y), 0, SIDE - 1)
+			image.set_pixel(x, y, Color.WHITE)
+			if step % 3 == 0:
+				image.set_pixel(clampi(x + 1, 0, SIDE - 1), y, Color.WHITE)
+			if at.x < 0 or at.y < 0 or at.x >= SIDE or at.y >= SIDE:
+				break
+	_crack_texture = ImageTexture.create_from_image(image)
+	return _crack_texture
 
 
 ## A grid of thin cones on the patch.

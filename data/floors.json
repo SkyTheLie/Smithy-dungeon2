@@ -217,6 +217,15 @@
 					"goblin_shaman",
 					1
 				]
+			],
+			"hazards": [
+				[
+					"ember_crack",
+					[
+						0,
+						2
+					]
+				]
 			]
 		},
 		"totengruft": {
@@ -330,6 +339,15 @@
 				[
 					"skeleton_knight",
 					1
+				]
+			],
+			"hazards": [
+				[
+					"ember_crack",
+					[
+						1,
+						2
+					]
 				]
 			]
 		},
@@ -2586,7 +2604,7 @@
 		}
 	],
 	"hazard_types": {
-		"_info": "Fallen auf dem Boden der normalen Räume (Gebiet/Ebene \"hazards\": [Art, [min, max] je Raum]). Drüberlaufen kostet damage halbe Herzen (dann kurz unverwundbar wie bei jedem Treffer). size [min, max] = Seitenlänge in Metern. cycle [unten, oben] = Stacheln fahren aus und ein, Schaden nur wenn oben (fehlt = immer gefährlich). color = Farbe (RGB), glow = Leuchten. hold = Sekunden, die eine Falle (Fangeisen) den Spieler festhält; sie schnappt einmal zu und ist dann weg. hidden: true = kaum zu sehen (im hohen Gras fast unsichtbar). snare_thrown = das Fangeisen, das ein Boss wirft (enemies.json snare). decor = etwas, das auf einer sichtbaren Falle sitzt (sprite = Bildstreifen, frames, fps, height in m, count, return = Sekunden, bis es nach dem Aufscheuchen wiederkommt); die Tauben fliegen auf, wenn man hineintritt. owner = player: eine eigene Falle des Spielers (von Items/Relikten traps [{kind, chance}]: der Schuss legt sie, wo er endet); sie trifft nur Gegner (nicht fliegende): damage_mult x Schuss-Schaden, höchstens alle every Sekunden je Gegner, mit hold schnappt sie einmal zu und betäubt; life = Sekunden, bis sie weg ist.",
+		"_info": "Fallen auf dem Boden der normalen Räume (Gebiet/Ebene \"hazards\": [Art, [min, max] je Raum]). Drüberlaufen kostet damage halbe Herzen (dann kurz unverwundbar wie bei jedem Treffer). size [min, max] = Seitenlänge in Metern. cycle [unten, oben] = Stacheln fahren aus und ein, Schaden nur wenn oben (fehlt = immer gefährlich). color = Farbe (RGB), glow = Leuchten. hold = Sekunden, die eine Falle (Fangeisen) den Spieler festhält; sie schnappt einmal zu und ist dann weg. hidden: true = kaum zu sehen (im hohen Gras fast unsichtbar). snare_thrown = das Fangeisen, das ein Boss wirft (enemies.json snare). decor = etwas, das auf einer sichtbaren Falle sitzt (sprite = Bildstreifen, frames, fps, height in m, count, return = Sekunden, bis es nach dem Aufscheuchen wiederkommt); die Tauben fliegen auf, wenn man hineintritt. owner = player: eine eigene Falle des Spielers (von Items/Relikten traps [{kind, chance}]: der Schuss legt sie, wo er endet); sie trifft nur Gegner (nicht fliegende): damage_mult x Schuss-Schaden, höchstens alle every Sekunden je Gegner, mit hold schnappt sie einmal zu und betäubt; life = Sekunden, bis sie weg ist. look: crack = glühende Risse statt Stacheln (mit cycle: zu = dunkel und harmlos, kurz vorher flackern sie, offen = sie glühen und brennen).",
 		"lava": {
 			"name": "Lava",
 			"damage": 2,
@@ -2732,6 +2750,25 @@
 				0.35
 			],
 			"glow": 0.0
+		},
+		"ember_crack": {
+			"name": "Glut-Riss",
+			"damage": 1,
+			"size": [
+				1.2,
+				2.0
+			],
+			"cycle": [
+				2.6,
+				1.0
+			],
+			"look": "crack",
+			"color": [
+				1.0,
+				0.45,
+				0.1
+			],
+			"glow": 1.8
 		},
 		"player_spikes": {
 			"name": "Krähenfüße",

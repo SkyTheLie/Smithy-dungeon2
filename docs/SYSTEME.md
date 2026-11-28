@@ -421,6 +421,10 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - Eigener Zufall je Raum (`hash([Ebene, Zelle, "props"])`), damit Gegner, Steine und Beute denselben Zufall behalten wie vorher. Test: `test_room_props_play`.
 - **Zerbrechliche Deko** (2026-11-28, `feature/kaputte-deko`): Bilder aus `props.break.textures` (Bild -> Ton) werden ein `BreakableProp` (`scenes/objects/breakable_prop.gd`, StaticBody3D auf `LAYER_ROCKS`, Zylinder so hoch wie das Bild): blockiert Laufen und Schüsse wie ein kleiner Stein. Kaputt machen ihn Feuerbälle/Pfeile (`Projectile._move`, der Schuss endet dort), der Schwertschwung (`FireSlash._blocked`, geht weiter) und Bomben/Explosionen (`Dungeon.explode`). `Dungeon.break_prop`: Splitter (`Fx.shards`: Bild in 2×2 Teile, fliegen auseinander), Ton im Raum, mit `coin_chance` (+ Glück) Münzen `coins` [min, max]; die zählen zum Raum-Budget (`loot.json` `room_budget`), eine Kiste gibt also nie mehr her, als der Raum erlaubt. Der Raum kennt seine Kisten (`DungeonRoom.breakables`).
 
+## Glut-Risse (Regel der Glut) – 2026-11-28 (`feature/glut-risse`)
+
+- Falle `ember_crack` (`floors.json` `hazard_types`, `look: crack`): statt Stacheln ein Riss-Bild auf dem Boden (`Hazard.crack_texture`, im Code gezeichnet). Mit `cycle` [zu, offen]: zu = dunkel und harmlos, kurz vorher flackert er, offen glüht und brennt er (`Hazard._glow_crack`). Im Goblinstollen 0–2, in der Totengruft 1–2 je Raum; der Rattenkeller (Ebene 1–2) bleibt ohne Fallen. Test: `test_dungeons`.
+
 ## Anführer (Mini-Boss) – 2026-11-28 (`feature/mini-boss`)
 
 - `Dungeon._place_leader` (nach dem Bau der Räume, eigener Zufall `hash([Seed, Ebene, "leader"])`): ein normaler Raum, dessen Abstand zum Start am nächsten an der Hälfte des Boss-Abstands liegt (nie der erste Raum, nie der Übungsraum), bekommt `DungeonRoom.leader` = ein Gegner aus `mini_bosses` des Themas; seine normalen Gegner werden halbiert. Ebene mit `mini_boss: false` (erste Ebene der Glut) und das Tutorial: keiner.
