@@ -393,6 +393,9 @@ msgstr "草沙沙作响。草总是沙沙作响。直到它咬人。"
 msgid "Das Herz des Drachen"
 msgstr "巨龙之心"
 
+msgid "Das Irrlicht zeigt dir einen Schatz!"
+msgstr "鬼火为你指出了宝藏！"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "仓库多出%d列。永久有效。"
 
@@ -518,6 +521,9 @@ msgstr "厚皮"
 
 msgid "Die Blumen? Dekoration. Kosten aber extra, wenn du hinsiehst."
 msgstr "花？装饰而已。不过你要是看了，得另外付钱。"
+
+msgid "Die Erde bebt!"
+msgstr "大地在震动！"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "窗口大小仅在窗口模式下生效。"
@@ -941,6 +947,9 @@ msgstr "第二条命！"
 
 msgid "Eine Falle!"
 msgstr "陷阱！"
+
+msgid "Eine Falle! Die Irrlichter greifen an!"
+msgstr "是陷阱！鬼火们发起了攻击！"
 
 msgid "Eine Sache mehr auf Egons Tisch."
 msgstr "埃贡的桌上多一件货物。"
@@ -2399,6 +2408,9 @@ msgstr "完成任务后：%s"
 
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "每个首领后可从两件物品中选择"
+
+msgid "Nacht"
+msgstr "夜晚"
 
 msgid "Nachtschatten"
 msgstr "颠茄"

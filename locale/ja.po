@@ -393,6 +393,9 @@ msgstr "草がカサカサいう。草はいつもカサカサいう。噛みつ
 msgid "Das Herz des Drachen"
 msgstr "竜の心臓"
 
+msgid "Das Irrlicht zeigt dir einen Schatz!"
+msgstr "鬼火が宝のありかを教えてくれた！"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "倉庫の列が%d増える。ずっと。"
 
@@ -518,6 +521,9 @@ msgstr "分厚い皮膚"
 
 msgid "Die Blumen? Dekoration. Kosten aber extra, wenn du hinsiehst."
 msgstr "花か？飾りだ。だが見るなら別料金だぞ。"
+
+msgid "Die Erde bebt!"
+msgstr "地面が揺れている！"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "ウィンドウサイズはウィンドウモードでのみ有効です。"
@@ -941,6 +947,9 @@ msgstr "2つ目の命！"
 
 msgid "Eine Falle!"
 msgstr "罠だ！"
+
+msgid "Eine Falle! Die Irrlichter greifen an!"
+msgstr "罠だ！鬼火たちが襲ってくる！"
 
 msgid "Eine Sache mehr auf Egons Tisch."
 msgstr "エゴンのテーブルの品物が1つ増える。"
@@ -2399,6 +2408,9 @@ msgstr "クエスト後：%s"
 
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "ボスの後にアイテムを2つから選べる"
+
+msgid "Nacht"
+msgstr "夜"
 
 msgid "Nachtschatten"
 msgstr "ナイトシェード"

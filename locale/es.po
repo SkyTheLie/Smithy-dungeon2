@@ -393,6 +393,9 @@ msgstr "La hierba cruje. La hierba siempre cruje. Hasta que muerde."
 msgid "Das Herz des Drachen"
 msgstr "El corazón del dragón"
 
+msgid "Das Irrlicht zeigt dir einen Schatz!"
+msgstr "¡El fuego fatuo te muestra un tesoro!"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "El almacén gana %d columnas más. Para siempre."
 
@@ -518,6 +521,9 @@ msgstr "Piel gruesa"
 
 msgid "Die Blumen? Dekoration. Kosten aber extra, wenn du hinsiehst."
 msgstr "¿Las flores? Decoración. Pero cuestan extra si las miras."
+
+msgid "Die Erde bebt!"
+msgstr "¡La tierra tiembla!"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "El tamaño de ventana solo se aplica en modo ventana."
@@ -941,6 +947,9 @@ msgstr "¡Una segunda vida!"
 
 msgid "Eine Falle!"
 msgstr "¡Una trampa!"
+
+msgid "Eine Falle! Die Irrlichter greifen an!"
+msgstr "¡Una trampa! ¡Los fuegos fatuos atacan!"
 
 msgid "Eine Sache mehr auf Egons Tisch."
 msgstr "Un objeto más en la mesa de Egon."
@@ -2399,6 +2408,9 @@ msgstr "Tras la misión: %s"
 
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "Dos objetos a elegir tras cada jefe"
+
+msgid "Nacht"
+msgstr "Noche"
 
 msgid "Nachtschatten"
 msgstr "Belladona"

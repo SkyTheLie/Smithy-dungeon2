@@ -393,6 +393,9 @@ msgstr "L'herbe bruisse. L'herbe bruisse toujours. Jusqu'à ce qu'elle morde."
 msgid "Das Herz des Drachen"
 msgstr "Le cœur du dragon"
 
+msgid "Das Irrlicht zeigt dir einen Schatz!"
+msgstr "Le feu follet te montre un trésor !"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "La réserve gagne %d colonnes de plus. Pour toujours."
 
@@ -518,6 +521,9 @@ msgstr "Peau épaisse"
 
 msgid "Die Blumen? Dekoration. Kosten aber extra, wenn du hinsiehst."
 msgstr "Les fleurs ? De la déco. Mais c'est en supplément si tu les regardes."
+
+msgid "Die Erde bebt!"
+msgstr "La terre tremble !"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "La taille de la fenêtre ne s'applique qu'en mode fenêtré."
@@ -941,6 +947,9 @@ msgstr "Une seconde vie !"
 
 msgid "Eine Falle!"
 msgstr "Un piège !"
+
+msgid "Eine Falle! Die Irrlichter greifen an!"
+msgstr "Un piège ! Les feux follets attaquent !"
 
 msgid "Eine Sache mehr auf Egons Tisch."
 msgstr "Un objet de plus sur la table d'Egon."
@@ -2399,6 +2408,9 @@ msgstr "Après la quête : %s"
 
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "Deux objets au choix après chaque boss"
+
+msgid "Nacht"
+msgstr "Nuit"
 
 msgid "Nachtschatten"
 msgstr "Morelle"

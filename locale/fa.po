@@ -393,6 +393,9 @@ msgstr "علف خش‌خش می‌کند. علف همیشه خش‌خش می‌�
 msgid "Das Herz des Drachen"
 msgstr "قلب اژدها"
 
+msgid "Das Irrlicht zeigt dir einen Schatz!"
+msgstr "شعله‌ی سرگردان گنجی به تو نشان می‌دهد!"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "انبار %d ستون بیشتر می‌گیرد. برای همیشه."
 
@@ -518,6 +521,9 @@ msgstr "پوست کلفت"
 
 msgid "Die Blumen? Dekoration. Kosten aber extra, wenn du hinsiehst."
 msgstr "گل‌ها؟ تزئینی‌اند. ولی اگر نگاهشان کنی، پولش جداست."
+
+msgid "Die Erde bebt!"
+msgstr "زمین می‌لرزد!"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "اندازه‌ی پنجره فقط در حالت پنجره‌ای اعمال می‌شود."
@@ -941,6 +947,9 @@ msgstr "زندگی دوم!"
 
 msgid "Eine Falle!"
 msgstr "یک تله!"
+
+msgid "Eine Falle! Die Irrlichter greifen an!"
+msgstr "تله است! شعله‌های سرگردان حمله می‌کنند!"
 
 msgid "Eine Sache mehr auf Egons Tisch."
 msgstr "یک کالای بیشتر روی میز اگون."
@@ -2399,6 +2408,9 @@ msgstr "پس از مأموریت: %s"
 
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "بعد از هر رئیس دو آیتم برای انتخاب"
+
+msgid "Nacht"
+msgstr "شب"
 
 msgid "Nachtschatten"
 msgstr "تاجریزی"

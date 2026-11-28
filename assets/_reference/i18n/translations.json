@@ -1367,5 +1367,9 @@
 	"Zünde %d Bomben": {"en": "Light %d bombs", "es": "Enciende %d bombas", "fr": "Allume %d bombes", "pt": "Acenda %d bombas", "ru": "Подожги %d бомб", "ja": "爆弾を%d個使う", "zh": "点燃%d颗炸弹", "fa": "%d بمب روشن کن"},
 	"Zünde eine Bombe": {"en": "Light a bomb", "es": "Enciende una bomba", "fr": "Allume une bombe", "pt": "Acenda uma bomba", "ru": "Подожги бомбу", "ja": "爆弾を使う", "zh": "点燃一颗炸弹", "fa": "یک بمب روشن کن"},
 	"Öffne %d Kisten": {"en": "Open %d chests", "es": "Abre %d cofres", "fr": "Ouvre %d coffres", "pt": "Abra %d baús", "ru": "Открой %d сундуков", "ja": "宝箱を%d個開ける", "zh": "打开%d个箱子", "fa": "%d صندوق باز کن"},
-	"Öffne eine Kiste": {"en": "Open a chest", "es": "Abre un cofre", "fr": "Ouvre un coffre", "pt": "Abra um baú", "ru": "Открой сундук", "ja": "宝箱を開ける", "zh": "打开一个箱子", "fa": "یک صندوق باز کن"}
+	"Öffne eine Kiste": {"en": "Open a chest", "es": "Abre un cofre", "fr": "Ouvre un coffre", "pt": "Abra um baú", "ru": "Открой сундук", "ja": "宝箱を開ける", "zh": "打开一个箱子", "fa": "یک صندوق باز کن"},
+	"Das Irrlicht zeigt dir einen Schatz!": {"en": "The will-o'-wisp shows you a treasure!", "es": "¡El fuego fatuo te muestra un tesoro!", "fr": "Le feu follet te montre un trésor !", "pt": "O fogo-fátuo mostra um tesouro para você!", "ru": "Блуждающий огонёк показывает тебе сокровище!", "ja": "鬼火が宝のありかを教えてくれた！", "zh": "鬼火为你指出了宝藏！", "fa": "شعله‌ی سرگردان گنجی به تو نشان می‌دهد!"},
+	"Eine Falle! Die Irrlichter greifen an!": {"en": "A trap! The will-o'-wisps attack!", "es": "¡Una trampa! ¡Los fuegos fatuos atacan!", "fr": "Un piège ! Les feux follets attaquent !", "pt": "Uma armadilha! Os fogos-fátuos atacam!", "ru": "Ловушка! Блуждающие огоньки нападают!", "ja": "罠だ！鬼火たちが襲ってくる！", "zh": "是陷阱！鬼火们发起了攻击！", "fa": "تله است! شعله‌های سرگردان حمله می‌کنند!"},
+	"Die Erde bebt!": {"en": "The ground is shaking!", "es": "¡La tierra tiembla!", "fr": "La terre tremble !", "pt": "A terra está tremendo!", "ru": "Земля дрожит!", "ja": "地面が揺れている！", "zh": "大地在震动！", "fa": "زمین می‌لرزد!"},
+	"Nacht": {"en": "Night", "es": "Noche", "fr": "Nuit", "pt": "Noite", "ru": "Ночь", "ja": "夜", "zh": "夜晚", "fa": "شب"}
 }
