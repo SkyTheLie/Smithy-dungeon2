@@ -146,7 +146,7 @@ func _draw() -> void:
 		var text: String = ""
 		if show_price:
 			text = str(int(piece.get("price", 0)))
-		elif int(piece.get("count", 1)) > 1:
+		elif int(piece.get("count", 1)) > 1 or int(Content.material(String(piece.get("id", ""))).get("stack", 1)) > 1:
 			text = str(int(piece["count"]))
 		if not text.is_empty() and font:
 			var at := Vector2(rect.end.x - 2 - font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x, rect.end.y - 2)
