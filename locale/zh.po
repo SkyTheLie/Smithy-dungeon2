@@ -4311,8 +4311,8 @@ msgstr "• 金色神秘宝箱：%s"
 msgid "• im Geheimraum: %s"
 msgstr "• 密室中：%s"
 
-msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
-msgstr "• 每个普通敌人：%s %%（约 %d 个中 1 个），幸运无效"
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d, ohne Glück %s %%)"
+msgstr "• 每个普通敌人：%s %%（约 %d 个中 1 个，无幸运时 %s %%）"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "……至少战利品带回来了吧？没有？嗯。那只剩一个办法：药水！"

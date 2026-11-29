@@ -96,11 +96,12 @@ static func luck_help(luck: float) -> String:
 	lines.append(Language.translate("• Dinge je Raum höchstens: %d (ohne Glück %d)") % [maxi(0, drops + int(floorf(luck * float(budget.get("luck_extra", 0.0))))), drops])
 	lines.append(Language.translate("• Item-Wirkungen wie Brennen oder Gift: +%s %%") % _pct(luck * ShotStats.LUCK_PER_POINT))
 	lines.append(Language.translate("Schlüssel:"))
-	var one_in: int = roundi(1.0 / key_chance) if key_chance > 0.0 else 0
-	lines.append(Language.translate("• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht") % [_pct(key_chance), one_in])
+	var key_lucky: float = Dungeon.key_chance_for(luck)
+	var one_in: int = roundi(1.0 / key_lucky) if key_lucky > 0.0 else 0
+	lines.append(Language.translate("• von jedem normalen Gegner: %s %% (etwa 1 von %d, ohne Glück %s %%)") % [_pct(key_lucky), one_in, _pct(key_chance)])
 	lines.append(Language.translate("• im Geheimraum: %s") % _key_list((loot.get("secret_room", {}) as Dictionary).get("keys", []), luck_bonus))
 	var mystery: Dictionary = ((Content.get_file("chests").get("kinds", {}) as Dictionary).get("mystery", {}) as Dictionary)
-	lines.append(Language.translate("• goldene Mysterium-Truhe: %s") % _key_list(mystery.get("keys", []), 0.0))
+	lines.append(Language.translate("• goldene Mysterium-Truhe: %s") % _key_list(mystery.get("keys", []), luck_bonus))
 	lines.append(Language.translate("Glück gibt es von Items, von Ausrüstung (Kapuze, Diebeshand, Glücksschuh) und vom Skill Glückspilz."))
 	return "\n".join(lines)
 

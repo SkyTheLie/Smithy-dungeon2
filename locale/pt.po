@@ -4311,8 +4311,8 @@ msgstr "• baú de mistério dourado: %s"
 msgid "• im Geheimraum: %s"
 msgstr "• na sala secreta: %s"
 
-msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
-msgstr "• de cada inimigo normal: %s %% (cerca de 1 em %d), a sorte não ajuda aqui"
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d, ohne Glück %s %%)"
+msgstr "• de cada inimigo normal: %s %% (cerca de 1 em %d, sem sorte %s %%)"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…Pelo menos trouxe o saque? Não? Hm. Então só uma coisa ajuda: poções!"

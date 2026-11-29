@@ -645,6 +645,6 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 ## Fluchtrolle, Schlüssel in Truhe und Geheimraum, Quest-Hover – 2026-11-29, `feature/schriftrolle-quest-hover`
 
 - **Fluchtrolle** (`loot.json` `escape_scroll`, Beute mit `use: "escape"`): `Dungeon._check_floor_cleared` würfelt einmal je Ebene, sobald alle Räume vom Typ `normal` geräumt sind (aus `_clear_room` und beim Betreten leerer Räume), nur in den Dungeons der Liste. Rechtsklick im Tab außerhalb des Händlers → `Dungeon.use_from_bag` nimmt die Rolle weg und sendet `escape_read` → `RunScene._on_escape_read` endet den Run wie die Flucht an der Leiter (Tasche kommt heim).
-- **Schlüssel-Extras**: `chests.json` Art `keys` = [[Loot-Id, Chance]] (Mysterium-Truhe), `loot.json` `secret_room.keys` (Geheimraum, plus Glück).
+- **Schlüssel-Extras**: `chests.json` Art `keys` = [[Loot-Id, Chance]] (Mysterium-Truhe), `loot.json` `secret_room.keys` (Geheimraum), beide plus Glück (`luck_bonus`); Schlüssel von normalen Gegnern `key_chance` + `key_luck` je Glückspunkt (`Dungeon.key_chance_for`, auch in der Glück-Erklärung im Laden).
 - **Laden**: oben rechts nur „Quest“ (`_quest_title`), der Quest-Platz ist `_quest_popup` und zeigt sich in `_update_quest_popup` (aus `_process`), solange die Maus über Wort oder Popup ist und kein Fenster offen ist; Steine lassen sich auch auf das Wort ziehen. Bereit-Check: `DungeonBoard.show_warning` (Brett bleibt offen, Knopf „Trotzdem betreten“).
 

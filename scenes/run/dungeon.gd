@@ -1131,9 +1131,15 @@ func on_enemy_damaged(enemy: Enemy, amount: float, killed: bool) -> void:
 		player.shake(0.6)
 
 
-## Chance that a normal enemy drops a key (data/loot.json "key_chance", one value for all).
+## Chance that a normal enemy drops a key (data/loot.json "key_chance", one value for all; luck helps).
 func key_drop_chance() -> float:
-	return maxf(0.0, float(Content.get_file("loot").get("key_chance", 0.0)))
+	return key_chance_for(run.stats.luck)
+
+
+## Key chance of a normal enemy with `luck` points (loot.json key_chance + key_luck per point, 0..1).
+static func key_chance_for(luck: float) -> float:
+	var loot: Dictionary = Content.get_file("loot")
+	return clampf(float(loot.get("key_chance", 0.0)) + float(loot.get("key_luck", 0.0)) * luck, 0.0, 1.0)
 
 
 func _clear_room(room: DungeonRoom) -> void:
@@ -1908,10 +1914,11 @@ func open_chest(room: DungeonRoom, chest: Chest, how: String) -> void:
 			_drop_loot(room, spot, Bag.GOLD, _rng.randi_range(int(coins[0]), int(coins[-1])), false)
 		else:
 			_drop(room, spot, kind)
-	# Extra keys (chests.json "keys", e.g. the golden mystery chest), each rolled on its own.
+	# Extra keys (chests.json "keys", e.g. the golden mystery chest), each rolled on its own; luck helps.
+	var luck_bonus: float = float(Content.get_file("loot").get("luck_bonus", 0.03)) * run.stats.luck
 	var key_index: int = 0
 	for entry: Array in data.get("keys", []):
-		if entry.size() < 2 or _rng.randf() >= float(entry[1]):
+		if entry.size() < 2 or _rng.randf() >= float(entry[1]) + luck_bonus:
 			continue
 		var side: float = -0.5 + key_index * 1.0
 		key_index += 1

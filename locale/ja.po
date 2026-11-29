@@ -4311,8 +4311,8 @@ msgstr "• 金のミステリー宝箱：%s"
 msgid "• im Geheimraum: %s"
 msgstr "• 隠し部屋：%s"
 
-msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
-msgstr "• 通常の敵1体ごと：%s %%（約%d体に1つ）、運は効かない"
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d, ohne Glück %s %%)"
+msgstr "• 通常の敵1体ごと：%s %%（約%d体に1つ、運なしで%s %%）"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…せめて戦利品は？ない？ふむ。なら手は一つ、薬だ！"

@@ -4311,8 +4311,8 @@ msgstr "• golden mystery chest: %s"
 msgid "• im Geheimraum: %s"
 msgstr "• in the secret room: %s"
 
-msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
-msgstr "• from every normal enemy: %s %% (about 1 in %d), luck does not help here"
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d, ohne Glück %s %%)"
+msgstr "• from every normal enemy: %s %% (about 1 in %d, without luck %s %%)"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…Did you at least bring the loot? No? Hm. Then only one thing helps: potions!"

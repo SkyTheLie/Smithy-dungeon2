@@ -4311,8 +4311,8 @@ msgstr "• cofre de misterio dorado: %s"
 msgid "• im Geheimraum: %s"
 msgstr "• en la sala secreta: %s"
 
-msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
-msgstr "• de cada enemigo normal: %s %% (aprox. 1 de cada %d), la suerte no ayuda aquí"
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d, ohne Glück %s %%)"
+msgstr "• de cada enemigo normal: %s %% (aprox. 1 de cada %d, sin suerte %s %%)"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…¿Al menos traes el botín? ¿No? Hm. Entonces solo queda una cosa: ¡pociones!"

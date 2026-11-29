@@ -74,7 +74,7 @@ Liste `floors` der Reihe nach: `name`, `floor_texture` (32×32), `wall_texture` 
 - `room_budget`: `drops` = so viele Dinge gibt ein Raum höchstens her (normale Gegner + Raum-Belohnung; Beute, Münzen, Herz, Bombe), `luck_extra` = mehr je Glückspunkt. Bosse zählen nicht.
 - `bomb_room`: `chance` = Chance je Ebene, dass ein normaler Raum beim Räumen sicher eine Bombe gibt (zählt nicht zum Budget).
 - Beute mit `use`: `escape` = sofort raus (Fluchtrolle), `rope` = Seil fällt herab, daran hinausklettern (Fluchtseil). Im Tab per Rechtsklick oder Doppelklick.
-- `key_chance`: Chance (0–1), dass ein normaler Gegner einen Schlüssel fallen lässt – ein Wert für alle Gegner (Bosse nie). Zufällige Raum-Belohnungen (`floors.json` `room_drops`) geben keine Schlüssel.
+- `key_chance`: Chance (0–1), dass ein normaler Gegner einen Schlüssel fallen lässt – ein Wert für alle Gegner (Bosse nie). Zufällige Raum-Belohnungen (`floors.json` `room_drops`) geben keine Schlüssel. `key_luck`: so viel mehr Chance je Glückspunkt (0,001 = +0,1 %).
 - Neue Texte (`name`, `desc`) danach übersetzen (`build_po.py` findet sie selbst).
 
 ## Spielstand-Regeln (`data/meta.json`)

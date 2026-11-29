@@ -25,6 +25,10 @@ func run() -> void:
 	var key_chance: float = float((script("res://scripts/core/content.gd").call("get_file", "loot") as Dictionary).get("key_chance", 0.0))
 	check(help.tooltip_text.contains("1 von %d" % roundi(1.0 / key_chance)), "the tooltip has the real key chance")
 	check(help.tooltip_text.contains("Geheimraum"), "and the secret room keys")
+	# Luck helps the enemy key chance too (loot.json key_luck).
+	var dungeon: Script = script("res://scenes/run/dungeon.gd")
+	check(float(dungeon.call("key_chance_for", 2.0)) > float(dungeon.call("key_chance_for", 0.0)), "luck raises the key chance")
+	check_eq(float(dungeon.call("key_chance_for", 0.0)), key_chance, "without luck the plain key_chance")
 	# More luck (a hood), the numbers change.
 	var luck_before: String = help.tooltip_text
 	meta.call("give_piece", {"id": "copper_helmet", "rarity": 1, "type": "hood"})

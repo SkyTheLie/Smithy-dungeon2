@@ -4311,8 +4311,8 @@ msgstr "• صندوق طلایی راز: %s"
 msgid "• im Geheimraum: %s"
 msgstr "• در اتاق مخفی: %s"
 
-msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
-msgstr "• از هر دشمن معمولی: %s %% (حدود ۱ از %d)، شانس اینجا کمکی نمی‌کند"
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d, ohne Glück %s %%)"
+msgstr "• از هر دشمن معمولی: %s %% (حدود ۱ از %d، بدون شانس %s %%)"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…حداقل غنیمت را آوردی؟ نه؟ هوم. پس فقط یک چیز کمک می‌کند: معجون!"
