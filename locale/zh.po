@@ -264,6 +264,9 @@ msgstr "蓝色"
 msgid "Blau wie Gletschereis."
 msgstr "蓝得像冰川的冰。"
 
+msgid "Blaue Herzen"
+msgstr "蓝心"
+
 msgid "Blaues Herz"
 msgstr "蓝色之心"
 
@@ -274,6 +277,9 @@ msgid "Bogenschütze"
 msgstr "弓箭手"
 
 msgid "Bombe"
+msgstr "炸弹"
+
+msgid "Bomben"
 msgstr "炸弹"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
@@ -3069,6 +3075,9 @@ msgstr "还在跳动。非常缓慢。"
 msgid "Schlängelnde Schüsse, die abprallen"
 msgstr "会反弹的蛇形射击"
 
+msgid "Schlüssel"
+msgstr "钥匙"
+
 msgid "Schlüssel zerbrochen: %d"
 msgstr "碎掉的钥匙：%d"
 
@@ -3173,6 +3182,9 @@ msgstr "剑与火焰法杖：每次挥砍都会向前送出一道火焰"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "挥剑：射程短，可击中多个敌人"
+
+msgid "Schüsse"
+msgstr "弹数"
 
 msgid "Schüsse auf einmal: %d"
 msgstr "同时射出：%d"

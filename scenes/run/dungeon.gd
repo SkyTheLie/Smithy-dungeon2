@@ -1418,6 +1418,24 @@ func near_merchant() -> bool:
 	return offset.length() <= float(Content.floors_extra("shop").get("talk_distance", 3.5))
 
 
+## The nearest pedestal with an item within Pedestal.INFO_DISTANCE of the player (null if none):
+## the HUD shows what that item would change.
+func near_item_pedestal() -> Pedestal:
+	if player == null or run.is_dead():
+		return null
+	var best: Pedestal = null
+	var best_distance: float = Pedestal.INFO_DISTANCE
+	for node: Node in get_tree().get_nodes_in_group(Pedestal.GROUP):
+		var pedestal := node as Pedestal
+		if pedestal == null or not pedestal.shows_item() or not pedestal.is_inside_tree():
+			continue
+		var distance: float = pedestal.player_distance()
+		if distance <= best_distance:
+			best = pedestal
+			best_distance = distance
+	return best
+
+
 ## Trade window, right click: the merchant buys place `index` (RunState.sell_from_bag).
 ## Returns the gold (0 = nothing sold: not talking to him, or nothing to sell).
 func sell_from_bag(index: int) -> int:

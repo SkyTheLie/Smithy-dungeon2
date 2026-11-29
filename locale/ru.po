@@ -264,6 +264,9 @@ msgstr "Синий"
 msgid "Blau wie Gletschereis."
 msgstr "Синий, как ледниковый лёд."
 
+msgid "Blaue Herzen"
+msgstr "Синие сердца"
+
 msgid "Blaues Herz"
 msgstr "Синее сердце"
 
@@ -275,6 +278,9 @@ msgstr "Лучник"
 
 msgid "Bombe"
 msgstr "Бомба"
+
+msgid "Bomben"
+msgstr "Бомбы"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
 msgstr "Бомбы при взрыве выпускают огненные шары"
@@ -3069,6 +3075,9 @@ msgstr "Ещё бьётся. Очень медленно."
 msgid "Schlängelnde Schüsse, die abprallen"
 msgstr "Змеящиеся отскакивающие выстрелы"
 
+msgid "Schlüssel"
+msgstr "Ключи"
+
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Ключей сломано: %d"
 
@@ -3173,6 +3182,9 @@ msgstr "Меч и огненный посох: каждый взмах посы�
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "Взмах меча: малая дальность, бьёт нескольких врагов"
+
+msgid "Schüsse"
+msgstr "Выстрелы"
 
 msgid "Schüsse auf einmal: %d"
 msgstr "Снарядов за раз: %d"

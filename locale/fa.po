@@ -264,6 +264,9 @@ msgstr "آبی"
 msgid "Blau wie Gletschereis."
 msgstr "آبی مثل یخ یخچال."
 
+msgid "Blaue Herzen"
+msgstr "قلب‌های آبی"
+
 msgid "Blaues Herz"
 msgstr "قلب آبی"
 
@@ -275,6 +278,9 @@ msgstr "کماندار"
 
 msgid "Bombe"
 msgstr "بمب"
+
+msgid "Bomben"
+msgstr "بمب‌ها"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
 msgstr "بمب‌ها هنگام انفجار گلوله آتشین شلیک می‌کنند"
@@ -3069,6 +3075,9 @@ msgstr "هنوز می‌تپد. خیلی آهسته."
 msgid "Schlängelnde Schüsse, die abprallen"
 msgstr "تیرهای مارپیچ که کمانه می‌کنند"
 
+msgid "Schlüssel"
+msgstr "کلیدها"
+
 msgid "Schlüssel zerbrochen: %d"
 msgstr "کلیدهای شکسته: %d"
 
@@ -3173,6 +3182,9 @@ msgstr "شمشیر و عصای آتش: هر ضربه یک دنباله‌ی آت
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "ضربه شمشیر: برد کوتاه، به چند دشمن می‌خورد"
+
+msgid "Schüsse"
+msgstr "شلیک‌ها"
 
 msgid "Schüsse auf einmal: %d"
 msgstr "شلیک هم‌زمان: %d"

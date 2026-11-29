@@ -194,3 +194,4 @@ Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsi
 - ✅ Bezahlter Hebel: immer ein Heiltrank (rot) zusätzlich auf dem Tisch; Tränke zählen nicht zu den 3–4 Waren (`potions.json` `paid_pull_potion`).
 - ✅ Geister werden unsichtbar (flüstern, greifen unsichtbar nicht an, Treffer zeigt sie; `invisible`, `feature/geister-unsichtbar`).
 - ✅ Untote stehen wieder auf (jedes Mal mit 50 %, bis die Leiche zerstört ist; `revive` `times` 0, `feature/untote`).
+- ✅ Item-Podest erklärt sich: Name und Beschreibung über dem Podest, Werte-Liste links im HUD mit Vorschau (+/-) beim Davorstehen (`feature/item-info-werte`).

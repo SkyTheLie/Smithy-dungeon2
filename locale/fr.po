@@ -264,6 +264,9 @@ msgstr "Bleu"
 msgid "Blau wie Gletschereis."
 msgstr "Bleu comme la glace d'un glacier."
 
+msgid "Blaue Herzen"
+msgstr "Cœurs bleus"
+
 msgid "Blaues Herz"
 msgstr "Cœur bleu"
 
@@ -275,6 +278,9 @@ msgstr "Archer"
 
 msgid "Bombe"
 msgstr "Bombe"
+
+msgid "Bomben"
+msgstr "Bombes"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
 msgstr "Les bombes tirent des boules de feu en explosant"
@@ -3069,6 +3075,9 @@ msgstr "Il bat encore. Très lentement."
 msgid "Schlängelnde Schüsse, die abprallen"
 msgstr "Tirs sinueux qui rebondissent"
 
+msgid "Schlüssel"
+msgstr "Clés"
+
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Clés brisées : %d"
 
@@ -3173,6 +3182,9 @@ msgstr "Épée et bâton de feu : chaque coup projette une traînée de feu vers
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "Coup d'épée : courte portée, touche plusieurs ennemis"
+
+msgid "Schüsse"
+msgstr "Tirs"
 
 msgid "Schüsse auf einmal: %d"
 msgstr "Tirs simultanés : %d"
