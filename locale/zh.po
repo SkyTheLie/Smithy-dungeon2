@@ -4284,6 +4284,9 @@ msgstr "风之杖"
 msgid "Wirbelwind"
 msgstr "旋风"
 
+msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
+msgstr "效果：每次射击%d %%，幸运越高越多"
+
 msgid "Wispernde Wiese"
 msgstr "低语草原"
 

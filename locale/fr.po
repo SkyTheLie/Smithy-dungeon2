@@ -4284,6 +4284,9 @@ msgstr "Bâton du vent"
 msgid "Wirbelwind"
 msgstr "Tourbillon"
 
+msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
+msgstr "Effet : %d %% par tir, plus avec la chance"
+
 msgid "Wispernde Wiese"
 msgstr "Prairie Murmurante"
 

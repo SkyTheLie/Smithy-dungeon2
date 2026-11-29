@@ -4284,6 +4284,9 @@ msgstr "Bastón de viento"
 msgid "Wirbelwind"
 msgstr "Torbellino"
 
+msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
+msgstr "Efecto: %d %% por disparo, más con suerte"
+
 msgid "Wispernde Wiese"
 msgstr "Pradera Susurrante"
 

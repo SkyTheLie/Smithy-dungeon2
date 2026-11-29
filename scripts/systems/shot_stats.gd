@@ -3,8 +3,10 @@ extends RefCounted
 ## Everything that decides how the player shoots and moves, worked out from the start values
 ## (data/player.json), the collected items and their synergies (RunState.compute_stats).
 ## Additive values are summed up, *_mult values multiplied, "spread" takes the largest value.
-## "chance" of an item: flag -> probability per shot (e.g. {"freeze": 0.15}); several items with
+## "chance" of an item: flag -> probability per shot (e.g. {"dodge": 0.15}); several items with
 ## the same flag stack (1 - (1-a)(1-b)), luck raises every chance a little (roll()).
+## Effects on enemies (player.json effects.status_flags: burn, poison, freeze …) are never sure:
+## every item with one gives status_chance (10 %) per shot for it, stacking the same way.
 
 const MODE_FIRE: String = "fire"
 const MODE_BEAM: String = "beam"
@@ -15,8 +17,6 @@ const MODE_MELEE: String = "melee"
 ## Numbers that items may change with "<name>" (add) or "<name>_mult" (multiply).
 const NUMBERS: Array[String] = ["damage", "fire_delay", "reach", "shot_speed", "size", "spread",
 		"move_speed", "knockback", "bomb_size", "luck", "guard_time", "body"]
-## Each point of luck adds this much to every chance (0.1 = +10 %).
-const LUCK_PER_POINT: float = 0.04
 
 var damage: float = 1.0
 ## Seconds between two shots.
@@ -64,7 +64,55 @@ func chance(flag: String) -> float:
 		return 1.0
 	if not chances.has(flag):
 		return 0.0
-	return clampf(chances[flag] + luck * LUCK_PER_POINT, 0.0, 1.0)
+	return clampf(chances[flag] + luck * luck_per_point(), 0.0, 1.0)
+
+
+## Each point of luck adds this much to every chance (player.json effects.luck_chance, 0.04 = +4 %).
+static func luck_per_point() -> float:
+	return float(Content.player().get("effects", {}).get("luck_chance", 0.04))
+
+
+## true for an effect on enemies that only comes by chance (player.json effects.status_flags).
+static func is_status(flag: String) -> bool:
+	return (Content.player().get("effects", {}).get("status_flags", []) as Array).has(flag)
+
+
+## The chance per shot every item gives an effect on enemies (player.json effects.status_chance).
+static func status_chance() -> float:
+	return float(Content.player().get("effects", {}).get("status_chance", 0.1))
+
+
+## "Wirkung: 10 % je Schuss, mehr mit Glück" for an item with an effect on enemies, else "".
+static func status_text(item_id: String) -> String:
+	var data: Dictionary = Content.item(item_id)
+	var found: bool = false
+	for flag: Variant in data.get("flags", []):
+		found = found or is_status(String(flag))
+	for flag: String in (data.get("chance", {}) as Dictionary):
+		found = found or is_status(flag)
+	if not found:
+		return ""
+	return Language.translate("Wirkung: %d %% je Schuss, mehr mit Glück") % roundi(status_chance() * 100.0)
+
+
+## An item's "flags" and "chance": always-on flags, chance flags; effects on enemies become
+## status_chance per shot.
+func apply_flags(source: Dictionary) -> void:
+	var status: Dictionary = {}
+	for flag: Variant in source.get("flags", []):
+		if is_status(String(flag)):
+			status[String(flag)] = status_chance()
+		else:
+			flags[String(flag)] = true
+	var others: Dictionary = {}
+	var given: Dictionary = source.get("chance", {})
+	for flag: String in given:
+		if is_status(flag):
+			status[flag] = status_chance()
+		else:
+			others[flag] = given[flag]
+	apply_chances(others)
+	apply_chances(status)
 
 
 ## true if `flag` happens this time (always-on flags always).

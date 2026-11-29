@@ -117,7 +117,9 @@ func _burn_and_slow() -> void:
 	var enemy: Node3D = dungeon.call("spawn_enemy", "giant_rat", room_center + Vector3(3.0, 0, -2.0))
 	await physics_frame
 	var hp_before: float = enemy.get("hp")
-	enemy.call("afflict", run_state.get("stats").get("flags"), 1.0)
+	# Effects on enemies come by chance (10 % per item); here the shot that hit has them.
+	check(is_equal_approx(float(run_state.get("stats").call("chance", "burn")), 0.1), "Brandöl: 10 % per shot")
+	enemy.call("afflict", {"burn": true, "slow": true}, 1.0)
 	check(enemy.call("is_burning"), "Brandöl sets the enemy on fire")
 	check(enemy.call("is_slowed"), "Frostflechte slows the enemy")
 	check(await wait_until(func() -> bool: return not is_instance_valid(enemy) or float(enemy.get("hp")) < hp_before, 2.0), "burning hurts over time")

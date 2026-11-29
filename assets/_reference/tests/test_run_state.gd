@@ -198,9 +198,9 @@ func run() -> void:
 	var lucky: Object = run_script.new(12)
 	lucky.call("add_item", "hexenkessel")
 	var stats_now: Object = lucky.get("stats")
-	check(is_equal_approx(stats_now.call("chance", "poison"), 0.2), "Hexenkessel: 20 % poison")
+	check(is_equal_approx(stats_now.call("chance", "poison"), 0.1), "Hexenkessel: 10 % poison (every effect on enemies)")
 	lucky.call("add_item", "kristallkarte")
-	check(float(lucky.get("stats").call("chance", "poison")) > 0.2, "luck raises the chance")
+	check(float(lucky.get("stats").call("chance", "poison")) > 0.1, "luck raises the chance")
 	check_eq(lucky.get("stats").call("chance", "homing"), 0.0, "no chance without an item")
 
 	# Characters: the Krieger swings a sword and has 4 hearts, the Bogenschütze charges arrows.

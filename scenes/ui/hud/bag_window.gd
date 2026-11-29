@@ -448,7 +448,7 @@ func _refresh_run() -> void:
 		var name_text: String = Language.translate(String(data.get("name", id)))
 		if counts[id] > 1:
 			name_text += " ×%d" % counts[id]
-		icon.tooltip_text = name_text + "\n" + Language.translate(String(data.get("desc", "")))
+		icon.tooltip_text = (name_text + "\n" + Language.translate(String(data.get("desc", ""))) + "\n" + ShotStats.status_text(id)).strip_edges()
 		_items.add_child(icon)
 	if counts.is_empty():
 		var none := _small_label(Language.translate("Noch keine Items in diesem Run."), 8)

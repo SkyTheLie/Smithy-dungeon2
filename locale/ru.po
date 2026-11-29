@@ -4284,6 +4284,9 @@ msgstr "Посох ветра"
 msgid "Wirbelwind"
 msgstr "Вихрь"
 
+msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
+msgstr "Эффект: %d %% за выстрел, больше с удачей"
+
 msgid "Wispernde Wiese"
 msgstr "Шепчущий луг"
 

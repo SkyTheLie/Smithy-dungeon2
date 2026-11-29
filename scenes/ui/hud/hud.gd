@@ -345,7 +345,7 @@ func fade_out(time: float) -> void:
 
 func _on_item_added(id: String) -> void:
 	var data: Dictionary = Content.item(id)
-	show_banner(Language.translate(String(data.get("name", id))), Language.translate(String(data.get("desc", ""))))
+	show_banner(Language.translate(String(data.get("name", id))), (Language.translate(String(data.get("desc", ""))) + "\n" + ShotStats.status_text(id)).strip_edges())
 	_add_item_icon(id)
 
 
