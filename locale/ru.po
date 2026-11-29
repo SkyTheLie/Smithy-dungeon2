@@ -2274,6 +2274,9 @@ msgstr "Знаток"
 msgid "Kinderschuhe"
 msgstr "Детские ботинки"
 
+msgid "Kiste öffnen"
+msgstr "Открыть сундук"
+
 msgid "Kistenknacker"
 msgstr "Взломщик сундуков"
 
@@ -4019,6 +4022,9 @@ msgstr "Зелья"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "Зелья кладут сюда, прямо у ног. Так в подземелье до них быстро добраться."
+
+msgid "Tür aufschließen"
+msgstr "Отпереть дверь"
 
 msgid "Umgebung"
 msgstr "Окрестности"

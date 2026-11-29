@@ -40,8 +40,10 @@ var _dps_meter: DpsMeter
 var _preview_id: String = ""
 var _preview_check: float = 0.0
 const PREVIEW_CHECK_TIME: float = 0.15
-## "[F] Mit dem Händler handeln" (built in code, bottom middle).
+## "[F] Mit dem Händler handeln" / "Kiste öffnen" / "Tür aufschließen" (built in code, bottom middle).
 var talk_prompt: Label
+## What the talk prompt shows now ("merchant", "chest", "door").
+var _talk_kind: String = "merchant"
 ## "+2 Rattenfell" lines (right of the middle), newest at the bottom.
 var _loot_popups: VBoxContainer
 ## Red pulsing edge while life is low (≤ LOW_LIFE_HALVES).
@@ -137,7 +139,7 @@ func is_map_open() -> bool:
 
 
 func _process(delta: float) -> void:
-	talk_prompt.visible = dungeon.near_merchant()
+	_refresh_talk_prompt()
 	# Which item pedestal is near (not every frame: it walks the pedestals).
 	_preview_check -= delta
 	if _preview_check <= 0.0:
@@ -269,6 +271,22 @@ func _refresh_low_life() -> void:
 ## true while the low-life warning shows (tests).
 func is_low_life_shown() -> bool:
 	return _low_life != null and _low_life.visible
+
+
+## The hint at the bottom: [F] trade with the merchant, open a chest or unlock a door
+## (Dungeon.interact_kind); the text only changes when what is near changes.
+func _refresh_talk_prompt() -> void:
+	var kind: String = "merchant" if dungeon.near_merchant() else dungeon.interact_kind()
+	talk_prompt.visible = not kind.is_empty()
+	if kind == _talk_kind or kind.is_empty():
+		return
+	_talk_kind = kind
+	var text: String = Language.translate("Mit dem Händler handeln")
+	if kind == "chest":
+		text = Language.translate("Kiste öffnen")
+	elif kind == "door":
+		text = Language.translate("Tür aufschließen")
+	talk_prompt.text = "[%s] %s" % [Controls.key_name(Controls.get_key(Controls.TALK)), text]
 
 
 func _build_talk_prompt() -> void:

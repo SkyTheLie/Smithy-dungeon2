@@ -115,10 +115,6 @@ var _fighting: bool = false
 var curse_damage_mult: float = 1.0
 ## The Mysterium-Raum the player was in last (its on_leave when walking on).
 var _mystery_room: DungeonRoom = null
-## Locked door the player was told about (so the message comes once per approach).
-var _warned_door: Door = null
-## Locked chest the player was told about (once per approach).
-var _warned_chest: Chest = null
 ## Test room: built on the first P; where the player came from.
 var _test_room: DungeonRoom = null
 var _test_pedestals: Array[Pedestal] = []
@@ -981,8 +977,6 @@ func _physics_process(delta: float) -> void:
 		here.mystery.tick(delta)
 	if _fighting and enemies.is_empty():
 		_clear_room(rooms[current_cell])
-	_check_locked_doors(pos)
-	_check_chests(pos)
 	_tick_arrow_traps(delta)
 	_tick_spike_stones(delta)
 	_tick_fire_floor(delta)
@@ -1506,23 +1500,70 @@ func buy_relic() -> bool:
 	return true
 
 
-## Touching a locked door with a key opens it; without a key a message says so.
-func _check_locked_doors(pos: Vector3) -> void:
+# --- Opening with F (Controls.TALK): locked doors and chests ------------------------------
+
+## The locked door of this room the player stands at (within DOOR_TOUCH), null if none.
+func near_locked_door() -> Door:
+	if player == null or run.is_dead():
+		return null
 	for door: Door in doors_of(current_cell):
 		if not door.locked:
 			continue
-		var offset: Vector3 = door.global_position - pos
-		offset.y = 0.0
-		if offset.length() > DOOR_TOUCH:
-			if _warned_door == door:
-				_warned_door = null
+		var offset: Vector3 = (door.global_position - player.global_position) * Vector3(1, 0, 1)
+		if offset.length() <= DOOR_TOUCH:
+			return door
+	return null
+
+
+## The nearest closed chest of this room the player stands at (within Chest.REACH), null if none.
+func near_closed_chest() -> Chest:
+	var room: DungeonRoom = rooms.get(current_cell)
+	if room == null or player == null or run.is_dead():
+		return null
+	var best: Chest = null
+	var best_distance: float = Chest.REACH
+	for chest: Chest in room.chests:
+		if chest.opened:
 			continue
-		if run.use_key():
-			door.unlock()
-		elif _warned_door != door:
-			_warned_door = door
+		var distance: float = ((chest.global_position - player.global_position) * Vector3(1, 0, 1)).length()
+		if distance <= best_distance:
+			best = chest
+			best_distance = distance
+	return best
+
+
+## What F would open here: "chest", "door" or "" (the HUD shows the hint).
+func interact_kind() -> String:
+	if near_closed_chest() != null:
+		return "chest"
+	if near_locked_door() != null:
+		return "door"
+	return ""
+
+
+## F pressed: opens the chest or locked door the player stands at. A wooden chest opens, a lock
+## or vault chest and a locked door take a key (any key); without one a message. false if nothing
+## to open was near.
+func interact() -> bool:
+	var chest: Chest = near_closed_chest()
+	if chest != null:
+		if not chest.needs_key():
+			open_chest(rooms[current_cell], chest, "touch")
+		elif run.use_key():
+			open_chest(rooms[current_cell], chest, "key")
+		else:
 			AudioManager.play_sound("denied")
 			message.emit("Du brauchst einen Schlüssel")
+		return true
+	var door: Door = near_locked_door()
+	if door != null:
+		if run.use_key():
+			door.unlock()
+		else:
+			AudioManager.play_sound("denied")
+			message.emit("Du brauchst einen Schlüssel")
+		return true
+	return false
 
 
 # --- Arrow traps (floors.json "arrow_traps") ------------------------------------------
@@ -1923,31 +1964,6 @@ func add_chest(room: DungeonRoom, kind: String, at: Vector3) -> Chest:
 	room.chests.append(chest)
 	room.loot.append(chest)
 	return chest
-
-
-## Walking against a closed chest of this room: a wooden one opens, a lock or vault chest takes a
-## key (any key); without one a message (once per approach).
-func _check_chests(pos: Vector3) -> void:
-	var room: DungeonRoom = rooms.get(current_cell)
-	if room == null or run.is_dead():
-		return
-	for chest: Chest in room.chests:
-		if chest.opened:
-			continue
-		var offset: Vector3 = chest.global_position - pos
-		offset.y = 0.0
-		if offset.length() > Chest.TOUCH:
-			if _warned_chest == chest:
-				_warned_chest = null
-			continue
-		if not chest.needs_key():
-			open_chest(room, chest, "touch")
-		elif run.use_key():
-			open_chest(room, chest, "key")
-		elif _warned_chest != chest:
-			_warned_chest = chest
-			AudioManager.play_sound("denied")
-			message.emit("Du brauchst einen Schlüssel")
 
 
 ## Opens `chest` and lets its loot fall out around it (chests.json kinds: drops, table, coins,

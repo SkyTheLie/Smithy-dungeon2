@@ -2274,6 +2274,9 @@ msgstr "行家"
 msgid "Kinderschuhe"
 msgstr "童鞋"
 
+msgid "Kiste öffnen"
+msgstr "打开箱子"
+
 msgid "Kistenknacker"
 msgstr "开箱高手"
 
@@ -4019,6 +4022,9 @@ msgstr "药水"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "药水放这儿，就在脚边。在地牢里能马上拿到。"
+
+msgid "Tür aufschließen"
+msgstr "打开门锁"
 
 msgid "Umgebung"
 msgstr "周边"
