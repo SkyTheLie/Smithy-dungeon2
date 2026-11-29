@@ -67,6 +67,8 @@ def find_texts():
             if entry.get(field):
                 texts.add(entry[field])
     achievements = json.load(open(os.path.join(data, "achievements.json"), encoding="utf-8"))
+    for name in achievements.get("groups", {}).values():
+        texts.add(name)
     for entry in achievements["achievements"].values():
         for field in ("name", "desc"):
             if entry.get(field):

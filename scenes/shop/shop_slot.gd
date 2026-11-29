@@ -235,6 +235,9 @@ static func _describe_relic(piece: Dictionary, with_price: bool) -> String:
 	if with_price:
 		lines.append(Language.translate("Preis: %d Gold") % int(piece.get("price", 0)))
 	lines.append(Language.translate(String(data.get("desc", ""))))
+	var status: String = ShotStats.status_text(String(piece.get("id", "")))
+	if not status.is_empty():
+		lines.append(status)
 	return "\n".join(lines)
 
 

@@ -77,6 +77,7 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	run.item_added.connect(_on_item_added)
 	run.items_cleared.connect(_on_items_cleared)
 	run.unlocked.connect(_on_unlocked)
+	run.achievement_reached.connect(_on_achievement_reached)
 	run.synergy_found.connect(_on_synergy_found)
 	dungeon.boss_appeared.connect(_on_boss_appeared)
 	# The boss hall scene: only the picture, no HUD.
@@ -378,25 +379,23 @@ func fade_out(time: float) -> void:
 
 func _on_item_added(id: String) -> void:
 	var data: Dictionary = Content.item(id)
-	show_banner(Language.translate(String(data.get("name", id))), Language.translate(String(data.get("desc", ""))))
+	show_banner(Language.translate(String(data.get("name", id))), (Language.translate(String(data.get("desc", ""))) + "\n" + ShotStats.status_text(id)).strip_edges())
 	_add_item_icon(id)
 
 
+## An item or a character (data/characters.json) was unlocked: only a melody now; its window
+## (UnlockPopup) waits until the bag (Tab) is open or the shop comes.
 func _on_unlocked(id: String) -> void:
-	# An item or a character (data/characters.json).
-	var data: Dictionary = Content.item(id) if not Content.item(id).is_empty() else Content.character(id)
-	# After the item / synergy banners, so all can be read.
-	await get_tree().create_timer(3.2, false).timeout
-	show_banner(Language.translate("Freigeschaltet: %s") % Language.translate(String(data.get("name", id))),
-			Language.translate("Kann ab jetzt im Dungeon auftauchen"))
+	UnlockPopup.note("item:" + id)
 
 
-## An achievement was reached (data/achievements.json): banner and sound.
+func _on_achievement_reached(id: String) -> void:
+	show_achievement(id)
+
+
+## An achievement was reached (data/achievements.json): melody now, the window later (UnlockPopup).
 func show_achievement(id: String) -> void:
-	var data: Dictionary = Content.achievement(id)
-	AudioManager.play_sound("achievement")
-	show_banner(Language.translate("Erfolg: %s") % Language.translate(String(data.get("name", id))),
-			Language.translate(String(data.get("desc", ""))))
+	UnlockPopup.note("achievement:" + id)
 
 
 func _on_items_cleared() -> void:

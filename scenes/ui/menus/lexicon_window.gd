@@ -4,10 +4,12 @@ extends PanelContainer
 ##   Items: every item as a small picture. Items picked up at least once in some run (Progress)
 ##     show their picture, name, effect and the synergies they are part of (once all partners of
 ##     that synergy were found too). Others are dark: "???" and, if still locked, what unlocks
-##     them. Grouped by relic tier (data/relics.json): R1 … R4, then the items that are no relic.
+##     them. Grouped by relic tier (data/relics.json): Stufe 1 … 10, then the items that are no relic.
 ##   Gegner: every enemy, grouped by the dungeon where it first comes (Content.dungeon_enemies).
 ##     Beaten at least once (Progress.meet_enemy): picture, name, life, damage, speed, boss, its
 ##     loot (loot.json) and where it lives; before that a black silhouette and "???".
+##   Erfolge: every achievement (data/achievements.json), grouped by its "group". Reached ones show
+##     their trophy in colour; the others are grey with what is needed and how far you are.
 ## Hover or click a picture to read it.
 
 signal closed
@@ -27,8 +29,10 @@ const ICON_STATES: Array[String] = ["icon_normal_color", "icon_hover_color", "ic
 var _first_id: String = ""
 ## Sections (title + grid per relic tier / per dungeon), built in code in place of the scene's Grid.
 var _sections: VBoxContainer
-## 0 = Items, 1 = Gegner.
+## 0 = Items, 1 = Gegner, 2 = Erfolge.
 var _tab: int = 0
+## Grey for achievements not reached yet.
+const ACHIEVEMENT_GREY := Color(0.3, 0.3, 0.32, 0.8)
 var _tab_buttons: Array[Button] = []
 
 
@@ -45,11 +49,12 @@ func _ready() -> void:
 	_count.get_parent().add_child(tabs)
 	_count.get_parent().move_child(tabs, _count.get_index() + 1)
 	var group := ButtonGroup.new()
-	for i in 2:
+	var tab_names: Array[String] = [Language.translate("Items"), Language.translate("Gegner"), Language.translate("Erfolge")]
+	for i in tab_names.size():
 		var tab := Button.new()
 		tab.name = "Tab%d" % i
 		tab.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		tab.text = Language.translate("Items") if i == 0 else Language.translate("Gegner")
+		tab.text = tab_names[i]
 		tab.toggle_mode = true
 		tab.button_group = group
 		tab.focus_mode = Control.FOCUS_NONE
@@ -59,22 +64,30 @@ func _ready() -> void:
 		_tab_buttons.append(tab)
 
 
-func open() -> void:
+## Opens on tab `tab` (0 Items, 1 Gegner, 2 Erfolge; -1 = the one shown last).
+func open(tab: int = -1) -> void:
 	show()
-	show_tab(_tab)
+	show_tab(_tab if tab < 0 else tab)
 
 
-## 0 = Items, 1 = Gegner.
+## 0 = Items, 1 = Gegner, 2 = Erfolge.
 func show_tab(index: int) -> void:
-	_tab = clampi(index, 0, 1)
+	_tab = clampi(index, 0, 2)
+	var title := get_node_or_null("VBox/Title") as Label
+	if title:
+		title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		title.text = Language.translate("Erfolge") if _tab == 2 else Language.translate("Lexikon")
 	for i in _tab_buttons.size():
 		_tab_buttons[i].set_pressed_no_signal(i == _tab)
 	if _tab == 0:
 		_build()
 		_show_item(_first_id)
-	else:
+	elif _tab == 1:
 		_build_enemies()
 		_show_enemy(_first_id)
+	else:
+		_build_achievements()
+		_show_achievement(_first_id)
 
 
 func close() -> void:
@@ -157,9 +170,9 @@ func _show_item(id: String) -> void:
 	if Progress.is_discovered(id):
 		_icon.modulate = Color.WHITE
 		_name.text = Language.translate(String(data.get("name", id)))
-		_desc.text = Language.translate(String(data.get("desc", "")))
+		_desc.text = (Language.translate(String(data.get("desc", ""))) + "\n" + ShotStats.status_text(id)).strip_edges()
 		var tier: int = ShopGoods.relic_tier(id)
-		var relic: String = "R%d %s" % [tier, Language.translate("Relikt")] if tier > 0 else ""
+		var relic: String = "%s %s" % [Language.translate("Stufe %d") % tier, Language.translate("Relikt")] if tier > 0 else ""
 		_extra.text = (category_text(String(data.get("category", ""))) + "\n" + relic + "\n" + _synergy_text(id)).strip_edges()
 		return
 	var open_to_find: bool = Progress.is_unlocked(id)
@@ -279,6 +292,80 @@ func _show_enemy(id: String) -> void:
 	lines.append(Language.translate("Tempo: %s") % PauseMenu.format_number(float(data.get("speed", 0.0))))
 	_desc.text = "\n".join(lines)
 	_extra.text = (enemy_loot_text(id) + "\n" + enemy_home_text(id)).strip_edges()
+
+
+## One section per achievement group (achievements.json "groups"), the trophies in data order.
+## Progress made before the achievements existed counts too (Progress.check_achievements).
+func _build_achievements() -> void:
+	Progress.check_achievements()
+	for child: Node in _sections.get_children():
+		child.queue_free()
+	_first_id = ""
+	var groups: Dictionary = Content.get_file("achievements").get("groups", {})
+	var all: Dictionary = Content.achievements()
+	var order: Array = groups.keys()
+	for id: String in all:
+		var group: String = String((all[id] as Dictionary).get("group", ""))
+		if not order.has(group):
+			order.append(group)
+	for group: Variant in order:
+		var ids: Array[String] = []
+		for id: String in all:
+			if String((all[id] as Dictionary).get("group", "")) == String(group):
+				ids.append(id)
+		if ids.is_empty():
+			continue
+		var reached: int = ids.filter(func(id: String) -> bool: return Progress.has_achievement(id)).size()
+		var title := Label.new()
+		title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		title.add_theme_font_size_override("font_size", 11)
+		title.add_theme_color_override("font_color", Color(1, 0.86, 0.55))
+		title.text = "%s  %d / %d" % [Language.translate(String(groups.get(group, group))), reached, ids.size()]
+		_sections.add_child(title)
+		var grid := GridContainer.new()
+		grid.columns = _grid.columns
+		grid.add_theme_constant_override("h_separation", _grid.get_theme_constant("h_separation"))
+		grid.add_theme_constant_override("v_separation", _grid.get_theme_constant("v_separation"))
+		_sections.add_child(grid)
+		for id: String in ids:
+			if _first_id.is_empty():
+				_first_id = id
+			grid.add_child(_achievement_slot(id))
+	var total: int = all.keys().filter(func(id: String) -> bool: return Progress.has_achievement(id)).size()
+	_count.text = Language.translate("Erreicht: %d / %d") % [total, all.size()]
+
+
+func _achievement_slot(id: String) -> Button:
+	var slot := Button.new()
+	slot.name = "Achievement_" + id
+	slot.custom_minimum_size = SLOT_SIZE
+	slot.focus_mode = Control.FOCUS_NONE
+	slot.expand_icon = true
+	slot.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	slot.icon = load(String(Content.achievement(id).get("icon", ""))) as Texture2D
+	if not Progress.has_achievement(id):
+		for state: String in ICON_STATES:
+			slot.add_theme_color_override(state, ACHIEVEMENT_GREY)
+	slot.mouse_entered.connect(_show_achievement.bind(id))
+	slot.pressed.connect(_show_achievement.bind(id))
+	return slot
+
+
+func _show_achievement(id: String) -> void:
+	var data: Dictionary = Content.achievement(id)
+	if data.is_empty():
+		return
+	var reached: bool = Progress.has_achievement(id)
+	_icon.texture = load(String(data.get("icon", ""))) as Texture2D
+	_icon.modulate = Color.WHITE if reached else ACHIEVEMENT_GREY
+	_name.text = Language.translate(String(data.get("name", id)))
+	_desc.text = Language.translate(String(data.get("desc", "")))
+	if reached:
+		_extra.text = Language.translate("Erreicht!")
+		return
+	var steps: Array[int] = Progress.achievement_progress(id)
+	_extra.text = Language.translate("Noch nicht erreicht") + ("
+%d / %d" % [steps[0], steps[1]] if steps.size() == 2 else "")
 
 
 ## "Beute: Rattenfell (100 %), Rubin (50 %)" ("" without loot).

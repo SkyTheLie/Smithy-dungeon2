@@ -95,7 +95,7 @@ func run() -> void:
 	var second: int = (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "kraeutertasche")
 	var limit_before: int = meta.call("backpack_limit")
 	if limit_before < 2:
-		meta.call("_write", "skills", {"rucksack_riemen": 1})
+		meta.call("_write", "skills", {"rucksack": 1})
 	check(int(meta.call("backpack_limit")) >= 2, "two backpacks allowed with the strap")
 	check(meta.call("attach_backpack", second, Vector2i(8, 2), false), "a second pouch of the same kind")
 	var keys: Array = (meta.call("backpacks") as Array).map(func(p: Dictionary) -> String: return String(p.get("key", p.get("id"))))

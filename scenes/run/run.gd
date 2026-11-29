@@ -18,6 +18,8 @@ const DEATH_DELAY: float = 1.2
 @onready var end_screen: EndScreen = $EndScreen
 
 var bag_window: BagWindow
+## The window for new items and achievements (only while the bag is open).
+var unlock_popup: UnlockPopup
 ## The guide of the very first run (null otherwise or once it is over).
 var guide: DungeonGuide = null
 ## P (only in debug builds): the admin menu for testing (AdminMenu).
@@ -42,6 +44,17 @@ func _ready() -> void:
 	add_child(bag_window)
 	bag_window.setup(run, dungeon)
 	bag_window.closed.connect(_capture_mouse)
+	# New items and achievements: their window comes while the bag is open (else only a melody).
+	var popup_layer := CanvasLayer.new()
+	popup_layer.name = "UnlockLayer"
+	popup_layer.layer = bag_window.layer + 1
+	add_child(popup_layer)
+	unlock_popup = UnlockPopup.new()
+	unlock_popup.name = "UnlockPopup"
+	popup_layer.add_child(unlock_popup)
+	bag_window.visibility_changed.connect(_show_unlocks_in_bag)
+	run.unlocked.connect(func(_id: String) -> void: _show_unlocks_in_bag.call_deferred())
+	run.achievement_reached.connect(func(_id: String) -> void: _show_unlocks_in_bag.call_deferred())
 	if dungeon.guide:
 		guide = DungeonGuide.new()
 		guide.name = "Guide"
@@ -94,6 +107,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.is_pressed() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		# Clicked back into the window after alt-tab.
 		_capture_mouse()
+
+
+## While the bag (Tab) is open: the windows of what was unlocked meanwhile.
+func _show_unlocks_in_bag() -> void:
+	if unlock_popup == null:
+		return
+	if bag_window.visible:
+		unlock_popup.show_pending()
+	else:
+		unlock_popup.put_back()
 
 
 func _notification(what: int) -> void:

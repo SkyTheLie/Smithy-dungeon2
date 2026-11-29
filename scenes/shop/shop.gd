@@ -57,6 +57,8 @@ const GOLD_COLOR := Color(1, 0.86, 0.35)
 const SCREEN := Vector2(640, 360)
 const TABLE_CELL: float = 20.0
 const STASH_CELL: float = 26.0
+## Rows of the stash shown at once; more rows (trades.json stash_rows) scroll.
+const STASH_VISIBLE_ROWS: int = 4
 ## Room for the bag and its backpacks in the Inventar tab (the cells shrink to fit).
 const BAG_ROOM := Vector2(212, 140)
 ## Where the things right of the wide left column start.
@@ -72,6 +74,8 @@ var _table_panel: PanelContainer
 var _table_board: ItemBoard
 var _stash_panel: PanelContainer
 var _stash_board: ItemBoard
+## Holds the stash board; scrolls up and down once the stash has more rows than STASH_VISIBLE_ROWS.
+var _stash_scroll: ScrollContainer
 ## Pieces of the stash without room in the grid ("Kein Platz"), as single places.
 var _overflow: HFlowContainer
 var _overflow_slots: Dictionary[int, ShopSlot] = {}
@@ -107,6 +111,9 @@ var _quest_slot: ShopSlot
 var _quest_label: Label
 var _quest_window: QuestWindow
 var _quests_button: Button
+## "Erfolge" (bottom right, left of Quests): the Lexikon on its tab Erfolge.
+var _achievements_button: Button
+var _lexicon: LexiconWindow
 var _cave: TextureRect
 var _location: Label
 var _gold: Label
@@ -124,9 +131,8 @@ var _skill_window: SkillTreeWindow
 var _black: ColorRect
 ## "Freigeschaltet: …" at the top for unlocks the run did not show (Progress.take_fresh), one
 ## after another.
-var _unlock_toast: PanelContainer
-var _unlock_text: Label
-var _unlock_queue: Array[String] = []
+## The window for new items and achievements (UnlockPopup).
+var _unlock_popup: UnlockPopup
 ## true while Egon does something by himself (tutorial, lever): clicks are ignored.
 var _locked: bool = false
 var _rng := RandomNumberGenerator.new()
@@ -319,6 +325,9 @@ func _build() -> void:
 	_quests_button = _button(Language.translate("Quests"), Vector2(0, BUTTON_Y))
 	_quests_button.name = "QuestsButton"
 	_quests_button.pressed.connect(_open_quests)
+	_achievements_button = _button(Language.translate("Erfolge"), Vector2(0, BUTTON_Y))
+	_achievements_button.name = "AchievementsButton"
+	_achievements_button.pressed.connect(_open_achievements)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
 	_key_help = _label(Language.translate("R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
 	_key_help.name = "KeyHelp"
@@ -349,6 +358,9 @@ func _build() -> void:
 		_quest_window.hide()
 		_deliver(index, from_bag))
 	windows.add_child(_quest_window)
+	_lexicon = (load("res://scenes/ui/menus/lexicon_window.tscn") as PackedScene).instantiate() as LexiconWindow
+	_lexicon.hide()
+	windows.add_child(_lexicon)
 	var fade_layer := CanvasLayer.new()
 	fade_layer.layer = 10
 	add_child(fade_layer)
@@ -497,7 +509,7 @@ func _refresh_bag() -> void:
 	var limit: int = MetaState.backpack_limit()
 	_backpack_count.text = Language.translate("Rucksäcke %d/%d") % [attached, limit]
 	_backpack_count.add_theme_color_override("font_color", BOX_SAFE if attached < limit else GOLD_COLOR)
-	_backpack_count.tooltip_text = Language.translate("So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Riemen.")
+	_backpack_count.tooltip_text = Language.translate("So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3).")
 	var safe_pieces: Array = []
 	for place: Dictionary in MetaState.bag_places():
 		if int(place["x"]) >= Bag.SAFE_ORIGIN.x:
@@ -534,7 +546,11 @@ func _build_stash() -> void:
 	_stash_board.dropped.connect(_on_stash_dropped)
 	_stash_board.lock_clicked.connect(_on_lock_clicked)
 	_stash_board.show_sell_value = true
-	column.add_child(_stash_board)
+	_stash_scroll = ScrollContainer.new()
+	_stash_scroll.name = "StashScroll"
+	_stash_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(_stash_scroll)
+	_stash_scroll.add_child(_stash_board)
 	_sort_button = Button.new()
 	_sort_button.name = "SortButton"
 	_sort_button.focus_mode = Control.FOCUS_NONE
@@ -818,6 +834,8 @@ func _refresh() -> void:
 	_refresh_buy_back()
 	_quests_button.reset_size()
 	_quests_button.position.x = _skills_button.position.x - 6 - _quests_button.get_combined_minimum_size().x
+	_achievements_button.reset_size()
+	_achievements_button.position.x = _quests_button.position.x - 6 - _achievements_button.get_combined_minimum_size().x
 	# Top left: the box as "49/200" (gold / safe limit), red above the limit.
 	var box_gold: int = MetaState.box()
 	var box_limit: int = MetaState.box_limit()
@@ -842,36 +860,25 @@ func _refresh() -> void:
 	_show_unlocks()
 
 
-## Shows the items (and heroes) unlocked since the last look: by dying, Egon's lever, buying …
+## Shows the items (and heroes) unlocked and the achievements reached since the last look (by
+## dying, Egon's lever, buying …, and what waited from the dungeon) in the UnlockPopup window.
 func _show_unlocks() -> void:
-	var busy: bool = not _unlock_queue.is_empty()
-	_unlock_queue.append_array(Progress.take_fresh())
-	if busy or _unlock_queue.is_empty():
+	for id: String in Progress.take_fresh():
+		UnlockPopup.pending.append("item:" + id)
+	for id: String in Progress.take_new_achievements():
+		UnlockPopup.pending.append("achievement:" + id)
+	# Not during Egon's tours (the shop is locked then); the next refresh shows them.
+	if _locked or UnlockPopup.pending.is_empty():
 		return
-	if _unlock_toast == null:
-		_unlock_toast = _panel(Vector2.ZERO)
-		_unlock_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_unlock_toast.z_index = 20
-		_unlock_text = _label("", 11, Color(1.0, 0.86, 0.4))
-		_unlock_toast.add_child(_unlock_text)
-	while not _unlock_queue.is_empty():
-		var id: String = _unlock_queue[0]
-		var data: Dictionary = Content.item(id) if not Content.item(id).is_empty() else Content.character(id)
-		_unlock_text.text = Language.translate("Freigeschaltet: %s") % Language.translate(String(data.get("name", id)))
-		_unlock_toast.reset_size()
-		_unlock_toast.position = Vector2((640.0 - _unlock_toast.size.x) / 2.0, 34.0)
-		_unlock_toast.modulate.a = 0.0
-		_unlock_toast.visible = true
-		AudioManager.play_sound("achievement")
-		var fade := create_tween()
-		fade.tween_property(_unlock_toast, "modulate:a", 1.0, 0.25)
-		fade.tween_interval(2.2)
-		fade.tween_property(_unlock_toast, "modulate:a", 0.0, 0.4)
-		await fade.finished
-		if not is_inside_tree():
-			return
-		_unlock_queue.remove_at(0)
-	_unlock_toast.visible = false
+	if _unlock_popup == null:
+		var layer := CanvasLayer.new()
+		layer.name = "UnlockLayer"
+		layer.layer = 8
+		add_child(layer)
+		_unlock_popup = UnlockPopup.new()
+		_unlock_popup.name = "UnlockPopup"
+		layer.add_child(_unlock_popup)
+	_unlock_popup.show_pending()
 
 
 ## Width × height of the table grid (shop.json table_grid).
@@ -902,7 +909,12 @@ static func table_layout(table: Array[Dictionary]) -> Array:
 
 func _refresh_inventory() -> void:
 	var own: Array[Dictionary] = MetaState.stash()
-	_stash_board.show_pieces(own, MetaState.stash_grid())
+	var grid: Vector2i = MetaState.stash_grid()
+	_stash_board.show_pieces(own, grid)
+	# Up to STASH_VISIBLE_ROWS rows are shown; the scroll bar appears only for more.
+	var extra_width: float = 8.0 if grid.y > STASH_VISIBLE_ROWS else 0.0
+	_stash_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if grid.y > STASH_VISIBLE_ROWS else ScrollContainer.SCROLL_MODE_DISABLED
+	_stash_scroll.custom_minimum_size = Vector2(grid.x * STASH_CELL + extra_width, mini(grid.y, STASH_VISIBLE_ROWS) * STASH_CELL)
 	for child: Node in _overflow.get_children():
 		child.queue_free()
 	_overflow_slots.clear()
@@ -1907,6 +1919,16 @@ func get_dialog() -> DialogBox:
 
 func get_skill_window() -> SkillTreeWindow:
 	return _skill_window
+
+
+## The Lexikon on its tab Erfolge (every achievement, reached ones in colour).
+func _open_achievements() -> void:
+	if _locked:
+		return
+	_board.hide()
+	_skill_window.hide()
+	_quest_window.hide()
+	_lexicon.open(2)
 
 
 func _open_skills() -> void:

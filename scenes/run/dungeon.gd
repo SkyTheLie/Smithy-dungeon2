@@ -340,6 +340,8 @@ func _build_room(cell: Vector2i) -> void:
 			room.spawn_list.append(GUIDE_ENEMY)
 		FloorLayout.NORMAL when _rolls_fire_floor(room, _usable_doors(neighbours)):
 			pass
+		FloorLayout.NORMAL when _rolls_quiet_room(room):
+			_build_quiet_room(room)
 		FloorLayout.NORMAL:
 			var chamber: bool = _rolls_chest_chamber(room)
 			if not chamber:
@@ -395,7 +397,7 @@ func _place_leader() -> void:
 	for cell: Vector2i in layout.rooms:
 		if layout.get_type(cell) != FloorLayout.NORMAL or cell == guide_cell or layout.distance.get(cell, 0) < 2:
 			continue
-		if rooms.has(cell) and (rooms[cell] as DungeonRoom).fire_floor != null:
+		if rooms.has(cell) and ((rooms[cell] as DungeonRoom).fire_floor != null or not (rooms[cell] as DungeonRoom).quiet.is_empty()):
 			continue
 		var gap: float = absf(float(layout.distance.get(cell, 0)) - middle)
 		if gap < best_gap - 0.01:
@@ -408,6 +410,48 @@ func _place_leader() -> void:
 	var room: DungeonRoom = rooms[best[rng.randi() % best.size()]]
 	room.leader = Content.pick_weighted(table, rng)
 	room.spawn_list.resize(ceili(room.spawn_list.size() / 2.0))
+
+
+## A quiet room (floors.json quiet_rooms): no enemies; "traps" = only traps, "empty" = nothing.
+## Own random numbers per room; never next to the start or on the tutorial floor.
+func _rolls_quiet_room(room: DungeonRoom) -> bool:
+	var rules: Dictionary = Content.floors_extra("quiet_rooms")
+	if rules.is_empty() or guide or floor_index < int(rules.get("from_floor", 1)) or layout.distance.get(room.cell, 99) <= 1:
+		return false
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, floor_index, room.cell, "quiet"])
+	if rng.randf() >= float(rules.get("chance", 0.0)):
+		return false
+	room.quiet = Content.pick_weighted(rules.get("types", [["traps", 1]]), rng)
+	return true
+
+
+func _build_quiet_room(room: DungeonRoom) -> void:
+	room.spawn_list.clear()
+	if room.quiet != "traps":
+		return
+	var rules: Dictionary = Content.floors_extra("quiet_rooms")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, floor_index, room.cell, "quiet_traps"])
+	# The floor's own traps, twice as many; floors without any get spikes.
+	var list: Array = []
+	for entry: Array in floor_data.get("hazards", []):
+		var amount: Array = entry[1]
+		list.append([entry[0], [int(amount[0]) * 2, int(amount[-1]) * 2]])
+	if list.is_empty():
+		list = rules.get("trap_hazards", [])
+	_place_hazards(room, list, rng.randi())
+	if rng.randf() < float(rules.get("arrow_chance", 0.0)):
+		add_arrow_traps(room, Content.pick_weighted(Content.floors_extra("arrow_traps").get("kinds", [["timed", 1]]), rng), rng)
+	var stones: Array = rules.get("stones", [0, 0])
+	var used: Array[String] = []
+	for i in rng.randi_range(int(stones[0]), int(stones[-1])):
+		var path: String = Content.pick_weighted(Content.floors_extra("spike_stones").get("paths", [["line_x", 1]]), rng)
+		var key: String = "%s_%d" % [path, i] if path.begins_with("line") else path
+		if used.has(key):
+			continue
+		used.append(key)
+		add_spike_stone(room, path, i, rng)
 
 
 ## On a floor with data/mystery_rooms.json chance: one normal room becomes a Mysterium-Raum (not the
@@ -429,7 +473,7 @@ func _place_mystery() -> void:
 		if layout.get_type(cell) != FloorLayout.NORMAL or cell == guide_cell or layout.distance.get(cell, 0) < 2:
 			continue
 		var room: DungeonRoom = rooms[cell]
-		if not room.leader.is_empty() or room.fire_floor != null or room.chamber_radius > 0.0:
+		if not room.leader.is_empty() or room.fire_floor != null or room.chamber_radius > 0.0 or not room.quiet.is_empty():
 			continue
 		options.append(cell)
 	if options.is_empty():
