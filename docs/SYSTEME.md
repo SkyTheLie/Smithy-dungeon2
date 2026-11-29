@@ -463,6 +463,11 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `WispLure` (`scenes/objects/wisp_lure.gd`): `Dungeon._add_wisp` stellt in normale Räume von Themen mit `wisps: true` (Sumpfufer, Tiefes Moor) mit `chance` ein grünes Licht (Kugel, Lichthof, Licht, schwebt). Erst wenn der Raum geschafft ist und der Spieler näher als `lure_distance` kommt, fliegt es zur nächsten von `spots` Stellen (Ton `voice`). An der letzten ruft es `Dungeon.wisp_reached`: Schatz (`treasure_chance`: Münzen `coins` + `per_floor`, außerhalb des Raum-Budgets) oder Hinterhalt (Türen zu, Gegner `ambush`).
 - Eigener Zufall je Raum (`hash([Seed, Ebene, Zelle, "wisp"])`). Daten: `floors.json` `wisps`. Test: `test_wisps_play`.
 
+## Wirkungs-Chance und stille Räume – 2026-11-29 (`feature/effekt-chance`)
+
+- **Wirkungen auf Gegner nur per Chance:** `player.json` `effects.status_flags` (burn, slow, poison, freeze, fear, bleed, daze). Jedes Item mit so einer Wirkung (als `flags` oder `chance`) gibt `status_chance` 10 % je Schuss (`ShotStats.apply_flags`); gleiche Wirkung von zwei Items stapelt (19 %), Glück +`luck_chance` 4 % je Punkt. Andere Chancen (z. B. Ausweichen) bleiben wie im Item. Item-Texte zeigen „Wirkung: 10 % je Schuss, mehr mit Glück“ (`ShotStats.status_text`). Test: `test_status_chance`.
+- **Stille Räume** (`floors.json` `quiet_rooms`, `Dungeon._rolls_quiet_room`): 14 % der normalen Räume ab Ebene 2 (nicht neben dem Start, nicht im Tutorial) haben keine Gegner: „traps“ (Boden-Fallen der Ebene doppelt, sonst Stacheln/versteckte Stacheln; 60 % Pfeil-Wände; 1–2 Stachelsteine) oder „empty“ (ganz leer). Kein Anführer, kein Mysterium dort (`DungeonRoom.quiet`). Test: `test_quiet_rooms_play`.
+
 ## Laden, Tausch, Rucksäcke, Freischalt-Fenster – 2026-11-29 (`feature/laden-tausch-rucksack`)
 
 - **Boss-Phasenwechsel** 0,7 s statt 1,4 s (`enemies.json` `boss_phases.transition`).

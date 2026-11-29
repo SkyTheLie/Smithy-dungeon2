@@ -170,7 +170,7 @@ func _show_item(id: String) -> void:
 	if Progress.is_discovered(id):
 		_icon.modulate = Color.WHITE
 		_name.text = Language.translate(String(data.get("name", id)))
-		_desc.text = Language.translate(String(data.get("desc", "")))
+		_desc.text = (Language.translate(String(data.get("desc", ""))) + "\n" + ShotStats.status_text(id)).strip_edges()
 		var tier: int = ShopGoods.relic_tier(id)
 		var relic: String = "%s %s" % [Language.translate("Stufe %d") % tier, Language.translate("Relikt")] if tier > 0 else ""
 		_extra.text = (category_text(String(data.get("category", ""))) + "\n" + relic + "\n" + _synergy_text(id)).strip_edges()

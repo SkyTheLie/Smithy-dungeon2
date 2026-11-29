@@ -668,9 +668,7 @@ func compute_stats() -> ShotStats:
 		for key: String in per_coin:
 			# Counted up to 99 coins only, so the gold from home does not make it too strong.
 			result.apply_adds({key: float(per_coin[key]) * mini(coins, MAX_COUNT)})
-		for flag: Variant in source.get("flags", []):
-			result.flags[String(flag)] = true
-		result.apply_chances(source.get("chance", {}))
+		result.apply_flags(source)
 		for trap: Variant in source.get("traps", []):
 			if trap is Dictionary:
 				result.traps.append((trap as Dictionary).duplicate())

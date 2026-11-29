@@ -3,7 +3,7 @@ extends PanelContainer
 ## Right of the hero in Egon's shop (tab Ausrüstung): the values the next run starts with, from
 ## what is worn and the skills (a RunState built like Game.start_new_run: use_gear + use_skills).
 ## Next to Glück a "(?)": hovering it explains luck with the real chances (data/loot.json,
-## floors.json room_drops, chests.json, player.json luck_drop, ShotStats.LUCK_PER_POINT).
+## floors.json room_drops, chests.json, player.json luck_drop, ShotStats.luck_per_point).
 ## Only shows; the rules stay in RunState / Dungeon.
 
 const TITLE_COLOR := Color(1, 0.86, 0.55)
@@ -94,7 +94,7 @@ static func luck_help(luck: float) -> String:
 	lines.append(Language.translate("• Herz oder Bombe von Gegnern: +%s %%") % _pct(luck * luck_drop * 0.5))
 	lines.append(Language.translate("• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)") % [_pct(room_chance + luck * luck_drop), _pct(room_chance)])
 	lines.append(Language.translate("• Dinge je Raum höchstens: %d (ohne Glück %d)") % [maxi(0, drops + int(floorf(luck * float(budget.get("luck_extra", 0.0))))), drops])
-	lines.append(Language.translate("• Item-Wirkungen wie Brennen oder Gift: +%s %%") % _pct(luck * ShotStats.LUCK_PER_POINT))
+	lines.append(Language.translate("• Item-Wirkungen wie Brennen oder Gift: +%s %%") % _pct(luck * ShotStats.luck_per_point()))
 	lines.append(Language.translate("Schlüssel:"))
 	var one_in: int = roundi(1.0 / key_chance) if key_chance > 0.0 else 0
 	lines.append(Language.translate("• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht") % [_pct(key_chance), one_in])

@@ -4284,6 +4284,9 @@ msgstr "عصای باد"
 msgid "Wirbelwind"
 msgstr "گردباد"
 
+msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
+msgstr "اثر: %d %% در هر شلیک، با شانس بیشتر"
+
 msgid "Wispernde Wiese"
 msgstr "چمنزار نجواگر"
 

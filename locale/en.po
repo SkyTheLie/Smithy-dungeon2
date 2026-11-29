@@ -4284,6 +4284,9 @@ msgstr "Wind Staff"
 msgid "Wirbelwind"
 msgstr "Whirlwind"
 
+msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
+msgstr "Effect: %d %% per shot, more with luck"
+
 msgid "Wispernde Wiese"
 msgstr "Whispering Meadow"
 

@@ -4284,6 +4284,9 @@ msgstr "風の杖"
 msgid "Wirbelwind"
 msgstr "つむじ風"
 
+msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
+msgstr "効果: 1発ごとに%d %%、運で上がる"
+
 msgid "Wispernde Wiese"
 msgstr "ささやく草原"
 

@@ -36,6 +36,8 @@ var hazards: Array[Hazard] = []
 ## Drops this room still gives from normal enemies and its reward (data/loot.json room_budget;
 ## -1 = not counted yet, Dungeon sets it the first time).
 var drops_left: int = -1
+## A quiet room without enemies (floors.json quiet_rooms): "traps", "empty" or "" (a normal one).
+var quiet: String = ""
 ## A Mysterium-Raum (data/mystery_rooms.json), or null.
 var mystery: MysteryRoom = null
 

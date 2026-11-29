@@ -4284,6 +4284,9 @@ msgstr "Cajado do vento"
 msgid "Wirbelwind"
 msgstr "Redemoinho"
 
+msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
+msgstr "Efeito: %d %% por tiro, mais com sorte"
+
 msgid "Wispernde Wiese"
 msgstr "Campina Sussurrante"
 

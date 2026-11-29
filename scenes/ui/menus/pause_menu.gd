@@ -118,6 +118,8 @@ func _show_item(id: String) -> void:
 	var data: Dictionary = Content.item(id)
 	_item_name.text = Language.translate(String(data.get("name", id)))
 	var lines: Array[String] = [Language.translate(String(data.get("desc", "")))]
+	if not ShotStats.status_text(id).is_empty():
+		lines.append(ShotStats.status_text(id))
 	var category: String = LexiconWindow.category_text(String(data.get("category", "")))
 	if not category.is_empty():
 		lines.append(category)
