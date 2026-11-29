@@ -264,6 +264,9 @@ msgstr "青"
 msgid "Blau wie Gletschereis."
 msgstr "氷河の氷のように青い。"
 
+msgid "Blaue Herzen"
+msgstr "青いハート"
+
 msgid "Blaues Herz"
 msgstr "青いハート"
 
@@ -274,6 +277,9 @@ msgid "Bogenschütze"
 msgstr "弓使い"
 
 msgid "Bombe"
+msgstr "爆弾"
+
+msgid "Bomben"
 msgstr "爆弾"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
@@ -3069,6 +3075,9 @@ msgstr "まだ脈打っている。とてもゆっくり。"
 msgid "Schlängelnde Schüsse, die abprallen"
 msgstr "反射する蛇行弾"
 
+msgid "Schlüssel"
+msgstr "鍵"
+
 msgid "Schlüssel zerbrochen: %d"
 msgstr "壊れた鍵: %d"
 
@@ -3173,6 +3182,9 @@ msgstr "剣と炎の杖：振るたびに炎の軌跡が前へ飛ぶ"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "剣の一振り：射程は短いが複数の敵に当たる"
+
+msgid "Schüsse"
+msgstr "弾数"
 
 msgid "Schüsse auf einmal: %d"
 msgstr "同時発射数: %d"

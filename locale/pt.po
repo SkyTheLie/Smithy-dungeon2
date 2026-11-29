@@ -264,6 +264,9 @@ msgstr "Azul"
 msgid "Blau wie Gletschereis."
 msgstr "Azul como gelo de geleira."
 
+msgid "Blaue Herzen"
+msgstr "Corações azuis"
+
 msgid "Blaues Herz"
 msgstr "Coração azul"
 
@@ -275,6 +278,9 @@ msgstr "Arqueiro"
 
 msgid "Bombe"
 msgstr "Bomba"
+
+msgid "Bomben"
+msgstr "Bombas"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
 msgstr "Bombas disparam bolas de fogo ao explodir"
@@ -3069,6 +3075,9 @@ msgstr "Ainda bate. Bem devagar."
 msgid "Schlängelnde Schüsse, die abprallen"
 msgstr "Tiros serpenteantes que ricocheteiam"
 
+msgid "Schlüssel"
+msgstr "Chaves"
+
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Chaves quebradas: %d"
 
@@ -3173,6 +3182,9 @@ msgstr "Espada e cajado de fogo: cada golpe lança um rastro de fogo para frente
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "Golpe de espada: curto alcance, atinge vários inimigos"
+
+msgid "Schüsse"
+msgstr "Tiros"
 
 msgid "Schüsse auf einmal: %d"
 msgstr "Tiros de uma vez: %d"

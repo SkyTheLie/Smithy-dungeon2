@@ -2,7 +2,8 @@ class_name Pedestal
 extends Node3D
 ## Stone pedestal with something floating above it: an item (item room, boss reward, shop) or
 ## shop goods (heart, bomb, key). Walking against it takes it; in the shop only if the coins are
-## enough (price shown above it). Empty afterwards.
+## enough (price shown above it). Empty afterwards. Standing near an item shows its name and
+## description above it (and the HUD shows what it would change, Dungeon.near_item_pedestal).
 ## Test room: refill() fills it again, show_item() puts another item on it; goods RESET and
 ## PAGE show a text instead of a picture and only send `taken` (the Dungeon does the rest).
 
@@ -11,6 +12,9 @@ signal taken(pedestal: Pedestal)
 signal message_requested(text: String)
 
 const TAKE_DISTANCE: float = 0.95
+## Closer than this, the item's name and description show above it.
+const INFO_DISTANCE: float = 2.6
+const GROUP: String = "item_pedestals"
 const STONE: String = "res://assets/sprites/rooms/styles/wall_obsidian.png"
 const RESET: String = "reset"
 const PAGE: String = "page"
@@ -27,6 +31,8 @@ var player: Node3D
 
 var _icon: Sprite3D
 var _label: Label3D
+## Name and description of the item (only while the player is near).
+var _info: Label3D
 var _time: float = 0.0
 var _empty: bool = false
 ## Shows "not enough coins" only once per approach.
@@ -60,6 +66,7 @@ func current_price() -> int:
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	RoomBuilder.box(self, Vector3(0.8, 0.8, 0.8), Vector3(0, 0.4, 0),
 			RoomBuilder.tiled_material(STONE, Vector3(0.8, 0.8, 0.8), Color(0.8, 0.8, 0.85)), RoomBuilder.LAYER_ROCKS)
 	_make_icon()
@@ -83,6 +90,45 @@ func _ready() -> void:
 	add_child(glow)
 
 
+## An item lies on it right now (not empty, not goods, not a test-room button).
+func shows_item() -> bool:
+	return not _empty and visible and not item_id.is_empty() and not _is_button()
+
+
+## Horizontal distance to the player (INF without a player).
+func player_distance() -> float:
+	if player == null:
+		return INF
+	return ((player.global_position - global_position) * Vector3(1, 0, 1)).length()
+
+
+## Name (gold) and description of the item above the pedestal, built when first needed.
+func _show_info(shown: bool) -> void:
+	if not shown:
+		if _info:
+			_info.visible = false
+		return
+	if _info == null:
+		var data: Dictionary = Content.item(item_id)
+		_info = _make_label("%s
+%s" % [Language.translate(String(data.get("name", item_id))),
+				Language.translate(String(data.get("desc", "")))], Color(1, 0.95, 0.8))
+		_info.name = "Info"
+		_info.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_info.font_size = 20
+		_info.outline_size = 6
+		_info.width = 360.0
+		_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_info.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		_info.position.y = 2.35 if _label else 1.95
+	_info.visible = true
+
+
+## The info label (tests).
+func get_info() -> Label3D:
+	return _info
+
+
 ## Test room: full again (the same item or goods).
 func refill() -> void:
 	if not _empty:
@@ -98,6 +144,9 @@ func show_item(id: String) -> void:
 	if _icon:
 		_icon.queue_free()
 		_icon = null
+	if _info:
+		_info.queue_free()
+		_info = null
 	visible = not id.is_empty()
 	process_mode = Node.PROCESS_MODE_INHERIT if visible else Node.PROCESS_MODE_DISABLED
 	_empty = id.is_empty()
@@ -142,9 +191,11 @@ func _physics_process(delta: float) -> void:
 	if _icon:
 		_icon.position.y = 1.25 + sin(_time * 2.5) * 0.06
 	if _empty or player == null or run == null:
+		_show_info(false)
 		return
 	var offset: Vector3 = player.global_position - global_position
 	offset.y = 0.0
+	_show_info(shows_item() and offset.length() <= INFO_DISTANCE)
 	if offset.length() > TAKE_DISTANCE:
 		_warned = false
 		_wait_for_leave = false
@@ -175,6 +226,7 @@ func _physics_process(delta: float) -> void:
 ## The pact was paid (RunState.take_pact added the item): only the pedestal empties.
 func _take_pact() -> void:
 	_empty = true
+	_show_info(false)
 	AudioManager.play_sound("item")
 	if _icon:
 		_icon.queue_free()
@@ -191,6 +243,7 @@ func _take() -> void:
 	if price > 0:
 		AudioManager.play_sound("buy")
 	_empty = true
+	_show_info(false)
 	if _icon:
 		_icon.queue_free()
 		_icon = null

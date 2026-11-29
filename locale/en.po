@@ -264,6 +264,9 @@ msgstr "Blue"
 msgid "Blau wie Gletschereis."
 msgstr "Blue as glacier ice."
 
+msgid "Blaue Herzen"
+msgstr "Blue hearts"
+
 msgid "Blaues Herz"
 msgstr "Blue Heart"
 
@@ -275,6 +278,9 @@ msgstr "Archer"
 
 msgid "Bombe"
 msgstr "Bomb"
+
+msgid "Bomben"
+msgstr "Bombs"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
 msgstr "Bombs shoot fireballs when they explode"
@@ -3069,6 +3075,9 @@ msgstr "Still beating. Very slowly."
 msgid "Schlängelnde Schüsse, die abprallen"
 msgstr "Snaking shots that bounce"
 
+msgid "Schlüssel"
+msgstr "Keys"
+
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Keys broken: %d"
 
@@ -3173,6 +3182,9 @@ msgstr "Sword and fire staff: every swing sends a trail of fire forward"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "Sword swing: short range, hits several enemies"
+
+msgid "Schüsse"
+msgstr "Shots"
 
 msgid "Schüsse auf einmal: %d"
 msgstr "Shots at once: %d"

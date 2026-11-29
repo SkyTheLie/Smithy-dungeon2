@@ -32,6 +32,12 @@ var _guide_label: Label
 var _potion_row: HBoxContainer
 var _potion_icon: TextureRect
 var _potion_key: Label
+## Values of the run under the counters; at an item pedestal what the item would change.
+var _stat_list: StatList
+## The item shown in the preview ("" = none) and the time to the next pedestal check.
+var _preview_id: String = ""
+var _preview_check: float = 0.0
+const PREVIEW_CHECK_TIME: float = 0.15
 ## "[F] Mit dem Händler handeln" (built in code, bottom middle).
 var talk_prompt: Label
 ## "+2 Rattenfell" lines (right of the middle), newest at the bottom.
@@ -82,6 +88,8 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	player.hurt.connect(_on_hurt)
 	player.potion_tried.connect(_on_potion_tried)
 	_build_potion_row()
+	_stat_list = StatList.new()
+	_bombs.get_parent().get_parent().add_child(_stat_list)
 	_build_talk_prompt()
 	_build_loot_popups()
 	_build_low_life()
@@ -104,6 +112,11 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	create_tween().tween_property(_fade, "color:a", 0.0, 0.6)
 
 
+## The values list (tests).
+func get_stat_list() -> StatList:
+	return _stat_list
+
+
 func toggle_map() -> void:
 	_minimap.toggle()
 
@@ -114,6 +127,15 @@ func is_map_open() -> bool:
 
 func _process(delta: float) -> void:
 	talk_prompt.visible = dungeon.near_merchant()
+	# Which item pedestal is near (not every frame: it walks the pedestals).
+	_preview_check -= delta
+	if _preview_check <= 0.0:
+		_preview_check = PREVIEW_CHECK_TIME
+		var pedestal: Pedestal = dungeon.near_item_pedestal()
+		var id: String = pedestal.item_id if pedestal else ""
+		if id != _preview_id:
+			_preview_id = id
+			_stat_list.refresh(run, _preview_id)
 	if _boss_fill_left > 0.0:
 		_boss_fill_left -= delta
 	elif _boss and is_instance_valid(_boss) and _boss.alive:
@@ -124,6 +146,8 @@ func _update_counters() -> void:
 	_bombs.text = "%02d" % run.bombs
 	_keys.text = "%02d" % run.keys
 	_refresh_potion()
+	if _stat_list:
+		_stat_list.refresh(run, _preview_id)
 	_refresh_low_life()
 
 

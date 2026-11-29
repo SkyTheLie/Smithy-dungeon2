@@ -640,6 +640,43 @@ func find_synergies() -> Array[String]:
 	return found
 
 
+## What taking item `id` would change, without taking it (HUD preview at a pedestal): key ->
+## difference, only keys that change. Keys: damage, attack_speed (shots per second), move_speed,
+## reach, luck, shots, hearts, blue_hearts (whole hearts), bombs, keys. Synergies count too.
+func preview_item(id: String) -> Dictionary[String, float]:
+	var result: Dictionary[String, float] = {}
+	var data: Dictionary = Content.item(id)
+	if data.is_empty() or stats == null:
+		return result
+	var before: ShotStats = stats
+	items.append(id)
+	var after: ShotStats = compute_stats()
+	items.pop_back()
+	# Back as before (synergies too); the same stats object, in case someone holds it.
+	compute_stats()
+	stats = before
+	var changes: Dictionary[String, float] = {
+		"damage": after.damage - before.damage,
+		"attack_speed": 1.0 / after.fire_delay - 1.0 / before.fire_delay,
+		"move_speed": after.move_speed - before.move_speed,
+		"reach": after.reach - before.reach,
+		"luck": after.luck - before.luck,
+		"shots": float(after.shots - before.shots),
+	}
+	var item_stats: Dictionary = data.get("stats", {})
+	var give: Dictionary = data.get("give", {})
+	var hearts_now: int = max_hearts
+	var hearts_after: int = clampi(max_hearts + int(item_stats.get("hearts", 0)), 1, MAX_HEARTS_LIMIT)
+	changes["hearts"] = float(hearts_after - hearts_now)
+	changes["blue_hearts"] = float(maxi(0, int(item_stats.get("blue_hearts", 0))))
+	changes["bombs"] = float(maxi(0, int(give.get("bombs", 0))))
+	changes["keys"] = float(maxi(0, int(give.get("keys", 0))))
+	for key: String in changes:
+		if absf(changes[key]) > 0.005:
+			result[key] = changes[key]
+	return result
+
+
 ## Works out `stats` from the start values, every item and every active synergy (and the coins
 ## for "per_coin" items).
 func compute_stats() -> ShotStats:
