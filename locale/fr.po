@@ -4311,8 +4311,8 @@ msgstr "• coffre mystère doré : %s"
 msgid "• im Geheimraum: %s"
 msgstr "• dans la salle secrète : %s"
 
-msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
-msgstr "• de chaque ennemi normal : %s %% (environ 1 sur %d), la chance n'aide pas ici"
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d, ohne Glück %s %%)"
+msgstr "• de chaque ennemi normal : %s %% (environ 1 sur %d, sans chance %s %%)"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…Tu as au moins le butin ? Non ? Hm. Alors une seule solution : des potions !"

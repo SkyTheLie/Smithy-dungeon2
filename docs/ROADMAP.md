@@ -183,6 +183,7 @@ Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsi
 - ✅ Quest oben rechts im Laden: nur das Wort „Quest“, der Quest-Platz klappt beim Darüberfahren auf (auch beim Ziehen eines Steins).
 - ✅ Bereit-Check: die Warnung steht auf dem Dungeon-Brett, das offen bleibt; der zweite Klick („Trotzdem betreten“) startet.
 - ✅ Goldene Mysterium-Truhe: immer ein zerbrechlicher Schlüssel, zu 10 % dazu ein Eisenschlüssel (`chests.json` `keys`).
+- ✅ Glück hilft bei allen Schlüssel-Chancen: normale Gegner +0,1 % je Glückspunkt (`loot.json` `key_luck`), Geheimraum und Mysterium-Truhe +3 % je Punkt (`luck_bonus`).
 - ✅ Geheimraum: 35 % zerbrechlicher Schlüssel, 5 % Eisenschlüssel (`loot.json` `secret_room`, Glück hilft).
 
 ### Nachricht vom 2026-11-29 (`fix/rucksaecke`)

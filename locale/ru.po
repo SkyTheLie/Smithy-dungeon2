@@ -4311,8 +4311,8 @@ msgstr "• золотой сундук тайны: %s"
 msgid "• im Geheimraum: %s"
 msgstr "• в тайной комнате: %s"
 
-msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
-msgstr "• с каждого обычного врага: %s %% (примерно 1 из %d), удача тут не помогает"
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d, ohne Glück %s %%)"
+msgstr "• с каждого обычного врага: %s %% (примерно 1 из %d, без удачи %s %%)"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…Добычу-то хоть принёс? Нет? Хм. Тогда поможет только одно: зелья!"
