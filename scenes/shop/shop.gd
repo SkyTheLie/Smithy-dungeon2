@@ -170,6 +170,8 @@ func _ready() -> void:
 	_rng.randomize()
 	_build()
 	_refresh()
+	# The shop opens on the Inventar tab (Egon's tours switch to the hero themselves).
+	_show_tab("inventory")
 	if OS.is_debug_build():
 		admin_menu = ShopAdminMenu.new()
 		admin_menu.name = "ShopAdminMenu"
@@ -371,18 +373,19 @@ func _build() -> void:
 	fade_layer.add_child(_black)
 
 
-## Left above the hero: the tabs Ausrüstung and Inventar; the Inventar tab shows the bag of the
+## Left above the hero: the tabs Inventar (open when the shop opens), Ausrüstung and Tausch; the Inventar tab shows the bag of the
 ## next run (BackpackBoard) and the safe place.
 func _build_tabs() -> void:
 	var tabs := HBoxContainer.new()
 	tabs.position = Vector2(8, 46)
 	tabs.add_theme_constant_override("separation", 2)
 	_frame.add_child(tabs)
-	_equipment_tab = _tab_button(Language.translate("Ausrüstung"), "equipment")
-	tabs.add_child(_equipment_tab)
+	# Inventar first: it is the tab that is open when the shop opens.
 	_inventory_tab_button = _tab_button(Language.translate("Inventar"), "inventory")
 	_inventory_tab_button.name = "InventoryTab"
 	tabs.add_child(_inventory_tab_button)
+	_equipment_tab = _tab_button(Language.translate("Ausrüstung"), "equipment")
+	tabs.add_child(_equipment_tab)
 	_trade_tab_button = _tab_button(Language.translate("Tausch"), "trade")
 	_trade_tab_button.name = "TradeTab"
 	tabs.add_child(_trade_tab_button)
@@ -430,7 +433,6 @@ func _build_tabs() -> void:
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.custom_minimum_size = Vector2(BAG_ROOM.x, 0)
 	column.add_child(hint)
-	_show_tab("equipment")
 
 
 ## Cell size of the bag in the Inventar tab: the whole board fits into BAG_ROOM.
