@@ -588,6 +588,9 @@ msgstr "撬锁器"
 msgid "Distelkrähe"
 msgstr "蓟鸦"
 
+msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
+msgstr "在背包（Tab）中双击：一根绳子从上方落到你面前。抓住它，你就能带着身上的一切爬出去。"
+
 msgid "Doppelschuss"
 msgstr "双发"
 
@@ -1263,6 +1266,9 @@ msgstr "诅咒骷髅"
 msgid "Fluchtrolle"
 msgstr "逃脱卷轴"
 
+msgid "Fluchtseil"
+msgstr "逃生绳"
+
 msgid "Flughaut"
 msgstr "蝙蝠皮"
 
@@ -1575,8 +1581,14 @@ msgstr "幸运"
 msgid "Glück +0,5: öfter Beute."
 msgstr "幸运+0.5：更多战利品。"
 
+msgid "Glück gibt es von Items, von Ausrüstung (Kapuze, Diebeshand, Glücksschuh) und vom Skill Glückspilz."
+msgstr "幸运来自物品、装备（兜帽、盗贼之手、幸运鞋）和技能“幸运蘑菇”。"
+
 msgid "Glück hoch"
 msgstr "幸运提升"
+
+msgid "Glück macht vieles etwas wahrscheinlicher. Mit deinem Glück (%s):"
+msgstr "幸运让很多事情更容易发生。你的幸运（%s）："
 
 msgid "Glück und Schaden hoch"
 msgstr "幸运和伤害提升"
@@ -2703,8 +2715,8 @@ msgstr "任务"
 msgid "R / Rechtsklick beim Ziehen: drehen"
 msgstr "拖动时按 R / 右键：旋转"
 
-msgid "R: drehen · Shift+Klick: ins Inventar · Strg+Klick: sperren · T: sortieren"
-msgstr "R：旋转 · Shift+点击：放入背包 · Ctrl+点击：锁定 · T：整理"
+msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
+msgstr "R：旋转 · Shift+点击：放入背包 · 背包中右键：出售 · Ctrl+点击：锁定 · T：整理"
 
 msgid "Rahmenlos"
 msgstr "无边框"
@@ -3059,6 +3071,9 @@ msgstr "会反弹的蛇形射击"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "碎掉的钥匙：%d"
+
+msgid "Schlüssel:"
+msgstr "钥匙："
 
 msgid "Schlüsselform"
 msgstr "钥匙模具"
@@ -3972,6 +3987,9 @@ msgstr "背包价值：%d 金币"
 msgid "Wert: %d Gold"
 msgstr "价值:%d 金币"
 
+msgid "Werte"
+msgstr "属性"
+
 msgid "Wespenbär"
 msgstr "黄蜂熊"
 
@@ -4268,6 +4286,33 @@ msgstr "覆盖"
 
 msgid "Übungsratte"
 msgstr "练习鼠"
+
+msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
+msgstr "• 清空房间的奖励：%s %%（无幸运 %s %%）"
+
+msgid "• Beute von Gegnern: +%s %% auf jede Chance"
+msgstr "• 敌人掉落战利品：每项几率 +%s %%"
+
+msgid "• Dinge je Raum höchstens: %d (ohne Glück %d)"
+msgstr "• 每个房间最多掉落：%d（无幸运 %d）"
+
+msgid "• Herz oder Bombe von Gegnern: +%s %%"
+msgstr "• 敌人掉落心或炸弹：+%s %%"
+
+msgid "• Item-Wirkungen wie Brennen oder Gift: +%s %%"
+msgstr "• 燃烧、中毒等物品效果：+%s %%"
+
+msgid "• Münzen von Gegnern: %s %% (ohne Glück %s %%)"
+msgstr "• 敌人掉落金币：%s %%（无幸运 %s %%）"
+
+msgid "• goldene Mysterium-Truhe: %s"
+msgstr "• 金色神秘宝箱：%s"
+
+msgid "• im Geheimraum: %s"
+msgstr "• 密室中：%s"
+
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
+msgstr "• 每个普通敌人：%s %%（约 %d 个中 1 个），幸运无效"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "……至少战利品带回来了吧？没有？嗯。那只剩一个办法：药水！"

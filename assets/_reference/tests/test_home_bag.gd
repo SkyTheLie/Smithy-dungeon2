@@ -101,9 +101,28 @@ func run() -> void:
 	var keys: Array = (meta.call("backpacks") as Array).map(func(p: Dictionary) -> String: return String(p.get("key", p.get("id"))))
 	check(keys.has("kraeutertasche") and keys.has("kraeutertasche#2"), "each with its own name")
 	check(meta.call("detach_backpack", "kraeutertasche#2"), "the second comes off by its name")
+	_quick_sell(meta, shop, board, area, px)
 	shop.queue_free()
 	await process_frame
 	_keys_home(meta)
+
+
+## Right click on loot in the inventory: Egon buys it at once (like dropping it on the table).
+func _quick_sell(meta: Script, shop: Control, board: Control, area: Rect2i, px: float) -> void:
+	board.call("refresh")
+	var places: Array = meta.call("bag_places")
+	var index: int = places.find_custom(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore" and int(p["x"]) < 1000)
+	check(index >= 0, "ore in the bag to sell")
+	var place: Dictionary = places[index]
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_RIGHT
+	click.pressed = true
+	click.position = (Vector2(Vector2i(int(place["x"]), int(place["y"])) - area.position) + Vector2(0.5, 0.5)) * px
+	var box: int = meta.call("box")
+	var count: int = int(place.get("count", 1))
+	board.call("_gui_input", click)
+	check_eq(int(meta.call("box")), box + 3 * count, "a right click sells it")
+	check(not (meta.call("bag_places") as Array).any(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore" and int(p["x"]) < 1000), "the ore left the bag")
 
 
 func _gear_in_bag(meta: Script, board: Control, area: Rect2i, px: float) -> void:

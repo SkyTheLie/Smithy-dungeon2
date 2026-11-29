@@ -58,6 +58,7 @@ func _ready() -> void:
 	dungeon.exit_entered.connect(_ask_flee)
 	dungeon.rope_grabbed.connect(_on_rope_grabbed)
 	dungeon.escape_read.connect(_on_escape_read)
+	dungeon.escape_rope_grabbed.connect(_on_escape_rope_grabbed)
 	pause_menu.resumed.connect(_capture_mouse)
 	_capture_mouse()
 
@@ -192,6 +193,25 @@ func _on_escape_read() -> void:
 	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
 	MetaState.end_run(0, Game.run.bag.contents(), rng)
 	end_screen.open(Game.run, false, true)
+
+
+## An escape rope from the bag (Dungeon.use_from_bag "rope"): the player climbs out like at the
+## rope after the first boss (no errand, no achievement); the coins and the whole bag come home.
+func _on_escape_rope_grabbed() -> void:
+	if _leaving or Game.run.is_dead():
+		return
+	_leaving = true
+	if bag_window.visible:
+		bag_window.close()
+	await dungeon.climb_rope(dungeon.get_escape_rope())
+	if not is_inside_tree():
+		return
+	await hud.fade_out(0.6)
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
+	MetaState.end_run(0, Game.run.bag.contents(), rng)
+	end_screen.open(Game.run, false, false, true)
 
 
 func get_flee_question() -> ConfirmationDialog:

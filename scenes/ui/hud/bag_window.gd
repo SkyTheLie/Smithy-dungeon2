@@ -207,6 +207,7 @@ func _build() -> void:
 		board.dropped.connect(_refresh_worth)
 		board.right_clicked.connect(_on_right_click)
 		board.shift_clicked.connect(shift_move)
+		board.double_clicked.connect(_on_double_click)
 		board.dropped.connect(func() -> void: _show_info(-1))
 	column.add_child(main_board)
 
@@ -489,6 +490,15 @@ func _on_right_click(index: int) -> void:
 	elif dungeon != null:
 		# RunScene closes the window when the scroll takes the player out.
 		dungeon.use_from_bag(index)
+
+
+## Double click on a piece: loot with a use (escape scroll, escape rope) is used; the window closes,
+## so the player sees the rope come down. At the merchant nothing happens (right click sells).
+func _on_double_click(index: int) -> void:
+	if _in_shop() or dungeon == null:
+		return
+	if dungeon.use_from_bag(index) and visible:
+		close()
 
 
 ## Sells place `index` to the merchant (only in the shop room). Returns the gold.

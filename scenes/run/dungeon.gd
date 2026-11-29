@@ -50,6 +50,8 @@ signal trapdoor_entered(final: bool)
 signal rope_grabbed
 ## The player read an escape scroll from the bag (use_from_bag): RunScene takes them out.
 signal escape_read
+## The player took hold of an escape rope from the bag (use_from_bag "rope"): RunScene climbs out.
+signal escape_rope_grabbed
 ## The player stepped onto the way out in the start room.
 signal exit_entered
 ## A short text for the HUD (German key).
@@ -148,6 +150,8 @@ var merchant_relic: Dictionary = {}
 const ROPE_SPOT := Vector3(-2.6, 0, 1.6)
 ## true once the boss of this floor died in its room (only then the rope may come).
 var _boss_beaten: bool = false
+## The escape rope the player let down from the bag (null = none yet).
+var _escape_rope: Rope = null
 ## true once this floor rolled for the escape scroll (data/loot.json escape_scroll).
 var _scroll_rolled: bool = false
 ## The guide of the first run is on (see above); its practice room (-1, -1 = none).
@@ -203,6 +207,7 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	_add_writings()
 	_place_leader()
 	_place_mystery()
+	_place_bomb_room()
 	if guide:
 		for door: Door in doors_of(FloorLayout.START):
 			door.set_closed(true)
@@ -432,6 +437,28 @@ func _place_mystery() -> void:
 	options.sort()
 	var chosen: DungeonRoom = rooms[options[rng.randi() % options.size()]]
 	make_mystery(chosen, Content.pick_weighted(rules.get("types", [["waves", 1]]), rng), rng.randi())
+
+
+## data/loot.json bomb_room: with its chance one normal room of the floor (with enemies, not the
+## tutorial's practice room) surely drops a bomb when it is cleared. Own random numbers.
+func _place_bomb_room() -> void:
+	var rules: Dictionary = Content.get_file("loot").get("bomb_room", {})
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, floor_index, "bomb_room"])
+	if rng.randf() >= float(rules.get("chance", 0.0)):
+		return
+	var options: Array[Vector2i] = []
+	for cell: Vector2i in layout.rooms:
+		if layout.get_type(cell) != FloorLayout.NORMAL or cell == guide_cell:
+			continue
+		var room: DungeonRoom = rooms[cell]
+		if room.spawn_list.is_empty() and room.leader.is_empty():
+			continue
+		options.append(cell)
+	if options.is_empty():
+		return
+	options.sort()
+	(rooms[options[rng.randi() % options.size()]] as DungeonRoom).bomb_room = true
 
 
 ## Makes `room` a Mysterium-Raum of `kind` (mystery_rooms.json types).
@@ -1143,6 +1170,10 @@ func _clear_room(room: DungeonRoom) -> void:
 		return
 	if room.mystery != null:
 		room.mystery.on_cleared()
+	# The bomb room of the floor (loot.json bomb_room): a sure bomb, outside the room budget.
+	if room.bomb_room:
+		room.bomb_room = false
+		_drop(room, room.position + Vector3(0.8, 0, 0.8), "bomb")
 	var drops: Dictionary = Content.floors_extra("room_drops")
 	if room_drops_left(room) > 0 and _rng.randf() < float(drops.get("chance", 0.4)) + run.stats.luck * _luck_drop():
 		_drop(room, room.position, _roll_drop())
@@ -1173,7 +1204,8 @@ func _check_floor_cleared(room: DungeonRoom) -> void:
 
 ## Right click on a piece in the bag (BagWindow, not at the merchant): loot with "use" does its
 ## thing. "escape" (the escape scroll): it is used up and the player gets out (escape_read).
-## true if something happened.
+## "rope" (the escape rope): it is used up and falls down in front of the player; taking hold of
+## it sends escape_rope_grabbed. true if something happened.
 func use_from_bag(index: int) -> bool:
 	if run.is_dead():
 		return false
@@ -1187,7 +1219,50 @@ func use_from_bag(index: int) -> bool:
 				return false
 			escape_read.emit()
 			return true
+		"rope":
+			if _escape_rope != null or not rooms.has(current_cell) or not run.bag.remove(id, 1):
+				return false
+			_let_down_escape_rope()
+			return true
 	return false
+
+
+## The escape rope comes down this far in front of the player (nearer if a wall is there).
+const ESCAPE_ROPE_AHEAD: float = 1.4
+
+
+func _let_down_escape_rope() -> void:
+	var forward: Vector3 = -player.global_transform.basis.z
+	forward.y = 0.0
+	if forward.length() < 0.01:
+		forward = Vector3.FORWARD
+	forward = forward.normalized()
+	# In front of the player; with a wall there, the side with the most room (it never lands on them).
+	var from: Vector3 = player.global_position + Vector3(0, 0.6, 0)
+	var best_dir: Vector3 = forward
+	var ahead: float = -1.0
+	for dir: Vector3 in [forward, forward.rotated(Vector3.UP, PI / 2.0), forward.rotated(Vector3.UP, -PI / 2.0), -forward]:
+		var query := PhysicsRayQueryParameters3D.create(from, from + dir * (ESCAPE_ROPE_AHEAD + 0.5), RoomBuilder.LAYER_WORLD | RoomBuilder.LAYER_ROCKS)
+		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+		var free: float = ESCAPE_ROPE_AHEAD if hit.is_empty() else clampf(from.distance_to(hit["position"]) - 0.5, 0.0, ESCAPE_ROPE_AHEAD)
+		if free > ahead + 0.01:
+			ahead = free
+			best_dir = dir
+		if free >= ESCAPE_ROPE_AHEAD:
+			break
+	forward = best_dir
+	_escape_rope = Rope.new()
+	_escape_rope.name = "EscapeRope"
+	_escape_rope.player = player
+	_escape_rope.grabbed.connect(escape_rope_grabbed.emit)
+	(rooms[current_cell] as DungeonRoom).add_child(_escape_rope)
+	_escape_rope.global_position = Vector3(player.global_position.x, 0, player.global_position.z) + forward * ahead
+	message.emit("Ein Seil fällt vom Himmel!")
+
+
+## The escape rope the player let down (null = none).
+func get_escape_rope() -> Rope:
+	return _escape_rope
 
 
 ## Extra drop chance per point of luck (data/player.json effects).
@@ -2136,18 +2211,21 @@ func get_rope() -> Rope:
 
 ## The player climbs the rope out of the dungeon (RunScene calls it after rope_grabbed): steps
 ## to it, looks up, climbs. Returns when they are up (or the scene is gone).
-func climb_rope() -> void:
-	if _rope == null:
+## `rope`: which one (null = the rope after the first boss).
+func climb_rope(rope: Rope = null) -> void:
+	if rope == null:
+		rope = _rope
+	if rope == null:
 		return
 	player.controls_enabled = false
 	player.invulnerable = 999.0
 	player.velocity = Vector3.ZERO
 	# The player's own movement (gravity) stops while they hang on the rope.
 	player.set_physics_process(false)
-	var to_rope: Vector3 = (_rope.global_position - player.global_position) * Vector3(1, 0, 1)
+	var to_rope: Vector3 = (rope.global_position - player.global_position) * Vector3(1, 0, 1)
 	if to_rope.length() < 0.05:
 		to_rope = Vector3.FORWARD
-	var hold: Vector3 = _rope.global_position - to_rope.normalized() * 0.35
+	var hold: Vector3 = rope.global_position - to_rope.normalized() * 0.35
 	var tween := create_tween()
 	tween.tween_property(player, "global_position", Vector3(hold.x, player.global_position.y, hold.z), 0.3)
 	tween.parallel().tween_property(player, "rotation:y", atan2(-to_rope.x, -to_rope.z), 0.3)

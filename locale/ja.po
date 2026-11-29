@@ -588,6 +588,9 @@ msgstr "鍵開け具"
 msgid "Distelkrähe"
 msgstr "アザミガラス"
 
+msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
+msgstr "インベントリ（Tab）でダブルクリック：目の前に上からロープが下りてくる。つかめば持ち物すべてと一緒に外へ登れる。"
+
 msgid "Doppelschuss"
 msgstr "ダブルショット"
 
@@ -1263,6 +1266,9 @@ msgstr "呪われた骸骨"
 msgid "Fluchtrolle"
 msgstr "脱出の巻物"
 
+msgid "Fluchtseil"
+msgstr "脱出ロープ"
+
 msgid "Flughaut"
 msgstr "コウモリの皮"
 
@@ -1575,8 +1581,14 @@ msgstr "運"
 msgid "Glück +0,5: öfter Beute."
 msgstr "運+0.5：戦利品が出やすい。"
 
+msgid "Glück gibt es von Items, von Ausrüstung (Kapuze, Diebeshand, Glücksschuh) und vom Skill Glückspilz."
+msgstr "運はアイテム、装備（フード、盗賊の手、幸運の靴）、スキル「幸運キノコ」で上がる。"
+
 msgid "Glück hoch"
 msgstr "運上昇"
+
+msgid "Glück macht vieles etwas wahrscheinlicher. Mit deinem Glück (%s):"
+msgstr "運はいろいろな確率を少し上げる。今の運（%s）では："
 
 msgid "Glück und Schaden hoch"
 msgstr "運とダメージ上昇"
@@ -2703,8 +2715,8 @@ msgstr "クエスト"
 msgid "R / Rechtsklick beim Ziehen: drehen"
 msgstr "ドラッグ中にR / 右クリック：回転"
 
-msgid "R: drehen · Shift+Klick: ins Inventar · Strg+Klick: sperren · T: sortieren"
-msgstr "R：回転・Shift+クリック：インベントリへ・Ctrl+クリック：ロック・T：整理"
+msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
+msgstr "R：回転・Shift+クリック：インベントリへ・インベントリで右クリック：売る・Ctrl+クリック：ロック・T：整理"
 
 msgid "Rahmenlos"
 msgstr "ボーダーレス"
@@ -3059,6 +3071,9 @@ msgstr "反射する蛇行弾"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "壊れた鍵: %d"
+
+msgid "Schlüssel:"
+msgstr "鍵："
 
 msgid "Schlüsselform"
 msgstr "鍵の鋳型"
@@ -3972,6 +3987,9 @@ msgstr "カバンの価値：%d ゴールド"
 msgid "Wert: %d Gold"
 msgstr "価値:%d ゴールド"
 
+msgid "Werte"
+msgstr "ステータス"
+
 msgid "Wespenbär"
 msgstr "ハチグマ"
 
@@ -4268,6 +4286,33 @@ msgstr "上書き"
 
 msgid "Übungsratte"
 msgstr "練習用ネズミ"
+
+msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
+msgstr "• 部屋を片付けた報酬：%s %%（運なし %s %%）"
+
+msgid "• Beute von Gegnern: +%s %% auf jede Chance"
+msgstr "• 敵の戦利品：各確率 +%s %%"
+
+msgid "• Dinge je Raum höchstens: %d (ohne Glück %d)"
+msgstr "• 1部屋の最大ドロップ数：%d（運なし %d）"
+
+msgid "• Herz oder Bombe von Gegnern: +%s %%"
+msgstr "• 敵のハートか爆弾：+%s %%"
+
+msgid "• Item-Wirkungen wie Brennen oder Gift: +%s %%"
+msgstr "• 炎上や毒などのアイテム効果：+%s %%"
+
+msgid "• Münzen von Gegnern: %s %% (ohne Glück %s %%)"
+msgstr "• 敵のコイン：%s %%（運なし %s %%）"
+
+msgid "• goldene Mysterium-Truhe: %s"
+msgstr "• 金のミステリー宝箱：%s"
+
+msgid "• im Geheimraum: %s"
+msgstr "• 隠し部屋：%s"
+
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
+msgstr "• 通常の敵1体ごと：%s %%（約%d体に1つ）、運は効かない"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…せめて戦利品は？ない？ふむ。なら手は一つ、薬だ！"

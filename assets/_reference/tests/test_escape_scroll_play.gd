@@ -5,6 +5,9 @@ extends "res://assets/_reference/_lib/base_test.gd"
 ##     scroll (the test picks a seed that hits); while a normal room is left nothing happens;
 ##   - a right click on the scroll in the bag (Dungeon.use_from_bag) uses it up and the run ends
 ##     like fleeing at the ladder (the bag comes home);
+##   - data/loot.json bomb_room: at most one bomb room per floor, clearing it drops a bomb once;
+##   - the escape rope (loot use "rope", 1 x 2, Egon's trade): used from the bag it falls in front of
+##     the player and hangs there (only one at a time);
 ##   - the golden mystery chest always drops a fragile key;
 ##   - the shop: the readiness warning stays on the dungeon board ("Trotzdem betreten").
 
@@ -35,6 +38,8 @@ func run() -> void:
 	await _golden_chest()
 	await _secret_keys()
 	await _scroll_drop()
+	_bomb_room()
+	await _escape_rope()
 	await _read_scroll()
 	scene.queue_free()
 	await process_frame
@@ -118,6 +123,58 @@ func _scroll_drop() -> void:
 	var count: int = _loot_ids(last).count("escape_scroll")
 	dungeon.call("_check_floor_cleared", last)
 	check_eq(_loot_ids(last).count("escape_scroll"), count, "only once per floor")
+
+
+func _bomb_room() -> void:
+	var chance: float = float(((script("res://scripts/core/content.gd").call("get_file", "loot") as Dictionary).get("bomb_room", {}) as Dictionary).get("chance", -1.0))
+	check(chance > 0.0 and chance <= 1.0, "bomb_room has a chance")
+	var rooms: Dictionary = dungeon.get("rooms")
+	var marked: int = 0
+	var room: Node3D = null
+	for cell: Variant in rooms:
+		if rooms[cell].get("bomb_room"):
+			marked += 1
+		if room == null and String(rooms[cell].get("type")) == "normal":
+			room = rooms[cell]
+	check(marked <= 1, "at most one bomb room per floor")
+	room.set("bomb_room", true)
+	room.set("drops_left", 0)
+	var before: int = _loot_ids(room).count("bomb")
+	dungeon.call("_clear_room", room)
+	check_eq(_loot_ids(room).count("bomb"), before + 1, "the bomb room drops a bomb, even with no budget left")
+	check(not room.get("bomb_room"), "only once")
+
+
+func _escape_rope() -> void:
+	var content: Script = script("res://scripts/core/content.gd")
+	var data: Dictionary = content.call("material", "escape_rope")
+	check_eq(String(data.get("use", "")), "rope", "the escape rope is used as a rope")
+	var size: Array = data.get("size", [])
+	check(size.size() == 2 and int(size[0]) == 1 and int(size[1]) == 2, "it is 1 x 2")
+	var trades: Array = (content.call("get_file", "trades") as Dictionary).get("trades", [])
+	check(trades.any(func(t: Variant) -> bool: return String(((t as Dictionary).get("get", {}) as Dictionary).get("loot", "")) == "escape_rope"), "Egon trades it")
+	var bag: Object = run_state.get("bag")
+	bag.call("add", "escape_rope", 1)
+	var index: int = -1
+	for i in int(bag.call("size")):
+		if String((bag.call("get_place", i) as Dictionary).get("id", "")) == "escape_rope":
+			index = i
+	check(index >= 0, "the rope is in the bag")
+	check(dungeon.call("use_from_bag", index), "used from the bag")
+	check_eq(int(bag.call("count_of", "escape_rope")), 0, "it is used up")
+	var rope: Node3D = dungeon.call("get_escape_rope")
+	check(rope != null, "a rope comes down")
+	var flat: Vector3 = (rope.global_position - player.global_position) * Vector3(1, 0, 1)
+	check(flat.length() > 0.3 and flat.length() < 2.0, "in front of the player (%.2f m)" % flat.length())
+	await wait_until(func() -> bool: return bool(rope.call("is_hanging")), 5.0)
+	check(rope.call("is_hanging"), "it hangs there")
+	bag.call("add", "escape_rope", 1)
+	for i in int(bag.call("size")):
+		if String((bag.call("get_place", i) as Dictionary).get("id", "")) == "escape_rope":
+			index = i
+	check(not dungeon.call("use_from_bag", index), "only one rope at a time")
+	bag.call("remove", "escape_rope", 1)
+	rope.set("_used", true)
 
 
 func _read_scroll() -> void:

@@ -5,6 +5,7 @@
 		{"id": "lager_gross", "give": {"ruby": 1, "amber": 1}, "get": {"stash_columns": 5}, "once": true},
 		{"id": "reliktdose", "give": {"ruby": 3}, "get": {"container": "reliktdose"}},
 		{"id": "kupferrucksack", "give": {"ruby": 3}, "get": {"backpack": "kupferrucksack"}},
+		{"id": "fluchtseil", "give": {"rat_fur": 3, "copper_ore": 2}, "get": {"loot": "escape_rope"}},
 		{"id": "eisenschluessel", "give": {"copper_ore": 3, "iron_ore": 2}, "get": {"loot": "iron_key"}},
 		{"id": "waffenstaender", "give": {"copper_ore": 5, "rotten_staff": 1}, "get": {"container": "waffenstaender"}},
 		{"id": "ruestungsstaender", "give": {"iron_ore": 4, "wolf_fur": 2}, "get": {"container": "ruestungsstaender"}},

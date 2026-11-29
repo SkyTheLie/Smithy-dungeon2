@@ -588,6 +588,9 @@ msgstr "شاه‌کلید"
 msgid "Distelkrähe"
 msgstr "کلاغ خارزار"
 
+msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
+msgstr "دوبار کلیک در کوله (Tab): طنابی از بالا جلوی تو پایین می‌افتد. آن را بگیر و با هر چه داری بالا می‌روی و بیرون می‌آیی."
+
 msgid "Doppelschuss"
 msgstr "شلیک دوتایی"
 
@@ -1263,6 +1266,9 @@ msgstr "اسکلت نفرین‌شده"
 msgid "Fluchtrolle"
 msgstr "طومار فرار"
 
+msgid "Fluchtseil"
+msgstr "طناب فرار"
+
 msgid "Flughaut"
 msgstr "پوست خفاش"
 
@@ -1575,8 +1581,14 @@ msgstr "شانس"
 msgid "Glück +0,5: öfter Beute."
 msgstr "شانس +۰٫۵: غنیمت بیشتر."
 
+msgid "Glück gibt es von Items, von Ausrüstung (Kapuze, Diebeshand, Glücksschuh) und vom Skill Glückspilz."
+msgstr "شانس از آیتم‌ها، تجهیزات (کلاه شنل، دست دزد، کفش شانس) و مهارت قارچ شانس می‌آید."
+
 msgid "Glück hoch"
 msgstr "شانس بالاتر"
+
+msgid "Glück macht vieles etwas wahrscheinlicher. Mit deinem Glück (%s):"
+msgstr "شانس خیلی چیزها را کمی محتمل‌تر می‌کند. با شانس تو (%s):"
 
 msgid "Glück und Schaden hoch"
 msgstr "شانس و آسیب بالاتر"
@@ -2703,8 +2715,8 @@ msgstr "مأموریت‌ها"
 msgid "R / Rechtsklick beim Ziehen: drehen"
 msgstr "R / کلیک راست هنگام کشیدن: چرخاندن"
 
-msgid "R: drehen · Shift+Klick: ins Inventar · Strg+Klick: sperren · T: sortieren"
-msgstr "R: چرخاندن · Shift+کلیک: به کوله · Ctrl+کلیک: قفل · T: مرتب‌سازی"
+msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
+msgstr "R: چرخاندن · Shift+کلیک: به کوله · کلیک راست در کوله: فروش · Ctrl+کلیک: قفل · T: مرتب‌سازی"
 
 msgid "Rahmenlos"
 msgstr "بدون حاشیه"
@@ -3059,6 +3071,9 @@ msgstr "تیرهای مارپیچ که کمانه می‌کنند"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "کلیدهای شکسته: %d"
+
+msgid "Schlüssel:"
+msgstr "کلیدها:"
 
 msgid "Schlüsselform"
 msgstr "قالب کلید"
@@ -3972,6 +3987,9 @@ msgstr "ارزش کیسه: %d طلا"
 msgid "Wert: %d Gold"
 msgstr "ارزش: %d طلا"
 
+msgid "Werte"
+msgstr "ویژگی‌ها"
+
 msgid "Wespenbär"
 msgstr "خرس زنبوری"
 
@@ -4268,6 +4286,33 @@ msgstr "بازنویسی"
 
 msgid "Übungsratte"
 msgstr "موش تمرینی"
+
+msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
+msgstr "• پاداش پاک‌کردن یک اتاق: %s %% (بدون شانس %s %%)"
+
+msgid "• Beute von Gegnern: +%s %% auf jede Chance"
+msgstr "• غنیمت از دشمنان: +%s %% به هر شانس"
+
+msgid "• Dinge je Raum höchstens: %d (ohne Glück %d)"
+msgstr "• حداکثر چیز در هر اتاق: %d (بدون شانس %d)"
+
+msgid "• Herz oder Bombe von Gegnern: +%s %%"
+msgstr "• قلب یا بمب از دشمنان: +%s %%"
+
+msgid "• Item-Wirkungen wie Brennen oder Gift: +%s %%"
+msgstr "• اثر آیتم‌ها مثل سوختن یا سم: +%s %%"
+
+msgid "• Münzen von Gegnern: %s %% (ohne Glück %s %%)"
+msgstr "• سکه از دشمنان: %s %% (بدون شانس %s %%)"
+
+msgid "• goldene Mysterium-Truhe: %s"
+msgstr "• صندوق طلایی راز: %s"
+
+msgid "• im Geheimraum: %s"
+msgstr "• در اتاق مخفی: %s"
+
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
+msgstr "• از هر دشمن معمولی: %s %% (حدود ۱ از %d)، شانس اینجا کمکی نمی‌کند"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…حداقل غنیمت را آوردی؟ نه؟ هوم. پس فقط یک چیز کمک می‌کند: معجون!"

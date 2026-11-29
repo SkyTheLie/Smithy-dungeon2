@@ -588,6 +588,9 @@ msgstr "Lockpick"
 msgid "Distelkrähe"
 msgstr "Thistle Crow"
 
+msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
+msgstr "Double click in the inventory (Tab): a rope drops down in front of you. Grab it and you climb out with everything you carry."
+
 msgid "Doppelschuss"
 msgstr "Double shot"
 
@@ -1263,6 +1266,9 @@ msgstr "Cursed Skeleton"
 msgid "Fluchtrolle"
 msgstr "Escape Scroll"
 
+msgid "Fluchtseil"
+msgstr "Escape Rope"
+
 msgid "Flughaut"
 msgstr "Bat skin"
 
@@ -1575,8 +1581,14 @@ msgstr "Luck"
 msgid "Glück +0,5: öfter Beute."
 msgstr "Luck +0.5: more loot."
 
+msgid "Glück gibt es von Items, von Ausrüstung (Kapuze, Diebeshand, Glücksschuh) und vom Skill Glückspilz."
+msgstr "You get luck from items, from gear (hood, thief's hand, lucky shoe) and from the skill Lucky devil."
+
 msgid "Glück hoch"
 msgstr "Luck up"
+
+msgid "Glück macht vieles etwas wahrscheinlicher. Mit deinem Glück (%s):"
+msgstr "Luck makes many things a little more likely. With your luck (%s):"
 
 msgid "Glück und Schaden hoch"
 msgstr "Luck and damage up"
@@ -2703,8 +2715,8 @@ msgstr "Quests"
 msgid "R / Rechtsklick beim Ziehen: drehen"
 msgstr "R / right click while dragging: rotate"
 
-msgid "R: drehen · Shift+Klick: ins Inventar · Strg+Klick: sperren · T: sortieren"
-msgstr "R: turn · Shift+click: to inventory · Ctrl+click: lock · T: sort"
+msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
+msgstr "R: turn · Shift+click: to inventory · Right click in inventory: sell · Ctrl+click: lock · T: sort"
 
 msgid "Rahmenlos"
 msgstr "Borderless"
@@ -3059,6 +3071,9 @@ msgstr "Snaking shots that bounce"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Keys broken: %d"
+
+msgid "Schlüssel:"
+msgstr "Keys:"
 
 msgid "Schlüsselform"
 msgstr "Key Mold"
@@ -3972,6 +3987,9 @@ msgstr "Bag worth: %d gold"
 msgid "Wert: %d Gold"
 msgstr "Value: %d gold"
 
+msgid "Werte"
+msgstr "Stats"
+
 msgid "Wespenbär"
 msgstr "Wasp Bear"
 
@@ -4268,6 +4286,33 @@ msgstr "Overwrite"
 
 msgid "Übungsratte"
 msgstr "Practice Rat"
+
+msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
+msgstr "• Reward for clearing a room: %s %% (without luck %s %%)"
+
+msgid "• Beute von Gegnern: +%s %% auf jede Chance"
+msgstr "• Loot from enemies: +%s %% on every chance"
+
+msgid "• Dinge je Raum höchstens: %d (ohne Glück %d)"
+msgstr "• Things per room at most: %d (without luck %d)"
+
+msgid "• Herz oder Bombe von Gegnern: +%s %%"
+msgstr "• Heart or bomb from enemies: +%s %%"
+
+msgid "• Item-Wirkungen wie Brennen oder Gift: +%s %%"
+msgstr "• Item effects like burning or poison: +%s %%"
+
+msgid "• Münzen von Gegnern: %s %% (ohne Glück %s %%)"
+msgstr "• Coins from enemies: %s %% (without luck %s %%)"
+
+msgid "• goldene Mysterium-Truhe: %s"
+msgstr "• golden mystery chest: %s"
+
+msgid "• im Geheimraum: %s"
+msgstr "• in the secret room: %s"
+
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
+msgstr "• from every normal enemy: %s %% (about 1 in %d), luck does not help here"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…Did you at least bring the loot? No? Hm. Then only one thing helps: potions!"
