@@ -32,6 +32,8 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-11-29 · feature/moormutter-wandwuermer · Python `open(..., 'w')` schrieb unter Windows CRLF, ganze Dateien standen im Diff · neu: Dateien mit `newline=''` lesen und schreiben (Zeilenenden bleiben, wie sie waren) oder das Edit-Werkzeug nehmen
+
 - 2026-11-29 · fix/rucksaecke · `container_put` speicherte Beute über `_owned` (für Ausrüstung gedacht): aus 5 Erz wurde 1 Stück mit `rarity`, das danach nicht mehr als Beute galt · neu: Beute und Ausrüstung getrennt behandeln (`_is_loot` prüfen), bevor eine Hilfsfunktion ein Teil umbaut
 - 2026-11-29 · fix/rucksaecke · Angebaute Rucksäcke hießen nach ihrer Art (`id`), darum ging dieselbe Art nur einmal · 5 (Dinge, die es mehrfach geben kann, bekommen einen eigenen Namen/uid statt der Art-Id)
 
