@@ -41,9 +41,14 @@ static func stash_columns(offer: Dictionary) -> int:
 	return maxi(0, int((offer.get("get", {}) as Dictionary).get("stash_columns", 0)))
 
 
+## How many rows the stash gains from this offer (get.stash_rows, 0 = none).
+static func stash_rows(offer: Dictionary) -> int:
+	return maxi(0, int((offer.get("get", {}) as Dictionary).get("stash_rows", 0)))
+
+
 ## true when the offer gives something real: a piece for the stash or a bigger stash.
 static func gives_something(offer: Dictionary) -> bool:
-	return stash_columns(offer) > 0 or not piece_of(offer).is_empty()
+	return stash_columns(offer) > 0 or stash_rows(offer) > 0 or not piece_of(offer).is_empty()
 
 
 ## Why an offer cannot be traded now apart from its cost (translated), "" when it can.
@@ -55,6 +60,8 @@ static func lock_reason(offer: Dictionary) -> String:
 		return ""
 	if unlock.has("quest") and not MetaState.quest_done(String(unlock["quest"])):
 		return Language.translate("Nach der Quest: %s") % Language.translate(String(Quests.data(String(unlock["quest"])).get("name", "")))
+	if unlock.has("open") and not MetaState.is_dungeon_open(String(unlock["open"])):
+		return Language.translate("Erst wenn offen: %s") % Language.translate(String((Content.dungeons().get(String(unlock["open"]), {}) as Dictionary).get("name", "")))
 	if unlock.has("dungeon") and not MetaState.has_won(String(unlock["dungeon"])):
 		return Language.translate("Nach dem Sieg in: %s") % Language.translate(String((Content.dungeons().get(String(unlock["dungeon"]), {}) as Dictionary).get("name", "")))
 	return Language.translate("Ab Stufe %d") % int(unlock.get("level", 0))

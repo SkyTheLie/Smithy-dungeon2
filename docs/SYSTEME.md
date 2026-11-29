@@ -463,6 +463,15 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `WispLure` (`scenes/objects/wisp_lure.gd`): `Dungeon._add_wisp` stellt in normale Räume von Themen mit `wisps: true` (Sumpfufer, Tiefes Moor) mit `chance` ein grünes Licht (Kugel, Lichthof, Licht, schwebt). Erst wenn der Raum geschafft ist und der Spieler näher als `lure_distance` kommt, fliegt es zur nächsten von `spots` Stellen (Ton `voice`). An der letzten ruft es `Dungeon.wisp_reached`: Schatz (`treasure_chance`: Münzen `coins` + `per_floor`, außerhalb des Raum-Budgets) oder Hinterhalt (Türen zu, Gegner `ambush`).
 - Eigener Zufall je Raum (`hash([Seed, Ebene, Zelle, "wisp"])`). Daten: `floors.json` `wisps`. Test: `test_wisps_play`.
 
+## Laden, Tausch, Rucksäcke, Freischalt-Fenster – 2026-11-29 (`feature/laden-tausch-rucksack`)
+
+- **Boss-Phasenwechsel** 0,7 s statt 1,4 s (`enemies.json` `boss_phases.transition`).
+- **Tränke auf dem Tisch:** jeder Hebel-Zug legt den Heiltrank (`always_potion`, 25 Gold) hin, mit 30 % (`table_chance`) dazu einen starken (Großer Heiltrank ab Start, Schutztrank ab Moor-Sieg).
+- **Hebel-Glück setzt zurück:** `MetaState.lucky_pulls` zählt Züge ohne R2-oder-besser-Ausrüstung; davon hängt der Bonus ab (`ShopGoods.rarity_weights`, 5 % je Zug). Kommt ein R2+, beginnt er wieder bei 0 (neuer Tag ebenso). Der Preis hängt weiter an `pulls_today`.
+- **Tausch:** je Dungeon eine Lager-Reihe (`trades.json` `lager_reihe_*`, `get.stash_rows`, einmalig, mit Beute dieses Dungeons, `unlock.open` = Dungeon offen); dazu Großer Heiltrank, Schutztrank, Fluchtseil (Moor), Eisenschlüssel (Glutschlund), Kräutertasche, Eisen-, Silber-, Karawanen-Rucksack. Lager über 4 Reihen scrollt (`Shop._stash_scroll`). `MetaState.meets` kennt `open`.
+- **Rucksäcke:** Die Skills geben keine Rucksäcke mehr. Skill **Rucksack-Platz** (`rucksack`, 2 Stufen, 250/1500 Gold, 2. Stufe ab Moor): je ein Rucksack mehr anbaubar, höchstens `meta.json` `bag.backpack_max` 3. Rucksäcke kommen von Egons Tisch und aus dem Tausch.
+- **Freischalt-Fenster** (`scenes/ui/menus/unlock_popup.gd`, `UnlockPopup`): neues Item als Silhouette auf heller Platte mit Name und Text, Erfolg mit farbigem Pokal; mehrere nacheinander („Nächstes“). Im Dungeon nur bei offenem Tab (`Run._show_unlocks_in_bag`), sonst nur Melodie (`achievement`) und das Fenster wartet (`UnlockPopup.pending`, auch bis in den Laden); Tab zu = es wartet wieder. Im Laden sofort (nicht während Egons Touren). Ersetzt die Banner und die Laden-Meldung oben. Test: `test_unlock_popup`.
+
 ## Erfolge-Fenster – 2026-11-28 (`feature/erfolge-fenster`)
 
 - `data/achievements.json`: 38 Erfolge in 5 Gruppen (`groups`: Abenteuer, Kampf, Bosse, Bei Egon, Geheimnisse), Bilder = Pokale aus Smithy. Jeder mit `unlock` wie bei Items (`count`, `kills`, `wins`, `best`, `boss`, `discovered`, `fast_win`); `first_boss` ohne `unlock` schaltet weiter der Code frei (Seil).
@@ -604,7 +613,7 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 ## Ausrüstung im Inventar, Rucksack-Grenze – 2026-11-27, `feature/ausruestung-im-inventar`
 
 - **Ausrüstung, Relikte und Tränke** lassen sich im Laden aus dem Lager ins Inventar ziehen (auch in den sicheren Platz) und kommen mit in den Dungeon. Ein Platz im `Bag` ist dann ein Teil mit eigenen Feldern (`rarity` / `relic`, `left` / `potion`), Anzahl 1, Größe nach `ShopGoods.piece_size` (`Bag.is_piece`, `size_of`, `put_place`, `add_piece`, `fits_piece`). Im Dungeon: verschieben ja, fallen lassen nein (es gibt kein Bodenbild dafür), der Händler kauft sie nicht. Beim Tod weg, außer im sicheren Platz; nach einem guten Run wieder im Inventar zu Hause. Ins Lager zurück mit Seltenheit.
-- **Rucksack-Grenze:** `meta.json` `bag.backpack_slots` (1) + Skill **Rucksack-Riemen** (`effect.backpack_slots`, 4 Stufen) = `MetaState.backpack_limit`. Anbauen über der Grenze geht nicht (rot). Über dem Inventar im Laden steht „Rucksäcke 1/2“.
+- **Rucksack-Grenze:** `meta.json` `bag.backpack_slots` (1) + Skill **Rucksack-Platz** (`rucksack`, `effect.backpack_slots`, 2 Stufen), höchstens `bag.backpack_max` 3 = `MetaState.backpack_limit` (seit 2026-11-29; vorher Rucksack-Riemen mit 4 Stufen und Skills, die Rucksäcke schenkten). Anbauen über der Grenze geht nicht (rot). Über dem Inventar im Laden steht „Rucksäcke 1/2“.
 - **Skillbaum:** die Rucksack-Kette steht nebeneinander (links nach rechts); Ketten in derselben Zeile bekommen eine gerade Linie von der letzten Stufe (`SkillTree.build`). Gruppen Relikte und Laden nach rechts gerückt.
 - **Ziehen:** das Bild unter der Maus nimmt die Feldgröße des Rasters an, über dem es gerade ist (`BagBoard.fit_preview`, `DragPreview.use_cell`).
 - **Tab-Fenster im Dungeon:** feste Größe (`BagWindow.PANEL_SIZE` 300×292), Beschreibung mit fester Fläche (200 px breit, 7 Zeilen); das Fenster springt beim Überfahren nicht mehr.
@@ -646,7 +655,7 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - Angebaute Rucksäcke: Platzierung `{id, key, x, y, rot}`; `BagLayout.key_of` (alte Spielstände: key = id), `new_key` gibt „id#2“ usw. `Bag.cells` speichert den key. `MetaState.place_backpack` / `detach_backpack` / `backpack_in_use` nehmen den key.
 - Im Lager ist ein Rucksack `{id, backpack, uid, items}` und wird wie ein Behälter behandelt (`ShopGoods.is_box`, `container_data` liefert für Rucksäcke `kind: "bag"`, Plätze = Breite × Höhe, Beute stapelt wie im Inventar). `MetaState.box_uid` gibt alten Rucksäcken eine uid. `attach_backpack` legt den Inhalt zuerst auf die eigenen Felder, sonst irgendwo ins Inventar (passt etwas nicht: nichts ändert sich). `detach_backpack` packt alles, was (auch halb) auf seinen Feldern liegt, hinein; Quest-Steine/Gold verhindern das Abnehmen. Ein voller Rucksack ist unverkäuflich.
 - `container_put` legt Beute jetzt mit ihrer Anzahl hinein (vorher wurde sie zu einem Stück mit `rarity`).
-- `ShopGoods.roll(rng, pulls, paid)`: bezahlter Hebel → `potions.json` `paid_pull_potion` immer zusätzlich (nach Egons Trank-Vorführung).
+- `ShopGoods.roll(rng, pulls, paid)`: jeder Tisch hat `potions.json` `always_potion` (Heiltrank, 25 Gold), mit `table_chance` dazu ein stärkerer (`pick_strong_potion`), beides erst nach Egons Trank-Vorführung (seit 2026-11-29; vorher nur beim bezahlten Hebel).
 
 ## Fluchtrolle, Schlüssel in Truhe und Geheimraum, Quest-Hover – 2026-11-29, `feature/schriftrolle-quest-hover`
 

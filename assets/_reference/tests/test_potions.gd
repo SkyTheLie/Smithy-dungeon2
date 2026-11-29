@@ -61,15 +61,18 @@ func _rules() -> void:
 		for place: Dictionary in goods.call("roll", rng, 0):
 			seen = seen or goods.call("is_potion", place)
 	check(seen, "after the show potions come on the table")
-	# Paid for the lever: the red potion lies there every time, besides the goods.
-	var paid_potion: String = String((script("res://scripts/core/content.gd").call("potions") as Dictionary).get("paid_pull_potion", ""))
+	# Every table: the cheap red potion, besides the goods; sometimes a stronger one too.
+	var paid_potion: String = String((script("res://scripts/core/content.gd").call("potions") as Dictionary).get("always_potion", ""))
+	var strong_seen: bool = false
 	var always: bool = true
 	for i in 20:
-		var table: Array = goods.call("roll", rng, 1, true)
+		var table: Array = goods.call("roll", rng, 1, i % 2 == 0)
+		strong_seen = strong_seen or table.any(func(place: Dictionary) -> bool: return goods.call("is_potion", place) and String(place.get("id", "")) != paid_potion)
 		var gear: int = table.filter(func(place: Dictionary) -> bool: return goods.call("is_gear", String(place.get("id", ""))) and not place.has("potion")).size()
 		always = always and table.any(func(place: Dictionary) -> bool: return goods.call("is_potion", place) and String(place.get("id", "")) == paid_potion)
 		check(gear <= int((script("res://scripts/core/content.gd").call("shop") as Dictionary).get("goods_count", [1, 3])[1]) + int(goods.call("goods_extra")), "potions do not take the place of goods")
-	check(always, "a paid lever always brings the red potion")
+	check(always, "every lever (free or paid) brings the 25-gold potion")
+	check(strong_seen, "sometimes a stronger potion lies there too")
 	check_eq(goods.call("sell_price", {"id": "heal_potion", "potion": true, "count": 1}), roundi(25 * 0.3), "Egon buys a potion back for his share")
 	meta.call("start_new")
 

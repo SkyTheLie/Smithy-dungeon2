@@ -180,7 +180,7 @@ func _enter_phase(new_phase: int) -> void:
 		_finish()
 	phase = new_phase
 	var rules: Dictionary = BossBrain.phase_rules()
-	_transition_left = float(rules.get("transition", 1.4))
+	_transition_left = float(rules.get("transition", 0.7))
 	var tints: Array = rules.get("tint", [])
 	if phase - 1 < tints.size():
 		var tint: Array = tints[phase - 1]

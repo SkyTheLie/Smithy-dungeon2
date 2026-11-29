@@ -1,5 +1,5 @@
 {
-	"_info": "Egons Tausch (Reiter Tausch im Laden): Beute gegen etwas Besonderes, ohne Gold. Jedes Angebot: give = {Beute-Id aus loot.json: Anzahl} (gezählt wird alles zu Hause: Lager, Kein Platz, Inventar und Behälter; genommen wird zuerst aus Kein Platz, dann Lager, Inventar, Behälter), get = genau eins von {container: Id aus containers.json}, {backpack: Id aus backpacks.json}, {potion: Id aus potions.json}, {loot: Beute-Id aus loot.json} (1 Stück, z. B. der Eisenschlüssel), {relic: Item-Id, runs: so viele Runs hält es}, kommt ins Lager; oder {stash_columns: n}: das Lager bekommt n Spalten mehr (für immer, kein Teil). once = true: nur einmal je Spielstand, danach steht es grau mit Schon getauscht da. unlock wie in dungeons.json (level, dungeon, quest); fehlt = immer da. Angebote, deren unlock nicht erfüllt ist, stehen grau mit dem Grund da.",
+	"_info": "Egons Tausch (Reiter Tausch im Laden): Beute gegen etwas Besonderes, ohne Gold. Jedes Angebot: give = {Beute-Id aus loot.json: Anzahl} (gezählt wird alles zu Hause: Lager, Kein Platz, Inventar und Behälter; genommen wird zuerst aus Kein Platz, dann Lager, Inventar, Behälter), get = genau eins von {container: Id aus containers.json}, {backpack: Id aus backpacks.json}, {potion: Id aus potions.json}, {loot: Beute-Id aus loot.json} (1 Stück, z. B. der Eisenschlüssel), {relic: Item-Id, runs: so viele Runs hält es}, kommt ins Lager; oder {stash_columns: n} / {stash_rows: n}: das Lager bekommt n Spalten / Reihen mehr (für immer, kein Teil; je Dungeon eine Reihe für dessen Beute, ab 5 Reihen scrollt das Lager). once = true: nur einmal je Spielstand, danach steht es grau mit Schon getauscht da. unlock wie in dungeons.json (level, dungeon = besiegt, quest, open = dieser Dungeon ist offen); fehlt = immer da. Angebote, deren unlock nicht erfüllt ist, stehen grau mit dem Grund da.",
 	"trades": [
 		{"id": "materialbeutel", "give": {"rat_fur": 3, "bat_skin": 2}, "get": {"container": "materialbeutel"}},
 		{"id": "lager_gross", "give": {"ruby": 1, "amber": 1}, "get": {"stash_columns": 5}, "once": true},
@@ -14,6 +14,19 @@
 		{"id": "reliktruhe", "give": {"emerald": 2, "ruby": 2}, "get": {"container": "reliktruhe"}, "unlock": {"quest": "glutrubin"}},
 		{"id": "ruestungskiste", "give": {"wolf_leather": 4, "silver_ore": 3}, "get": {"container": "ruestungskiste"}, "unlock": {"quest": "moorperle"}},
 		{"id": "waffenschrank", "give": {"onyx": 2, "ember_essence": 3}, "get": {"container": "waffenschrank"}, "unlock": {"quest": "frostsaphir"}},
-		{"id": "drachenherz_relikt", "give": {"diamond": 1, "dragon_hide": 2}, "get": {"relic": "diamantherz", "runs": 6}, "unlock": {"quest": "frostsaphir"}}
+		{"id": "drachenherz_relikt", "give": {"diamond": 1, "dragon_hide": 2}, "get": {"relic": "diamantherz", "runs": 6}, "unlock": {"quest": "frostsaphir"}},
+		{"id": "lager_reihe_glut", "give": {"rat_fur": 4, "copper_ore": 3, "rat_venom_fang": 2}, "get": {"stash_rows": 1}, "once": true},
+		{"id": "lager_reihe_moor", "give": {"swamp_hide": 3, "bog_core": 2, "serpent_scale": 2}, "get": {"stash_rows": 1}, "once": true, "unlock": {"open": "moor"}},
+		{"id": "lager_reihe_wiese", "give": {"feather": 3, "wolf_leather": 2, "topaz": 2}, "get": {"stash_rows": 1}, "once": true, "unlock": {"open": "wiese"}},
+		{"id": "lager_reihe_frost", "give": {"frost_pelt": 3, "harpy_feather": 2, "storm_essence": 2}, "get": {"stash_rows": 1}, "once": true, "unlock": {"open": "frost"}},
+		{"id": "lager_reihe_vulkan", "give": {"hellhound_fur": 3, "hell_leather": 2, "ember_essence": 2}, "get": {"stash_rows": 1}, "once": true, "unlock": {"open": "vulkan"}},
+		{"id": "grosser_heiltrank", "give": {"swamp_hide": 2, "heartleaf": 2}, "get": {"potion": "big_heal_potion"}, "unlock": {"open": "moor"}},
+		{"id": "schutztrank", "give": {"frost_lichen": 2, "seal_fur": 1}, "get": {"potion": "shield_potion"}, "unlock": {"open": "frost"}},
+		{"id": "fluchtseil_moor", "give": {"wisp_ember": 2, "serpent_scale": 1}, "get": {"loot": "escape_rope"}, "unlock": {"open": "moor"}},
+		{"id": "eisenschluessel_vulkan", "give": {"ash": 3, "onyx": 1}, "get": {"loot": "iron_key"}, "unlock": {"open": "vulkan"}},
+		{"id": "kraeutertasche", "give": {"rat_fur": 2, "bat_skin": 1}, "get": {"backpack": "kraeutertasche"}},
+		{"id": "eisenrucksack", "give": {"iron_ore": 4, "wolf_fur": 3}, "get": {"backpack": "eisenrucksack"}, "unlock": {"open": "moor"}},
+		{"id": "silberrucksack", "give": {"silver_ore": 3, "frost_pelt": 2}, "get": {"backpack": "silberrucksack"}, "unlock": {"open": "frost"}},
+		{"id": "karawanenrucksack", "give": {"hell_leather": 3, "dragon_hide": 2}, "get": {"backpack": "karawanenrucksack"}, "unlock": {"open": "vulkan"}}
 	]
 }

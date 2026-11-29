@@ -474,6 +474,9 @@ msgstr "O coração do dragão"
 msgid "Das Irrlicht zeigt dir einen Schatz!"
 msgstr "O fogo-fátuo mostra um tesouro para você!"
 
+msgid "Das Lager bekommt %d Reihe mehr. Für immer."
+msgstr "O depósito ganha %d fileira a mais. Para sempre."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "O depósito ganha mais %d colunas. Para sempre."
 
@@ -743,6 +746,9 @@ msgstr "Você já está saudável"
 
 msgid "Du brauchst einen Schlüssel"
 msgstr "Você precisa de uma chave"
+
+msgid "Du darfst einen Rucksack mehr an dein Inventar anbauen (höchstens 3)."
+msgstr "Você pode prender mais uma mochila ao inventário (no máximo 3)."
 
 msgid "Du fliegst und bist nach Treffern länger geschützt"
 msgstr "Você voa e fica protegido por mais tempo após golpes"
@@ -1238,6 +1244,9 @@ msgstr "Colosso de terra"
 
 msgid "Erdstab"
 msgstr "Cajado de terra"
+
+msgid "Erfolg erreicht!"
+msgstr "Conquista alcançada!"
 
 msgid "Erfolg: %s"
 msgstr "Conquista: %s"
@@ -2703,6 +2712,9 @@ msgstr "Erva-moura"
 msgid "Nachtschattensamen"
 msgstr "Sementes de erva-moura"
 
+msgid "Neu freigeschaltet!"
+msgstr "Novo desbloqueado!"
+
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "Novas relíquias duram uma masmorra a mais."
 
@@ -2771,6 +2783,9 @@ msgstr "Próxima página"
 
 msgid "Nächste Stufe: %d Gold, %d Skillpunkte, ab Spielerstufe %d"
 msgstr "Próximo nível: %d de ouro, %d pontos, a partir do nível %d"
+
+msgid "Nächstes"
+msgstr "Próximo"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "No alto do Pico Gelado o chefe final tem uma água-marinha gelada. Traga para mim. Luvas eu tenho. Por uma pequena taxa."
@@ -3059,6 +3074,9 @@ msgstr "Mochila"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Arraste uma mochila do depósito para o inventário (R gira). Devolva ao depósito para soltar."
+
+msgid "Rucksack-Platz"
+msgstr "Espaço de mochila"
 
 msgid "Rucksack-Riemen"
 msgstr "Alças de mochila"
@@ -3548,6 +3566,9 @@ msgstr "Coisa de magia. Sei lá, eu sou um vigar… é, um vendedor!"
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "Tão frio que os dedos grudam."
+
+msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
+msgstr "Este é o número de mochilas que você pode prender. Mais com a habilidade Espaço de mochila (no máximo 3)."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Riemen."
 msgstr "Podes acoplar tantas mochilas. Mais com a habilidade Alças de mochila."

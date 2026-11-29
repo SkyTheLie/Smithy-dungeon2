@@ -122,7 +122,11 @@ func _reward(offer: Dictionary, piece: Dictionary) -> Control:
 	chest.mouse_filter = Control.MOUSE_FILTER_STOP
 	chest.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	var title: String = Language.translate("Größeres Lager")
-	var text: String = Language.translate("Das Lager bekommt %d Spalten mehr. Für immer.") % Trades.stash_columns(offer)
+	var text: String = ""
+	if Trades.stash_columns(offer) > 0:
+		text = Language.translate("Das Lager bekommt %d Spalten mehr. Für immer.") % Trades.stash_columns(offer)
+	else:
+		text = Language.translate("Das Lager bekommt %d Reihe mehr. Für immer.") % Trades.stash_rows(offer)
 	if Trades.is_once(offer):
 		text += "\n" + Language.translate("Nur einmal.")
 	chest.tooltip_text = title + "\n" + text

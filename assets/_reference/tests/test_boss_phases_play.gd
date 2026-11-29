@@ -15,7 +15,7 @@ func run() -> void:
 	check(at.size() == 2 and float(at[0]) > float(at[1]), "two phase marks, going down")
 	check((rules.get("pause", []) as Array).size() == 3 and (rules.get("shot_speed", []) as Array).size() == 3 and (rules.get("tint", []) as Array).size() == 3, "pause, shot speed and colour per phase")
 	check(float((rules.get("pause", []) as Array)[2]) < float((rules.get("pause", []) as Array)[0]), "rage: shorter pauses")
-	check(float(rules.get("transition", 0.0)) >= 0.8, "a roar between the phases")
+	check(float(rules.get("transition", 0.0)) >= 0.5, "a roar between the phases")
 	var game: Node = root.get_node("Game")
 	script("res://scripts/core/content.gd").set("active_dungeon", "")
 	game.set("run", script("res://scripts/systems/run_state.gd").new(5))
