@@ -12,6 +12,8 @@ signal hovered(index: int)
 signal right_clicked(index: int)
 ## Shift + left click on a piece (moves it between the bag and the safe place).
 signal shift_clicked(index: int)
+## Double click on a piece (in the dungeon: use it, e.g. the escape rope).
+signal double_clicked(index: int)
 signal dropped
 
 const CELL_COLOR := Color(0.2, 0.15, 0.13)
@@ -204,6 +206,13 @@ func _gui_input(event: InputEvent) -> void:
 			_hover_index = index
 			hovered.emit(index)
 			queue_redraw()
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed \
+			and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT \
+			and (event as InputEventMouseButton).double_click:
+		var twice: int = _index_at(event.position)
+		if twice >= 0:
+			accept_event()
+			double_clicked.emit(twice)
 	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed \
 			and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT \
 			and (event as InputEventMouseButton).shift_pressed:

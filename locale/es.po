@@ -588,6 +588,9 @@ msgstr "Ganzúa"
 msgid "Distelkrähe"
 msgstr "Cuervo Cardo"
 
+msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
+msgstr "Doble clic en el inventario (Tab): una cuerda cae delante de ti. Agárrala y sales trepando con todo lo que llevas."
+
 msgid "Doppelschuss"
 msgstr "Disparo doble"
 
@@ -1263,6 +1266,9 @@ msgstr "Esqueleto maldito"
 msgid "Fluchtrolle"
 msgstr "Pergamino de huida"
 
+msgid "Fluchtseil"
+msgstr "Cuerda de huida"
+
 msgid "Flughaut"
 msgstr "Membrana de murciélago"
 
@@ -1575,8 +1581,14 @@ msgstr "Suerte"
 msgid "Glück +0,5: öfter Beute."
 msgstr "Suerte +0,5: más botín."
 
+msgid "Glück gibt es von Items, von Ausrüstung (Kapuze, Diebeshand, Glücksschuh) und vom Skill Glückspilz."
+msgstr "La suerte viene de objetos, del equipo (capucha, mano de ladrón, zapato de la suerte) y de la habilidad Hongo de la suerte."
+
 msgid "Glück hoch"
 msgstr "Más suerte"
+
+msgid "Glück macht vieles etwas wahrscheinlicher. Mit deinem Glück (%s):"
+msgstr "La suerte hace muchas cosas un poco más probables. Con tu suerte (%s):"
 
 msgid "Glück und Schaden hoch"
 msgstr "Más suerte y daño"
@@ -2703,8 +2715,8 @@ msgstr "Misiones"
 msgid "R / Rechtsklick beim Ziehen: drehen"
 msgstr "R / clic derecho al arrastrar: girar"
 
-msgid "R: drehen · Shift+Klick: ins Inventar · Strg+Klick: sperren · T: sortieren"
-msgstr "R: girar · Mayús+clic: al inventario · Ctrl+clic: bloquear · T: ordenar"
+msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
+msgstr "R: girar · Mayús+clic: al inventario · Clic derecho en el inventario: vender · Ctrl+clic: bloquear · T: ordenar"
 
 msgid "Rahmenlos"
 msgstr "Sin bordes"
@@ -3059,6 +3071,9 @@ msgstr "Disparos serpenteantes que rebotan"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Llaves rotas: %d"
+
+msgid "Schlüssel:"
+msgstr "Llaves:"
 
 msgid "Schlüsselform"
 msgstr "Molde de llave"
@@ -3972,6 +3987,9 @@ msgstr "Valor de la bolsa: %d de oro"
 msgid "Wert: %d Gold"
 msgstr "Valor: %d de oro"
 
+msgid "Werte"
+msgstr "Atributos"
+
 msgid "Wespenbär"
 msgstr "Oso Avispa"
 
@@ -4268,6 +4286,33 @@ msgstr "Sobrescribir"
 
 msgid "Übungsratte"
 msgstr "Rata de práctica"
+
+msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
+msgstr "• Recompensa al limpiar una sala: %s %% (sin suerte %s %%)"
+
+msgid "• Beute von Gegnern: +%s %% auf jede Chance"
+msgstr "• Botín de enemigos: +%s %% en cada probabilidad"
+
+msgid "• Dinge je Raum höchstens: %d (ohne Glück %d)"
+msgstr "• Objetos por sala como máximo: %d (sin suerte %d)"
+
+msgid "• Herz oder Bombe von Gegnern: +%s %%"
+msgstr "• Corazón o bomba de enemigos: +%s %%"
+
+msgid "• Item-Wirkungen wie Brennen oder Gift: +%s %%"
+msgstr "• Efectos de objetos como quemar o veneno: +%s %%"
+
+msgid "• Münzen von Gegnern: %s %% (ohne Glück %s %%)"
+msgstr "• Monedas de enemigos: %s %% (sin suerte %s %%)"
+
+msgid "• goldene Mysterium-Truhe: %s"
+msgstr "• cofre de misterio dorado: %s"
+
+msgid "• im Geheimraum: %s"
+msgstr "• en la sala secreta: %s"
+
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
+msgstr "• de cada enemigo normal: %s %% (aprox. 1 de cada %d), la suerte no ayuda aquí"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…¿Al menos traes el botín? ¿No? Hm. Entonces solo queda una cosa: ¡pociones!"

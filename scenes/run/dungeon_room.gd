@@ -12,6 +12,8 @@ var cleared: bool = false
 var spawn_list: Array[String] = []
 ## Enemy id of the leader waiting here (floors.json "mini_boss"), "" = none.
 var leader: String = ""
+## true: clearing this room surely drops a bomb (data/loot.json bomb_room; one room per floor).
+var bomb_room: bool = false
 var rocks: Array[Rock] = []
 ## Crates, barrels … that break (RoomProps, Dungeon.break_prop).
 var breakables: Array[BreakableProp] = []

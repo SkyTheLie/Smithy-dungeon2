@@ -12,8 +12,10 @@ extends Control
 ## unless in the safe place). A backpack with loot on it does not move; taken off into the
 ## stash, the loot on it goes into it (MetaState.detach_backpack). The same kind of backpack may
 ## hang there twice: attached ones are known by their own name (BagLayout.key_of).
+## A right click on a piece of loot sends sell_clicked (the shop: Egon buys it).
 
 signal changed
+signal sell_clicked(index: int)
 
 const AREA_DOT := Color(1.0, 0.9, 0.7, 0.12)
 const BAG_FILL := Color(0.3, 0.22, 0.17)
@@ -181,6 +183,15 @@ func make_drag(source: Control, key: String, id: String, rot: bool, grab: Vector
 	return {"backpack": key, "backpack_id": id, "rot": rot, "grab": grab, "size": BagLayout.backpack_size(id), "preview": preview}
 
 
+func _gui_input(event: InputEvent) -> void:
+	var button := event as InputEventMouseButton
+	if button and button.pressed and button.button_index == MOUSE_BUTTON_RIGHT and not get_viewport().gui_is_dragging():
+		var index: int = place_at(cell_at(button.position))
+		if index >= 0:
+			accept_event()
+			sell_clicked.emit(index)
+
+
 func _get_drag_data(at: Vector2) -> Variant:
 	var cell: Vector2i = cell_at(at)
 	# Loot first (it lies on top of the backpacks).
@@ -259,9 +270,12 @@ func _drop_data(at: Vector2, data: Variant) -> void:
 		done = MetaState.place_backpack(String(drag["backpack"]), cell, bool(drag["rot"]))
 	else:
 		done = MetaState.attach_backpack(int(drag["index"]), cell, bool(drag["rot"]))
-	if done:
+	# Loot only gets the quiet put-down sound; attaching a backpack the little tune.
+	if not done:
+		AudioManager.play_sound("denied")
+	elif dragged_loot(drag).is_empty():
 		AudioManager.play_sound("unlock", 1.2)
 	else:
-		AudioManager.play_sound("denied")
+		AudioManager.play_sound("pickup", 1.2)
 	queue_redraw()
 	changed.emit()

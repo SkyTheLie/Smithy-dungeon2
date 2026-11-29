@@ -588,6 +588,9 @@ msgstr "Crochet"
 msgid "Distelkrähe"
 msgstr "Corneille des Chardons"
 
+msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
+msgstr "Double-clic dans l'inventaire (Tab) : une corde tombe devant toi. Attrape-la et tu grimpes dehors avec tout ce que tu portes."
+
 msgid "Doppelschuss"
 msgstr "Tir double"
 
@@ -1263,6 +1266,9 @@ msgstr "Squelette maudit"
 msgid "Fluchtrolle"
 msgstr "Parchemin de fuite"
 
+msgid "Fluchtseil"
+msgstr "Corde de fuite"
+
 msgid "Flughaut"
 msgstr "Peau de chauve-souris"
 
@@ -1575,8 +1581,14 @@ msgstr "Chance"
 msgid "Glück +0,5: öfter Beute."
 msgstr "Chance +0,5 : plus de butin."
 
+msgid "Glück gibt es von Items, von Ausrüstung (Kapuze, Diebeshand, Glücksschuh) und vom Skill Glückspilz."
+msgstr "La chance vient des objets, de l'équipement (capuche, main de voleur, chaussure porte-bonheur) et de la compétence Champignon chanceux."
+
 msgid "Glück hoch"
 msgstr "Chance en hausse"
+
+msgid "Glück macht vieles etwas wahrscheinlicher. Mit deinem Glück (%s):"
+msgstr "La chance rend beaucoup de choses un peu plus probables. Avec ta chance (%s) :"
 
 msgid "Glück und Schaden hoch"
 msgstr "Chance et dégâts en hausse"
@@ -2703,8 +2715,8 @@ msgstr "Quêtes"
 msgid "R / Rechtsklick beim Ziehen: drehen"
 msgstr "R / clic droit en glissant : tourner"
 
-msgid "R: drehen · Shift+Klick: ins Inventar · Strg+Klick: sperren · T: sortieren"
-msgstr "R : tourner · Maj+clic : vers l'inventaire · Ctrl+clic : verrouiller · T : trier"
+msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
+msgstr "R : tourner · Maj+clic : vers l'inventaire · Clic droit dans l'inventaire : vendre · Ctrl+clic : verrouiller · T : trier"
 
 msgid "Rahmenlos"
 msgstr "Sans bordure"
@@ -3059,6 +3071,9 @@ msgstr "Tirs sinueux qui rebondissent"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Clés brisées : %d"
+
+msgid "Schlüssel:"
+msgstr "Clés :"
 
 msgid "Schlüsselform"
 msgstr "Moule à clé"
@@ -3972,6 +3987,9 @@ msgstr "Valeur du sac : %d or"
 msgid "Wert: %d Gold"
 msgstr "Valeur : %d or"
 
+msgid "Werte"
+msgstr "Stats"
+
 msgid "Wespenbär"
 msgstr "Ours à Guêpes"
 
@@ -4268,6 +4286,33 @@ msgstr "Écraser"
 
 msgid "Übungsratte"
 msgstr "Rat d'entraînement"
+
+msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
+msgstr "• Récompense en vidant une salle : %s %% (sans chance %s %%)"
+
+msgid "• Beute von Gegnern: +%s %% auf jede Chance"
+msgstr "• Butin des ennemis : +%s %% sur chaque chance"
+
+msgid "• Dinge je Raum höchstens: %d (ohne Glück %d)"
+msgstr "• Objets par salle au maximum : %d (sans chance %d)"
+
+msgid "• Herz oder Bombe von Gegnern: +%s %%"
+msgstr "• Cœur ou bombe des ennemis : +%s %%"
+
+msgid "• Item-Wirkungen wie Brennen oder Gift: +%s %%"
+msgstr "• Effets d'objets comme brûlure ou poison : +%s %%"
+
+msgid "• Münzen von Gegnern: %s %% (ohne Glück %s %%)"
+msgstr "• Pièces des ennemis : %s %% (sans chance %s %%)"
+
+msgid "• goldene Mysterium-Truhe: %s"
+msgstr "• coffre mystère doré : %s"
+
+msgid "• im Geheimraum: %s"
+msgstr "• dans la salle secrète : %s"
+
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
+msgstr "• de chaque ennemi normal : %s %% (environ 1 sur %d), la chance n'aide pas ici"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…Tu as au moins le butin ? Non ? Hm. Alors une seule solution : des potions !"

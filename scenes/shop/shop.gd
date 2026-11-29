@@ -76,6 +76,7 @@ var _stash_board: ItemBoard
 var _overflow: HFlowContainer
 var _overflow_slots: Dictionary[int, ShopSlot] = {}
 var _hero: HeroPanel
+var _hero_stats: HeroStats
 ## An open container of the stash (click on it; ContainerWindow).
 var _container_window: ContainerWindow
 ## Left: the tabs Ausrüstung / Inventar.
@@ -239,12 +240,18 @@ func _build() -> void:
 	gold_row.add_child(_location)
 
 	_hero = HeroPanel.new()
-	_hero.position = Vector2(50, 66)
+	_hero.position = Vector2(8, 66)
 	_hero.slot_clicked.connect(_on_hero_slot_clicked)
 	_hero.drag_for = _hero_drag
 	_hero.judge_for = _hero_judge
 	_hero.drop_for = _hero_drop
 	_frame.add_child(_hero)
+	# The values of the next run, right of the hero (Glück with its "(?)").
+	_hero_stats = HeroStats.new()
+	_hero_stats.name = "HeroStats"
+	_hero_stats.position = Vector2(8, 66)
+	_frame.add_child(_hero_stats)
+	(func() -> void: _hero_stats.position = _hero.position + Vector2(_hero.size.x + 3, 0)).call_deferred()
 	_build_gear_sets()
 	_build_tabs()
 
@@ -312,7 +319,7 @@ func _build() -> void:
 	_quests_button.name = "QuestsButton"
 	_quests_button.pressed.connect(_open_quests)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
-	_key_help = _label(Language.translate("R: drehen · Shift+Klick: ins Inventar · Strg+Klick: sperren · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
+	_key_help = _label(Language.translate("R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
 	_key_help.name = "KeyHelp"
 	_key_help.add_theme_constant_override("outline_size", 0)
 	_key_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -388,6 +395,7 @@ func _build_tabs() -> void:
 	_backpack_board.name = "BackpackBoard"
 	_backpack_board.cell_px = _bag_cell()
 	_backpack_board.changed.connect(_refresh)
+	_backpack_board.sell_clicked.connect(quick_sell_from_bag)
 	column.add_child(_backpack_board)
 	var safe_title := _label(Language.translate("Sicherer Platz: bleibt, wenn du stirbst"), 8, Color(1.0, 0.78, 0.3))
 	safe_title.add_theme_constant_override("outline_size", 0)
@@ -402,6 +410,7 @@ func _build_tabs() -> void:
 	_safe_board.dropped.connect(func(data: Dictionary, cell: Vector2i, _rot: bool) -> void:
 		AudioManager.play_sound("pickup" if BackpackBoard.drop_loot(data, cell + Bag.SAFE_ORIGIN) else "denied", 1.2)
 		_refresh())
+	_safe_board.right_clicked.connect(quick_sell_from_bag)
 	column.add_child(_safe_board)
 	var hint := _label(Language.translate("Beute aus dem Dungeon bleibt hier. Ins Lager ziehen, auf den Tisch ziehen (verkaufen) oder wieder mitnehmen. Rucksäcke aus dem Lager an den Rand ziehen (R dreht)."), 8, Color(0.75, 0.7, 0.65))
 	hint.add_theme_constant_override("outline_size", 0)
@@ -431,6 +440,8 @@ func _tab_button(text: String, tab: String) -> Button:
 ## "equipment" (the hero), "inventory" (the bag of the next run) or "trade" (Egon's exchange).
 func _show_tab(tab: String) -> void:
 	_hero.visible = tab == "equipment"
+	if _hero_stats:
+		_hero_stats.visible = _hero.visible
 	if _gear_sets:
 		_gear_sets.visible = _hero.visible
 	_inventory_tab.visible = tab == "inventory"
@@ -554,6 +565,10 @@ func _build_stash() -> void:
 	_overflow.add_theme_constant_override("h_separation", 3)
 	_overflow.add_theme_constant_override("v_separation", 3)
 	scroll.add_child(_overflow)
+
+
+func get_hero_stats() -> HeroStats:
+	return _hero_stats
 
 
 func get_stash_board() -> ItemBoard:
@@ -815,6 +830,8 @@ func _refresh() -> void:
 	if _trade_panel.visible:
 		_trade_panel.refresh()
 	_hero.refresh()
+	if _hero_stats:
+		_hero_stats.refresh()
 	_chance_bar.refresh()
 	_show_unlocks()
 
@@ -933,6 +950,17 @@ func _on_table_dropped(data: Dictionary, _cell: Vector2i, _rot: bool) -> void:
 	if _locked or not String(data.get("from", "")) in ["stash", "bag"]:
 		return
 	var gold: int = MetaState.sell_from_bag(int(data["index"])) if String(data["from"]) == "bag" else MetaState.sell(int(data["index"]))
+	_after_sale(gold)
+
+
+## Right click on a piece in the inventory (or the safe place): Egon buys it straight away.
+func quick_sell_from_bag(index: int) -> void:
+	if _locked:
+		return
+	_after_sale(MetaState.sell_from_bag(index))
+
+
+func _after_sale(gold: int) -> void:
 	if gold <= 0:
 		AudioManager.play_sound("denied")
 		_bark("not_for_sale")

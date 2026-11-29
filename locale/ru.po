@@ -588,6 +588,9 @@ msgstr "Отмычка"
 msgid "Distelkrähe"
 msgstr "Чертополоховая ворона"
 
+msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
+msgstr "Двойной клик в инвентаре (Tab): перед тобой сверху падает верёвка. Схватись за неё и выберешься наружу со всем, что несёшь."
+
 msgid "Doppelschuss"
 msgstr "Двойной выстрел"
 
@@ -1263,6 +1266,9 @@ msgstr "Проклятый скелет"
 msgid "Fluchtrolle"
 msgstr "Свиток побега"
 
+msgid "Fluchtseil"
+msgstr "Верёвка побега"
+
 msgid "Flughaut"
 msgstr "Перепонка"
 
@@ -1575,8 +1581,14 @@ msgstr "Удача"
 msgid "Glück +0,5: öfter Beute."
 msgstr "Удача +0,5: чаще добыча."
 
+msgid "Glück gibt es von Items, von Ausrüstung (Kapuze, Diebeshand, Glücksschuh) und vom Skill Glückspilz."
+msgstr "Удачу дают предметы, снаряжение (капюшон, рука вора, счастливый башмак) и навык «Везунчик»."
+
 msgid "Glück hoch"
 msgstr "Удача выше"
+
+msgid "Glück macht vieles etwas wahrscheinlicher. Mit deinem Glück (%s):"
+msgstr "Удача делает многое чуть вероятнее. С твоей удачей (%s):"
 
 msgid "Glück und Schaden hoch"
 msgstr "Удача и урон выше"
@@ -2703,8 +2715,8 @@ msgstr "Задания"
 msgid "R / Rechtsklick beim Ziehen: drehen"
 msgstr "R / ПКМ при перетаскивании: повернуть"
 
-msgid "R: drehen · Shift+Klick: ins Inventar · Strg+Klick: sperren · T: sortieren"
-msgstr "R: повернуть · Shift+клик: в инвентарь · Ctrl+клик: закрепить · T: сортировать"
+msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
+msgstr "R: повернуть · Shift+клик: в инвентарь · ПКМ в инвентаре: продать · Ctrl+клик: закрепить · T: сортировать"
 
 msgid "Rahmenlos"
 msgstr "Без рамки"
@@ -3059,6 +3071,9 @@ msgstr "Змеящиеся отскакивающие выстрелы"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Ключей сломано: %d"
+
+msgid "Schlüssel:"
+msgstr "Ключи:"
 
 msgid "Schlüsselform"
 msgstr "Форма для ключей"
@@ -3972,6 +3987,9 @@ msgstr "Цена сумки: %d золота"
 msgid "Wert: %d Gold"
 msgstr "Цена: %d золота"
 
+msgid "Werte"
+msgstr "Параметры"
+
 msgid "Wespenbär"
 msgstr "Осиный медведь"
 
@@ -4268,6 +4286,33 @@ msgstr "Перезаписать"
 
 msgid "Übungsratte"
 msgstr "Учебная крыса"
+
+msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
+msgstr "• Награда за зачистку комнаты: %s %% (без удачи %s %%)"
+
+msgid "• Beute von Gegnern: +%s %% auf jede Chance"
+msgstr "• Добыча с врагов: +%s %% к каждому шансу"
+
+msgid "• Dinge je Raum höchstens: %d (ohne Glück %d)"
+msgstr "• Предметов на комнату максимум: %d (без удачи %d)"
+
+msgid "• Herz oder Bombe von Gegnern: +%s %%"
+msgstr "• Сердце или бомба с врагов: +%s %%"
+
+msgid "• Item-Wirkungen wie Brennen oder Gift: +%s %%"
+msgstr "• Эффекты предметов, как горение или яд: +%s %%"
+
+msgid "• Münzen von Gegnern: %s %% (ohne Glück %s %%)"
+msgstr "• Монеты с врагов: %s %% (без удачи %s %%)"
+
+msgid "• goldene Mysterium-Truhe: %s"
+msgstr "• золотой сундук тайны: %s"
+
+msgid "• im Geheimraum: %s"
+msgstr "• в тайной комнате: %s"
+
+msgid "• von jedem normalen Gegner: %s %% (etwa 1 von %d), Glück hilft hier nicht"
+msgstr "• с каждого обычного врага: %s %% (примерно 1 из %d), удача тут не помогает"
 
 msgid "…Hast du wenigstens die Beute? Nein? Hm. Dann hilft nur eins: Tränke!"
 msgstr "…Добычу-то хоть принёс? Нет? Хм. Тогда поможет только одно: зелья!"
