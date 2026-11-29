@@ -132,7 +132,8 @@ func _draw() -> void:
 		draw_rect(rect, Color(tier_color, 0.16 if i != _hover_index else 0.32))
 		draw_rect(rect, tier_color, false, 1.5)
 		draw_icon(self, icon_of_place(place), rect, bool(place["rot"]))
-		if int(place["count"]) > 1 and font:
+		# Stackable loot (bombs, coins, ore) always shows its number, also a single one.
+		if (int(place["count"]) > 1 or bag.stack_of(String(place["id"])) > 1) and font:
 			var text: String = str(int(place["count"]))
 			var at_text := Vector2(rect.end.x - 2 - font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x, rect.end.y - 2)
 			draw_string_outline(font, at_text, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 3, Color.BLACK)

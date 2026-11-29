@@ -592,10 +592,48 @@ static func buy(index: int, free: bool = false, cell: Vector2i = Vector2i(-1, -1
 	_write("box", box() - price)
 	_save()
 	if not free:
-		Progress.add_count("egon_buys")
-		var rarity: int = ShopGoods.relic_rarity(String(piece["id"])) if ShopGoods.is_relic(piece) else int(piece.get("rarity", 1))
-		if rarity >= RARE_BUY:
-			Progress.add_count("rare_buys")
+		_count_buy(piece)
+	return true
+
+
+## Progress counters of a paid purchase (egon_buys, rare_buys).
+static func _count_buy(piece: Dictionary) -> void:
+	Progress.add_count("egon_buys")
+	var rarity: int = ShopGoods.relic_rarity(String(piece["id"])) if ShopGoods.is_relic(piece) else int(piece.get("rarity", 1))
+	if rarity >= RARE_BUY:
+		Progress.add_count("rare_buys")
+
+
+## A potion from table place `index` dragged straight onto potion place `slot`: paid and worn at
+## once. A potion that was worn there goes to the first free spot of the stash. false for no
+## potion, a wrong place, too little gold or no room for the old potion.
+static func buy_and_wear(index: int, slot: String) -> bool:
+	var list: Array[Dictionary] = table()
+	if index < 0 or index >= list.size() or list[index].is_empty():
+		return false
+	var piece: Dictionary = list[index]
+	if not ShopGoods.is_potion(piece) or not potions_unlocked() or not potion_slot_names().has(slot):
+		return false
+	var price: int = int(piece.get("price", 0))
+	if price < 0 or price > box():
+		return false
+	var worn: Dictionary = equipment()
+	var own: Array[Dictionary] = stash()
+	if worn.has(slot):
+		var back: Dictionary = _owned(worn[slot])
+		var spot: Dictionary = ItemGrid.free_spot(own, stash_grid(), back)
+		if spot.is_empty():
+			return false
+		back.merge(spot, true)
+		own.append(back)
+	worn[slot] = _worn(piece)
+	list[index] = {}
+	_write("table", list)
+	_write_stash(own)
+	_write("equipment", worn)
+	_write("box", box() - price)
+	_save()
+	_count_buy(piece)
 	return true
 
 

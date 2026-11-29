@@ -1004,8 +1004,14 @@ func _hero_drag(place: ShopSlot, slot: String) -> Variant:
 	return data
 
 
-## 1 = a stash piece that goes on `slot`, 2 = a stash piece that does not, 0 = no stash piece.
+## 1 = a stash piece that goes on `slot` (or a potion from the table that can be paid and goes on
+## a potion place), 2 = one that does not, 0 = neither.
 func _hero_judge(slot: String, data: Variant) -> int:
+	if data is Dictionary and String((data as Dictionary).get("from", "")) == "table":
+		var piece: Dictionary = (data as Dictionary).get("piece", {})
+		if not ShopGoods.is_potion(piece):
+			return 0
+		return 1 if _fits_slot(piece, slot) and int(piece.get("price", 0)) <= MetaState.box() else 2
 	if not data is Dictionary or String((data as Dictionary).get("from", "")) != "stash":
 		return 0
 	var own: Array[Dictionary] = MetaState.stash()
@@ -1026,7 +1032,23 @@ func _fits_slot(piece: Dictionary, slot: String) -> bool:
 
 func _hero_drop(slot: String, data: Variant) -> void:
 	if _locked or _hero_judge(slot, data) != 1:
+		if data is Dictionary and String((data as Dictionary).get("from", "")) == "table" and ShopGoods.is_potion((data as Dictionary).get("piece", {})):
+			_bark("too_poor")
 		AudioManager.play_sound("denied")
+		return
+	if String((data as Dictionary).get("from", "")) == "table":
+		# A potion dragged from Egon's table onto a potion place: bought and worn at once.
+		if not MetaState.buy_and_wear(int((data as Dictionary)["index"]), slot):
+			_bark("no_room")
+			AudioManager.play_sound("denied")
+			_refresh()
+			return
+		AudioManager.play_sound("buy")
+		_bark("bought")
+		var bought_place: ShopSlot = _hero.get_slot(slot)
+		_refresh()
+		if bought_place:
+			bought_place.pop()
 		return
 	if MetaState.equip(int((data as Dictionary)["index"]), slot):
 		AudioManager.play_sound("item")
