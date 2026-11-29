@@ -12,6 +12,9 @@ msgstr "%d hearts"
 msgid "%d Skillpunkte"
 msgstr "%d skill points"
 
+msgid "%s DPS"
+msgstr "%s DPS"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "%s got you? Embarrassing. I won't tell anyone. For a small tip."
 
@@ -2180,6 +2183,9 @@ msgstr "Warrior's Sword"
 
 msgid "Kriegsaxt"
 msgstr "War Axe"
+
+msgid "Kristall"
+msgstr "Crystal"
 
 msgid "Kristall aus dem Gras"
 msgstr "Crystal from the Grass"

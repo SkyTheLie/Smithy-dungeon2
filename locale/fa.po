@@ -12,6 +12,9 @@ msgstr "%d قلب"
 msgid "%d Skillpunkte"
 msgstr "%d امتیاز مهارت"
 
+msgid "%s DPS"
+msgstr "%s DPS"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "%s گیرت انداخت؟ خجالت‌آور است. به کسی نمی‌گویم. در ازای یک انعام کوچک."
 
@@ -2180,6 +2183,9 @@ msgstr "شمشیر جنگجو"
 
 msgid "Kriegsaxt"
 msgstr "تبر جنگی"
+
+msgid "Kristall"
+msgstr "کریستال"
 
 msgid "Kristall aus dem Gras"
 msgstr "کریستال میان علف‌ها"

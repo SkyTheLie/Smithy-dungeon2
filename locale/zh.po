@@ -12,6 +12,9 @@ msgstr "%d颗心"
 msgid "%d Skillpunkte"
 msgstr "%d 技能点"
 
+msgid "%s DPS"
+msgstr "%s DPS"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "被%s干掉了？真丢人。我不会告诉别人的。给点小费就行。"
 
@@ -2180,6 +2183,9 @@ msgstr "战士之剑"
 
 msgid "Kriegsaxt"
 msgstr "战斧"
+
+msgid "Kristall"
+msgstr "水晶"
 
 msgid "Kristall aus dem Gras"
 msgstr "草中的水晶"

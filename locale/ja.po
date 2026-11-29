@@ -12,6 +12,9 @@ msgstr "ハート%d個"
 msgid "%d Skillpunkte"
 msgstr "スキルポイント %d"
 
+msgid "%s DPS"
+msgstr "%s DPS"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "%sにやられた？恥ずかしいな。誰にも言わないよ。ちょっとしたチップでな。"
 
@@ -2180,6 +2183,9 @@ msgstr "戦士の剣"
 
 msgid "Kriegsaxt"
 msgstr "戦斧"
+
+msgid "Kristall"
+msgstr "クリスタル"
 
 msgid "Kristall aus dem Gras"
 msgstr "草むらの水晶"

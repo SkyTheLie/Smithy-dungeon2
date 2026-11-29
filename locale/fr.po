@@ -12,6 +12,9 @@ msgstr "%d cœurs"
 msgid "%d Skillpunkte"
 msgstr "%d points de compétence"
 
+msgid "%s DPS"
+msgstr "%s DPS"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "%s t'a eu ? La honte. Je ne le dirai à personne. Contre un petit pourboire."
 
@@ -2180,6 +2183,9 @@ msgstr "Épée du guerrier"
 
 msgid "Kriegsaxt"
 msgstr "Hache de guerre"
+
+msgid "Kristall"
+msgstr "Cristal"
 
 msgid "Kristall aus dem Gras"
 msgstr "Cristal dans l'herbe"

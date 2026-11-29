@@ -12,6 +12,9 @@ msgstr "%d corações"
 msgid "%d Skillpunkte"
 msgstr "%d pontos de habilidade"
 
+msgid "%s DPS"
+msgstr "%s DPS"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "%s te pegou? Que vergonha. Não conto pra ninguém. Por uma gorjetinha."
 
@@ -2180,6 +2183,9 @@ msgstr "Espada do Guerreiro"
 
 msgid "Kriegsaxt"
 msgstr "Machado de guerra"
+
+msgid "Kristall"
+msgstr "Cristal"
 
 msgid "Kristall aus dem Gras"
 msgstr "Cristal no capim"
