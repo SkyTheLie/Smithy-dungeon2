@@ -2274,6 +2274,9 @@ msgstr "目利き"
 msgid "Kinderschuhe"
 msgstr "子供の靴"
 
+msgid "Kiste öffnen"
+msgstr "宝箱を開ける"
+
 msgid "Kistenknacker"
 msgstr "箱破り"
 
@@ -4019,6 +4022,9 @@ msgstr "薬"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "薬はここ、足のすぐ横だ。ダンジョンですぐ取り出せる。"
+
+msgid "Tür aufschließen"
+msgstr "扉の鍵を開ける"
 
 msgid "Umgebung"
 msgstr "周辺"

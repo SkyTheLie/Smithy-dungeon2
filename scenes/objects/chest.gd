@@ -1,13 +1,13 @@
 class_name Chest
 extends StaticBody3D
-## A chest in a room (data/chests.json "kinds"): a wooden chest opens when the player walks against
-## it, a lock chest and a vault chest need a key (any key). A bomb breaks a wooden chest (the
+## A chest in a room (data/chests.json "kinds"): a wooden chest opens when the player stands at it
+## and presses F (Dungeon.interact), a lock chest and a vault chest need a key (any key). A bomb breaks a wooden chest (the
 ## loot falls out), blows a lock chest open (some loot is lost) and bounces off a vault chest
 ## (clank, the runes flash). Blocks walking and shots like a rock. The Dungeon decides what falls
 ## out (Dungeon.open_chest); this node only shows and sounds.
 
-## Walking this close (metres between the middles) touches it.
-const TOUCH: float = 1.2
+## Standing this close (metres, centre to centre) F opens it (Dungeon.interact).
+const REACH: float = 1.6
 const RADIUS: float = 0.45
 
 ## Id in chests.json "kinds" (wood, lock, vault) and its values.

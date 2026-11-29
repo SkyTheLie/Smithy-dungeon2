@@ -2274,6 +2274,9 @@ msgstr "Connaisseur"
 msgid "Kinderschuhe"
 msgstr "Chaussures d'enfant"
 
+msgid "Kiste öffnen"
+msgstr "Ouvrir le coffre"
+
 msgid "Kistenknacker"
 msgstr "Casseur de coffres"
 
@@ -4019,6 +4022,9 @@ msgstr "Potions"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "Les potions vont ici, juste à côté des pieds. Comme ça tu les attrapes vite dans le donjon."
+
+msgid "Tür aufschließen"
+msgstr "Déverrouiller la porte"
 
 msgid "Umgebung"
 msgstr "Environs"

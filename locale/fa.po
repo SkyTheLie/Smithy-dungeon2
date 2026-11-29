@@ -2274,6 +2274,9 @@ msgstr "کارشناس"
 msgid "Kinderschuhe"
 msgstr "کفش کودک"
 
+msgid "Kiste öffnen"
+msgstr "باز کردن صندوق"
+
 msgid "Kistenknacker"
 msgstr "صندوق‌شکن"
 
@@ -4019,6 +4022,9 @@ msgstr "معجون‌ها"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "معجون‌ها اینجا می‌روند، درست کنار پاها. اینطوری در سیاه‌چال سریع به آن‌ها می‌رسی."
+
+msgid "Tür aufschließen"
+msgstr "باز کردن قفل در"
 
 msgid "Umgebung"
 msgstr "اطراف"

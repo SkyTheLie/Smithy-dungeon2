@@ -1,7 +1,8 @@
 extends "res://assets/_reference/_lib/base_test.gd"
 ## Chests (data/chests.json, Chest, Dungeon.open_chest): the data is complete; in the real run
-## scene a wooden chest opens when the player walks against it and loot falls out; a lock chest
-## stays shut without a key, takes one key (any key) and opens; a bomb blows a lock chest open
+## scene a chest never opens by walking against it, only with F (Dungeon.interact): a wooden one
+## then opens and loot falls out; a lock chest stays shut without a key, takes one key (any key)
+## and opens; a locked door also waits for F and takes a key; a bomb blows a lock chest open
 ## and bounces off a vault chest (it stays shut); a vault chest opens with a key. A stone chamber
 ## puts a chest in the middle with a ring of rocks around it; enemies never spawn inside; a bomb
 ## at the ring breaks rocks. Closed chests show on the map, open ones not.
@@ -31,6 +32,7 @@ func run() -> void:
 	await _wood()
 	await _lock_and_key()
 	await _bombs()
+	await _locked_door()
 	await _chamber()
 
 
@@ -70,7 +72,10 @@ func _wood() -> void:
 	player.global_position = chest.global_position + Vector3(-0.9, 0, 0)
 	await physics_frame
 	await physics_frame
-	check(chest.get("opened"), "walking against a wooden chest opens it")
+	check(not chest.get("opened"), "walking against a wooden chest does not open it")
+	check_eq(dungeon.call("interact_kind"), "chest", "the hint offers F to open it")
+	check(dungeon.call("interact"), "F at the chest")
+	check(chest.get("opened"), "F opens the wooden chest")
 	check(_loot_count() > before, "loot falls out")
 	check(chest.call("map_icon") == null, "an open chest is not on the map")
 	player.global_position = room.global_position
@@ -82,6 +87,7 @@ func _lock_and_key() -> void:
 	player.global_position = chest.global_position + Vector3(0.9, 0, 0)
 	await physics_frame
 	await physics_frame
+	dungeon.call("interact")
 	check(not chest.get("opened"), "a lock chest stays shut without a key")
 	player.global_position = room.global_position
 	await physics_frame
@@ -91,7 +97,9 @@ func _lock_and_key() -> void:
 	player.global_position = chest.global_position + Vector3(0.9, 0, 0)
 	await physics_frame
 	await physics_frame
-	check(chest.get("opened"), "with a key it opens")
+	check(not chest.get("opened"), "with a key it still waits for F")
+	dungeon.call("interact")
+	check(chest.get("opened"), "with a key F opens it")
 	check(int(bag.call("count_of", "key")) == keys - 1, "and the key is used up")
 	player.global_position = room.global_position
 
@@ -109,8 +117,34 @@ func _bombs() -> void:
 	player.global_position = vault.global_position + Vector3(0.9, 0, 0)
 	await physics_frame
 	await physics_frame
+	dungeon.call("interact")
 	check(vault.get("opened"), "a key opens the vault chest")
 	player.global_position = room.global_position
+
+
+func _locked_door() -> void:
+	var doors: Array = dungeon.call("doors_of", dungeon.get("current_cell"))
+	check(not doors.is_empty(), "the start room has a door")
+	if doors.is_empty():
+		return
+	var door: Node3D = doors[0]
+	door.set("locked", true)
+	var bag: Object = run_state.get("bag")
+	bag.call("remove", "key", int(bag.call("count_of", "key")))
+	player.global_position = door.global_position + (room.global_position - door.global_position).normalized() * 1.0
+	await physics_frame
+	await physics_frame
+	check_eq(dungeon.call("interact_kind"), "door", "the hint offers F at the locked door")
+	dungeon.call("interact")
+	check(door.get("locked"), "without a key the door stays locked")
+	bag.call("add", "key", 1)
+	await physics_frame
+	check(door.get("locked"), "with a key it waits for F")
+	dungeon.call("interact")
+	check(not door.get("locked"), "F with a key unlocks it")
+	check_eq(int(bag.call("count_of", "key")), 0, "the key is used up")
+	player.global_position = room.global_position
+	await physics_frame
 
 
 func _chamber() -> void:

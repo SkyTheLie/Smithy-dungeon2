@@ -2274,6 +2274,9 @@ msgstr "Entendido"
 msgid "Kinderschuhe"
 msgstr "Zapatos de niño"
 
+msgid "Kiste öffnen"
+msgstr "Abrir el cofre"
+
 msgid "Kistenknacker"
 msgstr "Revientacofres"
 
@@ -4019,6 +4022,9 @@ msgstr "Pociones"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "Las pociones van aquí, junto a los pies. Así las alcanzas rápido en la mazmorra."
+
+msgid "Tür aufschließen"
+msgstr "Abrir la puerta con llave"
 
 msgid "Umgebung"
 msgstr "Alrededores"

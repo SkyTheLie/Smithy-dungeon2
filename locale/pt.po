@@ -2274,6 +2274,9 @@ msgstr "Conhecedor"
 msgid "Kinderschuhe"
 msgstr "Sapatos de criança"
 
+msgid "Kiste öffnen"
+msgstr "Abrir o baú"
+
 msgid "Kistenknacker"
 msgstr "Arrombador de baús"
 
@@ -4019,6 +4022,9 @@ msgstr "Poções"
 
 msgid "Tränke gehören hierher, gleich neben die Füße. Da kommst du im Dungeon schnell ran."
 msgstr "Poções ficam aqui, bem ao lado dos pés. Assim você as pega rápido na masmorra."
+
+msgid "Tür aufschließen"
+msgstr "Destrancar a porta"
 
 msgid "Umgebung"
 msgstr "Arredores"
