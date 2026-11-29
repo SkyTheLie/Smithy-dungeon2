@@ -232,6 +232,7 @@ func _build() -> void:
 	coin.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	gold_row.add_child(coin)
 	_gold = _label("", 14, GOLD_COLOR)
+	_gold.mouse_filter = Control.MOUSE_FILTER_STOP
 	gold_row.add_child(_gold)
 	_frame.add_child(gold_row)
 	_gold_row = gold_row
@@ -817,7 +818,12 @@ func _refresh() -> void:
 	_refresh_buy_back()
 	_quests_button.reset_size()
 	_quests_button.position.x = _skills_button.position.x - 6 - _quests_button.get_combined_minimum_size().x
-	_gold.text = str(MetaState.box())
+	# Top left: the box as "49/200" (gold / safe limit), red above the limit.
+	var box_gold: int = MetaState.box()
+	var box_limit: int = MetaState.box_limit()
+	_gold.text = "%d/%d" % [box_gold, box_limit]
+	_gold.add_theme_color_override("font_color", BOX_DANGER if box_gold > box_limit else GOLD_COLOR)
+	_gold.tooltip_text = Language.translate("Dose: %d Gold. Bis %d ist es sicher.") % [box_gold, box_limit]
 	var price: int = MetaState.lever_price()
 	_lever_price.text = Language.translate("Gratis") if price == 0 else Language.translate("%d Gold") % price
 	var laid: Array = table_layout(MetaState.table())

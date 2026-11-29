@@ -135,7 +135,7 @@ func _money_box() -> void:
 	check_eq(gold + int(meta.call("last_theft")), 250, "the run's gold went into the box")
 	check(not (meta.call("stash") as Array).any(func(place: Dictionary) -> bool: return place.get("id") == "gold"), "no coin bag in the inventory")
 	shop.call("_refresh")
-	check_eq((shop.get("_gold") as Label).text, str(gold), "the gold at the top left is the box")
+	check_eq((shop.get("_gold") as Label).text, "%d/200" % gold, "the gold at the top left is the box with its limit")
 	check(label.text.ends_with("%d/200" % gold), "%d/200 (%s)" % [gold, label.text])
 	if gold > 200:
 		check(warning.visible and label.get_theme_color("font_color").r > 0.9 and label.get_theme_color("font_color").g < 0.5, "over the limit: red with Egon's warning")
