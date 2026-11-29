@@ -195,3 +195,4 @@ Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsi
 - ✅ Geister werden unsichtbar (flüstern, greifen unsichtbar nicht an, Treffer zeigt sie; `invisible`, `feature/geister-unsichtbar`).
 - ✅ Untote stehen wieder auf (jedes Mal mit 50 %, bis die Leiche zerstört ist; `revive` `times` 0, `feature/untote`).
 - ✅ Item-Podest erklärt sich: Name und Beschreibung über dem Podest, Werte-Liste links im HUD mit Vorschau (+/-) beim Davorstehen (`feature/item-info-werte`).
+- ✅ DPS-Anzeige oben: Schaden pro Sekunde, Farbe nach Stufe Kupfer bis Kristall (`player.json` `dps_meter`, `feature/dps-anzeige`).

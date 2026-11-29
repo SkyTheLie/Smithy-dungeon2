@@ -34,6 +34,8 @@ var _potion_icon: TextureRect
 var _potion_key: Label
 ## Values of the run under the counters; at an item pedestal what the item would change.
 var _stat_list: StatList
+## Damage per second, top middle (coloured by tier).
+var _dps_meter: DpsMeter
 ## The item shown in the preview ("" = none) and the time to the next pedestal check.
 var _preview_id: String = ""
 var _preview_check: float = 0.0
@@ -90,6 +92,9 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	_build_potion_row()
 	_stat_list = StatList.new()
 	_bombs.get_parent().get_parent().add_child(_stat_list)
+	_dps_meter = DpsMeter.new()
+	add_child(_dps_meter)
+	dungeon.enemy_damaged.connect(func(_enemy: Enemy, amount: float, _killed: bool) -> void: _dps_meter.add_hit(amount))
 	_build_talk_prompt()
 	_build_loot_popups()
 	_build_low_life()
@@ -110,6 +115,11 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	show_banner(Language.translate("Ebene %d") % number, area)
 	_fade.color.a = 1.0
 	create_tween().tween_property(_fade, "color:a", 0.0, 0.6)
+
+
+## The DPS meter (tests).
+func get_dps_meter() -> DpsMeter:
+	return _dps_meter
 
 
 ## The values list (tests).

@@ -12,6 +12,9 @@ msgstr "%d сердец"
 msgid "%d Skillpunkte"
 msgstr "%d очков навыков"
 
+msgid "%s DPS"
+msgstr "%s УВС"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "Тебя достал %s? Позорище. Никому не скажу. За небольшие чаевые."
 
@@ -2180,6 +2183,9 @@ msgstr "Меч воина"
 
 msgid "Kriegsaxt"
 msgstr "Боевой топор"
+
+msgid "Kristall"
+msgstr "Кристалл"
 
 msgid "Kristall aus dem Gras"
 msgstr "Кристалл из травы"
