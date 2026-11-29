@@ -5,7 +5,7 @@ extends Control
 ##    or a gamepad button opens the door and pulls the camera inside; another one cuts it short.
 ## 2. Main menu beside the anvil: Weiter (only if the save slot holds a game: Egon's shop),
 ##    Neues Spiel (the slot starts over, after a question if it held a game; then the intro),
-##    Lexikon (all items found so far), Einstellungen, Beenden. The chosen
+##    Lexikon (all items found so far), Erfolge (the Lexikon on its tab Erfolge), Einstellungen, Beenden. The chosen
 ##    word flies onto the anvil and glows, the sledgehammer comes down on it, then the choice happens.
 ## 0. Before the title page on the first start: the language choice (LanguageSelect, flags); also
 ##    from the settings ("Sprache"). The menu then starts again in the chosen language.
@@ -71,6 +71,7 @@ func _ready() -> void:
 	%NewGameButton.pressed.connect(_choose.bind(%NewGameButton, _new_game))
 	_refresh_continue()
 	%LexiconButton.pressed.connect(_choose.bind(%LexiconButton, _toggle_lexicon))
+	%AchievementsButton.pressed.connect(_choose.bind(%AchievementsButton, _toggle_lexicon.bind(2)))
 	%SettingsButton.pressed.connect(_choose.bind(%SettingsButton, _toggle_settings))
 	%ExitButton.pressed.connect(_choose.bind(%ExitButton, get_tree().quit))
 	var blink := create_tween().set_loops()
@@ -194,12 +195,13 @@ func _toggle_settings() -> void:
 		_settings_window.open(true)
 
 
-func _toggle_lexicon() -> void:
+## `tab`: 0 Items, 2 Erfolge (button Erfolge); -1 = the tab shown last.
+func _toggle_lexicon(tab: int = -1) -> void:
 	if _lexicon_window.visible:
 		_lexicon_window.hide()
 		return
 	_settings_window.hide()
-	_lexicon_window.open()
+	_lexicon_window.open(tab)
 
 
 # --- Save slot, Weiter, Neues Spiel -------------------------------------------------

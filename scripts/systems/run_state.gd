@@ -25,6 +25,8 @@ signal synergy_found(id: String)
 signal died
 ## An item became unlocked (Progress); it can appear from now on.
 signal unlocked(id: String)
+## An achievement (data/achievements.json) was reached by something in this run.
+signal achievement_reached(id: String)
 ## An extra-life item was used up instead of dying.
 signal revived(id: String)
 ## A whole blue heart was lost (blue_burst hurts all enemies then).
@@ -35,6 +37,8 @@ signal loot_overflow(id: String, count: int)
 signal loot_picked(id: String, count: int)
 
 var health: int = 6
+## Achievements reached in this run (the end screen lists them).
+var achievements_run: Array[String] = []
 ## A cursed Mysterium-Raum ("no_heal"): heal() does nothing while true.
 var heal_blocked: bool = false
 var max_hearts: int = 3
@@ -587,6 +591,9 @@ func announce(ids: Array[String]) -> void:
 	Progress.shown(ids)
 	for id: String in ids:
 		unlocked.emit(id)
+	for id: String in Progress.take_new_achievements():
+		achievements_run.append(id)
+		achievement_reached.emit(id)
 
 
 ## Something for "count" unlocks happened (Progress.COUNT_KEYS); not in the test room.

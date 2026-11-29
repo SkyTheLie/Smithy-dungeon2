@@ -34,6 +34,9 @@ const COUNT_KEYS: Array[String] = ["deaths", "deaths_trap", "deaths_bomb", "secr
 ## Opened since the last take_fresh() and not yet shown by the run (RunState.announce takes them
 ## out): the shop shows them (e.g. unlocks by dying, by Egon's lever).
 static var _fresh: Array[String] = []
+## Achievements reached by a change (data/achievements.json "unlock") and not shown yet
+## (RunState.announce, the shop take them with take_new_achievements).
+static var _fresh_achievements: Array[String] = []
 
 
 static func is_unlocked(id: String) -> bool:
@@ -197,6 +200,49 @@ static func has_achievement(id: String) -> bool:
 	return achievements().has(id)
 
 
+## Every achievement whose "unlock" is met now but was not reached yet becomes reached (saved,
+## and remembered for take_new_achievements). Returns their ids. Also for progress from before
+## the achievements existed (the window calls it).
+static func check_achievements() -> Array[String]:
+	var reached: Array[String] = []
+	var list: Array = achievements().duplicate()
+	for id: String in Content.achievements():
+		var unlock: Dictionary = Content.achievement(id).get("unlock", {})
+		if unlock.is_empty() or list.has(id) or not meets(unlock):
+			continue
+		list.append(id)
+		reached.append(id)
+		_fresh_achievements.append(id)
+	if not reached.is_empty():
+		_load().set_value(SECTION, "achievements", list)
+		_load().save(PATH)
+	return reached
+
+
+## Achievements reached since the last call (to show them once); empties the list.
+static func take_new_achievements() -> Array[String]:
+	var list: Array[String] = _fresh_achievements.duplicate()
+	_fresh_achievements.clear()
+	return list
+
+
+## How far achievement `id` is: [done, needed] for counting conditions, [] for others.
+static func achievement_progress(id: String) -> Array[int]:
+	var unlock: Dictionary = Content.achievement(id).get("unlock", {})
+	var needed: int = int(unlock.get("count", 1))
+	var done: int = -1
+	match String(unlock.get("type", "")):
+		"wins": done = wins()
+		"kills": done = kills()
+		"discovered": done = discovered().size()
+		"best": done = best(String(unlock.get("key", "")))
+		"kill": done = enemy_kills(String(unlock.get("id", "")))
+		"count": done = count(String(unlock.get("key", "")))
+	if done < 0 or needed <= 1:
+		return []
+	return [mini(done, needed), needed]
+
+
 ## Achievement `id` reached: remembered and saved. true if it is new (then the game shows it).
 static func unlock_achievement(id: String) -> bool:
 	if has_achievement(id) or Content.achievement(id).is_empty():
@@ -220,6 +266,7 @@ static func _change(key: String, value: Variant) -> Array[String]:
 			characters_before.append(id)
 	_load().set_value(SECTION, key, value)
 	_load().save(PATH)
+	check_achievements()
 	var opened: Array[String] = []
 	for id: String in locked_before:
 		if is_unlocked(id):
@@ -248,3 +295,4 @@ static func _load() -> ConfigFile:
 static func reload() -> void:
 	_config = null
 	_fresh.clear()
+	_fresh_achievements.clear()
