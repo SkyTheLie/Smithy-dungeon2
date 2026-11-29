@@ -21,6 +21,13 @@ const PICK_DISTANCE: float = 0.8
 const LEAVE_DISTANCE: float = 1.6
 const HEIGHT: float = 0.55
 const LOOT_HEIGHT: float = 0.45
+## Two pickups closer than this (metres) slowly slide apart, at most this fast (m/s).
+const SPREAD_DISTANCE: float = 0.6
+const SPREAD_SPEED: float = 1.2
+## Pickups slide off the hole down (Trapdoor) until they are this far from its middle.
+const HOLE_CLEAR: float = 1.4
+## They do not slide into rocks, chests or crates closer than this to their middle.
+const BLOCK_DISTANCE: float = 0.85
 
 var kind: String = "heart"
 ## Only for "loot": which material and how many.
@@ -34,6 +41,9 @@ var _time: float = 0.0
 var _ready_to_take: float = 0.4
 var _must_leave: bool = false
 var _warned: bool = false
+## Where it may slide to when it lies on another pickup or on the hole (set by Dungeon; an
+## empty Rect2 = it stays where it is, e.g. over the chasm of the Räderkluft).
+var spread_rect: Rect2 = Rect2()
 
 
 static func icon(kind_name: String) -> Texture2D:
@@ -77,6 +87,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_time += delta
 	_ready_to_take -= delta
+	_spread(delta)
 	if player == null or run == null or run.is_dead():
 		return
 	var offset: Vector3 = player.global_position - global_position
@@ -99,6 +110,52 @@ func _physics_process(delta: float) -> void:
 	if offset.length() < PICK_DISTANCE and _take():
 		Fx.puff(get_parent() as Node3D, global_position + Vector3(0, 0.3, 0), "spark", 0.3)
 		queue_free()
+
+
+## Lying on another pickup or on the hole down: slides a little away (if it can: not out of
+## spread_rect, not into rocks, chests or crates of its room).
+func _spread(delta: float) -> void:
+	var room := get_parent() as DungeonRoom
+	if room == null or not spread_rect.has_area():
+		return
+	var push := Vector3.ZERO
+	for other: Variant in room.loot:
+		if other == self or not is_instance_valid(other) or not other is Pickup:
+			continue
+		var away: Vector3 = (global_position - (other as Pickup).global_position) * Vector3(1, 0, 1)
+		var distance: float = away.length()
+		if distance >= SPREAD_DISTANCE:
+			continue
+		if distance < 0.01:
+			# Exactly on top of each other: each goes its own way (by its id, so the two differ).
+			var angle: float = float(get_instance_id() % 6283) / 1000.0
+			away = Vector3(cos(angle), 0.0, sin(angle))
+		push += away.normalized() * (SPREAD_DISTANCE - distance)
+	if room.trapdoor != null and is_instance_valid(room.trapdoor):
+		var off_hole: Vector3 = (global_position - room.trapdoor.global_position) * Vector3(1, 0, 1)
+		if off_hole.length() < HOLE_CLEAR:
+			var out: Vector3 = off_hole.normalized() if off_hole.length() > 0.01 else Vector3.RIGHT
+			push += out * (HOLE_CLEAR - off_hole.length()) * 2.0
+	if push.length() < 0.001:
+		return
+	var target: Vector3 = global_position + push.normalized() * minf(push.length(), SPREAD_SPEED * delta)
+	if not spread_rect.has_point(Vector2(target.x, target.z)) or _blocked_at(room, target):
+		return
+	global_position = target
+
+
+## true if a rock, chest or crate of `room` stands at `at` (world).
+func _blocked_at(room: DungeonRoom, at: Vector3) -> bool:
+	for rock: Rock in room.rocks:
+		if is_instance_valid(rock) and ((rock.global_position - at) * Vector3(1, 0, 1)).length() < BLOCK_DISTANCE:
+			return true
+	for chest: Chest in room.chests:
+		if is_instance_valid(chest) and ((chest.global_position - at) * Vector3(1, 0, 1)).length() < BLOCK_DISTANCE:
+			return true
+	for prop: BreakableProp in room.breakables:
+		if is_instance_valid(prop) and ((prop.global_position - at) * Vector3(1, 0, 1)).length() < BLOCK_DISTANCE:
+			return true
+	return false
 
 
 ## Gives the thing to the player; false if it cannot be taken (full life, full bag).

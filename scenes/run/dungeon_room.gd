@@ -19,6 +19,8 @@ var rocks: Array[Rock] = []
 var breakables: Array[BreakableProp] = []
 ## Pedestals and pickups in the room (for the map).
 var loot: Array[Node3D] = []
+## The hole down after the boss (Trapdoor), or null: pickups slide off it (Pickup._spread).
+var trapdoor: Node3D = null
 ## Arrow holes in the walls and their pressure plates (floors.json "arrow_traps").
 var arrow_traps: Array[ArrowTrap] = []
 var plates: Array[PressurePlate] = []

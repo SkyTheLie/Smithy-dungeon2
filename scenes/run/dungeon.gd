@@ -1335,6 +1335,7 @@ func _boss_rewards(room: DungeonRoom, base: Vector3, way_down: bool) -> void:
 		trapdoor.entered.connect(func() -> void: trapdoor_entered.emit(trapdoor.final))
 		room.add_child(trapdoor)
 		trapdoor.position = base
+		room.trapdoor = trapdoor
 	else:
 		_portal = Portal.new()
 		_portal.name = "Portal"
@@ -1369,9 +1370,18 @@ func _drop(room: DungeonRoom, at: Vector3, kind: String) -> void:
 		return
 	var pickup := Pickup.new()
 	pickup.setup(kind, run, player)
+	pickup.spread_rect = _spread_rect(room)
 	room.add_child(pickup)
 	pickup.global_position = Vector3(at.x, 0, at.z)
 	room.loot.append(pickup)
+
+
+## Where pickups of `room` may slide apart (Pickup._spread): inside its walls; in the Räderkluft
+## nowhere (an empty Rect2: they would slide into the chasm).
+func _spread_rect(room: DungeonRoom) -> Rect2:
+	if room == chasm:
+		return Rect2()
+	return rect_of(room.cell, 0.6)
 
 
 ## Loot for the bag (data/loot.json "enemies"): every entry is rolled on its own; luck helps.
@@ -1416,6 +1426,7 @@ func _drop_loot(room: DungeonRoom, at: Vector3, id: String, count: int, dropped:
 	var pickup := Pickup.new()
 	pickup.setup_loot(id, count, run, player, dropped)
 	pickup.bag_full.connect(func() -> void: message.emit("Inventar voll!"))
+	pickup.spread_rect = _spread_rect(room)
 	room.add_child(pickup)
 	var rect: Rect2 = rect_of(room.cell, 0.6)
 	pickup.global_position = Vector3(clampf(at.x, rect.position.x, rect.end.x), 0, clampf(at.z, rect.position.y, rect.end.y))
