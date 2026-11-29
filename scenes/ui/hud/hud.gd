@@ -69,6 +69,7 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	run.item_added.connect(_on_item_added)
 	run.items_cleared.connect(_on_items_cleared)
 	run.unlocked.connect(_on_unlocked)
+	run.achievement_reached.connect(_on_achievement_reached)
 	run.synergy_found.connect(_on_synergy_found)
 	dungeon.boss_appeared.connect(_on_boss_appeared)
 	# The boss hall scene: only the picture, no HUD.
@@ -355,6 +356,12 @@ func _on_unlocked(id: String) -> void:
 	await get_tree().create_timer(3.2, false).timeout
 	show_banner(Language.translate("Freigeschaltet: %s") % Language.translate(String(data.get("name", id))),
 			Language.translate("Kann ab jetzt im Dungeon auftauchen"))
+
+
+func _on_achievement_reached(id: String) -> void:
+	# After item / unlock banners, so all can be read.
+	await get_tree().create_timer(1.6, false).timeout
+	show_achievement(id)
 
 
 ## An achievement was reached (data/achievements.json): banner and sound.

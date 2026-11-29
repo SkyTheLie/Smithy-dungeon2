@@ -463,6 +463,12 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `WispLure` (`scenes/objects/wisp_lure.gd`): `Dungeon._add_wisp` stellt in normale Räume von Themen mit `wisps: true` (Sumpfufer, Tiefes Moor) mit `chance` ein grünes Licht (Kugel, Lichthof, Licht, schwebt). Erst wenn der Raum geschafft ist und der Spieler näher als `lure_distance` kommt, fliegt es zur nächsten von `spots` Stellen (Ton `voice`). An der letzten ruft es `Dungeon.wisp_reached`: Schatz (`treasure_chance`: Münzen `coins` + `per_floor`, außerhalb des Raum-Budgets) oder Hinterhalt (Türen zu, Gegner `ambush`).
 - Eigener Zufall je Raum (`hash([Seed, Ebene, Zelle, "wisp"])`). Daten: `floors.json` `wisps`. Test: `test_wisps_play`.
 
+## Erfolge-Fenster – 2026-11-28 (`feature/erfolge-fenster`)
+
+- `data/achievements.json`: 38 Erfolge in 5 Gruppen (`groups`: Abenteuer, Kampf, Bosse, Bei Egon, Geheimnisse), Bilder = Pokale aus Smithy. Jeder mit `unlock` wie bei Items (`count`, `kills`, `wins`, `best`, `boss`, `discovered`, `fast_win`); `first_boss` ohne `unlock` schaltet weiter der Code frei (Seil).
+- `Progress.check_achievements` läuft nach jeder Fortschritts-Änderung (`_change`) und beim Öffnen des Fensters (zählt auch alten Fortschritt); neue Erfolge holt `take_new_achievements`: im Run `RunState.announce` → Signal `achievement_reached` → Banner im HUD, Zeile auf dem End-Bildschirm (`achievements_run`); im Laden die Meldung oben („Erfolg: …“). `achievement_progress` gibt [geschafft, nötig].
+- Fenster: Lexikon, Reiter **Erfolge** (Titel „Erfolge“): Gruppen mit „N / M“, erreichte Pokale farbig, andere grau, beim Darüberfahren Name, Text und Fortschritt („37 / 100“). Öffnen: Knopf **Erfolge** im Hauptmenü und unten im Laden (links von Quests). Test: `test_achievements`.
+
 ## Relikt-Stufen 1–10 – 2026-11-28 (`feature/relikt-stufen`)
 
 - `data/relics.json` `tiers` 1–10: Haltbarkeit 5, 5, 4, 4, 3, 3, 2, 2, 1, 1 Dungeons; Preis 40 … 800; Gewicht 10 … 1; Spielerstufe 0, 2, 5, 8, 11, 14, 17, 20, 24, 28; dazu `unlock` (`MetaState.meets`): Stufe 5–6 nach der Glut, 7–8 nach dem Moor, 9 nach der Wiese, 10 nach dem Frostgipfel (`ShopGoods.is_tier_open`).

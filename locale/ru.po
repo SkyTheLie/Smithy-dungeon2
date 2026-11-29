@@ -21,6 +21,24 @@ msgstr "%s: с уровня %d"
 msgid "%s: nach %s"
 msgstr "%s: после «%s»"
 
+msgid "100 verschiedene Items gefunden."
+msgstr "Найдено 100 разных предметов."
+
+msgid "20 Herzen am Opferstein geopfert."
+msgstr "Пожертвовано 20 сердец на жертвенном камне."
+
+msgid "20 Tränke getrunken."
+msgstr "Выпито 20 зелий."
+
+msgid "25 Dinge bei Egon gekauft."
+msgstr "Куплено у Эгона 25 вещей."
+
+msgid "25 liegende Untote endgültig erledigt."
+msgstr "Окончательно добито 25 лежащих нежитей."
+
+msgid "25 verschiedene Items gefunden."
+msgstr "Найдено 25 разных предметов."
+
 msgid "3 % Chance auf R3 bei Egon."
 msgstr "3 % шанс на R3 у Эгона."
 
@@ -29,6 +47,15 @@ msgstr "В банке в безопасности на 300 золотых бол
 
 msgid "5 % mehr Chance auf R2 bei Egon."
 msgstr "На 5 % больше шанс на R2 у Эгона."
+
+msgid "50 Gegner in einem einzigen Run besiegt."
+msgstr "Побеждено 50 врагов за один забег."
+
+msgid "50 Kisten geöffnet."
+msgstr "Открыто 50 сундуков."
+
+msgid "99 Münzen gleichzeitig dabei gehabt."
+msgstr "Носил с собой 99 монет одновременно."
 
 msgid "Ab Spielerstufe %d"
 msgstr "С уровня игрока %d"
@@ -41,6 +68,9 @@ msgstr "Теперь на моём столе часто будут зелья. 
 
 msgid "Abbrechen"
 msgstr "Отмена"
+
+msgid "Abenteuer"
+msgstr "Приключения"
 
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "Но не так же, совсем без снаряжения. Пойдём, сначала глянь мою лавку."
@@ -111,6 +141,9 @@ msgstr "Аметист"
 msgid "An der Wispernden Wiese"
 msgstr "У Шепчущего луга"
 
+msgid "An der eigenen Bombe gestorben."
+msgstr "Погиб от своей же бомбы."
+
 msgid "Anführer: %s"
 msgstr "Вожак: %s"
 
@@ -153,6 +186,9 @@ msgstr "Заряженный огромный уголь врезается и �
 msgid "Aufladen, loslassen: ein gewaltiger Feuerstrahl"
 msgstr "Заряди, отпусти: мощный луч огня"
 
+msgid "Aufräumer"
+msgstr "Чистильщик"
+
 msgid "Aufwind"
 msgstr "Восходящий ветер"
 
@@ -191,6 +227,9 @@ msgstr "Выход"
 
 msgid "Behälter für %s"
 msgstr "Хранилище для: %s"
+
+msgid "Bei Egon"
+msgstr "У Эгона"
 
 msgid "Beim Treffer zerplatzt der Schuss in vier Funken"
 msgstr "При попадании снаряд распадается на четыре искры"
@@ -252,6 +291,12 @@ msgstr "Добычу куплю: просто перетащи её на мой 
 msgid "Beute: %s"
 msgstr "Добыча: %s"
 
+msgid "Bezwinger"
+msgstr "Покоритель"
+
+msgid "Billardmeister"
+msgstr "Мастер бильярда"
+
 msgid "Blasebalg"
 msgstr "Кузнечные мехи"
 
@@ -264,8 +309,14 @@ msgstr "Синий, как ледниковый лёд."
 msgid "Blaues Herz"
 msgstr "Синее сердце"
 
+msgid "Blutopfer"
+msgstr "Кровавая жертва"
+
 msgid "Blutphiole"
 msgstr "Флакон крови"
+
+msgid "Blutrausch"
+msgstr "Жажда крови"
 
 msgid "Bogenschütze"
 msgstr "Лучник"
@@ -284,6 +335,15 @@ msgstr "Пояс с бомбами"
 
 msgid "Boss"
 msgstr "Босс"
+
+msgid "Bosse"
+msgstr "Боссы"
+
+msgid "Bossjäger"
+msgstr "Охотник на боссов"
+
+msgid "Bossschreck"
+msgstr "Гроза боссов"
 
 msgid "Brakk der Brecher"
 msgstr "Бракк Крушитель"
@@ -447,11 +507,26 @@ msgstr "Твои предметы"
 msgid "Deine Schüsse verfolgen Gegner"
 msgstr "Снаряды преследуют врагов"
 
+msgid "Den Greif auf dem Frostgipfel besiegt."
+msgstr "Побеждён грифон на Морозной вершине."
+
+msgid "Den Hortdrachen im Glutschlund besiegt."
+msgstr "Побеждён дракон-хранитель в Огненной пасти."
+
 msgid "Den Quest-Stein hierher ziehen"
 msgstr "Перетащи сюда камень задания"
 
 msgid "Den Stein aus dem Lager auf den Quest-Platz oben rechts ziehen oder hier abgeben."
 msgstr "Перетащи камень со склада на место задания справа вверху или сдай здесь."
+
+msgid "Den Torwächter mit seiner eigenen Kugel geschlagen."
+msgstr "Страж ворот побеждён его же шаром."
+
+msgid "Den Totenbeschwörer am Ende des Dungeons der Glut besiegt."
+msgstr "Побеждён некромант в конце Подземелья углей."
+
+msgid "Den Wildhüter der Wispernden Wiese besiegt."
+msgstr "Побеждён егерь Шепчущего луга."
 
 msgid "Den ersten Boss besiegt und am Seil hinausgeklettert."
 msgstr "Победил первого босса и выбрался по верёвке."
@@ -561,6 +636,9 @@ msgstr "Размер окна действует только в оконном 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "Комары тут кусают только честных. Видишь? Меня они не тро… *шлёп* …трогают."
 
+msgid "Die Sumpfhydra in der Räderkluft besiegt."
+msgstr "Побеждена болотная гидра в Пропасти шестерён."
+
 msgid "Die Tür ist offen. Geh in den nächsten Raum."
 msgstr "Дверь открыта. Иди в следующую комнату."
 
@@ -623,6 +701,12 @@ msgstr "Драконья кожа"
 
 msgid "Drachenmantel"
 msgstr "Драконий плащ"
+
+msgid "Drachentöter"
+msgstr "Убийца драконов"
+
+msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
+msgstr "Пройдено три уровня подряд без единого удара."
 
 msgid "Drei Funken folgen dir und schießen"
 msgstr "Три искры следуют за тобой и стреляют"
@@ -729,6 +813,9 @@ msgstr "Подземелье ещё закрыто"
 msgid "Dungeon-Brett"
 msgstr "Доска подземелий"
 
+msgid "Dungeon-Veteran"
+msgstr "Ветеран подземелий"
+
 msgid "Dungeons"
 msgstr "Подземелья"
 
@@ -752,6 +839,9 @@ msgstr "Сквозь камни, и иногда враги бегут"
 
 msgid "Durchschlag, Abprallen und Zerplatzen"
 msgstr "Пробивает, отскакивает и разлетается"
+
+msgid "Durstig"
+msgstr "Жаждущий"
 
 msgid "Dämon"
 msgstr "Демон"
@@ -809,6 +899,12 @@ msgstr "Своя"
 
 msgid "Eigene Explosionen heilen dich"
 msgstr "Твои взрывы тебя лечат"
+
+msgid "Eigentor"
+msgstr "Автогол"
+
+msgid "Eilbote"
+msgstr "Гонец"
 
 msgid "Ein Anführer!"
 msgstr "Вожак!"
@@ -1041,6 +1137,12 @@ msgstr "Короткий клинок. Для воинов."
 msgid "Eine Übungsratte! Sie tut dir nichts. Schieß sie ab."
 msgstr "Учебная крыса! Она не кусается. Подстрели её."
 
+msgid "Einen Dungeon in unter 15 Minuten bezwungen."
+msgstr "Подземелье покорено меньше чем за 15 минут."
+
+msgid "Einen ganzen Dungeon bezwungen."
+msgstr "Покорено целое подземелье."
+
 msgid "Einmal am Tag dreh ich den Tisch umsonst. Danach gibt's einen Freundschaftspreis. Wird jedes Mal ein bisschen freundschaftlicher."
 msgstr "Раз в день я кручу стол бесплатно. Потом — цена для друзей. С каждым разом всё дружелюбнее."
 
@@ -1134,6 +1236,9 @@ msgstr "Посох земли"
 msgid "Erfolg: %s"
 msgstr "Достижение: %s"
 
+msgid "Erfolge"
+msgstr "Достижения"
+
 msgid "Erledige %d liegende Untote"
 msgstr "Добей %d лежащих нежитей"
 
@@ -1145,6 +1250,12 @@ msgstr "Выполнено"
 
 msgid "Erreiche Ebene %d"
 msgstr "Дойди до уровня %d"
+
+msgid "Erreicht!"
+msgstr "Получено!"
+
+msgid "Erreicht: %d / %d"
+msgstr "Получено: %d / %d"
 
 msgid "Erst den Skill davor lernen"
 msgstr "Сначала изучи предыдущий навык"
@@ -1169,6 +1280,9 @@ msgstr "Прицел"
 
 msgid "Fahre mit der Maus über ein Item"
 msgstr "Наведи мышь на предмет"
+
+msgid "Fallen-Fan"
+msgstr "Любитель ловушек"
 
 msgid "Farbe"
 msgstr "Цвет"
@@ -1326,14 +1440,38 @@ msgstr "Отражает первый удар в каждой комнате"
 msgid "Fünf Bomben, und Explosionen tun dir nichts mehr"
 msgstr "Пять бомб, и взрывы тебе больше не вредят"
 
+msgid "Fünf Dungeons bezwungen."
+msgstr "Покорено пять подземелий."
+
+msgid "Fünf Glutpakte geschlossen."
+msgstr "Заключено пять пактов углей."
+
 msgid "Fünf Münzen, drei Bomben, drei Schlüssel"
 msgstr "Пять монет, три бомбы, три ключа"
 
 msgid "Fünf Schlüssel"
 msgstr "Пять ключей"
 
+msgid "Fünf geheime Räume gefunden."
+msgstr "Найдено пять тайных комнат."
+
+msgid "Fünf seltene Dinge bei Egon gekauft."
+msgstr "Куплено у Эгона пять редких вещей."
+
+msgid "Fünfmal durch eine Falle gestorben."
+msgstr "Пять раз погиб в ловушке."
+
 msgid "Fünfzehn Münzen"
 msgstr "Пятнадцать монет"
+
+msgid "Fünfzig Bosse besiegt."
+msgstr "Побеждено пятьдесят боссов."
+
+msgid "Fünfzigmal an Egons Hebel gezogen."
+msgstr "Пятьдесят раз дёрнул рычаг Эгона."
+
+msgid "Fünfzigmal gestorben. Egon führt eine Strichliste."
+msgstr "Пятьдесят раз погиб. Эгон ведёт счёт."
 
 msgid "Für Schritte, die man lieber nicht hört."
 msgstr "Для шагов, которых лучше не слышать."
@@ -1376,6 +1514,9 @@ msgstr "Враги, касающиеся тебя, получают урон"
 
 msgid "Gegner:"
 msgstr "Враги:"
+
+msgid "Geheimnisse"
+msgstr "Тайны"
 
 msgid "Geheimtasche"
 msgstr "Потайной карман"
@@ -1499,6 +1640,9 @@ msgstr "Ядовитый посох"
 
 msgid "Giftzahn"
 msgstr "Ядовитый клык"
+
+msgid "Gipfelstürmer"
+msgstr "Покоритель вершин"
 
 msgid "Glatt, grün und noch ein bisschen warm."
 msgstr "Гладкая, зелёная и ещё немного тёплая."
@@ -1704,6 +1848,9 @@ msgstr "Большие тяжёлые выстрелы с сильной отд�
 msgid "Großer Heiltrank"
 msgstr "Большое лечебное зелье"
 
+msgid "Großes Herz"
+msgstr "Большое сердце"
+
 msgid "Grubenhacke"
 msgstr "Шахтёрская кирка"
 
@@ -1776,6 +1923,9 @@ msgstr "Апчхи! Это не аллергия, это… апчхи! …пр�
 msgid "Hauptmenü"
 msgstr "Главное меню"
 
+msgid "Hebel-Held"
+msgstr "Герой рычага"
+
 msgid "Heilen durch Besiegte, Schaden hoch"
 msgstr "Лечение за победы, урон выше"
 
@@ -1811,6 +1961,12 @@ msgstr "Горячий песок"
 
 msgid "Hereinspaziert! Frische Ware!"
 msgstr "Подходи! Свежий товар!"
+
+msgid "Herr der Glut"
+msgstr "Повелитель углей"
+
+msgid "Herr der Wiese"
+msgstr "Повелитель луга"
 
 msgid "Herzblatt"
 msgstr "Сердцелист"
@@ -1859,6 +2015,21 @@ msgstr "Деревянный посох"
 
 msgid "Hortdrache"
 msgstr "Дракон сокровищницы"
+
+msgid "Hundert Bomben gezündet."
+msgstr "Подожжено сто бомб."
+
+msgid "Hundert Ebenen hinabgestiegen."
+msgstr "Спустился на сто уровней."
+
+msgid "Hundert Gegner besiegt."
+msgstr "Побеждено сто врагов."
+
+msgid "Hundert Steine gesprengt."
+msgstr "Взорвано сто камней."
+
+msgid "Hydrabezwinger"
+msgstr "Укротитель гидры"
 
 msgid "Hydraschuppe"
 msgstr "Чешуя гидры"
@@ -2061,8 +2232,14 @@ msgstr "Ни один удар не отнимает больше полсерд
 msgid "Keine Quest"
 msgstr "Нет задания"
 
+msgid "Kenner"
+msgstr "Знаток"
+
 msgid "Kinderschuhe"
 msgstr "Детские ботинки"
+
+msgid "Kistenknacker"
+msgstr "Взломщик сундуков"
 
 msgid "Klappern bei jedem Schritt."
 msgstr "Гремят при каждом шаге."
@@ -2556,6 +2733,9 @@ msgstr "Ещё не побеждён"
 msgid "Noch nicht entdeckt"
 msgstr "Ещё не найдено"
 
+msgid "Noch nicht erreicht"
+msgstr "Ещё не получено"
+
 msgid "Nur Punkt"
 msgstr "Только точка"
 
@@ -2609,6 +2789,9 @@ msgstr "Вождь орков"
 
 msgid "Pack ein, Partner, wir ziehen um. Ans Moor! Da gibt's Kundschaft. Und Mücken."
 msgstr "Собирайся, партнёр, переезжаем. На болото! Там есть покупатели. И комары."
+
+msgid "Paktierer"
+msgstr "Заключающий пакты"
 
 msgid "Paktschatulle"
 msgstr "Шкатулка пакта"
@@ -2669,6 +2852,9 @@ msgstr "Латы"
 
 msgid "Pocht leise. Besser nicht drüber nachdenken."
 msgstr "Тихо пульсирует. Лучше не думать об этом."
+
+msgid "Prall gefüllt"
+msgstr "Полный кошель"
 
 msgid "Preis: %d Gold"
 msgstr "Цена: %d золота"
@@ -2892,6 +3078,9 @@ msgstr "Стойка для брони"
 msgid "Salamanderkönigin"
 msgstr "Королева саламандр"
 
+msgid "Sammler"
+msgstr "Коллекционер"
+
 msgid "Sandschmied-Handschuhe"
 msgstr "Перчатки песчаного кузнеца"
 
@@ -2996,6 +3185,9 @@ msgstr "Мешок сокровищ"
 
 msgid "Schatzkarte"
 msgstr "Карта сокровищ"
+
+msgid "Schatzkundler"
+msgstr "Знаток сокровищ"
 
 msgid "Schau dich mit der Maus um."
 msgstr "Осмотрись мышью."
@@ -3372,6 +3564,9 @@ msgstr "Дробящийся рубин"
 msgid "Sprache"
 msgstr "Язык"
 
+msgid "Sprengmeister"
+msgstr "Мастер-подрывник"
+
 msgid "Sprengmeisterhelm"
 msgstr "Шлем подрывника"
 
@@ -3390,8 +3585,17 @@ msgstr "Спринт"
 msgid "Sprinterrucksack"
 msgstr "Рюкзак спринтера"
 
+msgid "Spürnase"
+msgstr "Нюх"
+
+msgid "Stammkunde"
+msgstr "Постоянный клиент"
+
 msgid "Standard wiederherstellen"
 msgstr "Сбросить по умолчанию"
+
+msgid "Stehaufmännchen"
+msgstr "Ванька-встанька"
 
 msgid "Steht dir! Fast so gut wie mir."
 msgstr "Тебе идёт! Почти как мне."
@@ -3407,6 +3611,9 @@ msgstr "Спустись на %d уровней"
 
 msgid "Steige eine Ebene hinab"
 msgstr "Спустись на уровень"
+
+msgid "Steinbrecher"
+msgstr "Камнелом"
 
 msgid "Steine zertreten und mehr Beute"
 msgstr "Дави камни и больше добычи"
@@ -3639,8 +3846,17 @@ msgstr "Обменяйся с Эгоном"
 msgid "Tauschen"
 msgstr "Обменять"
 
+msgid "Tauschhändler"
+msgstr "Меняла"
+
+msgid "Tausend Gegner besiegt."
+msgstr "Побеждена тысяча врагов."
+
 msgid "Tausendklinge"
 msgstr "Клинок тысячи"
+
+msgid "Tausendtöter"
+msgstr "Тысячеборец"
 
 msgid "Teilschleim"
 msgstr "Делящаяся слизь"
@@ -3666,6 +3882,9 @@ msgstr "Тестовая комната · P: назад"
 msgid "Tiefes Moor"
 msgstr "Глубокое болото"
 
+msgid "Tiefgänger"
+msgstr "Глубинный странник"
+
 msgid "Topas"
 msgstr "Топаз"
 
@@ -3680,6 +3899,9 @@ msgstr "Некромант"
 
 msgid "Totengruft"
 msgstr "Склеп мёртвых"
+
+msgid "Totengräber"
+msgstr "Могильщик"
 
 msgid "Trank"
 msgstr "Зелье"
@@ -3698,6 +3920,9 @@ msgstr "Попадания разлетаются, выстрелы летят �
 
 msgid "Treffer-Gefühl (Stillstand, Wackeln)"
 msgstr "Ощущение удара (стоп-кадр, тряска)"
+
+msgid "Treppensteiger"
+msgstr "Ходок по лестницам"
 
 msgid "Treue Funken"
 msgstr "Верные искры"
@@ -3731,6 +3956,9 @@ msgstr "Обводка"
 
 msgid "Umriss-Dicke"
 msgstr "Толщина обводки"
+
+msgid "Unberührt"
+msgstr "Нетронутый"
 
 msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
 msgstr "А всё то золото, что там валялось? Ты … нет? Жаль. То есть: и правильно. Честно."
@@ -3767,6 +3995,9 @@ msgstr "Внизу твоя сумка. Туда попадает всё, что
 
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Между нами, партнёр: финальный босс углей хранит угольный рубин. Принеси его мне, и я покажу дорогу к болоту. Честно!"
+
+msgid "Unverwüstlich"
+msgstr "Несокрушимый"
 
 msgid "Uralt"
 msgstr "Древний"
@@ -4053,8 +4284,23 @@ msgstr "Больше не колдует. Зато длинный."
 msgid "Zehn Bomben"
 msgstr "Десять бомб"
 
+msgid "Zehn Bosse besiegt."
+msgstr "Побеждено десять боссов."
+
+msgid "Zehn Ebenen hinabgestiegen."
+msgstr "Спустился на десять уровней."
+
+msgid "Zehn Herz-Container gleichzeitig gehabt."
+msgstr "Десять контейнеров сердец одновременно."
+
 msgid "Zehn Münzen, Glück hoch"
 msgstr "Десять монет, удача выше"
+
+msgid "Zehnmal bei Egon getauscht."
+msgstr "Десять раз обменялся с Эгоном."
+
+msgid "Zehnmal gestorben und trotzdem wiedergekommen."
+msgstr "Десять раз погиб и всё равно вернулся."
 
 msgid "Zeit: %d:%02d"
 msgstr "Время: %d:%02d"

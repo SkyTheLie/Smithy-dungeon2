@@ -101,6 +101,9 @@ var _quest_slot: ShopSlot
 var _quest_label: Label
 var _quest_window: QuestWindow
 var _quests_button: Button
+## "Erfolge" (bottom right, left of Quests): the Lexikon on its tab Erfolge.
+var _achievements_button: Button
+var _lexicon: LexiconWindow
 var _cave: TextureRect
 var _location: Label
 var _gold: Label
@@ -306,6 +309,9 @@ func _build() -> void:
 	_quests_button = _button(Language.translate("Quests"), Vector2(0, BUTTON_Y))
 	_quests_button.name = "QuestsButton"
 	_quests_button.pressed.connect(_open_quests)
+	_achievements_button = _button(Language.translate("Erfolge"), Vector2(0, BUTTON_Y))
+	_achievements_button.name = "AchievementsButton"
+	_achievements_button.pressed.connect(_open_achievements)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
 	_key_help = _label(Language.translate("R: drehen · Shift+Klick: ins Inventar · Strg+Klick: sperren · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
 	_key_help.name = "KeyHelp"
@@ -334,6 +340,9 @@ func _build() -> void:
 		_quest_window.hide()
 		_deliver(index, from_bag))
 	windows.add_child(_quest_window)
+	_lexicon = (load("res://scenes/ui/menus/lexicon_window.tscn") as PackedScene).instantiate() as LexiconWindow
+	_lexicon.hide()
+	windows.add_child(_lexicon)
 	var fade_layer := CanvasLayer.new()
 	fade_layer.layer = 10
 	add_child(fade_layer)
@@ -795,6 +804,8 @@ func _refresh() -> void:
 	_refresh_buy_back()
 	_quests_button.reset_size()
 	_quests_button.position.x = _skills_button.position.x - 6 - _quests_button.get_combined_minimum_size().x
+	_achievements_button.reset_size()
+	_achievements_button.position.x = _quests_button.position.x - 6 - _achievements_button.get_combined_minimum_size().x
 	_gold.text = str(MetaState.box())
 	var price: int = MetaState.lever_price()
 	_lever_price.text = Language.translate("Gratis") if price == 0 else Language.translate("%d Gold") % price
@@ -816,6 +827,8 @@ func _refresh() -> void:
 func _show_unlocks() -> void:
 	var busy: bool = not _unlock_queue.is_empty()
 	_unlock_queue.append_array(Progress.take_fresh())
+	for id: String in Progress.take_new_achievements():
+		_unlock_queue.append("achievement:" + id)
 	if busy or _unlock_queue.is_empty():
 		return
 	if _unlock_toast == null:
@@ -826,8 +839,12 @@ func _show_unlocks() -> void:
 		_unlock_toast.add_child(_unlock_text)
 	while not _unlock_queue.is_empty():
 		var id: String = _unlock_queue[0]
-		var data: Dictionary = Content.item(id) if not Content.item(id).is_empty() else Content.character(id)
-		_unlock_text.text = Language.translate("Freigeschaltet: %s") % Language.translate(String(data.get("name", id)))
+		if id.begins_with("achievement:"):
+			var achievement: Dictionary = Content.achievement(id.substr(12))
+			_unlock_text.text = Language.translate("Erfolg: %s") % Language.translate(String(achievement.get("name", id)))
+		else:
+			var data: Dictionary = Content.item(id) if not Content.item(id).is_empty() else Content.character(id)
+			_unlock_text.text = Language.translate("Freigeschaltet: %s") % Language.translate(String(data.get("name", id)))
 		_unlock_toast.reset_size()
 		_unlock_toast.position = Vector2((640.0 - _unlock_toast.size.x) / 2.0, 34.0)
 		_unlock_toast.modulate.a = 0.0
@@ -1825,6 +1842,16 @@ func get_dialog() -> DialogBox:
 
 func get_skill_window() -> SkillTreeWindow:
 	return _skill_window
+
+
+## The Lexikon on its tab Erfolge (every achievement, reached ones in colour).
+func _open_achievements() -> void:
+	if _locked:
+		return
+	_board.hide()
+	_skill_window.hide()
+	_quest_window.hide()
+	_lexicon.open(2)
 
 
 func _open_skills() -> void:

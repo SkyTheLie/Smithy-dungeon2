@@ -44,6 +44,7 @@
 9. **Die Schlüssel:** Schlüssel aus dem Dungeon zerbrechen, sobald man ihn verlässt. Egon weiß nicht, warum („So ein Magie-Ding. Keine Ahnung, ich bin ein Gau… äh, ein Verkäufer!“) und erzählt es beim ersten Besuch vor dem Dungeon.
 
 10. **Das Dankeschön:** Für den Rubin vom ersten Boss schenkt Egon ein Moorherz-Relikt (ein Herz mehr, hält vier Runs) und betont, dass es „diesmal wirklich“ gratis ist.
+11. **Die Strichliste:** Egon zählt heimlich mit, wie oft der Spieler stirbt (Erfolg „Unverwüstlich“: „Fünfzigmal gestorben. Egon führt eine Strichliste.“). Er nennt es „Kundenpflege“.
 
 ## Was andere über Egon schreiben (Wand-Schriften im Dungeon)
 

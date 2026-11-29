@@ -21,6 +21,24 @@ msgstr "%s：レベル%dから"
 msgid "%s: nach %s"
 msgstr "%s：%sの後"
 
+msgid "100 verschiedene Items gefunden."
+msgstr "100種類のアイテムを見つけた。"
+
+msgid "20 Herzen am Opferstein geopfert."
+msgstr "生贄の石でハートを20個捧げた。"
+
+msgid "20 Tränke getrunken."
+msgstr "薬を20本飲んだ。"
+
+msgid "25 Dinge bei Egon gekauft."
+msgstr "エゴンから25個買った。"
+
+msgid "25 liegende Untote endgültig erledigt."
+msgstr "倒れたアンデッド25体にとどめを刺した。"
+
+msgid "25 verschiedene Items gefunden."
+msgstr "25種類のアイテムを見つけた。"
+
 msgid "3 % Chance auf R3 bei Egon."
 msgstr "エゴンの店でR3が出る確率3 %。"
 
@@ -29,6 +47,15 @@ msgstr "缶の中で安全な金が300増える。"
 
 msgid "5 % mehr Chance auf R2 bei Egon."
 msgstr "エゴンの店でR2が出る確率が5 %アップ。"
+
+msgid "50 Gegner in einem einzigen Run besiegt."
+msgstr "1回の冒険で敵を50体倒した。"
+
+msgid "50 Kisten geöffnet."
+msgstr "箱を50個開けた。"
+
+msgid "99 Münzen gleichzeitig dabei gehabt."
+msgstr "コインを同時に99枚持った。"
 
 msgid "Ab Spielerstufe %d"
 msgstr "プレイヤーレベル %d から"
@@ -41,6 +68,9 @@ msgstr "これからは机によく薬が並ぶぞ。もちろん友達価格で
 
 msgid "Abbrechen"
 msgstr "キャンセル"
+
+msgid "Abenteuer"
+msgstr "冒険"
 
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "でも装備なしじゃだめだ。まずは俺の店を見ていきな。"
@@ -111,6 +141,9 @@ msgstr "アメジスト"
 msgid "An der Wispernden Wiese"
 msgstr "ささやく草原のそば"
 
+msgid "An der eigenen Bombe gestorben."
+msgstr "自分の爆弾で死んだ。"
+
 msgid "Anführer: %s"
 msgstr "リーダー：%s"
 
@@ -153,6 +186,9 @@ msgstr "チャージした巨大な火球が落ちて爆発する"
 msgid "Aufladen, loslassen: ein gewaltiger Feuerstrahl"
 msgstr "溜めて放つ: 強大な火炎ビーム"
 
+msgid "Aufräumer"
+msgstr "掃除屋"
+
 msgid "Aufwind"
 msgstr "上昇気流"
 
@@ -191,6 +227,9 @@ msgstr "終了"
 
 msgid "Behälter für %s"
 msgstr "%s用の入れ物"
+
+msgid "Bei Egon"
+msgstr "エゴンの店"
 
 msgid "Beim Treffer zerplatzt der Schuss in vier Funken"
 msgstr "命中すると4つの火花に弾ける"
@@ -252,6 +291,12 @@ msgstr "戦利品は買い取るよ。机にドラッグするだけ。適正価
 msgid "Beute: %s"
 msgstr "戦利品: %s"
 
+msgid "Bezwinger"
+msgstr "征服者"
+
+msgid "Billardmeister"
+msgstr "ビリヤード名人"
+
 msgid "Blasebalg"
 msgstr "ふいご"
 
@@ -264,8 +309,14 @@ msgstr "氷河の氷のように青い。"
 msgid "Blaues Herz"
 msgstr "青いハート"
 
+msgid "Blutopfer"
+msgstr "血の捧げもの"
+
 msgid "Blutphiole"
 msgstr "血の小瓶"
+
+msgid "Blutrausch"
+msgstr "血の渇き"
 
 msgid "Bogenschütze"
 msgstr "弓使い"
@@ -284,6 +335,15 @@ msgstr "爆弾ベルト"
 
 msgid "Boss"
 msgstr "ボス"
+
+msgid "Bosse"
+msgstr "ボス"
+
+msgid "Bossjäger"
+msgstr "ボスハンター"
+
+msgid "Bossschreck"
+msgstr "ボスの恐怖"
 
 msgid "Brakk der Brecher"
 msgstr "破壊者ブラック"
@@ -447,11 +507,26 @@ msgstr "所持アイテム"
 msgid "Deine Schüsse verfolgen Gegner"
 msgstr "弾が敵を追いかける"
 
+msgid "Den Greif auf dem Frostgipfel besiegt."
+msgstr "霜の頂のグリフォンを倒した。"
+
+msgid "Den Hortdrachen im Glutschlund besiegt."
+msgstr "燃える喉の宝竜を倒した。"
+
 msgid "Den Quest-Stein hierher ziehen"
 msgstr "クエストの石をここへドラッグ"
 
 msgid "Den Stein aus dem Lager auf den Quest-Platz oben rechts ziehen oder hier abgeben."
 msgstr "倉庫の石を右上のクエスト枠へドラッグするか、ここで渡そう。"
+
+msgid "Den Torwächter mit seiner eigenen Kugel geschlagen."
+msgstr "門番を自分の玉で打ち負かした。"
+
+msgid "Den Totenbeschwörer am Ende des Dungeons der Glut besiegt."
+msgstr "残り火のダンジョンの最後で死霊術師を倒した。"
+
+msgid "Den Wildhüter der Wispernden Wiese besiegt."
+msgstr "ささやく草原の森番を倒した。"
 
 msgid "Den ersten Boss besiegt und am Seil hinausgeklettert."
 msgstr "最初のボスを倒し、ロープで脱出した。"
@@ -561,6 +636,9 @@ msgstr "ウィンドウサイズはウィンドウモードでのみ有効です
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "ここの蚊は正直者しか刺さないんだ。ほらな？俺は放って… *パチン* …おかれてる。"
 
+msgid "Die Sumpfhydra in der Räderkluft besiegt."
+msgstr "歯車の裂け目で沼のヒュドラを倒した。"
+
 msgid "Die Tür ist offen. Geh in den nächsten Raum."
 msgstr "扉が開いた。次の部屋へ進もう。"
 
@@ -623,6 +701,12 @@ msgstr "竜の革"
 
 msgid "Drachenmantel"
 msgstr "竜のマント"
+
+msgid "Drachentöter"
+msgstr "竜殺し"
+
+msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
+msgstr "3階層連続でノーダメージ。"
 
 msgid "Drei Funken folgen dir und schießen"
 msgstr "火花3つがついてきて撃つ"
@@ -729,6 +813,9 @@ msgstr "ダンジョンがまだ開いていない"
 msgid "Dungeon-Brett"
 msgstr "ダンジョン掲示板"
 
+msgid "Dungeon-Veteran"
+msgstr "ダンジョンの古強者"
+
 msgid "Dungeons"
 msgstr "ダンジョン"
 
@@ -752,6 +839,9 @@ msgstr "岩を貫通し、時々敵が逃げる"
 
 msgid "Durchschlag, Abprallen und Zerplatzen"
 msgstr "貫通・反射・破裂"
+
+msgid "Durstig"
+msgstr "のどカラカラ"
 
 msgid "Dämon"
 msgstr "デーモン"
@@ -809,6 +899,12 @@ msgstr "カスタム"
 
 msgid "Eigene Explosionen heilen dich"
 msgstr "自分の爆発で回復する"
+
+msgid "Eigentor"
+msgstr "オウンゴール"
+
+msgid "Eilbote"
+msgstr "早飛脚"
 
 msgid "Ein Anführer!"
 msgstr "リーダーだ！"
@@ -1041,6 +1137,12 @@ msgstr "短い刃。戦士用。"
 msgid "Eine Übungsratte! Sie tut dir nichts. Schieß sie ab."
 msgstr "練習用ネズミだ！ 攻撃してこない。撃ってみよう。"
 
+msgid "Einen Dungeon in unter 15 Minuten bezwungen."
+msgstr "15分以内にダンジョンを制覇した。"
+
+msgid "Einen ganzen Dungeon bezwungen."
+msgstr "ダンジョンをまるごと制覇した。"
+
 msgid "Einmal am Tag dreh ich den Tisch umsonst. Danach gibt's einen Freundschaftspreis. Wird jedes Mal ein bisschen freundschaftlicher."
 msgstr "一日一回はテーブルをタダで回してやる。その後は友達価格だ。毎回ちょっとずつ友好的になる。"
 
@@ -1134,6 +1236,9 @@ msgstr "大地の杖"
 msgid "Erfolg: %s"
 msgstr "実績: %s"
 
+msgid "Erfolge"
+msgstr "実績"
+
 msgid "Erledige %d liegende Untote"
 msgstr "倒れたアンデッドを%d体とどめを刺す"
 
@@ -1145,6 +1250,12 @@ msgstr "完了"
 
 msgid "Erreiche Ebene %d"
 msgstr "%d階に到達する"
+
+msgid "Erreicht!"
+msgstr "達成！"
+
+msgid "Erreicht: %d / %d"
+msgstr "達成: %d / %d"
 
 msgid "Erst den Skill davor lernen"
 msgstr "先に前のスキルを習得"
@@ -1169,6 +1280,9 @@ msgstr "照準"
 
 msgid "Fahre mit der Maus über ein Item"
 msgstr "アイテムにマウスを合わせる"
+
+msgid "Fallen-Fan"
+msgstr "罠マニア"
 
 msgid "Farbe"
 msgstr "色"
@@ -1326,14 +1440,38 @@ msgstr "各部屋で最初の一撃を防ぐ"
 msgid "Fünf Bomben, und Explosionen tun dir nichts mehr"
 msgstr "爆弾5個、爆発でダメージを受けなくなる"
 
+msgid "Fünf Dungeons bezwungen."
+msgstr "ダンジョンを5回制覇した。"
+
+msgid "Fünf Glutpakte geschlossen."
+msgstr "残り火の契約を5回結んだ。"
+
 msgid "Fünf Münzen, drei Bomben, drei Schlüssel"
 msgstr "コイン5枚、爆弾3個、鍵3本"
 
 msgid "Fünf Schlüssel"
 msgstr "鍵5本"
 
+msgid "Fünf geheime Räume gefunden."
+msgstr "隠し部屋を5つ見つけた。"
+
+msgid "Fünf seltene Dinge bei Egon gekauft."
+msgstr "エゴンからレアな物を5つ買った。"
+
+msgid "Fünfmal durch eine Falle gestorben."
+msgstr "罠で5回死んだ。"
+
 msgid "Fünfzehn Münzen"
 msgstr "コイン15枚"
+
+msgid "Fünfzig Bosse besiegt."
+msgstr "ボスを50体倒した。"
+
+msgid "Fünfzigmal an Egons Hebel gezogen."
+msgstr "エゴンのレバーを50回引いた。"
+
+msgid "Fünfzigmal gestorben. Egon führt eine Strichliste."
+msgstr "50回死んだ。エゴンが正の字で数えている。"
 
 msgid "Für Schritte, die man lieber nicht hört."
 msgstr "聞きたくない足音のために。"
@@ -1376,6 +1514,9 @@ msgstr "触れた敵がダメージを受ける"
 
 msgid "Gegner:"
 msgstr "敵:"
+
+msgid "Geheimnisse"
+msgstr "秘密"
 
 msgid "Geheimtasche"
 msgstr "秘密のポケット"
@@ -1499,6 +1640,9 @@ msgstr "毒の杖"
 
 msgid "Giftzahn"
 msgstr "毒牙"
+
+msgid "Gipfelstürmer"
+msgstr "頂の覇者"
 
 msgid "Glatt, grün und noch ein bisschen warm."
 msgstr "すべすべで緑色、まだ少し温かい。"
@@ -1704,6 +1848,9 @@ msgstr "大きく重い弾、強いノックバック"
 msgid "Großer Heiltrank"
 msgstr "大回復薬"
 
+msgid "Großes Herz"
+msgstr "大きな心"
+
 msgid "Grubenhacke"
 msgstr "鉱山のつるはし"
 
@@ -1776,6 +1923,9 @@ msgstr "ハックション！アレルギーじゃない、これは…ハック
 msgid "Hauptmenü"
 msgstr "メインメニュー"
 
+msgid "Hebel-Held"
+msgstr "レバーの英雄"
+
 msgid "Heilen durch Besiegte, Schaden hoch"
 msgstr "倒すと回復、ダメージ上昇"
 
@@ -1811,6 +1961,12 @@ msgstr "熱い砂"
 
 msgid "Hereinspaziert! Frische Ware!"
 msgstr "さあさあ！新鮮な品物だ！"
+
+msgid "Herr der Glut"
+msgstr "残り火の主"
+
+msgid "Herr der Wiese"
+msgstr "草原の主"
 
 msgid "Herzblatt"
 msgstr "ハートリーフ"
@@ -1859,6 +2015,21 @@ msgstr "木の杖"
 
 msgid "Hortdrache"
 msgstr "財宝竜"
+
+msgid "Hundert Bomben gezündet."
+msgstr "爆弾を100個使った。"
+
+msgid "Hundert Ebenen hinabgestiegen."
+msgstr "100階層降りた。"
+
+msgid "Hundert Gegner besiegt."
+msgstr "敵を100体倒した。"
+
+msgid "Hundert Steine gesprengt."
+msgstr "岩を100個爆破した。"
+
+msgid "Hydrabezwinger"
+msgstr "ヒュドラ退治"
 
 msgid "Hydraschuppe"
 msgstr "ヒドラの鱗"
@@ -2061,8 +2232,14 @@ msgstr "被弾は最大でもハート半分"
 msgid "Keine Quest"
 msgstr "クエストなし"
 
+msgid "Kenner"
+msgstr "目利き"
+
 msgid "Kinderschuhe"
 msgstr "子供の靴"
+
+msgid "Kistenknacker"
+msgstr "箱破り"
 
 msgid "Klappern bei jedem Schritt."
 msgstr "歩くたびにカチャカチャ鳴る。"
@@ -2556,6 +2733,9 @@ msgstr "まだ倒していない"
 msgid "Noch nicht entdeckt"
 msgstr "未発見"
 
+msgid "Noch nicht erreicht"
+msgstr "未達成"
+
 msgid "Nur Punkt"
 msgstr "ドットのみ"
 
@@ -2609,6 +2789,9 @@ msgstr "オークの族長"
 
 msgid "Pack ein, Partner, wir ziehen um. Ans Moor! Da gibt's Kundschaft. Und Mücken."
 msgstr "荷物をまとめろ、相棒、引っ越しだ。沼へ！客がいる。蚊もいる。"
+
+msgid "Paktierer"
+msgstr "契約者"
 
 msgid "Paktschatulle"
 msgstr "契約の小箱"
@@ -2669,6 +2852,9 @@ msgstr "プレート"
 
 msgid "Pocht leise. Besser nicht drüber nachdenken."
 msgstr "かすかに脈打つ。考えないほうがいい。"
+
+msgid "Prall gefüllt"
+msgstr "財布パンパン"
 
 msgid "Preis: %d Gold"
 msgstr "価格：%dゴールド"
@@ -2892,6 +3078,9 @@ msgstr "防具スタンド"
 msgid "Salamanderkönigin"
 msgstr "サラマンダーの女王"
 
+msgid "Sammler"
+msgstr "コレクター"
+
 msgid "Sandschmied-Handschuhe"
 msgstr "砂の鍛冶屋の手袋"
 
@@ -2996,6 +3185,9 @@ msgstr "宝袋"
 
 msgid "Schatzkarte"
 msgstr "宝の地図"
+
+msgid "Schatzkundler"
+msgstr "宝物博士"
 
 msgid "Schau dich mit der Maus um."
 msgstr "マウスで周りを見回そう。"
@@ -3372,6 +3564,9 @@ msgstr "砕けるルビー"
 msgid "Sprache"
 msgstr "言語"
 
+msgid "Sprengmeister"
+msgstr "爆破名人"
+
 msgid "Sprengmeisterhelm"
 msgstr "爆破師の兜"
 
@@ -3390,8 +3585,17 @@ msgstr "スプリント"
 msgid "Sprinterrucksack"
 msgstr "俊足の背嚢"
 
+msgid "Spürnase"
+msgstr "鋭い鼻"
+
+msgid "Stammkunde"
+msgstr "常連客"
+
 msgid "Standard wiederherstellen"
 msgstr "初期設定に戻す"
+
+msgid "Stehaufmännchen"
+msgstr "起き上がり小法師"
 
 msgid "Steht dir! Fast so gut wie mir."
 msgstr "似合ってるぜ！俺ほどじゃないがな。"
@@ -3407,6 +3611,9 @@ msgstr "%d階層降りる"
 
 msgid "Steige eine Ebene hinab"
 msgstr "1階層降りる"
+
+msgid "Steinbrecher"
+msgstr "岩砕き"
 
 msgid "Steine zertreten und mehr Beute"
 msgstr "岩を踏み砕き、戦利品が増える"
@@ -3639,8 +3846,17 @@ msgstr "エゴンと交換する"
 msgid "Tauschen"
 msgstr "交換する"
 
+msgid "Tauschhändler"
+msgstr "物々交換屋"
+
+msgid "Tausend Gegner besiegt."
+msgstr "敵を1000体倒した。"
+
 msgid "Tausendklinge"
 msgstr "千の刃"
+
+msgid "Tausendtöter"
+msgstr "千人斬り"
 
 msgid "Teilschleim"
 msgstr "分裂スライム"
@@ -3666,6 +3882,9 @@ msgstr "テスト部屋 · P: 戻る"
 msgid "Tiefes Moor"
 msgstr "深い沼"
 
+msgid "Tiefgänger"
+msgstr "深淵の探索者"
+
 msgid "Topas"
 msgstr "トパーズ"
 
@@ -3680,6 +3899,9 @@ msgstr "死霊術師"
 
 msgid "Totengruft"
 msgstr "死者の墓所"
+
+msgid "Totengräber"
+msgstr "墓掘り人"
 
 msgid "Trank"
 msgstr "薬"
@@ -3698,6 +3920,9 @@ msgstr "命中で弾け、岩を貫通する"
 
 msgid "Treffer-Gefühl (Stillstand, Wackeln)"
 msgstr "ヒット感（停止・揺れ）"
+
+msgid "Treppensteiger"
+msgstr "階段の達人"
 
 msgid "Treue Funken"
 msgstr "忠実な火花"
@@ -3731,6 +3956,9 @@ msgstr "アウトライン"
 
 msgid "Umriss-Dicke"
 msgstr "アウトラインの太さ"
+
+msgid "Unberührt"
+msgstr "無傷"
 
 msgid "Und das ganze Gold, das da rumlag? Hast du … nein? Schade. Ich meine: gut so. Ehrlich."
 msgstr "そこらに転がってた金は？まさか……ない？残念。いや、それでいい。正直に。"
@@ -3767,6 +3995,9 @@ msgstr "下がお前のカバンだ。買った物やダンジョンから持ち
 
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "ここだけの話、相棒：残り火の最後のボスが残り火のルビーを守っている。持ってきたら沼への道を教えるよ。本当さ！"
+
+msgid "Unverwüstlich"
+msgstr "不死身"
 
 msgid "Uralt"
 msgstr "太古"
@@ -4053,8 +4284,23 @@ msgstr "もう魔法は出ない。でも長い。"
 msgid "Zehn Bomben"
 msgstr "爆弾10個"
 
+msgid "Zehn Bosse besiegt."
+msgstr "ボスを10体倒した。"
+
+msgid "Zehn Ebenen hinabgestiegen."
+msgstr "10階層降りた。"
+
+msgid "Zehn Herz-Container gleichzeitig gehabt."
+msgstr "ハートの器を同時に10個持った。"
+
 msgid "Zehn Münzen, Glück hoch"
 msgstr "コイン10枚、運上昇"
+
+msgid "Zehnmal bei Egon getauscht."
+msgstr "エゴンと10回交換した。"
+
+msgid "Zehnmal gestorben und trotzdem wiedergekommen."
+msgstr "10回死んでもまた戻ってきた。"
 
 msgid "Zeit: %d:%02d"
 msgstr "時間: %d:%02d"

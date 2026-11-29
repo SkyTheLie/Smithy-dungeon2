@@ -183,6 +183,8 @@ func open(run: RunState, won: bool, fled: bool = false, climbed: bool = false) -
 		var achievement: Dictionary = Content.achievement(String(Content.meta("ruby_quest").get("achievement", "")))
 		if not achievement.is_empty():
 			lines.append(Language.translate("Erfolg: %s") % Language.translate(String(achievement.get("name", ""))))
+	for id: String in run.achievements_run:
+		lines.append(Language.translate("Erfolg: %s") % Language.translate(String(Content.achievement(id).get("name", id))))
 	for line: String in PauseMenu.describe(run).split("\n"):
 		lines.append(line)
 	var half: int = ceili(lines.size() / 2.0)
