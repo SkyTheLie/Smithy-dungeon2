@@ -15,6 +15,8 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	var stats: Control = shop.call("get_hero_stats")
+	check(not stats.visible and (shop.call("get_inventory_tab") as Control).visible, "the shop opens on the Inventar tab")
+	shop.call("_show_tab", "equipment")
 	check(stats != null and stats.visible, "the values show in the equipment tab")
 	var hero: Control = shop.get("_hero")
 	check(stats.position.x >= hero.position.x + hero.size.x, "right of the hero, not on it")
