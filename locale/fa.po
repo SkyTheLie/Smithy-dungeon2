@@ -474,6 +474,9 @@ msgstr "قلب اژدها"
 msgid "Das Irrlicht zeigt dir einen Schatz!"
 msgstr "شعله‌ی سرگردان گنجی به تو نشان می‌دهد!"
 
+msgid "Das Lager bekommt %d Reihe mehr. Für immer."
+msgstr "انبار %d ردیف بیشتر می‌گیرد. برای همیشه."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "انبار %d ستون بیشتر می‌گیرد. برای همیشه."
 
@@ -743,6 +746,9 @@ msgstr "تو همین حالا سالمی"
 
 msgid "Du brauchst einen Schlüssel"
 msgstr "به یک کلید نیاز داری"
+
+msgid "Du darfst einen Rucksack mehr an dein Inventar anbauen (höchstens 3)."
+msgstr "می‌توانی یک کوله‌ی دیگر به کیفت وصل کنی (حداکثر ۳)."
 
 msgid "Du fliegst und bist nach Treffern länger geschützt"
 msgstr "پرواز می‌کنی و پس از ضربه مدت بیشتری محافظت می‌شوی"
@@ -1238,6 +1244,9 @@ msgstr "غول خاکی"
 
 msgid "Erdstab"
 msgstr "عصای زمین"
+
+msgid "Erfolg erreicht!"
+msgstr "دستاورد به دست آمد!"
 
 msgid "Erfolg: %s"
 msgstr "دستاورد: %s"
@@ -2703,6 +2712,9 @@ msgstr "تاجریزی"
 msgid "Nachtschattensamen"
 msgstr "دانه تاجریزی"
 
+msgid "Neu freigeschaltet!"
+msgstr "تازه باز شد!"
+
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "یادگارهای تازه یک سیاه‌چال بیشتر دوام می‌آورند."
 
@@ -2771,6 +2783,9 @@ msgstr "صفحه بعد"
 
 msgid "Nächste Stufe: %d Gold, %d Skillpunkte, ab Spielerstufe %d"
 msgstr "سطح بعد: %d طلا، %d امتیاز مهارت، از سطح بازیکن %d"
+
+msgid "Nächstes"
+msgstr "بعدی"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "بالای قلهٔ یخ، غول آخر یک زبرجد یخی دارد. برایم بیاورش. دستکش دارم. با یک مبلغ ناچیز."
@@ -3059,6 +3074,9 @@ msgstr "کوله‌پشتی"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "کوله را از انبار به کیف بکش (R می‌چرخاند). برگرداندن به انبار = جدا کردن."
+
+msgid "Rucksack-Platz"
+msgstr "جای کوله"
 
 msgid "Rucksack-Riemen"
 msgstr "بند کوله‌پشتی"
@@ -3548,6 +3566,9 @@ msgstr "یک چیز جادویی. نمی‌دانم، من یک کلاه‌بر�
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "آن‌قدر سرد که انگشت‌ها به آن می‌چسبند."
+
+msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
+msgstr "این تعداد کوله می‌توانی وصل کنی. با مهارت جای کوله بیشتر (حداکثر ۳)."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Riemen."
 msgstr "این‌قدر کوله می‌توانی وصل کنی. با مهارت بند کوله‌پشتی بیشتر."

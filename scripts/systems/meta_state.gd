@@ -172,9 +172,11 @@ static func backpacks() -> Array:
 
 
 ## How many backpacks may be attached: meta.json bag.backpack_slots, one more per level of the
-## skill Rucksack-Riemen (skills.json effect backpack_slots).
+## skill Rucksack-Platz (skills.json effect backpack_slots), never more than bag.backpack_max.
 static func backpack_limit() -> int:
-	return maxi(0, int(Content.meta("bag").get("backpack_slots", 1)) + int(Skills.bonus("backpack_slots")))
+	var rules: Dictionary = Content.meta("bag")
+	var limit: int = maxi(0, int(rules.get("backpack_slots", 1)) + int(Skills.bonus("backpack_slots")))
+	return mini(limit, int(rules.get("backpack_max", limit)))
 
 
 ## true while one more backpack may be attached (backpack_limit not reached).
@@ -395,6 +397,9 @@ static func win_dungeon(id: String) -> void:
 ## {"dungeon": id} = that dungeon won,
 ## {"level": n} = player level n; both may stand together, {} is always met.
 static func meets(unlock: Dictionary) -> bool:
+	# "open": that dungeon can be entered (its own unlock is met).
+	if unlock.has("open") and not is_dungeon_open(String(unlock["open"])):
+		return false
 	if unlock.has("dungeon") and not has_won(String(unlock["dungeon"])):
 		return false
 	if unlock.has("quest") and not quest_done(String(unlock["quest"])):
@@ -435,10 +440,15 @@ static func stash() -> Array[Dictionary]:
 	return typed
 
 
-## Width × height of the stash grid (data/meta.json stash, plus the columns from trades).
+## Width × height of the stash grid (data/meta.json stash, plus the columns and rows from trades).
 static func stash_grid() -> Vector2i:
 	var rules: Dictionary = Content.meta("stash")
-	return Vector2i(maxi(1, int(rules.get("columns", 5))) + stash_extra_columns(), maxi(1, int(rules.get("rows", 4))))
+	return Vector2i(maxi(1, int(rules.get("columns", 5))) + stash_extra_columns(), maxi(1, int(rules.get("rows", 4))) + stash_extra_rows())
+
+
+## Rows the stash gained by trades (data/trades.json get.stash_rows, one per dungeon).
+static func stash_extra_rows() -> int:
+	return maxi(0, int(_read("stash_extra_rows", 0)))
 
 
 ## Columns the stash gained by trades (data/trades.json get.stash_columns).
@@ -529,6 +539,12 @@ static func pulls_today() -> int:
 	return int(_read("pulls_today", 0))
 
 
+## Lever pulls since rarer goods (R2 or more) last came on the table today: the chances get better
+## with each (ShopGoods.rarity_weights); a rarer piece on the table starts them over at 0.
+static func lucky_pulls() -> int:
+	return int(_read("lucky_pulls", 0))
+
+
 static func lever_price() -> int:
 	return ShopGoods.roll_price(pulls_today())
 
@@ -540,8 +556,12 @@ static func pull_lever(rng: RandomNumberGenerator) -> bool:
 	if price > box():
 		return false
 	_write("box", box() - price)
-	_write("table", ShopGoods.roll(rng, pulls_today(), price > 0))
+	var table: Array[Dictionary] = ShopGoods.roll(rng, lucky_pulls(), price > 0)
+	_write("table", table)
 	_write("pulls_today", pulls_today() + 1)
+	# A rarer piece came: the better chances start over; otherwise they grow.
+	var rare: bool = table.any(func(piece: Dictionary) -> bool: return not ShopGoods.is_potion(piece) and int(piece.get("rarity", 1)) >= 2)
+	_write("lucky_pulls", 0 if rare else lucky_pulls() + 1)
 	_save()
 	Progress.add_count("rerolls")
 	return true
@@ -1121,9 +1141,11 @@ static func trade(id: String) -> bool:
 		done.append(id)
 		_write("trades_done", done)
 	var wider: int = Trades.stash_columns(offer)
-	if wider > 0:
+	var taller: int = Trades.stash_rows(offer)
+	if wider > 0 or taller > 0:
 		# The grid grows before the stash is written, so pieces without room find a place.
 		_write("stash_extra_columns", stash_extra_columns() + wider)
+		_write("stash_extra_rows", stash_extra_rows() + taller)
 	else:
 		var gained: Dictionary = Trades.piece_of(offer)
 		own.append(gained if _is_loot(gained) else _owned(gained))
@@ -1328,6 +1350,7 @@ static func admin_clear_table() -> void:
 ## The lever is free again (no pulls today).
 static func admin_reset_lever() -> void:
 	_write("pulls_today", 0)
+	_write("lucky_pulls", 0)
 	_save()
 
 
@@ -1335,6 +1358,7 @@ static func admin_reset_lever() -> void:
 static func admin_next_day() -> void:
 	_write("day", day() + 1)
 	_write("pulls_today", 0)
+	_write("lucky_pulls", 0)
 	_write("sold_today", [])
 	_save()
 
@@ -1512,6 +1536,7 @@ static func end_run(coins: int, kept: Array[Dictionary], rng: RandomNumberGenera
 	_wear_relic()
 	_write("day", day() + 1)
 	_write("pulls_today", 0)
+	_write("lucky_pulls", 0)
 	_write("sold_today", [])
 	var stolen: int = roll_theft(rng)
 	_write("box", box() - stolen)

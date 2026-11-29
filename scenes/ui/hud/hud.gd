@@ -349,27 +349,19 @@ func _on_item_added(id: String) -> void:
 	_add_item_icon(id)
 
 
+## An item or a character (data/characters.json) was unlocked: only a melody now; its window
+## (UnlockPopup) waits until the bag (Tab) is open or the shop comes.
 func _on_unlocked(id: String) -> void:
-	# An item or a character (data/characters.json).
-	var data: Dictionary = Content.item(id) if not Content.item(id).is_empty() else Content.character(id)
-	# After the item / synergy banners, so all can be read.
-	await get_tree().create_timer(3.2, false).timeout
-	show_banner(Language.translate("Freigeschaltet: %s") % Language.translate(String(data.get("name", id))),
-			Language.translate("Kann ab jetzt im Dungeon auftauchen"))
+	UnlockPopup.note("item:" + id)
 
 
 func _on_achievement_reached(id: String) -> void:
-	# After item / unlock banners, so all can be read.
-	await get_tree().create_timer(1.6, false).timeout
 	show_achievement(id)
 
 
-## An achievement was reached (data/achievements.json): banner and sound.
+## An achievement was reached (data/achievements.json): melody now, the window later (UnlockPopup).
 func show_achievement(id: String) -> void:
-	var data: Dictionary = Content.achievement(id)
-	AudioManager.play_sound("achievement")
-	show_banner(Language.translate("Erfolg: %s") % Language.translate(String(data.get("name", id))),
-			Language.translate(String(data.get("desc", ""))))
+	UnlockPopup.note("achievement:" + id)
 
 
 func _on_items_cleared() -> void:

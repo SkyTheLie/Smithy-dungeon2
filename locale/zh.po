@@ -474,6 +474,9 @@ msgstr "巨龙之心"
 msgid "Das Irrlicht zeigt dir einen Schatz!"
 msgstr "鬼火为你指出了宝藏！"
 
+msgid "Das Lager bekommt %d Reihe mehr. Für immer."
+msgstr "仓库永久增加%d行。"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "仓库多出%d列。永久有效。"
 
@@ -743,6 +746,9 @@ msgstr "你已经很健康了"
 
 msgid "Du brauchst einen Schlüssel"
 msgstr "你需要一把钥匙"
+
+msgid "Du darfst einen Rucksack mehr an dein Inventar anbauen (höchstens 3)."
+msgstr "可以在背包栏再多挂一个背包（最多3个）。"
 
 msgid "Du fliegst und bist nach Treffern länger geschützt"
 msgstr "你能飞行，受击后保护时间更长"
@@ -1238,6 +1244,9 @@ msgstr "大地巨像"
 
 msgid "Erdstab"
 msgstr "大地之杖"
+
+msgid "Erfolg erreicht!"
+msgstr "达成成就！"
 
 msgid "Erfolg: %s"
 msgstr "成就：%s"
@@ -2703,6 +2712,9 @@ msgstr "颠茄"
 msgid "Nachtschattensamen"
 msgstr "颠茄种子"
 
+msgid "Neu freigeschaltet!"
+msgstr "新解锁！"
+
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "新圣物多撑一个地牢。"
 
@@ -2771,6 +2783,9 @@ msgstr "下一页"
 
 msgid "Nächste Stufe: %d Gold, %d Skillpunkte, ab Spielerstufe %d"
 msgstr "下一级：%d金币，%d技能点，玩家等级%d起"
+
+msgid "Nächstes"
+msgstr "下一个"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "霜峰顶上的最终首领有一颗霜冻海蓝宝石。拿来给我。手套我有。收点小钱就行。"
@@ -3059,6 +3074,9 @@ msgstr "背包"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "把背包从仓库拖到背包栏（R 旋转）。拖回仓库即卸下。"
+
+msgid "Rucksack-Platz"
+msgstr "背包位"
 
 msgid "Rucksack-Riemen"
 msgstr "背包背带"
@@ -3548,6 +3566,9 @@ msgstr "某种魔法玩意儿。我哪知道，我是个骗……呃，商人！
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "冷得手指都会粘住。"
+
+msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
+msgstr "可挂载的背包数量。学习技能“背包位”可增加（最多3个）。"
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Riemen."
 msgstr "可以挂这么多背包。学习技能“背包背带”可以更多。"

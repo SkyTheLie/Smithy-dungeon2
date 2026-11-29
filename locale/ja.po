@@ -474,6 +474,9 @@ msgstr "竜の心臓"
 msgid "Das Irrlicht zeigt dir einen Schatz!"
 msgstr "鬼火が宝のありかを教えてくれた！"
 
+msgid "Das Lager bekommt %d Reihe mehr. Für immer."
+msgstr "倉庫が%d列（横）増える。ずっと。"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "倉庫の列が%d増える。ずっと。"
 
@@ -743,6 +746,9 @@ msgstr "もう元気だ"
 
 msgid "Du brauchst einen Schlüssel"
 msgstr "鍵が必要だ"
+
+msgid "Du darfst einen Rucksack mehr an dein Inventar anbauen (höchstens 3)."
+msgstr "インベントリにリュックをもう1つ付けられる（最大3つ）。"
 
 msgid "Du fliegst und bist nach Treffern länger geschützt"
 msgstr "飛べて、被弾後の無敵時間が長い"
@@ -1238,6 +1244,9 @@ msgstr "大地の巨像"
 
 msgid "Erdstab"
 msgstr "大地の杖"
+
+msgid "Erfolg erreicht!"
+msgstr "実績達成！"
 
 msgid "Erfolg: %s"
 msgstr "実績: %s"
@@ -2703,6 +2712,9 @@ msgstr "ナイトシェード"
 msgid "Nachtschattensamen"
 msgstr "ナイトシェードの種"
 
+msgid "Neu freigeschaltet!"
+msgstr "新たに解放！"
+
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "新しいレリックが1ダンジョン長く持つ。"
 
@@ -2771,6 +2783,9 @@ msgstr "次のページ"
 
 msgid "Nächste Stufe: %d Gold, %d Skillpunkte, ab Spielerstufe %d"
 msgstr "次のレベル：%dゴールド、スキルポイント%d、プレイヤーLv%dから"
+
+msgid "Nächstes"
+msgstr "次へ"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "霜の峰の上で、最後のボスが霜のアクアマリンを持っている。持ってきてくれ。手袋ならある。ちょっとした手数料でね。"
@@ -3059,6 +3074,9 @@ msgstr "リュック"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "リュックを倉庫から持ち物へドラッグ（Rで回転）。倉庫に戻すと取り外し。"
+
+msgid "Rucksack-Platz"
+msgstr "リュック枠"
 
 msgid "Rucksack-Riemen"
 msgstr "リュックのベルト"
@@ -3548,6 +3566,9 @@ msgstr "魔法の何かだ。知らんよ、俺はペテ…いや、商人だか
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "指がくっつくほど冷たい。"
+
+msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
+msgstr "付けられるリュックの数。スキル「リュック枠」で増える（最大3つ）。"
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Riemen."
 msgstr "取り付けられるリュックの数。スキル「リュックのベルト」で増える。"

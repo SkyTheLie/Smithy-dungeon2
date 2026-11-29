@@ -474,6 +474,9 @@ msgstr "Сердце дракона"
 msgid "Das Irrlicht zeigt dir einen Schatz!"
 msgstr "Блуждающий огонёк показывает тебе сокровище!"
 
+msgid "Das Lager bekommt %d Reihe mehr. Für immer."
+msgstr "Склад получает ещё %d ряд. Навсегда."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "На складе станет на %d столбцов больше. Навсегда."
 
@@ -743,6 +746,9 @@ msgstr "Ты и так здоров"
 
 msgid "Du brauchst einen Schlüssel"
 msgstr "Нужен ключ"
+
+msgid "Du darfst einen Rucksack mehr an dein Inventar anbauen (höchstens 3)."
+msgstr "Можно прикрепить к инвентарю ещё один рюкзак (не больше 3)."
 
 msgid "Du fliegst und bist nach Treffern länger geschützt"
 msgstr "Ты летаешь и дольше защищён после ударов"
@@ -1238,6 +1244,9 @@ msgstr "Земляной колосс"
 
 msgid "Erdstab"
 msgstr "Посох земли"
+
+msgid "Erfolg erreicht!"
+msgstr "Достижение получено!"
 
 msgid "Erfolg: %s"
 msgstr "Достижение: %s"
@@ -2703,6 +2712,9 @@ msgstr "Паслён"
 msgid "Nachtschattensamen"
 msgstr "Семена паслёна"
 
+msgid "Neu freigeschaltet!"
+msgstr "Новое открыто!"
+
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "Новые реликвии держатся на одно подземелье дольше."
 
@@ -2771,6 +2783,9 @@ msgstr "Следующая страница"
 
 msgid "Nächste Stufe: %d Gold, %d Skillpunkte, ab Spielerstufe %d"
 msgstr "След. уровень: %d золота, %d очков, с уровня игрока %d"
+
+msgid "Nächstes"
+msgstr "Далее"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "Наверху Морозной вершины у финального босса морозный аквамарин. Принеси его мне. Перчатки у меня есть. За скромную плату."
@@ -3059,6 +3074,9 @@ msgstr "Рюкзак"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Перетащи рюкзак со склада к инвентарю (R поворачивает). Обратно на склад — снять."
+
+msgid "Rucksack-Platz"
+msgstr "Место для рюкзака"
 
 msgid "Rucksack-Riemen"
 msgstr "Ремни рюкзака"
@@ -3548,6 +3566,9 @@ msgstr "Какая-то магия. Понятия не имею, я же жу�
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "Такой холодный, что пальцы прилипают."
+
+msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
+msgstr "Столько рюкзаков можно прикрепить. Больше — с навыком «Место для рюкзака» (не больше 3)."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Riemen."
 msgstr "Столько рюкзаков можно пристегнуть. Больше — с навыком «Ремни рюкзака»."

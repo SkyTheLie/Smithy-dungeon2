@@ -474,6 +474,9 @@ msgstr "The Dragon's Heart"
 msgid "Das Irrlicht zeigt dir einen Schatz!"
 msgstr "The will-o'-wisp shows you a treasure!"
 
+msgid "Das Lager bekommt %d Reihe mehr. Für immer."
+msgstr "The stash gets %d more row. Forever."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "The storage gets %d more columns. Forever."
 
@@ -743,6 +746,9 @@ msgstr "You are already healthy"
 
 msgid "Du brauchst einen Schlüssel"
 msgstr "You need a key"
+
+msgid "Du darfst einen Rucksack mehr an dein Inventar anbauen (höchstens 3)."
+msgstr "You may attach one more backpack to your inventory (at most 3)."
 
 msgid "Du fliegst und bist nach Treffern länger geschützt"
 msgstr "You fly and stay protected longer after hits"
@@ -1238,6 +1244,9 @@ msgstr "Earth Colossus"
 
 msgid "Erdstab"
 msgstr "Earth Staff"
+
+msgid "Erfolg erreicht!"
+msgstr "Achievement unlocked!"
 
 msgid "Erfolg: %s"
 msgstr "Achievement: %s"
@@ -2703,6 +2712,9 @@ msgstr "Nightshade"
 msgid "Nachtschattensamen"
 msgstr "Nightshade Seeds"
 
+msgid "Neu freigeschaltet!"
+msgstr "Newly unlocked!"
+
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "New relics last one dungeon longer."
 
@@ -2771,6 +2783,9 @@ msgstr "Next page"
 
 msgid "Nächste Stufe: %d Gold, %d Skillpunkte, ab Spielerstufe %d"
 msgstr "Next level: %d gold, %d skill points, from player level %d"
+
+msgid "Nächstes"
+msgstr "Next"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "Up on Frost Peak the final boss has a frost aquamarine. Bring it to me. I've got gloves. For a small fee."
@@ -3059,6 +3074,9 @@ msgstr "Backpack"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Drag a backpack from the stash to the inventory (R rotates). Drag it back into the stash to detach."
+
+msgid "Rucksack-Platz"
+msgstr "Backpack slot"
 
 msgid "Rucksack-Riemen"
 msgstr "Backpack Straps"
@@ -3548,6 +3566,9 @@ msgstr "Some magic thing. No idea, I'm a crook… uh, a salesman!"
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "So cold your fingers stick to it."
+
+msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
+msgstr "This many backpacks can be attached. More with the skill Backpack slot (at most 3)."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Riemen."
 msgstr "This many backpacks can be attached. More with the skill Backpack Straps."

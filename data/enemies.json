@@ -4,7 +4,7 @@
 	"boss_phases": {
 		"_info": "Phasen aller Bosse (scenes/actors/boss_brain.gd). at = Leben-Anteile, ab denen Phase 2 und 3 beginnen. Beim Wechsel: transition Sekunden Pause (unverwundbar, greift nicht an), Brüllen, Wackeln, neue Farbe (tint je Phase). pause = Faktor auf die Pause zwischen Angriffen je Phase, music = Tempo/Tonhöhe der Musik je Phase (1 = normal), shot_speed = Faktor auf die Schuss-Geschwindigkeit je Phase. Phase 2 bringt einen neuen Angriff dazu: den ersten aus extra_attacks, den der Boss noch nicht hat (ein Boss kann phase_attacks [Angriff Phase 2, Angriff Phase 3] selbst festlegen). Vorwarnungen werden nie kürzer.",
 		"at": [0.5, 0.25],
-		"transition": 1.4,
+		"transition": 0.7,
 		"music": [1.0, 1.04, 1.08],
 		"pause": [1.0, 0.6, 0.45],
 		"shot_speed": [1.0, 1.05, 1.25],

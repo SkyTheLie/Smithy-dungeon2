@@ -75,9 +75,21 @@ func _lever_uses_pulls() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2
 	check_eq(_rounded(goods.call("rarity_chances")), [[1, 85], [2, 15]], "before the first pull: 85 / 15")
-	check(meta.call("pull_lever", rng), "first pull (free)")
-	check(meta.call("pull_lever", rng), "second pull")
-	check_eq(_rounded(goods.call("rarity_chances")), [[1, 75], [2, 25]], "after two pulls the next one is better")
+	# Every pull without rarer goods makes the next one better; an R2 (or rarer) piece starts over.
+	meta.call("gift_gold", 5000)
+	var grew: bool = false
+	var reset: bool = false
+	var expected: int = 0
+	for i in 30:
+		check(meta.call("pull_lever", rng), "pull %d" % (i + 1))
+		var rare: bool = (meta.call("table") as Array).any(func(piece: Dictionary) -> bool: return not goods.call("is_potion", piece) and int(piece.get("rarity", 1)) >= 2)
+		expected = 0 if rare else expected + 1
+		check_eq(meta.call("lucky_pulls"), expected, "pull %d: better chances %s" % [i + 1, "start over" if rare else "grow"])
+		reset = reset or (rare and i > 0)
+		grew = grew or expected >= 2
+	check(grew and reset, "seen both: growing and starting over after an R2")
+	meta.call("_write", "lucky_pulls", 2)
+	check_eq(_rounded(goods.call("rarity_chances")), [[1, 75], [2, 25]], "after two pulls without R2 the next one is better")
 	meta.call("end_run", 0, [] as Array[Dictionary], rng)
 	check_eq(_rounded(goods.call("rarity_chances")), [[1, 85], [2, 15]], "a new day starts from the beginning")
 	meta.call("start_new")

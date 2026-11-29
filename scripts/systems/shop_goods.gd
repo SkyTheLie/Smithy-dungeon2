@@ -17,9 +17,9 @@ extends RefCounted
 ## A new table: data/shop.json table_slots places, goods_count pieces (+ skill Mehr Ware,
 ## effect goods_extra) on random places, the rest {}. The rarities use the chances of pull number
 ## `pulls_today` (0 = the first pull today; every further pull is better, rarity_weights).
-## Potions do not count to goods_count: `paid` (gold was paid for the lever) always adds the
-## potion of potions.json paid_pull_potion (once Egon showed them), and sometimes one more lies
-## there (table_chance).
+## Potions do not count to goods_count: every table holds the potion of potions.json
+## always_potion (once Egon showed them), and sometimes a stronger one lies there as well
+## (table_chance, pick_strong_potion). `paid` (gold was paid for the lever) changes nothing here.
 static func roll(rng: RandomNumberGenerator, pulls_today: int = 0, paid: bool = false) -> Array[Dictionary]:
 	var rules: Dictionary = Content.shop()
 	var table: Array[Dictionary] = empty_table()
@@ -48,14 +48,14 @@ static func roll(rng: RandomNumberGenerator, pulls_today: int = 0, paid: bool = 
 		var cell: int = cells[rng.randi_range(0, cells.size() - 1)]
 		cells.erase(cell)
 		table[cell] = make_relic(relic)
-	# Paid for the lever: the red potion, always (after Egon showed the potions).
-	var paid_potion: String = String(Content.potions().get("paid_pull_potion", ""))
-	if paid and MetaState.potions_unlocked() and not Content.potion(paid_potion).is_empty() and not cells.is_empty():
-		var paid_cell: int = cells[rng.randi_range(0, cells.size() - 1)]
-		cells.erase(paid_cell)
-		table[paid_cell] = make_potion(paid_potion)
-	# After Egon showed them: sometimes a potion.
-	var potion: String = pick_potion(rng)
+	# Always the cheap red potion (after Egon showed the potions).
+	var always_potion: String = String(Content.potions().get("always_potion", ""))
+	if MetaState.potions_unlocked() and not Content.potion(always_potion).is_empty() and not cells.is_empty():
+		var always_cell: int = cells[rng.randi_range(0, cells.size() - 1)]
+		cells.erase(always_cell)
+		table[always_cell] = make_potion(always_potion)
+	# Sometimes a stronger potion besides it.
+	var potion: String = pick_strong_potion(rng)
 	if not potion.is_empty() and not cells.is_empty() and rng.randf() < float(Content.potions().get("table_chance", 0.0)):
 		var potion_cell: int = cells[rng.randi_range(0, cells.size() - 1)]
 		cells.erase(potion_cell)
@@ -213,6 +213,18 @@ static func pick_potion(rng: RandomNumberGenerator) -> String:
 	return Content.pick_weighted(choices, rng) if not choices.is_empty() else ""
 
 
+## A random potion other than always_potion (the stronger ones) that may come now; "" = none.
+static func pick_strong_potion(rng: RandomNumberGenerator) -> String:
+	if not MetaState.potions_unlocked():
+		return ""
+	var always_potion: String = String(Content.potions().get("always_potion", ""))
+	var choices: Array = []
+	for id: String in (Content.potions().get("potions", {}) as Dictionary):
+		if id != always_potion and MetaState.meets((Content.potion(id)).get("unlock", {})):
+			choices.append([id, 1.0])
+	return Content.pick_weighted(choices, rng) if not choices.is_empty() else ""
+
+
 ## The table of Egon's potion show: only the potion he gives away (potions.json tour_potion),
 ## in the middle of the table.
 static func potion_table() -> Array[Dictionary]:
@@ -306,15 +318,16 @@ static func reroll_shift(pulls_today: int) -> float:
 	return clampf(float(rules.get("reroll_shift", 0.0)) * maxi(0, pulls_today), 0.0, float(rules.get("reroll_shift_max", 0.0)))
 
 
-## [rarity, percent] pairs for pull number `pulls_today` (0 = the first today; -1 = the next pull,
-## MetaState.pulls_today). Starts from base_weights (in percent), then:
+## [rarity, percent] pairs after `pulls_today` pulls without rarer goods (0 = fresh; -1 = the next
+## pull, MetaState.lucky_pulls: it starts over at 0 when an R2 or rarer piece came). Starts from
+## base_weights (in percent), then:
 ##   - skills (effect "rarity": {"2": 5}): that many percent per level from R1 to that rarity;
-##   - every earlier pull today: reroll_shift percent from R1 to the higher rarities there are,
+##   - every such earlier pull: reroll_shift percent from R1 to the higher rarities there are,
 ##     shared out like their chances (nothing to share at a level with only R1).
 ## R1 never drops below shop.json r1_min percent.
 static func rarity_weights(pulls_today: int = -1) -> Array:
 	if pulls_today < 0:
-		pulls_today = MetaState.pulls_today()
+		pulls_today = MetaState.lucky_pulls()
 	var percent: Dictionary = {}
 	var total: float = 0.0
 	for entry: Array in base_weights():

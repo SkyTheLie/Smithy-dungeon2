@@ -474,6 +474,9 @@ msgstr "Le cœur du dragon"
 msgid "Das Irrlicht zeigt dir einen Schatz!"
 msgstr "Le feu follet te montre un trésor !"
 
+msgid "Das Lager bekommt %d Reihe mehr. Für immer."
+msgstr "La réserve gagne %d rangée de plus. Pour toujours."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "La réserve gagne %d colonnes de plus. Pour toujours."
 
@@ -743,6 +746,9 @@ msgstr "Tu es déjà en pleine forme"
 
 msgid "Du brauchst einen Schlüssel"
 msgstr "Il te faut une clé"
+
+msgid "Du darfst einen Rucksack mehr an dein Inventar anbauen (höchstens 3)."
+msgstr "Tu peux attacher un sac à dos de plus à ton inventaire (3 au maximum)."
 
 msgid "Du fliegst und bist nach Treffern länger geschützt"
 msgstr "Tu voles et restes protégé plus longtemps après un coup"
@@ -1238,6 +1244,9 @@ msgstr "Colosse de terre"
 
 msgid "Erdstab"
 msgstr "Bâton de terre"
+
+msgid "Erfolg erreicht!"
+msgstr "Succès obtenu !"
 
 msgid "Erfolg: %s"
 msgstr "Succès : %s"
@@ -2703,6 +2712,9 @@ msgstr "Morelle"
 msgid "Nachtschattensamen"
 msgstr "Graines de morelle"
 
+msgid "Neu freigeschaltet!"
+msgstr "Nouveau débloqué !"
+
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "Les nouvelles reliques durent un donjon de plus."
 
@@ -2771,6 +2783,9 @@ msgstr "Page suivante"
 
 msgid "Nächste Stufe: %d Gold, %d Skillpunkte, ab Spielerstufe %d"
 msgstr "Niveau suivant : %d or, %d points, à partir du niveau %d"
+
+msgid "Nächstes"
+msgstr "Suivant"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "Au sommet du Pic du Givre, le boss final a une aigue-marine de givre. Apporte-la-moi. J'ai des gants. Contre une petite obole."
@@ -3059,6 +3074,9 @@ msgstr "Sac à dos"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Glisse un sac de la réserve vers l'inventaire (R tourne). Remets-le dans la réserve pour le détacher."
+
+msgid "Rucksack-Platz"
+msgstr "Emplacement de sac"
 
 msgid "Rucksack-Riemen"
 msgstr "Sangles de sac"
@@ -3548,6 +3566,9 @@ msgstr "Un truc magique. Aucune idée, je suis un escr… euh, un vendeur !"
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "Si froid que les doigts y collent."
+
+msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
+msgstr "Voilà combien de sacs tu peux attacher. Plus avec la compétence Emplacement de sac (3 au maximum)."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Riemen."
 msgstr "Tu peux attacher autant de sacs. Plus avec la compétence Sangles de sac."

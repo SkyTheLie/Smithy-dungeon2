@@ -474,6 +474,9 @@ msgstr "El corazón del dragón"
 msgid "Das Irrlicht zeigt dir einen Schatz!"
 msgstr "¡El fuego fatuo te muestra un tesoro!"
 
+msgid "Das Lager bekommt %d Reihe mehr. Für immer."
+msgstr "El almacén gana %d fila más. Para siempre."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "El almacén gana %d columnas más. Para siempre."
 
@@ -743,6 +746,9 @@ msgstr "Ya estás sano"
 
 msgid "Du brauchst einen Schlüssel"
 msgstr "Necesitas una llave"
+
+msgid "Du darfst einen Rucksack mehr an dein Inventar anbauen (höchstens 3)."
+msgstr "Puedes añadir una mochila más a tu inventario (máximo 3)."
 
 msgid "Du fliegst und bist nach Treffern länger geschützt"
 msgstr "Vuelas y estás protegido más tiempo tras los golpes"
@@ -1238,6 +1244,9 @@ msgstr "Coloso de tierra"
 
 msgid "Erdstab"
 msgstr "Bastón de tierra"
+
+msgid "Erfolg erreicht!"
+msgstr "¡Logro conseguido!"
 
 msgid "Erfolg: %s"
 msgstr "Logro: %s"
@@ -2703,6 +2712,9 @@ msgstr "Belladona"
 msgid "Nachtschattensamen"
 msgstr "Semillas de belladona"
 
+msgid "Neu freigeschaltet!"
+msgstr "¡Nuevo desbloqueado!"
+
 msgid "Neue Relikte halten einen Dungeon länger."
 msgstr "Las nuevas reliquias duran una mazmorra más."
 
@@ -2771,6 +2783,9 @@ msgstr "Página siguiente"
 
 msgid "Nächste Stufe: %d Gold, %d Skillpunkte, ab Spielerstufe %d"
 msgstr "Siguiente nivel: %d de oro, %d puntos, desde el nivel %d"
+
+msgid "Nächstes"
+msgstr "Siguiente"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "Arriba en el Pico Helado el jefe final tiene una aguamarina helada. Tráemela. Guantes tengo. Por una pequeña cuota."
@@ -3059,6 +3074,9 @@ msgstr "Mochila"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Arrastra una mochila del almacén al inventario (R gira). Devuélvela al almacén para quitarla."
+
+msgid "Rucksack-Platz"
+msgstr "Espacio de mochila"
 
 msgid "Rucksack-Riemen"
 msgstr "Correas de mochila"
@@ -3548,6 +3566,9 @@ msgstr "Cosa de magia. Ni idea, soy un estaf… eh, ¡un vendedor!"
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "Tan frío que se te pegan los dedos."
+
+msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
+msgstr "Puedes añadir tantas mochilas. Más con la habilidad Espacio de mochila (máximo 3)."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Riemen."
 msgstr "Puedes acoplar tantas mochilas. Más con la habilidad Correas de mochila."
