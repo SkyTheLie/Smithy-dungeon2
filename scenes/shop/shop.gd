@@ -98,9 +98,8 @@ var _safe_board: ItemBoard
 var _lever: TextureButton
 var _lever_price: Label
 var _chance_bar: ChanceBar
-## Pulsing gold frames around what Egon explains (tour).
-var _spotlights: Array[Control] = []
-var _spot_tween: Tween
+## Egon's scenes (tour, potion show, ruby) and his talking: EgonScenes.
+var egon: EgonScenes
 var _gold_row: Control
 var _box_panel: Control
 var _quest_panel: Control
@@ -179,12 +178,16 @@ func _ready() -> void:
 		admin_menu.setup(self)
 	AudioManager.play_music("title")
 	create_tween().tween_property(_black, "modulate:a", 0.0, FADE_TIME)
+	egon = EgonScenes.new()
+	egon.name = "EgonScenes"
+	add_child(egon)
+	egon.setup(self)
 	if not MetaState.tutorial_done():
-		_run_tutorial()
+		egon.run_tutorial()
 	elif MetaState.ruby_due():
-		_run_ruby()
+		egon.run_ruby()
 	elif MetaState.potion_tour_due():
-		_run_potion_tour()
+		egon.run_potion_tour()
 	elif not MetaState.broken_relic().is_empty():
 		_bark("relic_broken")
 		MetaState.clear_broken_relic()
@@ -1242,11 +1245,11 @@ func _deliver(index: int, from_bag: bool = false) -> void:
 	var before: String = MetaState.location()
 	var id: String = MetaState.deliver_quest_from_bag(index) if from_bag else MetaState.deliver_quest(index)
 	_refresh()
-	await _fly_to_egon(icon, from)
+	await egon.fly_to_egon(icon, from)
 	if not is_inside_tree():
 		return
 	AudioManager.play_sound("unlock")
-	if not await _say("quest_%s_done" % id):
+	if not await egon.say("quest_%s_done" % id):
 		return
 	_dialog.hide()
 	if MetaState.location() != before:
@@ -1639,286 +1642,6 @@ func _fly(icon: Texture2D, from: Rect2, to: Rect2, target: Control = null) -> vo
 		target.modulate.a = 1.0
 		if target is ShopSlot:
 			(target as ShopSlot).pop()
-
-
-# --- Egon's tour (first visit) ---------------------------------------------------------
-
-func _run_tutorial() -> void:
-	_locked = true
-	_menu_button.hide()
-	_dungeons_button.hide()
-	_skills_button.hide()
-	_quests_button.hide()
-	_show_tab("equipment")
-	await get_tree().create_timer(FADE_TIME, false).timeout
-	var table_panel: Control = _table_panel
-	var inventory_panel: Control = _stash_panel
-	if not await _explain("tutorial_welcome", [table_panel]):
-		return
-	if not await _explain("tutorial_lever", [_lever]):
-		return
-	_dialog.hide()
-	await _pull_lever("tutorial")
-	_locked = true
-	if not is_inside_tree() or not await _explain("tutorial_goods", [table_panel]):
-		return
-	if not await _explain("tutorial_chances", [_chance_bar]):
-		return
-	if not await _explain("tutorial_reroll", [_lever, _lever_price]):
-		return
-	var gifts: Array = (Content.shop().get("tutorial", {}) as Dictionary).get("gifts", [])
-	var gift_cells: Array[int] = []
-	var table: Array[Dictionary] = MetaState.table()
-	for i in table.size():
-		if not table[i].is_empty() and gifts.has(String(table[i]["id"])):
-			gift_cells.append(i)
-			_table_board.set_glow(i, true)
-	if not await _say("tutorial_gifts"):
-		return
-	# Egon buys them: one after the other into the inventory.
-	for cell: int in gift_cells:
-		_table_board.set_glow(cell, false)
-		var from: Rect2 = _table_board.rect_of(cell)
-		var icon: Texture2D = ShopSlot.icon_of_piece(table[cell])
-		MetaState.buy(cell, true)
-		AudioManager.play_sound("buy")
-		_refresh()
-		await _fly(icon, from, _stash_rect(_stash_index(String(table[cell]["id"]))))
-		if not is_inside_tree():
-			return
-	if not await _explain("tutorial_bag", [inventory_panel]):
-		return
-	if not await _explain("tutorial_dress", [_hero]):
-		return
-	# … and puts them on: every gift from the inventory onto its place.
-	for id: Variant in gifts:
-		var index: int = _stash_index(String(id))
-		if index >= 0:
-			await _equip_animated(index)
-			if not is_inside_tree():
-				return
-	if not await _explain("tutorial_equip", [_hero, inventory_panel]):
-		return
-	# A little start money: it goes into the box.
-	MetaState.gift_gold(int((Content.shop().get("tutorial", {}) as Dictionary).get("gold", 0)))
-	AudioManager.play_sound("coin")
-	_refresh()
-	if not await _explain("tutorial_money", [_gold_row]):
-		return
-	if not await _explain("tutorial_box", [_box_panel]):
-		return
-	if not await _explain("tutorial_sell", [_table_panel]):
-		return
-	_skills_button.show()
-	_quests_button.show()
-	if not await _explain("tutorial_skills", [_skills_button]):
-		return
-	_dungeons_button.show()
-	if not await _explain("tutorial_dungeon", [_dungeons_button]):
-		return
-	MetaState.finish_tutorial()
-	_dialog.hide()
-	_locked = false
-	_menu_button.show()
-	# Off you go: the board opens and stays open.
-	_board.open(true)
-
-
-# --- Egon's potion show (after the second death) ---------------------------------------
-
-func _run_potion_tour() -> void:
-	_locked = true
-	_menu_button.hide()
-	_dungeons_button.hide()
-	_skills_button.hide()
-	_quests_button.hide()
-	_show_tab("equipment")
-	await get_tree().create_timer(FADE_TIME, false).timeout
-	if not is_inside_tree() or not await _explain("potion_worried", []):
-		return
-	if not await _explain("potion_lever", [_lever]):
-		return
-	_dialog.hide()
-	await _pull_lever("potion")
-	_locked = true
-	if not is_inside_tree():
-		return
-	var cell: int = -1
-	var table: Array[Dictionary] = MetaState.table()
-	for i in table.size():
-		if ShopGoods.is_potion(table[i]):
-			cell = i
-			_table_board.set_glow(i, true)
-	if not await _say("potion_gift"):
-		return
-	if cell >= 0:
-		# Egon buys it for you (free) and it lands in the inventory.
-		_table_board.set_glow(cell, false)
-		var from: Rect2 = _table_board.rect_of(cell)
-		var icon: Texture2D = ShopSlot.icon_of_piece(table[cell])
-		MetaState.buy(cell, true)
-		MetaState.unlock_potions()
-		AudioManager.play_sound("buy")
-		_refresh()
-		var index: int = _stash_index(String(table[cell]["id"]), true)
-		if index >= 0:
-			await _fly(icon, from, _stash_rect(index))
-	MetaState.unlock_potions()
-	_refresh()
-	if not is_inside_tree() or not await _explain("potion_slot", [_hero.get_potion_row()]):
-		return
-	# … and puts it into the potion place under the hero.
-	var potion_index: int = _stash_index(String(Content.potions().get("tour_potion", "")), true)
-	if potion_index >= 0:
-		await _equip_animated(potion_index)
-		if not is_inside_tree():
-			return
-	_spotlight([_hero.get_potion_row()])
-	if not await _say("potion_drink", Controls.key_name(Controls.get_key(Controls.POTION))):
-		return
-	_spotlight([])
-	_dialog.hide()
-	_locked = false
-	_menu_button.show()
-	_dungeons_button.show()
-	_skills_button.show()
-	_quests_button.show()
-	_refresh()
-
-
-# --- Egon's ruby (after the rope of the first boss) -----------------------------------
-
-func _run_ruby() -> void:
-	_locked = true
-	_menu_button.hide()
-	_dungeons_button.hide()
-	_skills_button.hide()
-	_quests_button.hide()
-	await get_tree().create_timer(FADE_TIME, false).timeout
-	if not is_inside_tree():
-		return
-	var index: int = MetaState.ruby_index()
-	if index < 0:
-		if not await _say("ruby_missing"):
-			return
-	else:
-		_stash_board.set_glow(index, true)
-		if not await _say("ruby_found"):
-			return
-		_stash_board.set_glow(index, false)
-		var icon: Texture2D = ShopSlot.icon_of_piece(MetaState.stash()[index])
-		var from: Vector2 = _stash_rect(index).position
-		MetaState.deliver_ruby()
-		_refresh()
-		await _fly_to_egon(icon, from)
-		if not is_inside_tree() or not await _say("ruby_taken"):
-			return
-		# His thanks: a relic for a few runs (meta.json ruby_quest reward_relic), it shines in the stash.
-		var gift: int = _gift_index(String(MetaState.ruby_reward().get("id", "")))
-		if gift >= 0:
-			_stash_board.set_glow(gift, true)
-			if not await _say("ruby_reward"):
-				return
-			_stash_board.set_glow(gift, false)
-	_dialog.hide()
-	_locked = false
-	_menu_button.show()
-	_dungeons_button.show()
-	_skills_button.show()
-	_quests_button.show()
-	_refresh()
-
-
-## Place of the last relic `id` in the stash (Egon's gift), -1 if there is none.
-func _gift_index(id: String) -> int:
-	var own: Array[Dictionary] = MetaState.stash()
-	for i in range(own.size() - 1, -1, -1):
-		if String(own[i].get("id", "")) == id and ShopGoods.is_relic(own[i]):
-			return i
-	return -1
-
-
-## `icon` flies from `from` (global) into Egon's hands and is gone.
-func _fly_to_egon(icon: Texture2D, from: Vector2) -> void:
-	if icon == null:
-		return
-	var picture := TextureRect.new()
-	picture.texture = icon
-	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	picture.size = ShopSlot.ICON_SIZE
-	picture.z_index = 10
-	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_frame.add_child(picture)
-	picture.global_position = from + (ShopSlot.SIZE - ShopSlot.ICON_SIZE) / 2.0
-	var hands: Vector2 = _merchant.global_position + _merchant.size * _merchant.scale * Vector2(0.5, 0.55)
-	var fly := create_tween()
-	fly.tween_property(picture, "global_position", hands - ShopSlot.ICON_SIZE / 2.0, FLY_TIME * 1.6) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	fly.tween_property(picture, "modulate:a", 0.0, 0.2)
-	await fly.finished
-	picture.queue_free()
-	AudioManager.play_sound("coin")
-
-
-## Egon says story.json `key` while `targets` shine. false if the shop is gone meanwhile.
-func _explain(key: String, targets: Array) -> bool:
-	_spotlight(targets)
-	var still_here: bool = await _say(key)
-	_spotlight([])
-	return still_here
-
-
-## Pulsing gold frames around `targets` (Controls of the shop); [] = none.
-func _spotlight(targets: Array) -> void:
-	for frame: Control in _spotlights:
-		frame.queue_free()
-	_spotlights.clear()
-	if _spot_tween:
-		_spot_tween.kill()
-		_spot_tween = null
-	if targets.is_empty():
-		return
-	for target: Variant in targets:
-		if not target is Control:
-			continue
-		var control: Control = target
-		var frame := Panel.new()
-		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		frame.z_index = 20
-		frame.add_theme_stylebox_override("panel", ShopSlot.box(Color(1, 0.85, 0.35, 0.08), ShopSlot.GLOW_COLOR, 3))
-		var rect := Rect2(control.global_position - _frame.global_position, control.size * control.get_global_transform().get_scale()).grow(5.0)
-		frame.position = rect.position
-		frame.size = rect.size
-		_frame.add_child(frame)
-		_spotlights.append(frame)
-	_spot_tween = create_tween().set_loops()
-	for frame: Control in _spotlights:
-		_spot_tween.parallel().tween_property(frame, "modulate:a", 0.35, 0.45)
-	_spot_tween.chain()
-	for frame: Control in _spotlights:
-		_spot_tween.parallel().tween_property(frame, "modulate:a", 1.0, 0.45)
-
-
-func get_spotlights() -> Array[Control]:
-	return _spotlights
-
-
-## Egon says the lines of story.json `key` (`insert` goes into a "%s"). false if the shop is gone
-## meanwhile.
-func _say(key: String, insert: String = "") -> bool:
-	await _dialog.speak(Content.story(key), insert)
-	return is_inside_tree()
-
-
-## Where gear `id` (or potion `id` with `potion`) lies in the inventory; -1 = nowhere.
-func _stash_index(id: String, potion: bool = false) -> int:
-	var own: Array[Dictionary] = MetaState.stash()
-	for i in own.size():
-		var kind_fits: bool = ShopGoods.is_potion(own[i]) if potion else own[i].has("rarity")
-		if String(own[i].get("id", "")) == id and kind_fits:
-			return i
-	return -1
 
 
 # --- Dungeon board ------------------------------------------------------------------
