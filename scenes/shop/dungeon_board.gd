@@ -6,6 +6,7 @@ extends PanelContainer
 ## floors.json, description, its enemies as small pictures: the ones beaten already with their
 ## name, the others as black silhouettes, like the lexicon) and "Betreten". Only dungeons that
 ## are open (MetaState.is_dungeon_open) are on the board; a line says that winning opens the next.
+## A click on an enemy opens the lexicon over the board at that enemy (open_lexicon).
 ## Built in code.
 
 ## "Betreten" for dungeon `id` (the shop then asks for the character).
@@ -15,6 +16,7 @@ const FONT_SIZE: int = 12
 const COLOR_TITLE := Color(1, 0.86, 0.55)
 const COLOR_HINT := Color(0.62, 0.6, 0.56)
 const LIST_WIDTH: float = 140.0
+const LEXICON_SCENE: String = "res://scenes/ui/menus/lexicon_window.tscn"
 
 var _selected: String = ""
 ## true = Egon sends you off (end of his tour): no "Schließen", Escape does nothing.
@@ -30,6 +32,8 @@ var _enter_button: Button
 ## Egon's readiness warning (show_warning), red above "Betreten"; empty = hidden.
 var _warning_label: Label
 var _group := ButtonGroup.new()
+## The lexicon window, opened by a click on an enemy (open_lexicon); null until then.
+var _lexicon: LexiconWindow
 
 
 func _ready() -> void:
@@ -190,25 +194,48 @@ func _show_dungeon() -> void:
 
 
 ## The enemies of the chosen dungeon: known ones with picture and name (tooltip), others black.
+## A click opens the lexicon at that enemy (open_lexicon).
 func _show_enemies() -> void:
 	for child: Node in _enemies.get_children():
 		_enemies.remove_child(child)
 		child.queue_free()
 	for id: String in Content.dungeon_enemies(_selected):
-		var icon := TextureRect.new()
+		var icon := TextureButton.new()
 		icon.name = "Enemy_" + id
-		icon.texture = Content.enemy_icon(id)
+		icon.texture_normal = Content.enemy_icon(id)
 		icon.custom_minimum_size = Vector2(20, 20)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.ignore_texture_size = true
+		icon.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		icon.focus_mode = Control.FOCUS_NONE
+		icon.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		if Progress.has_met(id):
 			icon.tooltip_text = Language.translate(String(Content.enemy(id).get("name", id)))
 		else:
 			icon.modulate = Color(0, 0, 0, 0.85)
 			icon.tooltip_text = "???"
+		icon.pressed.connect(open_lexicon.bind(id))
 		_enemies.add_child(icon)
+
+
+## The lexicon over the board, at enemy `id` (Gegner tab, its page; "???" while not beaten).
+## Made on the first click, next to the board (same CanvasLayer), so it is drawn on top.
+func open_lexicon(id: String) -> void:
+	if _lexicon == null:
+		_lexicon = (load(LEXICON_SCENE) as PackedScene).instantiate() as LexiconWindow
+		_lexicon.hide()
+		get_parent().add_child(_lexicon)
+		# The board closes (Schließen, Betreten): the lexicon over it too.
+		visibility_changed.connect(func() -> void:
+				if not visible and is_instance_valid(_lexicon):
+					_lexicon.hide())
+	AudioManager.play_sound("ui_click")
+	_lexicon.point_at_enemy(id)
+
+
+func get_lexicon() -> LexiconWindow:
+	return _lexicon
 
 
 ## What opens dungeon `id`: "Gesperrt: erst Egons Quest … erledigen." ("" = open).
@@ -236,7 +263,13 @@ func _areas() -> Array[String]:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and not forced and event.is_action_pressed("ui_cancel"):
+	if not visible or not event.is_action_pressed("ui_cancel"):
+		return
+	# Escape first closes the lexicon over the board, then the board.
+	if _lexicon != null and _lexicon.visible:
+		get_viewport().set_input_as_handled()
+		_lexicon.close()
+	elif not forced:
 		get_viewport().set_input_as_handled()
 		hide()
 

@@ -98,6 +98,12 @@ static func costs(offer: Dictionary) -> Array[Array]:
 
 ## How much loot `id` is at home: stash (also "Kein Platz"), the bag at home, the containers.
 static func home_count(id: String) -> int:
+	return stash_count(id) + MetaState.bag_model().count_of(id)
+
+
+## How much loot `id` is in the stash at home (also "Kein Platz") and its containers, without the
+## bag (during a run the bag is the run's: the Tausch page in the dungeon adds RunState.bag).
+static func stash_count(id: String) -> int:
 	var total: int = 0
 	for piece: Dictionary in MetaState.stash():
 		if ShopGoods.is_box(piece):
@@ -106,7 +112,7 @@ static func home_count(id: String) -> int:
 					total += int((stored as Dictionary).get("count", 1))
 		elif MetaState.is_loot(piece) and String(piece.get("id", "")) == id:
 			total += int(piece.get("count", 1))
-	return total + MetaState.bag_model().count_of(id)
+	return total
 
 
 ## true when offer `id` is open, its piece exists and everything it costs is at home.

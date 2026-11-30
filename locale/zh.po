@@ -990,6 +990,9 @@ msgstr "埃贡的商店"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "埃贡的灯笼一小时后就灭了。保修期：一小时。"
 
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "查看埃贡的交换报价"
+
 msgid "Eigene"
 msgstr "自定义"
 
@@ -1772,6 +1775,9 @@ msgstr "普通"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "家里的东西都算：仓库、背包和容器。"
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "计算范围：家中仓库和你的背包。交换请到埃贡那里。"
 
 msgid "Ghul"
 msgstr "食尸鬼"

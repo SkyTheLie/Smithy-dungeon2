@@ -990,6 +990,9 @@ msgstr "エゴンの店"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "エゴンのランタンは一時間で消えた。保証期間：一時間。"
 
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "エゴンの交換品を見る"
+
 msgid "Eigene"
 msgstr "カスタム"
 
@@ -1772,6 +1775,9 @@ msgstr "コモン"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "家にあるものは全部数える：倉庫、インベントリ、入れ物。"
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "数えるのは家の倉庫とカバンの中身。交換はエゴンの店で。"
 
 msgid "Ghul"
 msgstr "グール"

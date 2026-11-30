@@ -990,6 +990,9 @@ msgstr "مغازهٔ اگون"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "فانوس اگون بعد از یک ساعت خاموش شد. ضمانت: یک ساعت."
 
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "دیدن پیشنهادهای معاوضه‌ی اگون"
+
 msgid "Eigene"
 msgstr "دلخواه"
 
@@ -1772,6 +1775,9 @@ msgstr "معمولی"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "همه‌چیز در خانه حساب می‌شود: انبار، کوله و ظرف‌ها."
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "شمرده می‌شود: انبار خانه و کیفت. معاوضه فقط پیش اگون."
 
 msgid "Ghul"
 msgstr "غول"

@@ -990,6 +990,9 @@ msgstr "Egon's Shop"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "Egon's lantern went out after an hour. Warranty: one hour."
 
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "Look at Egon's trade offers"
+
 msgid "Eigene"
 msgstr "Custom"
 
@@ -1772,6 +1775,9 @@ msgstr "Common"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "Everything at home counts: stash, inventory and containers."
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "Counted: the stash at home and your bag. You can trade at Egon's."
 
 msgid "Ghul"
 msgstr "Ghoul"
