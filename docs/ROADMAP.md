@@ -203,3 +203,4 @@ Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsi
 - ✅ Untote stehen wieder auf (jedes Mal mit 50 %, bis die Leiche zerstört ist; `revive` `times` 0, `feature/untote`).
 - ✅ Item-Podest erklärt sich: Name und Beschreibung über dem Podest, Werte-Liste links im HUD mit Vorschau (+/-) beim Davorstehen (`feature/item-info-werte`).
 - ✅ DPS-Anzeige oben: Schaden pro Sekunde, Farbe nach Stufe Kupfer bis Kristall (`player.json` `dps_meter`, `feature/dps-anzeige`).
+- ✅ DPS-Anzeige mit Wucht: höchster Wert des Kampfes, nach 1,5 s ohne Schaden 0; Ton je Stufe (höher je Stufe), Effekte wachsen mit der Stufe (Leuchten, Welle, Glanz, Zittern, Funken, Regenbogen bei Kristall) (`feature/dps-effekte`). Im Spiel prüfen: Testraum mit starken Items → Stufen hochschießen, Töne und Effekte ansehen, 1,5 s aufhören → 0.

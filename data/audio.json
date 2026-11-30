@@ -43,6 +43,8 @@
 		],
 		"pickup": "res://assets/audio/sfx/plant_pick.wav",
 		"item": "res://assets/audio/sfx/rarity_up.wav",
+		"dps_up": "res://assets/audio/sfx/rarity_up.wav",
+		"dps_up_big": "res://assets/audio/sfx/level_up.wav",
 		"synergy": "res://assets/audio/sfx/achievement.wav",
 		"door": [
 			"res://assets/audio/sfx/kenney/doorOpen_1.ogg",
@@ -101,6 +103,8 @@
 		"title_strike": "Interface"
 	},
 	"sound_volume_db": {
+		"dps_up": -6,
+		"dps_up_big": -8,
 		"spike_rumble": -12,
 		"ui_click": -6,
 		"title_hammer": -14,
