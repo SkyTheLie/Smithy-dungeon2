@@ -61,7 +61,7 @@ func _more_goods() -> void:
 	meta.call("_write", "skills", {"mehr_ware": 2})
 	check_eq(goods.call("goods_extra"), 2, "Mehr Ware 2: two more goods")
 	for i in 80:
-		var count: int = (goods.call("roll", rng) as Array).filter(func(place: Dictionary) -> bool: return not place.is_empty() and String(place.get("id", "")) != "bomb").size()
+		var count: int = (goods.call("roll", rng) as Array).filter(func(place: Dictionary) -> bool: return place.has("rarity")).size()
 		smallest = mini(smallest, count)
 		largest = maxi(largest, count)
 	check_eq([smallest, largest], [3, 5], "1-3 goods become 3-5")

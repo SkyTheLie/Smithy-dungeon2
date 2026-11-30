@@ -862,10 +862,10 @@ func _refresh() -> void:
 	_gold.tooltip_text = Language.translate("Dose: %d Gold. Bis %d ist es sicher.") % [box_gold, box_limit]
 	var price: int = MetaState.lever_price()
 	_lever_price.text = Language.translate("Gratis") if price == 0 else Language.translate("%d Gold") % price
-	var laid: Array = table_layout(MetaState.table())
+	var laid: Array = ShopGoods.table_layout(MetaState.table())
 	_table_board.gold_limit = MetaState.box()
 	_table_board.better = better_pieces(laid)
-	_table_board.show_pieces(laid, table_grid())
+	_table_board.show_pieces(laid, ShopGoods.table_grid())
 	_refresh_inventory()
 	if _inventory_tab.visible:
 		_refresh_bag()
@@ -897,32 +897,6 @@ func _show_unlocks() -> void:
 		_unlock_popup.name = "UnlockPopup"
 		layer.add_child(_unlock_popup)
 	_unlock_popup.show_pending()
-
-
-## Width × height of the table grid (shop.json table_grid).
-static func table_grid() -> Vector2i:
-	var cells: Array = Content.shop().get("table_grid", [8, 4])
-	return Vector2i(int(cells[0]), int(cells[1]))
-
-
-## Egon's table as it lies on the grid: the goods in table order on the first free cells
-## (every place index stays the same; empty places and goods without room are not drawn).
-static func table_layout(table: Array[Dictionary]) -> Array:
-	var laid: Array = []
-	for piece: Dictionary in table:
-		laid.append(piece.duplicate())
-	var grid: Vector2i = table_grid()
-	for i in laid.size():
-		var piece: Dictionary = laid[i]
-		if piece.is_empty():
-			continue
-		var others: Array[int] = []
-		for j in range(i, laid.size()):
-			others.append(j)
-		var spot: Dictionary = ItemGrid.free_spot(laid, grid, piece, others)
-		if not spot.is_empty():
-			piece.merge(spot, true)
-	return laid
 
 
 func _refresh_inventory() -> void:
