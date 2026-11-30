@@ -1,6 +1,6 @@
 class_name TradePanel
 extends PanelContainer
-## The Tausch tab in Egon's shop (data/trades.json, Trades, MetaState.trade): one row per offer,
+## The Tausch tab in Egon's shop (data/trades.json, Trades, Trades.trade): one row per offer,
 ## left what it costs (picture and "have/need", green when enough is at home), right what you get
 ## (a ShopSlot with its tooltip) and the button "Tauschen". Closed offers are grey and say why.
 ## Built in code; the shop calls refresh and hears `trade_requested`.
@@ -70,7 +70,7 @@ func _row(offer: Dictionary, piece: Dictionary) -> Control:
 	for cost: Array in Trades.costs(offer):
 		var loot: String = String(cost[0])
 		var need: int = int(cost[1])
-		var have: int = MetaState.home_count(loot)
+		var have: int = Trades.home_count(loot)
 		var pair := HBoxContainer.new()
 		pair.add_theme_constant_override("separation", 2)
 		var icon := TextureRect.new()
@@ -93,7 +93,7 @@ func _row(offer: Dictionary, piece: Dictionary) -> Control:
 		button.focus_mode = Control.FOCUS_NONE
 		button.add_theme_font_size_override("font_size", 9)
 		button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		button.disabled = not MetaState.can_trade(id)
+		button.disabled = not Trades.can_trade(id)
 		button.pressed.connect(func() -> void: trade_requested.emit(id))
 		line.add_child(button)
 		_buttons[id] = button

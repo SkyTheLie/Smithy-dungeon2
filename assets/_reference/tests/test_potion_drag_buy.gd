@@ -13,8 +13,8 @@ func run() -> void:
 
 
 func _table_with(pieces: Array) -> void:
-	meta.call("_write", "table", pieces)
-	meta.call("_save")
+	meta.call("write_value", "table", pieces)
+	meta.call("save_game")
 
 
 func _rules() -> void:

@@ -70,12 +70,12 @@ func _unlocks() -> void:
 	check_eq(script("res://scenes/shop/dungeon_board.gd").call("lock_text", "moor"), "Gesperrt: erst Egons Quest „Egons Glutrubin“ erledigen.", "the board says what opens it")
 	meta.call("win_dungeon", "glut")
 	check(not meta.call("is_dungeon_open", "moor"), "winning alone does not open the Moor any more")
-	meta.call("_write", "quests_done", ["glutrubin"])
+	meta.call("write_value", "quests_done", ["glutrubin"])
 	check(meta.call("is_dungeon_open", "moor"), "Egon's Glutrubin quest: the Moor opens")
 	check(not meta.call("is_dungeon_open", "wiese"), "but not the one after it")
-	meta.call("_write", "quests_done", ["glutrubin", "moorperle"])
+	meta.call("write_value", "quests_done", ["glutrubin", "moorperle"])
 	check(meta.call("is_dungeon_open", "wiese") and not meta.call("is_dungeon_open", "frost"), "the Moor quest: the meadow opens, the Frostgipfel not yet")
-	meta.call("_write", "quests_done", ["glutrubin", "moorperle", "wiesenkristall", "frostsaphir"])
+	meta.call("write_value", "quests_done", ["glutrubin", "moorperle", "wiesenkristall", "frostsaphir"])
 	check(meta.call("is_dungeon_open", "frost") and meta.call("is_dungeon_open", "vulkan"), "the chain goes on to the Glutschlund")
 	meta.call("reload")
 	check(meta.call("has_won", "glut"), "the win is saved in the slot")
@@ -86,7 +86,7 @@ func _unlocks() -> void:
 func _materials() -> void:
 	check_eq(_ids(goods.call("open_materials")), ["copper"], "level 0: only copper")
 	check_eq(goods.call("next_material").get("id"), "bronze", "bronze comes next")
-	meta.call("_write", "level", 3)
+	meta.call("write_value", "level", 3)
 	check_eq(_ids(goods.call("open_materials")), ["copper", "bronze"], "level 3: bronze too")
 	check_eq(goods.call("roll_price", 1), 10, "copper and bronze: the lever costs as before")
 	meta.call("win_dungeon", "glut")
@@ -111,7 +111,7 @@ func _materials() -> void:
 
 func _box() -> void:
 	check_eq(meta.call("box_limit"), 200, "the box: 200 safe")
-	meta.call("_write", "skills", {"groessere_dose": 2})
+	meta.call("write_value", "skills", {"groessere_dose": 2})
 	check_eq(meta.call("box_limit"), 800, "Größere Dose 2: 600 more")
 	meta.call("start_new")
 

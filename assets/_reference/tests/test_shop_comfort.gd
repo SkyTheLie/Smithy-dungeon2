@@ -18,7 +18,7 @@ func run() -> void:
 	check(own.size() == 3, "three pieces in the stash")
 	# Lock the helmet.
 	var helmet: int = own.find_custom(func(p: Dictionary) -> bool: return p.get("id") == "copper_helmet")
-	check(meta.call("toggle_lock", helmet), "Strg+click locks it")
+	check(script("res://scripts/systems/stash_comfort.gd").call("toggle_lock", helmet), "Strg+click locks it")
 	check(int(meta.call("sell", helmet)) == 0, "a locked piece is not sold")
 	own = meta.call("stash")
 	helmet = own.find_custom(func(p: Dictionary) -> bool: return p.get("id") == "copper_helmet")
@@ -27,7 +27,7 @@ func run() -> void:
 	var fur: int = own.find_custom(func(p: Dictionary) -> bool: return p.get("id") == "rat_fur")
 	var grid: Vector2i = meta.call("stash_grid")
 	meta.call("move_in_stash", fur, Vector2i(grid.x - 2, grid.y - 2), false)
-	meta.call("sort_stash", "kind")
+	script("res://scripts/systems/stash_comfort.gd").call("sort_stash", "kind")
 	own = meta.call("stash")
 	helmet = own.find_custom(func(p: Dictionary) -> bool: return p.get("id") == "copper_helmet")
 	check(Vector2i(int(own[helmet]["x"]), int(own[helmet]["y"])) == where, "the locked helmet stays where it was")
@@ -36,8 +36,8 @@ func run() -> void:
 		if piece.get("id") == "rat_fur":
 			lowest = mini(lowest, int(piece.get("y", 99)))
 	check(lowest <= 2, "sorting packs the furs from the top")
-	meta.call("next_sort_mode")
-	check_eq(meta.call("sort_mode"), "rarity", "right click: next way of sorting")
+	script("res://scripts/systems/stash_comfort.gd").call("next_sort_mode")
+	check_eq(script("res://scripts/systems/stash_comfort.gd").call("sort_mode"), "rarity", "right click: next way of sorting")
 	# Tooltip: what Egon pays.
 	var board: Object = script("res://scenes/shop/item_board.gd").new()
 	board.set("show_sell_value", true)

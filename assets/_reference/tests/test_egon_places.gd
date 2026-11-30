@@ -25,7 +25,7 @@ func run() -> void:
 		check(lines.has("%s_lever_1" % place), "%s: a line at the lever" % place)
 	meta.call("start_new")
 	meta.call("finish_tutorial")
-	meta.call("_write", "location", "frost")
+	meta.call("write_value", "location", "frost")
 	var shop: Control = (load("res://scenes/shop/shop.tscn") as PackedScene).instantiate()
 	root.add_child(shop)
 	current_scene = shop

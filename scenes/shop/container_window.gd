@@ -3,7 +3,7 @@ extends PanelContainer
 ## An open container of the stash (data/containers.json, MetaState.container_*): its name, how
 ## full it is and one ShopSlot per place (four in a row). Drag a piece of the stash onto a place =
 ## put it in; drag a place into the stash = take one piece out (the stash calls
-## MetaState.container_take). X closes it. Built in code, the shop places it and calls show_box /
+## StashContainers.container_take). X closes it. Built in code, the shop places it and calls show_box /
 ## refresh after every change. Rules live in MetaState / ShopGoods; this only shows them.
 
 ## Something was put in or taken out (the shop shows everything new).
@@ -67,13 +67,13 @@ func get_slots() -> Array[ShopSlot]:
 
 ## Builds the places new; closes when the container is gone (sold, …).
 func refresh() -> void:
-	var index: int = MetaState.container_index(uid)
+	var index: int = StashContainers.container_index(uid)
 	if uid <= 0 or index < 0:
 		close_box()
 		return
 	var box: Dictionary = MetaState.stash()[index]
 	var id: String = String(box.get("id", ""))
-	var items: Array[Dictionary] = MetaState.container_items(uid)
+	var items: Array[Dictionary] = StashContainers.container_items(uid)
 	var places: int = ShopGoods.container_slots(id)
 	# A backpack shows its places in its own shape (as wide as it is).
 	_grid.columns = BagLayout.backpack_size(id).x if ShopGoods.is_backpack(box) else COLUMNS
@@ -104,15 +104,15 @@ func _drag_out(_at: Vector2, place: ShopSlot, slot: int) -> Variant:
 	return data
 
 
-## A piece of the stash over a place: green if it goes in (MetaState.container_fits), else red.
+## A piece of the stash over a place: green if it goes in (StashContainers.container_fits), else red.
 func _can_drop_in(_at: Vector2, data: Variant, place: ShopSlot) -> bool:
 	if not data is Dictionary or String((data as Dictionary).get("from", "")) != "stash":
 		return false
-	place.set_drop_hint(1 if MetaState.container_fits(uid, int((data as Dictionary).get("index", -1))) else 2)
+	place.set_drop_hint(1 if StashContainers.container_fits(uid, int((data as Dictionary).get("index", -1))) else 2)
 	return true
 
 
 func _drop_in(_at: Vector2, data: Variant) -> void:
-	var done: bool = MetaState.container_put(uid, int((data as Dictionary).get("index", -1)))
+	var done: bool = StashContainers.container_put(uid, int((data as Dictionary).get("index", -1)))
 	AudioManager.play_sound("pickup" if done else "denied", 1.2)
 	changed.emit()

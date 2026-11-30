@@ -11,14 +11,14 @@ func run() -> void:
 	meta.call("start_new")
 	var base: int = (meta.call("stash_grid") as Vector2i).y
 	# An old save: the Glut trade done, but only 1 row got.
-	meta.call("_write", "trades_done", ["lager_reihe_glut"])
-	meta.call("_write", "stash_extra_rows", 1)
-	meta.call("_save")
+	meta.call("write_value", "trades_done", ["lager_reihe_glut"])
+	meta.call("write_value", "stash_extra_rows", 1)
+	meta.call("save_game")
 	meta.call("reload")
 	check_eq(int(meta.call("stash_extra_rows")), per_trade, "read again: 2 rows")
 	check_eq((meta.call("stash_grid") as Vector2i).y, base + per_trade, "the stash is 2 rows taller")
 	# More rows than the trades give (never shrinks).
-	meta.call("_write", "stash_extra_rows", 5)
-	meta.call("_save")
+	meta.call("write_value", "stash_extra_rows", 5)
+	meta.call("save_game")
 	meta.call("reload")
 	check_eq(int(meta.call("stash_extra_rows")), 5, "never fewer rows")
