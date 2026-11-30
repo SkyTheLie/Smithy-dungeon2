@@ -145,7 +145,7 @@ func on_cleared() -> void:
 			dungeon.message.emit("Geschafft!")
 		"choice":
 			return
-	dungeon.add_chest(room, "mystery", Vector3.ZERO)
+	dungeon.chests.add_chest(room, "mystery", Vector3.ZERO)
 
 
 ## The player walks out (to another room of the floor).

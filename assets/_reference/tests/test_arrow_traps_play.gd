@@ -59,7 +59,7 @@ func _life() -> int:
 func _timed() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
-	dungeon.call("add_arrow_traps", room, "timed", rng)
+	(dungeon.get("traps") as Object).call("add_arrow_traps", room, "timed", rng)
 	var traps: Array = room.get("arrow_traps")
 	check(traps.size() >= 1, "timed: at least one hole")
 	var trap: Node3D = traps[0]
@@ -77,7 +77,7 @@ func _timed() -> void:
 func _row() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4
-	dungeon.call("add_arrow_traps", room, "row", rng)
+	(dungeon.get("traps") as Object).call("add_arrow_traps", room, "row", rng)
 	var traps: Array = room.get("arrow_traps")
 	check(traps.size() == 4, "row: four holes")
 	check(await wait_until(func() -> bool: return (traps[0] as Node).call("is_warning"), 3.0), "the first hole warns")
@@ -90,7 +90,7 @@ func _plate() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	player.global_position = room.global_position + Vector3(0, 0, -4.8)
-	dungeon.call("add_arrow_traps", room, "plate", rng)
+	(dungeon.get("traps") as Object).call("add_arrow_traps", room, "plate", rng)
 	var traps: Array = room.get("arrow_traps")
 	var plate: Node3D = (room.get("plates") as Array)[0]
 	await physics_frame

@@ -162,8 +162,8 @@ func _build_travel() -> Control:
 	_button(rooms, "Räderkluft", func() -> void: _act(dungeon.enter_gear_chasm))
 	_button(rooms, "Drachenhort", func() -> void: _act(dungeon.enter_dragon_hoard))
 	_button(rooms, "Drachen-Szene überspringen", func() -> void: _act(dungeon.skip_dragon_scene))
-	_button(rooms, "Feuer-Raum hier", func() -> void: _act(dungeon.admin_fire_floor))
-	_button(rooms, "Flammen-Löcher hier", func() -> void: _act(dungeon.admin_flame_vents))
+	_button(rooms, "Feuer-Raum hier", func() -> void: _act(dungeon.traps.admin_fire_floor))
+	_button(rooms, "Flammen-Löcher hier", func() -> void: _act(dungeon.traps.admin_flame_vents))
 	for kind: String in ["waves", "timed", "dark", "cursed", "choice"]:
 		_button(rooms, "Mysterium: %s" % kind, func() -> void: _act(dungeon.admin_mystery.bind(kind)))
 	for type: String in [FloorLayout.START_ROOM, FloorLayout.BOSS, FloorLayout.ITEM, FloorLayout.SHOP, FloorLayout.SECRET, FloorLayout.SACRIFICE, FloorLayout.SPECIAL]:

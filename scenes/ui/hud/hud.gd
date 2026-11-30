@@ -274,9 +274,9 @@ func is_low_life_shown() -> bool:
 
 
 ## The hint at the bottom: [F] trade with the merchant, open a chest or unlock a door
-## (Dungeon.interact_kind); the text only changes when what is near changes.
+## (DungeonChests.interact_kind); the text only changes when what is near changes.
 func _refresh_talk_prompt() -> void:
-	var kind: String = "merchant" if dungeon.near_merchant() else dungeon.interact_kind()
+	var kind: String = "merchant" if dungeon.near_merchant() else dungeon.chests.interact_kind()
 	talk_prompt.visible = not kind.is_empty()
 	if kind == _talk_kind or kind.is_empty():
 		return

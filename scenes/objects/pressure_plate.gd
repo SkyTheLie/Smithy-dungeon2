@@ -3,7 +3,7 @@ extends Node3D
 ## A stone plate on the floor (floors.json "arrow_traps" mode plate): when the player or an enemy
 ## steps on it, it sinks with a click and the plate traps of its room shoot (ArrowTrap.warn).
 ## Slightly lighter than the floor, so a careful player sees it. The Dungeon checks who stands on
-## it (Dungeon._tick_arrow_traps).
+## it (DungeonTraps._tick_arrow_traps).
 
 var size: float = 0.9
 var cooldown: float = 2.0

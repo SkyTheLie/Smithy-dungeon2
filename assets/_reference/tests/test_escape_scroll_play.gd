@@ -73,9 +73,9 @@ func _loot_ids(room: Node3D) -> Array[String]:
 
 func _golden_chest() -> void:
 	var room: Node3D = dungeon.call("get_room", dungeon.get("current_cell"))
-	var chest: Node3D = dungeon.call("add_chest", room, "mystery", Vector3(3.0, 0, 3.0))
+	var chest: Node3D = (dungeon.get("chests") as Object).call("add_chest", room, "mystery", Vector3(3.0, 0, 3.0))
 	await physics_frame
-	dungeon.call("open_chest", room, chest, "touch")
+	(dungeon.get("chests") as Object).call("open_chest", room, chest, "touch")
 	check(chest.get("opened"), "the golden chest opens")
 	check("key" in _loot_ids(room), "a fragile key falls out of the golden chest")
 
