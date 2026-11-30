@@ -3,7 +3,7 @@ extends Node3D
 ## Iron bars in a doorway between two rooms (sits on the border of the two cells).
 ## Open = the bars are sunk into the floor. Closed = during a fight (the room's enemies are
 ## alive). Locked = needs a key (shop, item room on later floors): standing at it with a key and
-## pressing F opens it for good (Dungeon.interact). Built in code by Dungeon (one per pair of neighbouring rooms).
+## pressing F opens it for good (DungeonChests.interact). Built in code by Dungeon (one per pair of neighbouring rooms).
 ## Hidden = a real piece of wall fills the doorway (same texture as the walls on both sides,
 ## mapped by world position, so no seam, no frame, no bars): secret room and the special room
 ## behind the boss. A bomb next to it (secret) or the Dungeon after the boss (special) opens it

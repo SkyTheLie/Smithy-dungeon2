@@ -40,7 +40,7 @@ func _room() -> Node3D:
 
 
 func _pick_up() -> void:
-	var pickup: Node3D = dungeon.call("_drop_loot", _room(), player.global_position, "bat_skin", 2, false)
+	var pickup: Node3D = dungeon.call("drop_loot", _room(), player.global_position, "bat_skin", 2, false)
 	check(pickup != null, "loot lies on the floor")
 	check(await wait_until(func() -> bool: return bag.call("count_of", "bat_skin") > 0, 2.0), "walking over it puts it into the bag")
 	check_eq(bag.call("count_of", "bat_skin"), 2, "both pieces")
@@ -168,7 +168,7 @@ func _bag_window() -> void:
 func _full_bag() -> void:
 	bag.call("add", "coal", 30)
 	messages.clear()
-	var stone: Node3D = dungeon.call("_drop_loot", _room(), player.global_position, "ruby", 1, false)
+	var stone: Node3D = dungeon.call("drop_loot", _room(), player.global_position, "ruby", 1, false)
 	check(await wait_until(func() -> bool: return messages.has("Inventar voll!"), 2.0), "a full bag says so")
 	check(is_instance_valid(stone), "and the loot stays on the floor")
 

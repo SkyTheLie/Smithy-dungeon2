@@ -41,7 +41,7 @@ func _loop_points() -> void:
 
 
 func _burning_room() -> void:
-	dungeon.call("admin_fire_floor")
+	(dungeon.get("traps") as Object).call("admin_fire_floor")
 	var fire: Node3D = room.get("fire_floor")
 	check(fire != null, "the room burns")
 	check_eq((fire.get("_tiles") as Array).size(), 3, "three slabs")

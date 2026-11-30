@@ -30,14 +30,14 @@ func run() -> void:
 	player.global_position = room.global_position
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1
-	var line: Node3D = dungeon.call("add_spike_stone", room, "line_x", 0, rng)
+	var line: Node3D = (dungeon.get("traps") as Object).call("add_spike_stone", room, "line_x", 0, rng)
 	var start: Vector3 = line.position
 	await physics_frame
 	await physics_frame
 	check(line.position.distance_to(start) > 0.01, "the stone moves")
 	check(await wait_until(func() -> bool: return line.position.x > 5.7, 7.0), "it reaches the end of its line")
 	check(await wait_until(func() -> bool: return line.position.x < 5.0, 2.0), "and turns round")
-	var loop: Node3D = dungeon.call("add_spike_stone", room, "square", 1, rng)
+	var loop: Node3D = (dungeon.get("traps") as Object).call("add_spike_stone", room, "square", 1, rng)
 	check(await wait_until(func() -> bool: return loop.position.distance_to(Vector3(4.5, 0, 3.0)) < 0.2, 12.0), "a loop stone goes round its corners")
 	# Touching hurts and pushes.
 	player.set("invulnerable", 0.0)

@@ -26,7 +26,7 @@ func run() -> void:
 	player.set("invulnerable", 999.0)
 	room = dungeon.call("get_room", dungeon.get("current_cell"))
 	player.global_position = room.global_position + Vector3(-5.0, 0, 0)
-	var plate: Node3D = dungeon.call("add_ceiling_trap", room, Vector3(3.0, 0, 2.0))
+	var plate: Node3D = (dungeon.get("traps") as Object).call("add_ceiling_trap", room, Vector3(3.0, 0, 2.0))
 	await physics_frame
 	var stone: MeshInstance3D = plate.get("_stone")
 	check(not stone.visible, "the plate is hidden")

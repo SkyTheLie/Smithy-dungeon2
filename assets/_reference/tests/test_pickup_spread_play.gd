@@ -33,8 +33,8 @@ func _distance(a: Node3D, b: Node3D) -> float:
 
 func _same_spot() -> void:
 	var at: Vector3 = room.global_position + Vector3(3.0, 0, 2.0)
-	var first: Node3D = dungeon.call("_drop_loot", room, at, "bomb", 1, false)
-	var second: Node3D = dungeon.call("_drop_loot", room, at, "rat_fur", 1, false)
+	var first: Node3D = dungeon.call("drop_loot", room, at, "bomb", 1, false)
+	var second: Node3D = dungeon.call("drop_loot", room, at, "rat_fur", 1, false)
 	check(first != null and second != null, "two pickups dropped on one spot")
 	if first == null or second == null:
 		return
@@ -50,7 +50,7 @@ func _hole() -> void:
 	room.add_child(hole)
 	hole.position = Vector3(2.0, 0, -2.0)
 	room.set("trapdoor", hole)
-	var pickup: Node3D = dungeon.call("_drop_loot", room, hole.global_position + Vector3(0.1, 0, 0.0), "bomb", 1, false)
+	var pickup: Node3D = dungeon.call("drop_loot", room, hole.global_position + Vector3(0.1, 0, 0.0), "bomb", 1, false)
 	check(pickup != null, "loot dropped on the hole")
 	if pickup == null:
 		return

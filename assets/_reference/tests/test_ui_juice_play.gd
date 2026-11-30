@@ -91,7 +91,7 @@ func effects_holder() -> Node3D:
 
 func _loot() -> void:
 	var popups: Control = scene.get_node("HUD").get("_loot_popups")
-	var pickup: Node3D = dungeon.call("_drop_loot", (dungeon.get("rooms") as Dictionary)[dungeon.get("current_cell")], player.global_position, "rat_fur", 2, false)
+	var pickup: Node3D = dungeon.call("drop_loot", (dungeon.get("rooms") as Dictionary)[dungeon.get("current_cell")], player.global_position, "rat_fur", 2, false)
 	check(pickup != null, "loot on the floor")
 	check(await wait_until(func() -> bool: return popups.get_child_count() > 0, 2.0), "picking it up shows a line")
 	if popups.get_child_count() > 0:
