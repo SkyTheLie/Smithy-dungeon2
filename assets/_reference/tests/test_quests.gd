@@ -72,7 +72,7 @@ func _shop_dragging() -> void:
 	check_eq(Vector2i(int(own[0].get("x", -1)), int(own[0].get("y", -1))), Vector2i(3, 2), "onto that cell")
 
 	# A potion onto the potion place.
-	meta.call("_write", "potions_unlocked", true)
+	meta.call("write_value", "potions_unlocked", true)
 	meta.call("give_piece", {"id": "heal_potion", "potion": true})
 	own = meta.call("stash")
 	var potion: int = own.find_custom(func(place: Dictionary) -> bool: return bool(place.get("potion", false)))

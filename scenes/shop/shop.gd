@@ -41,7 +41,7 @@ extends Control
 ## for it again (until one comes home).
 ## Containers (data/containers.json) lie in the stash: a click opens one (ContainerWindow above
 ## the stash); drag a piece onto a container or one of its places = put it in, a place into the
-## stash = take one out (MetaState.container_put / container_take).
+## stash = take one out (StashContainers.container_put / container_take).
 ## P (only in debug builds, started from the editor): the admin menu of the shop (ShopAdminMenu).
 ## All rules live in MetaState / ShopGoods; this screen only shows them and plays the animations.
 
@@ -137,7 +137,7 @@ var _locked: bool = false
 var _rng := RandomNumberGenerator.new()
 ## Under the stash: sorts it (T), right click changes how.
 var _sort_button: Button
-## Buying back: one place per remembered sale (MetaState.sold_today).
+## Buying back: one place per remembered sale (StashComfort.sold_today).
 var _buy_back_slots: Array[ShopSlot] = []
 ## One line of keys at the bottom (can be switched off in the settings).
 var _key_help: Label
@@ -481,9 +481,9 @@ func get_trade_panel() -> TradePanel:
 	return _trade_panel
 
 
-## Tausch: MetaState.trade; the new piece shines in the stash, Egon is pleased.
+## Tausch: Trades.trade; the new piece shines in the stash, Egon is pleased.
 func _on_trade_requested(id: String) -> void:
-	if _locked or not MetaState.trade(id):
+	if _locked or not Trades.trade(id):
 		AudioManager.play_sound("denied")
 		return
 	AudioManager.play_sound("unlock", 1.1)
@@ -566,7 +566,7 @@ func _build_stash() -> void:
 	_sort_button.gui_input.connect(func(event: InputEvent) -> void:
 		var click := event as InputEventMouseButton
 		if click and click.pressed and click.button_index == MOUSE_BUTTON_RIGHT:
-			MetaState.next_sort_mode()
+			StashComfort.next_sort_mode()
 			_refresh_sort_button())
 	_refresh_sort_button()
 	var side := VBoxContainer.new()
@@ -685,9 +685,9 @@ func _on_stash_dropped(data: Dictionary, cell: Vector2i, rot: bool) -> void:
 	elif String(data.get("from", "")) == "bag":
 		done = MetaState.bag_to_stash(int(data["index"]), cell, rot)
 	elif String(data.get("from", "")) == "container":
-		done = MetaState.container_take(int(data["uid"]), int(data["index"]), cell, rot)
+		done = StashContainers.container_take(int(data["uid"]), int(data["index"]), cell, rot)
 	elif _container_under(data, cell) >= 0:
-		done = MetaState.container_put(_container_under(data, cell), int(data["index"]))
+		done = StashContainers.container_put(_container_under(data, cell), int(data["index"]))
 	else:
 		done = MetaState.move_in_stash(int(data["index"]), cell, rot)
 	AudioManager.play_sound("pickup" if done else "denied", 1.2)
@@ -695,7 +695,7 @@ func _on_stash_dropped(data: Dictionary, cell: Vector2i, rot: bool) -> void:
 
 
 ## The uid of the container under the mouse when stash piece `data` is dropped with its top left
-## on `cell`, if it takes the piece (MetaState.container_fits); -1 otherwise.
+## on `cell`, if it takes the piece (StashContainers.container_fits); -1 otherwise.
 func _container_under(data: Dictionary, cell: Vector2i) -> int:
 	if String(data.get("from", "")) != "stash":
 		return -1
@@ -704,8 +704,8 @@ func _container_under(data: Dictionary, cell: Vector2i) -> int:
 	var index: int = int(data.get("index", -1))
 	if target < 0 or target == index or not ShopGoods.is_box(own[target]):
 		return -1
-	var uid: int = MetaState.box_uid(target)
-	return uid if MetaState.container_fits(uid, index) else -1
+	var uid: int = StashContainers.box_uid(target)
+	return uid if StashContainers.container_fits(uid, index) else -1
 
 
 ## R or the right mouse button while dragging turns the dragged piece or backpack.
@@ -729,7 +729,7 @@ func _build_gear_sets() -> void:
 	_gear_sets = row
 	# Right under the hero, once the hero panel has its size.
 	(func() -> void: row.position = _hero.position + Vector2(0, _hero.size.y + 3)).call_deferred()
-	for number in range(1, MetaState.GEAR_SETS + 1):
+	for number in range(1, StashComfort.GEAR_SETS + 1):
 		var button := Button.new()
 		button.name = "Set%d" % number
 		button.text = Language.translate("Set %d") % number
@@ -748,11 +748,11 @@ func _build_gear_sets() -> void:
 func wear_gear_set(number: int) -> void:
 	if _locked:
 		return
-	if MetaState.gear_set(number).is_empty():
+	if StashComfort.gear_set(number).is_empty():
 		AudioManager.play_sound("denied")
 		_dialog.bark(Language.translate("Set %d ist leer. Rechtsklick speichert, was du trägst.") % number)
 		return
-	var changed: int = MetaState.wear_gear_set(number)
+	var changed: int = StashComfort.wear_gear_set(number)
 	AudioManager.play_sound("item" if changed > 0 else "denied")
 	_refresh()
 
@@ -760,7 +760,7 @@ func wear_gear_set(number: int) -> void:
 func save_gear_set(number: int) -> void:
 	if _locked:
 		return
-	MetaState.save_gear_set(number)
+	StashComfort.save_gear_set(number)
 	AudioManager.play_sound("unlock", 1.2)
 	_dialog.bark(Language.translate("Set %d gespeichert.") % number)
 
@@ -770,18 +770,18 @@ func save_gear_set(number: int) -> void:
 const SORT_KEY: Key = KEY_T
 
 
-## Packs the stash (MetaState.sort_stash), with a little sound.
+## Packs the stash (StashComfort.sort_stash), with a little sound.
 func sort_stash() -> void:
 	if _locked:
 		return
-	MetaState.sort_stash()
+	StashComfort.sort_stash()
 	AudioManager.play_sound("pickup", 1.1)
 	_refresh()
 
 
 func _refresh_sort_button() -> void:
 	var mode: String = Language.translate("Art")
-	match MetaState.sort_mode():
+	match StashComfort.sort_mode():
 		"rarity":
 			mode = Language.translate("Seltenheit")
 		"value":
@@ -792,7 +792,7 @@ func _refresh_sort_button() -> void:
 func _on_lock_clicked(index: int) -> void:
 	if _locked:
 		return
-	var locked: bool = MetaState.toggle_lock(index)
+	var locked: bool = StashComfort.toggle_lock(index)
 	AudioManager.play_sound("unlock", 1.3 if locked else 0.9)
 	_refresh()
 
@@ -1103,7 +1103,7 @@ func _build_quest_place() -> void:
 	back_row.add_theme_constant_override("separation", 2)
 	back_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(back_row)
-	for i in MetaState.BUY_BACK_PLACES:
+	for i in StashComfort.BUY_BACK_PLACES:
 		var slot := ShopSlot.new()
 		slot.name = "BuyBack%d" % i
 		slot.show_price = true
@@ -1112,22 +1112,22 @@ func _build_quest_place() -> void:
 		_buy_back_slots.append(slot)
 
 
-## Buys back the sale on place `index` (MetaState.buy_back): Egon is a little sorry.
+## Buys back the sale on place `index` (StashComfort.buy_back): Egon is a little sorry.
 func buy_back(index: int) -> void:
 	if _locked:
 		return
-	if MetaState.buy_back(index):
+	if StashComfort.buy_back(index):
 		AudioManager.play_sound("buy")
 		_dialog.bark(String((Content.story("barks") as Dictionary).get("bought_back", "")))
 	else:
 		AudioManager.play_sound("denied")
-		if index < MetaState.sold_today().size():
+		if index < StashComfort.sold_today().size():
 			_bark("too_poor")
 	_refresh()
 
 
 func _refresh_buy_back() -> void:
-	var sold: Array[Dictionary] = MetaState.sold_today()
+	var sold: Array[Dictionary] = StashComfort.sold_today()
 	for i in _buy_back_slots.size():
 		var slot: ShopSlot = _buy_back_slots[i]
 		if i < sold.size():
@@ -1300,7 +1300,7 @@ func readiness_warning() -> String:
 		if worn.has(slot) and int((worn[slot] as Dictionary).get("left", -1)) == 1:
 			parts.append(Language.translate("dein Relikt hält nur noch einen Run"))
 			break
-	var bag: Bag = MetaState._bag_model()
+	var bag: Bag = MetaState.bag_model()
 	var cells: int = bag.section_cells(Bag.MAIN).size()
 	var used: int = 0
 	for place: Dictionary in MetaState.bag_places():
@@ -1524,7 +1524,7 @@ func _on_inventory_clicked(index: int) -> void:
 	# A container or a backpack: open it (again: close it). Backpacks are attached by dragging
 	# them into the Inventar tab.
 	if ShopGoods.is_box(own[index]):
-		var uid: int = MetaState.box_uid(index)
+		var uid: int = StashContainers.box_uid(index)
 		if _container_window.visible and _container_window.uid == uid:
 			_container_window.close_box()
 		else:

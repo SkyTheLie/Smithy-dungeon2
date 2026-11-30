@@ -355,7 +355,7 @@ func _sky_meteors(delta: float) -> Vector3:
 			spot += Vector3.FORWARD.rotated(Vector3.UP, TAU * _turn / meteors) * 2.0
 		elif _turn > 0.0:
 			spot += Vector3.FORWARD.rotated(Vector3.UP, boss.rng.randf() * TAU) * boss.rng.randf_range(0.5, 2.5)
-		boss.drop_meteor(spot, METEOR_FALL)
+		BossThrows.drop_meteor(boss, spot, METEOR_FALL)
 		_turn += 1.0
 	if _left < SKY_RISE * 0.5:
 		boss.hidden_phase = false
@@ -671,7 +671,7 @@ func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 			if _left <= 1.2 and not _done_once:
 				_done_once = true
 				var count: int = int(boss.data.get("toss", 2)) + (1 if angry() else 0)
-				if boss.toss_to_walls(count, 0.9) == 0:
+				if BossThrows.toss_to_walls(boss, count, 0.9) == 0:
 					boss.shoot_spray(int(boss.data.get("spray", 3)), 12.0, {})
 			return Vector3.ZERO
 		"fire_rain":
@@ -680,7 +680,7 @@ func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 				var spot: Vector3 = boss.player.global_position
 				if _turn > 0.0:
 					spot += Vector3.FORWARD.rotated(Vector3.UP, boss.rng.randf() * TAU) * boss.rng.randf_range(0.8, 3.5)
-				boss.drop_meteor(spot, METEOR_FALL)
+				BossThrows.drop_meteor(boss, spot, METEOR_FALL)
 				_turn += 1.0
 			return Vector3.ZERO
 		"worm_dive":
@@ -720,7 +720,7 @@ func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 					var spot: Vector3 = boss.player.global_position
 					if i > 0:
 						spot += Vector3.FORWARD.rotated(Vector3.UP, boss.rng.randf() * TAU) * boss.rng.randf_range(1.2, 2.6)
-					boss.lob_acid(spot, 0.8 + 0.08 * i)
+					BossThrows.lob_acid(boss, spot, 0.8 + 0.08 * i)
 			return Vector3.ZERO
 		"dash":
 			if _left > 0.6:

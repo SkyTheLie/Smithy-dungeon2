@@ -131,9 +131,9 @@ func _learning() -> void:
 	meta.call("gift_gold", 2000)
 	check(meta.call("buy_skill", "rucksack"), "the second Rucksack-Platz")
 	check_eq(meta.call("backpack_limit"), 3, "three backpacks, the most")
-	meta.call("_write", "skills", {"rucksack": 9})
+	meta.call("write_value", "skills", {"rucksack": 9})
 	check_eq(meta.call("backpack_limit"), 3, "never more than three (meta.json bag.backpack_max)")
-	meta.call("_write", "skills", {"rucksack": 2, "reliktplatz": 1, "reliktpflege": 1, "kraft": 2, "goldnase": 1, "blaues_herz": 1})
+	meta.call("write_value", "skills", {"rucksack": 2, "reliktplatz": 1, "reliktpflege": 1, "kraft": 2, "goldnase": 1, "blaues_herz": 1})
 	meta.call("reload")
 	check_eq(meta.call("skill_level", "kraft"), 2, "skills are saved")
 

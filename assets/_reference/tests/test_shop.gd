@@ -234,7 +234,7 @@ func _relics() -> void:
 	check(found, "now and then a relic lies on the table")
 	meta.call("start_new")
 	meta.call("gift_gold", 1000)
-	meta.call("_write", "table", [goods.call("make_relic", "dreizack")])
+	meta.call("write_value", "table", [goods.call("make_relic", "dreizack")])
 	check(meta.call("buy", 0), "a relic can be bought")
 	check_eq(meta.call("box"), 400, "tier 9 costs 600")
 	var own: Array = meta.call("stash")
@@ -248,7 +248,7 @@ func _relics() -> void:
 	meta.call("end_run", 0, [] as Array[Dictionary], _calm_rng())
 	check(not (meta.call("equipment") as Dictionary).has("relic_1"), "after its dungeon it is broken")
 	check_eq(meta.call("broken_relic"), "dreizack", "Egon knows which one")
-	meta.call("_write", "table", [goods.call("make_relic", "moorherz")])
+	meta.call("write_value", "table", [goods.call("make_relic", "moorherz")])
 	meta.call("buy", 0)
 	meta.call("equip", (meta.call("stash") as Array).find_custom(func(place: Dictionary) -> bool: return place.get("id") == "moorherz"))
 	for i in 4:

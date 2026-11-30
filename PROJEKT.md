@@ -82,7 +82,7 @@ Eigenes Repository, Remote `origin` = https://github.com/SkyTheLie/Smithy-dungeo
 
 ## 8. Aktuelle Aufgabe
 
-**Zuletzt gebaut (2026-11-30, `feature/egon-beute-verkauf`):** Egon verkauft Beute aus den offenen Dungeons: nach jedem Hebel-Zug 0–4 Stück auf dem Tisch, Preis = Wert × 1,5 (`shop.json` `dungeon_loot`). Im Spiel testen: Laden → Hebel mehrmals ziehen → Felle/Erz auf dem Tisch → Maus darauf: Preis → kaufen. Davor (`aufraeumen/struktur`): Verlauf nach `docs/VERLAUF.md`, `dungeon.gd` aufgeteilt (`dungeon_traps.gd`, `dungeon_chests.gd`), aus `shop.gd` Egons Szenen nach `egon_scenes.gd` (Tour, Trank-Vorführung, Rubin); `meta_state.gd`, `enemy.gd` folgen später. Im Spiel testen: neues Spiel → Egons Tour ganz durchsehen.
+**Zuletzt gebaut (2026-11-30, `feature/egon-beute-verkauf`):** Egon verkauft Beute aus den offenen Dungeons: nach jedem Hebel-Zug 0–4 Stück auf dem Tisch, Preis = Wert × 1,5 (`shop.json` `dungeon_loot`). Im Spiel testen: Laden → Hebel mehrmals ziehen → Felle/Erz auf dem Tisch → Maus darauf: Preis → kaufen. Davor (`aufraeumen/struktur`): Verlauf nach `docs/VERLAUF.md`, `dungeon.gd` aufgeteilt (`dungeon_traps.gd`, `dungeon_chests.gd`), aus `shop.gd` Egons Szenen nach `egon_scenes.gd` (Tour, Trank-Vorführung, Rubin); aus `meta_state.gd` Lager-Komfort (`stash_comfort.gd`), Behälter (`stash_containers.gd`) und Tauschen (`Trades`), aus `enemy.gd` Zustände (`enemy_status.gd`) und Boss-Würfe (`boss_throws.gd`). Im Spiel testen: neues Spiel → Egons Tour; Laden: Set speichern/anlegen, Sortieren (T), Behälter, Tausch; Dungeon: Gegner mit Brand-/Frost-Items treffen; Moormutter, Säurewurm, Sturmadler (Admin P).
 
 **Alles davor:** `docs/VERLAUF.md` (neueste oben). Neue Einträge dort oben anfügen, hier nur den letzten Stand lassen.
 

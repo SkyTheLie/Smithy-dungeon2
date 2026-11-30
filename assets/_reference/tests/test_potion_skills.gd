@@ -21,16 +21,16 @@ func run() -> void:
 
 func _slots() -> void:
 	check_eq((meta.call("potion_slot_names") as Array).size(), 1, "one potion place at first")
-	meta.call("_write", "skills", {"trankguertel": 1})
+	meta.call("write_value", "skills", {"trankguertel": 1})
 	check_eq((meta.call("potion_slot_names") as Array), ["potion_1", "potion_2"], "Trankgürtel: two places")
-	meta.call("_write", "skills", {"trankguertel": 5})
+	meta.call("write_value", "skills", {"trankguertel": 5})
 	check_eq((meta.call("potion_slot_names") as Array).size(), 2, "never more than slots_max")
-	meta.call("_write", "skills", {"trankguertel": 1})
+	meta.call("write_value", "skills", {"trankguertel": 1})
 
 
 func _heal_bonus() -> void:
 	check_eq(int(run_script.call("potion_heal", "heal_potion")), 4, "Heiltrank: two hearts")
-	meta.call("_write", "skills", {"trankguertel": 1, "brauerkunst": 2})
+	meta.call("write_value", "skills", {"trankguertel": 1, "brauerkunst": 2})
 	check_eq(int(run_script.call("potion_heal", "heal_potion")), 6, "Brauerkunst 2: one heart more")
 	check_eq(int(run_script.call("potion_heal", "shield_potion")), 0, "the Schutztrank does not heal")
 
@@ -52,12 +52,12 @@ func _drink_order() -> void:
 
 
 func _hero_panel() -> void:
-	meta.call("_write", "skills", {})
+	meta.call("write_value", "skills", {})
 	var panel: Node = script("res://scenes/shop/hero_panel.gd").new()
 	root.add_child(panel)
 	await process_frame
 	check(panel.call("get_slot", "potion_1") != null and panel.call("get_slot", "potion_2") == null, "panel: one potion place")
-	meta.call("_write", "skills", {"trankguertel": 1})
+	meta.call("write_value", "skills", {"trankguertel": 1})
 	panel.call("refresh")
 	await process_frame
 	check(panel.call("get_slot", "potion_2") != null, "panel: the second place after learning")

@@ -55,8 +55,6 @@ const SEPARATION: float = 0.8
 const CONFUSED_TIME: float = 2.5
 const FLY_HEIGHT: float = 0.7
 const ATTACK_PAUSE: float = 2.4
-## Seconds between two burn damage ticks.
-const BURN_TICK: float = 0.5
 ## "guard": seconds of holding back, winding up, ramming, standing still after it.
 const GUARD_HOLD: float = 2.2
 const GUARD_WINDUP: float = 0.55
@@ -199,19 +197,8 @@ var _facing_set: bool = false
 var _guard_step: int = 0
 var _guard_left: float = GUARD_HOLD
 var _ram_dir: Vector3 = Vector3.ZERO
-var _burn_left: float = 0.0
-var _burn_per_second: float = 0.0
-var _burn_tick: float = 0.0
-var _slow_left: float = 0.0
-var _poison_left: float = 0.0
-## Bleeding: stacks (each hit with "bleed" adds one, up to bleed_max), damage per stack.
-var _bleed_left: float = 0.0
-var _bleed_stacks: int = 0
-var _bleed_per_stack: float = 0.0
-var _poison_per_second: float = 0.0
-var _freeze_left: float = 0.0
-var _daze_left: float = 0.0
-var _daze_dir: Vector3 = Vector3.ZERO
+## Burning, poison, slow, bleeding, frozen, dazed (hits of the player): EnemyStatus.
+var status := EnemyStatus.new()
 var _thorns_wait: float = 0.0
 ## "cries": time to the next idle cry, to the next near cry; shooter cry already played.
 var _idle_wait: float = 0.0
@@ -426,71 +413,37 @@ func set_guard_look(on: bool) -> void:
 		_guard_bubble.scale = Vector3.ONE * (1.0 + 0.05 * sin(_anim_time * 6.0))
 
 
-## A player hit with these `flags` (ShotStats.roll_flags) for `amount`: adds the effects.
+## A player hit with these `flags` (ShotStats.roll_flags) for `amount`: adds the effects
+## (EnemyStatus); fear makes it run away for a while.
 func afflict(flags: Dictionary, amount: float) -> void:
 	if not alive:
 		return
-	var effects: Dictionary = Content.player().get("effects", {})
-	if flags.has("burn"):
-		_burn_left = float(effects.get("burn_time", 3.0))
-		_burn_per_second = maxf(_burn_per_second, amount * float(effects.get("burn_share", 0.4)))
-	if flags.has("poison"):
-		_poison_left = float(effects.get("poison_time", 5.0))
-		_poison_per_second = maxf(_poison_per_second, amount * float(effects.get("poison_share", 0.25)))
-	if flags.has("slow"):
-		_slow_left = float(effects.get("slow_time", 2.0))
-	if flags.has("bleed"):
-		_bleed_left = float(effects.get("bleed_time", 4.0))
-		_bleed_stacks = mini(_bleed_stacks + 1, int(effects.get("bleed_max", 5)))
-		_bleed_per_stack = maxf(_bleed_per_stack, amount * float(effects.get("bleed_share", 0.15)))
 	# Bosses are only stopped / scared for a short moment.
 	var boss_factor: float = 0.3 if is_boss else 1.0
-	if flags.has("freeze"):
-		_freeze_left = float(effects.get("freeze_time", 1.0)) * boss_factor
+	status.afflict(flags, amount, boss_factor, _rng)
 	if flags.has("fear"):
+		var effects: Dictionary = Content.player().get("effects", {})
 		_confused = maxf(_confused, float(effects.get("fear_time", 2.5)) * boss_factor)
-	if flags.has("daze"):
-		_daze_left = float(effects.get("daze_time", 2.5)) * boss_factor
-		_daze_dir = Vector3.FORWARD.rotated(Vector3.UP, _rng.randf() * TAU)
 
 
 func is_burning() -> bool:
-	return _burn_left > 0.0
+	return status.burn_left > 0.0
 
 
 func is_slowed() -> bool:
-	return _slow_left > 0.0
+	return status.slow_left > 0.0
 
 
 func _update_effects(delta: float) -> void:
-	_slow_left = maxf(0.0, _slow_left - delta)
-	_freeze_left = maxf(0.0, _freeze_left - delta)
 	_thorns_wait = maxf(0.0, _thorns_wait - delta)
 	stun_left = maxf(0.0, stun_left - delta)
-	if _daze_left > 0.0:
-		_daze_left -= delta
-		if _rng.randf() < delta * 1.5:
-			_daze_dir = _daze_dir.rotated(Vector3.UP, _rng.randf_range(-2.0, 2.0))
-	_burn_left = maxf(0.0, _burn_left - delta)
-	_poison_left = maxf(0.0, _poison_left - delta)
-	if _burn_left <= 0.0:
-		_burn_per_second = 0.0
-	if _poison_left <= 0.0:
-		_poison_per_second = 0.0
-	_bleed_left = maxf(0.0, _bleed_left - delta)
-	if _bleed_left <= 0.0:
-		_bleed_stacks = 0
-		_bleed_per_stack = 0.0
-	var bleed: float = _bleed_stacks * _bleed_per_stack
-	if _burn_per_second + _poison_per_second + bleed <= 0.0:
+	var damage: float = status.tick(delta, _rng)
+	if damage <= 0.0:
 		return
-	_burn_tick -= delta
-	if _burn_tick <= 0.0:
-		_burn_tick = BURN_TICK
-		hp -= (_burn_per_second + _poison_per_second + bleed) * BURN_TICK
-		_flash = 0.06
-		if hp <= 0.0:
-			_out_of_life()
+	hp -= damage
+	_flash = 0.06
+	if hp <= 0.0:
+		_out_of_life()
 
 
 ## front_guard enemies turn slowly (others look at the player at once).
@@ -747,7 +700,7 @@ func _update_invisible(delta: float) -> void:
 	if cfg.is_empty():
 		return
 	_reveal_left = maxf(0.0, _reveal_left - delta)
-	if _downed_left > 0.0 or not _awake or _freeze_left > 0.0:
+	if _downed_left > 0.0 or not _awake or status.freeze_left > 0.0:
 		if invisible:
 			_appear(cfg)
 		return
@@ -805,126 +758,6 @@ func hasten(mult: float) -> void:
 ## Height above the floor of its picture (a boss jumping in an arc).
 func set_jump(height_now: float) -> void:
 	_jump_y = height_now
-
-
-## Acid worm: a blob of acid flies in an arc to `at` (a mark shows where), lands after `time`
-## seconds: hurts the player standing there (not flying) and leaves an acid puddle.
-func lob_acid(at: Vector3, time: float) -> void:
-	if dungeon == null:
-		return
-	var target := Vector3(at.x, 0.0, at.z)
-	mark(target, 0.8, time)
-	var blob := Fx.billboard(EnemyShot.ball_for(1), 0.5)
-	dungeon.effects.add_child(blob)
-	var from: Vector3 = aim_point()
-	blob.global_position = from
-	sound("enemy_shoot", 0.7)
-	var effects: Node3D = dungeon.effects
-	var fly := func(t: float) -> void:
-		blob.global_position = from.lerp(target, t) + Vector3(0, sin(PI * t) * 2.2 + (1.0 - t) * 0.2, 0)
-	var land := func() -> void:
-		blob.queue_free()
-		if not is_instance_valid(effects) or not effects.is_inside_tree():
-			return
-		Fx.puff(effects, target + Vector3(0, 0.2, 0), "shot_1", 1.0)
-		AudioManager.play_sound_at("enemy_shoot", target, effects, 0.55)
-		if player and not player.flying() and Vector2(player.global_position.x - target.x, player.global_position.z - target.z).length() < 0.9:
-			player.take_hit(hit_damage(1), "enemy:" + id)
-		if is_instance_valid(dungeon):
-			dungeon.add_hazard("acid", target, float(data.get("acid_life", 6.0)))
-	var tween := blob.create_tween()
-	tween.tween_method(fly, 0.0, 1.0, time)
-	tween.tween_callback(land)
-
-
-## Moormutter (wall_toss): throws up to `count` helpers ("summon", an "ai": "wall" enemy) in arcs
-## onto free spots of the walls (not the doors). A red mark under each spot shows where it lands,
-## after `time` seconds it sticks there with a splat. Returns how many were thrown (0 = the
-## helper limit is reached).
-func toss_to_walls(count: int, time: float) -> int:
-	if dungeon == null:
-		return 0
-	var free: int = mini(Dungeon.summon_max() - dungeon.helper_count(), Dungeon.MAX_ENEMIES - dungeon.enemies.size())
-	count = mini(count, free)
-	if count <= 0:
-		return 0
-	var helper_id: String = String(data.get("summon", "rat"))
-	var helper: Dictionary = Content.enemy(helper_id)
-	var sheet := load(String(helper.get("sprite", "")) + "_walk.png") as Texture2D
-	var frame_size: Array = helper.get("frame", [48, 48])
-	var worm_picture := AtlasTexture.new()
-	worm_picture.atlas = sheet
-	worm_picture.region = Rect2(0, 0, float(frame_size[0]), float(frame_size[1]))
-	var climb: float = float(helper.get("climb", 1.2))
-	var rect: Rect2 = room_rect(EnemyMoves.WALL_GAP)
-	var mid: Vector2 = rect.get_center()
-	var perimeter: float = 2.0 * (rect.size.x + rect.size.y)
-	var effects: Node3D = dungeon.effects
-	var the_dungeon: Dungeon = dungeon
-	for i in count:
-		# A spot along the walls, away from the middle of each wall (the doors are there).
-		var spot: Vector2 = mid
-		for attempt in 12:
-			spot = EnemyMoves.point_along(rect, rng.randf_range(0.0, perimeter))
-			if absf(spot.x - mid.x) > 1.6 and absf(spot.y - mid.y) > 1.6:
-				break
-		var target := Vector3(spot.x, climb, spot.y)
-		var floor_spot: Vector2 = spot.lerp(mid, 0.6 / maxf(0.6, spot.distance_to(mid)))
-		var land_time: float = time + 0.12 * i
-		mark(Vector3(floor_spot.x, 0.0, floor_spot.y), 0.7, land_time)
-		var worm := Fx.billboard(worm_picture, 0.7)
-		effects.add_child(worm)
-		var from: Vector3 = aim_point()
-		worm.global_position = from
-		sound("swing", 0.6 + 0.08 * i)
-		var fly := func(t: float) -> void:
-			worm.global_position = from.lerp(target, t) + Vector3(0, sin(PI * t) * 2.0, 0)
-			worm.rotation.z = t * TAU * 2.0
-		var land := func() -> void:
-			worm.queue_free()
-			if not is_instance_valid(effects) or not effects.is_inside_tree() or not is_instance_valid(the_dungeon):
-				return
-			Fx.puff(effects, target, "shot_1", 0.8)
-			AudioManager.play_sound_at("prop_soft", target, effects, 0.7)
-			the_dungeon.summon(helper_id, Vector3(target.x, 0.0, target.z))
-		var tween := worm.create_tween()
-		tween.tween_method(fly, 0.0, 1.0, land_time)
-		tween.tween_callback(land)
-	return count
-
-
-## A meteor falls on `at` in `time` seconds (a red circle shows where first): hurts the player
-## within 1.1 m (flying too: it comes from above), embers lie there a moment.
-func drop_meteor(at: Vector3, time: float) -> void:
-	if dungeon == null:
-		return
-	var target := Vector3(at.x, 0.0, at.z)
-	var rect: Rect2 = room_rect(0.6)
-	target = Vector3(clampf(target.x, rect.position.x, rect.end.x), 0.0, clampf(target.z, rect.position.y, rect.end.y))
-	mark(target, 1.1, time)
-	var rock := Fx.billboard(Fx.ball_texture("fire"), 0.8)
-	dungeon.effects.add_child(rock)
-	var top: Vector3 = target + Vector3(0.8, 7.0, 0.4)
-	rock.global_position = top
-	var effects: Node3D = dungeon.effects
-	var fall := func(t: float) -> void:
-		rock.global_position = top.lerp(target + Vector3(0, 0.3, 0), t * t)
-	var hit := func() -> void:
-		rock.queue_free()
-		if not is_instance_valid(effects) or not effects.is_inside_tree():
-			return
-		Fx.explosion(effects, target, 1.1)
-		AudioManager.play_sound_at("explosion", target, effects, randf_range(0.8, 0.95))
-		if player and Vector2(player.global_position.x - target.x, player.global_position.z - target.z).length() < 1.1:
-			player.take_hit(hit_damage(int(data.get("damage", 2))), "enemy:" + id)
-		if player:
-			player.shake(0.15)
-		if is_instance_valid(dungeon):
-			dungeon.add_hazard("embers", target, float(data.get("ember_life", 1.5)))
-	AudioManager.play_sound_at("boss_teleport", target, effects, 0.5)
-	var tween := rock.create_tween()
-	tween.tween_method(fall, 0.0, 1.0, time)
-	tween.tween_callback(hit)
 
 
 ## Boss phases: the colour of the new phase (multiplied onto its own tint).
@@ -1021,7 +854,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if _moves and _moves.places_itself():
 		# On the wall: moves itself, never touches the player.
-		if _freeze_left <= 0.0:
+		if status.freeze_left <= 0.0:
 			_moves.update(delta, toward, distance)
 		var before: Vector3 = global_position
 		global_position = _moves.place
@@ -1033,17 +866,17 @@ func _physics_process(delta: float) -> void:
 			_awake = true
 			_set_sheet(_walk)
 			cry("wake")
-	elif _freeze_left > 0.0:
+	elif status.freeze_left > 0.0:
 		move = Vector3.ZERO
 	elif _leaping(delta, distance) or _burrowing(delta, distance):
 		move = Vector3.ZERO
 	elif _confused > 0.0:
 		move = -toward * _speed
-	elif _daze_left > 0.0:
-		move = _daze_dir * _speed * 0.7
+	elif status.daze_left > 0.0:
+		move = status.daze_dir * _speed * 0.7
 	else:
 		move = _think(delta, toward, distance)
-	if _slow_left > 0.0:
+	if status.slow_left > 0.0:
 		move *= float((Content.player().get("effects", {}) as Dictionary).get("slow_factor", 0.5))
 	move += _separation()
 	if _moves and _moves.rooted():
@@ -1058,7 +891,7 @@ func _physics_process(delta: float) -> void:
 	_turn_look(delta, move, toward)
 	_animate(move)
 	# "damage" 0 (the practice rat of the guide): touching does nothing.
-	if distance < radius + player.hit_radius() + 0.1 and _freeze_left <= 0.0 and not hidden_phase and not invisible and _jump_y < 1.0 and int(data.get("damage", 1)) > 0:
+	if distance < radius + player.hit_radius() + 0.1 and status.freeze_left <= 0.0 and not hidden_phase and not invisible and _jump_y < 1.0 and int(data.get("damage", 1)) > 0:
 		var life_before: int = player.run.health + player.run.blue if player.run else 0
 		player.take_hit(hit_damage(int(data.get("damage", 1))), "enemy:" + id)
 		# lifesteal: the boss heals when it hurts the player.
@@ -1379,15 +1212,15 @@ func _animate(move: Vector3) -> void:
 		_sprite.modulate = Color(1, 0.35, 0.35)
 	elif _confused > 0.0:
 		_sprite.modulate = Color(1, 0.95, 0.5)
-	elif _freeze_left > 0.0:
+	elif status.freeze_left > 0.0:
 		_sprite.modulate = Color(0.85, 0.95, 1.0)
-	elif _burn_left > 0.0:
+	elif status.burn_left > 0.0:
 		_sprite.modulate = Color(1, 0.65 + sin(_anim_time * 18.0) * 0.1, 0.35)
-	elif _poison_left > 0.0:
+	elif status.poison_left > 0.0:
 		_sprite.modulate = Color(0.55, 1.0, 0.5)
-	elif _bleed_stacks > 0:
+	elif status.bleed_stacks > 0:
 		_sprite.modulate = Color(0.85, 0.3, 0.35)
-	elif _slow_left > 0.0:
+	elif status.slow_left > 0.0:
 		_sprite.modulate = Color(0.6, 0.8, 1.0)
 	elif _downed_left > 0.0:
 		_sprite.modulate = _base_color.darkened(0.45)

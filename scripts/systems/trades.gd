@@ -1,7 +1,7 @@
 class_name Trades
 extends RefCounted
 ## Egon's exchange (data/trades.json): loot from home against a container, a backpack, a potion or
-## a relic, without gold. Only rules about the data; MetaState.trade does the exchange, the shop
+## a relic, without gold. Rules about the data and the exchange itself (trade, at the bottom), the shop
 ## (Tausch tab) shows it.
 
 
@@ -92,3 +92,94 @@ static func costs(offer: Dictionary) -> Array[Array]:
 		if int(give[id]) > 0:
 			list.append([id, int(give[id])])
 	return list
+
+
+# --- Egon's exchange (data/trades.json, rules in Trades) -------------------------------
+
+## How much loot `id` is at home: stash (also "Kein Platz"), the bag at home, the containers.
+static func home_count(id: String) -> int:
+	var total: int = 0
+	for piece: Dictionary in MetaState.stash():
+		if ShopGoods.is_box(piece):
+			for stored: Variant in piece.get("items", []):
+				if stored is Dictionary and String((stored as Dictionary).get("id", "")) == id and MetaState.is_loot(stored):
+					total += int((stored as Dictionary).get("count", 1))
+		elif MetaState.is_loot(piece) and String(piece.get("id", "")) == id:
+			total += int(piece.get("count", 1))
+	return total + MetaState.bag_model().count_of(id)
+
+
+## true when offer `id` is open, its piece exists and everything it costs is at home.
+static func can_trade(id: String) -> bool:
+	var offer: Dictionary = Trades.find(id)
+	if offer.is_empty() or not Trades.is_open(offer) or Trades.is_used_up(offer) or not Trades.gives_something(offer):
+		return false
+	for cost: Array in Trades.costs(offer):
+		if home_count(String(cost[0])) < int(cost[1]):
+			return false
+	return true
+
+
+## Exchange offer `id`: its loot goes (first from "Kein Platz", then the stash, the bag, the
+## containers), its piece comes into the stash. false = nothing changed.
+static func trade(id: String) -> bool:
+	if not can_trade(id):
+		return false
+	var offer: Dictionary = Trades.find(id)
+	var own: Array[Dictionary] = MetaState.stash()
+	var bag: Bag = MetaState.bag_model()
+	for cost: Array in Trades.costs(offer):
+		var loot: String = String(cost[0])
+		var left: int = int(cost[1])
+		# Stash: pieces without room first, then those in the grid.
+		for placed: bool in [false, true]:
+			for i in range(own.size() - 1, -1, -1):
+				if left <= 0:
+					break
+				var piece: Dictionary = own[i]
+				if ItemGrid.is_placed(piece) != placed or not MetaState.is_loot(piece) or String(piece.get("id", "")) != loot:
+					continue
+				var taken: int = mini(left, int(piece.get("count", 1)))
+				left -= taken
+				piece["count"] = int(piece.get("count", 1)) - taken
+				if int(piece["count"]) <= 0:
+					own.remove_at(i)
+		var from_bag: int = mini(left, bag.count_of(loot))
+		if from_bag > 0 and bag.remove(loot, from_bag):
+			left -= from_bag
+		for piece: Dictionary in own:
+			if left <= 0:
+				break
+			if not ShopGoods.is_box(piece):
+				continue
+			var items: Array = (piece.get("items", []) as Array).duplicate(true)
+			for i in range(items.size() - 1, -1, -1):
+				if left <= 0:
+					break
+				var stored: Dictionary = items[i]
+				if String(stored.get("id", "")) != loot or not MetaState.is_loot(stored):
+					continue
+				var taken: int = mini(left, int(stored.get("count", 1)))
+				left -= taken
+				stored["count"] = int(stored.get("count", 1)) - taken
+				if int(stored["count"]) <= 0:
+					items.remove_at(i)
+			piece["items"] = items
+	if Trades.is_once(offer):
+		var done: Array = MetaState.trades_done()
+		done.append(id)
+		MetaState.write_value("trades_done", done)
+	var wider: int = Trades.stash_columns(offer)
+	var taller: int = Trades.stash_rows(offer)
+	if wider > 0 or taller > 0:
+		# The grid grows before the stash is written, so pieces without room find a place.
+		MetaState.write_value("stash_extra_columns", MetaState.stash_extra_columns() + wider)
+		MetaState.write_value("stash_extra_rows", MetaState.stash_extra_rows() + taller)
+	else:
+		var gained: Dictionary = Trades.piece_of(offer)
+		own.append(gained if MetaState.is_loot(gained) else MetaState.owned_piece(gained))
+	MetaState.write_stash(own)
+	MetaState.save_bag(bag)
+	MetaState.save_game()
+	Progress.add_count("trades")
+	return true

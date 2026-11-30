@@ -205,7 +205,7 @@ func _end_of_run() -> void:
 	check_eq((meta.call("bag_places") as Array).size(), 4, "one less in the bag")
 	var stash_fur: int = (meta.call("stash") as Array).find_custom(func(place: Dictionary) -> bool: return place.get("id") == "rat_fur" and place.has("x"))
 	check(not meta.call("stash_fits_bag", stash_fur, Vector2i(7, 0), false), "half outside the bag: no")
-	var free: Dictionary = (meta.call("_bag_model") as Object).call("free_spot", "rat_fur")
+	var free: Dictionary = (meta.call("bag_model") as Object).call("free_spot", "rat_fur")
 	check(meta.call("stash_to_bag", stash_fur, Vector2i(int(free["x"]), int(free["y"])), false), "and back from the stash into the bag")
 	var box: int = meta.call("box")
 	check_eq(meta.call("sell_from_bag", 0), 2, "Egon buys a fur from the bag")

@@ -14,16 +14,16 @@ func run() -> void:
 	for i in 4:
 		gold += int(meta.call("sell", 0))
 	check(gold > 0 and int(meta.call("box")) == box + gold, "sold four furs")
-	var sold: Array = meta.call("sold_today")
-	check_eq(sold.size(), int(meta.get("BUY_BACK_PLACES")), "Egon remembers the last ones")
+	var sold: Array = script("res://scripts/systems/stash_comfort.gd").call("sold_today")
+	check_eq(sold.size(), int(script("res://scripts/systems/stash_comfort.gd").get("BUY_BACK_PLACES")), "Egon remembers the last ones")
 	var price: int = int((sold[0] as Dictionary).get("gold", 0))
 	var before: int = meta.call("box")
-	check(meta.call("buy_back", 0), "buy back the newest sale")
+	check(script("res://scripts/systems/stash_comfort.gd").call("buy_back", 0), "buy back the newest sale")
 	check_eq(int(meta.call("box")), before - price, "for the same price")
 	check((meta.call("stash") as Array).any(func(p: Dictionary) -> bool: return p.get("id") == "rat_fur"), "the fur is back in the stash")
-	check_eq((meta.call("sold_today") as Array).size(), int(meta.get("BUY_BACK_PLACES")) - 1, "that sale is gone from the list")
-	meta.call("_write", "box", 0)
-	check(not meta.call("buy_back", 0), "no gold: no buying back")
+	check_eq((script("res://scripts/systems/stash_comfort.gd").call("sold_today") as Array).size(), int(script("res://scripts/systems/stash_comfort.gd").get("BUY_BACK_PLACES")) - 1, "that sale is gone from the list")
+	meta.call("write_value", "box", 0)
+	check(not script("res://scripts/systems/stash_comfort.gd").call("buy_back", 0), "no gold: no buying back")
 	var shop: Control = (load("res://scenes/shop/shop.tscn") as PackedScene).instantiate()
 	root.add_child(shop)
 	current_scene = shop
@@ -34,4 +34,4 @@ func run() -> void:
 	shop.queue_free()
 	await process_frame
 	meta.call("admin_next_day")
-	check((meta.call("sold_today") as Array).is_empty(), "a new day forgets the sales")
+	check((script("res://scripts/systems/stash_comfort.gd").call("sold_today") as Array).is_empty(), "a new day forgets the sales")
