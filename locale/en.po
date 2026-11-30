@@ -27,6 +27,12 @@ msgstr "%s: from level %d"
 msgid "%s: nach %s"
 msgstr "%s: after %s"
 
+msgid "10 Erfolge erreicht."
+msgstr "10 achievements reached."
+
+msgid "100 Gegner in einem einzigen Run besiegt."
+msgstr "Defeated 100 enemies in a single run."
+
 msgid "100 verschiedene Items gefunden."
 msgstr "Found 100 different items."
 
@@ -36,11 +42,23 @@ msgstr "Sacrificed 20 hearts at the altar stone."
 msgid "20 Tränke getrunken."
 msgstr "Drank 20 potions."
 
+msgid "200 verschiedene Items gefunden."
+msgstr "Found 200 different items."
+
 msgid "25 Dinge bei Egon gekauft."
 msgstr "Bought 25 things from Egon."
 
+msgid "25 Erfolge erreicht."
+msgstr "25 achievements reached."
+
+msgid "25 geheime Räume gefunden."
+msgstr "Found 25 secret rooms."
+
 msgid "25 liegende Untote endgültig erledigt."
 msgstr "Finished off 25 fallen undead for good."
+
+msgid "25 verschiedene Gegner besiegt."
+msgstr "Defeated 25 different enemies."
 
 msgid "25 verschiedene Items gefunden."
 msgstr "Found 25 different items."
@@ -54,11 +72,17 @@ msgstr "300 more gold is safe in the can."
 msgid "5 % mehr Chance auf R2 bei Egon."
 msgstr "5 % more chance of R2 at Egon's."
 
+msgid "50 Erfolge erreicht."
+msgstr "50 achievements reached."
+
 msgid "50 Gegner in einem einzigen Run besiegt."
 msgstr "Defeated 50 enemies in a single run."
 
 msgid "50 Kisten geöffnet."
 msgstr "Opened 50 chests."
+
+msgid "75 Erfolge erreicht."
+msgstr "75 achievements reached."
 
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "Carried 99 coins at once."
@@ -96,8 +120,14 @@ msgstr "Oh right, keys! You'll find them down there, but they break as soon as y
 msgid "Acht Bomben"
 msgstr "Eight bombs"
 
+msgid "Alle"
+msgstr "All"
+
 msgid "Alle Beute verkaufen"
 msgstr "Sell all loot"
+
+msgid "Alle Erfolge"
+msgstr "All achievements"
 
 msgid "Alle Items abgelegt"
 msgstr "All items dropped"
@@ -114,14 +144,23 @@ msgstr "All rooms cleared: an escape scroll!"
 msgid "Alle Werte ein bisschen hoch"
 msgstr "All stats up a little"
 
+msgid "Alle anderen Erfolge erreicht."
+msgstr "Reached every other achievement."
+
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "Every few kills heal half a heart"
+
+msgid "Alles erreicht!"
+msgstr "Everything reached!"
 
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Everything in the shop costs half"
 
 msgid "Alles zusammen: %d Gold"
 msgstr "All together: %d gold"
+
+msgid "Allwissend"
+msgstr "All-Knowing"
 
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "So better spend it, partner. Preferably with me!"
@@ -194,6 +233,9 @@ msgstr "Off to the meadow, partner. I hear gold grows there. Or grass."
 
 msgid "Aufgeladene Riesenglut schlägt ein und explodiert"
 msgstr "Charged giant embers crash down and explode"
+
+msgid "Aufheben-Filter"
+msgstr "Pickup filter"
 
 msgid "Aufladen, loslassen: ein gewaltiger Feuerstrahl"
 msgstr "Charge, release: a mighty fire beam"
@@ -273,11 +315,20 @@ msgstr "Defeat %d enemies (%d / %d)"
 msgid "Besiege %d Gegner in einem Run"
 msgstr "Defeat %d enemies in one run"
 
+msgid "Besiege %d verschiedene Gegner"
+msgstr "Defeat %d different enemies"
+
 msgid "Besiege %s %d-mal"
 msgstr "Defeat %s %d times"
 
 msgid "Besiege einen Boss"
 msgstr "Defeat a boss"
+
+msgid "Besiege jeden Gegner aus allen Dungeons"
+msgstr "Defeat every enemy of every dungeon"
+
+msgid "Besiege jeden Gegner: %s"
+msgstr "Defeat every enemy: %s"
 
 msgid "Besiege: %s"
 msgstr "Defeat: %s"
@@ -341,6 +392,9 @@ msgstr "Bomb"
 
 msgid "Bomben"
 msgstr "Bombs"
+
+msgid "Bomben höchstens"
+msgstr "Max. bombs"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
 msgstr "Bombs shoot fireballs when they explode"
@@ -557,6 +611,9 @@ msgstr "Defeated the warden of the Whispering Meadow."
 
 msgid "Den ersten Boss besiegt und am Seil hinausgeklettert."
 msgstr "Beat the first boss and climbed out on the rope."
+
+msgid "Den ersten Boss besiegt."
+msgstr "Defeated your first boss."
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "This one's on the house. A dead customer doesn't buy anything. Honest!"
@@ -845,6 +902,9 @@ msgstr "Dungeon not open yet"
 
 msgid "Dungeon-Brett"
 msgstr "Dungeon Board"
+
+msgid "Dungeon-Legende"
+msgstr "Dungeon Legend"
 
 msgid "Dungeon-Veteran"
 msgstr "Dungeon veteran"
@@ -1284,8 +1344,17 @@ msgstr "Finish off a fallen undead"
 msgid "Erledigt"
 msgstr "Done"
 
+msgid "Erreiche %d Erfolge"
+msgstr "Reach %d achievements"
+
 msgid "Erreiche Ebene %d"
 msgstr "Reach floor %d"
+
+msgid "Erreiche alle anderen Erfolge"
+msgstr "Reach every other achievement"
+
+msgid "Erreicht"
+msgstr "Reached"
 
 msgid "Erreicht!"
 msgstr "Achieved!"
@@ -1301,6 +1370,12 @@ msgstr "Learn the level above first"
 
 msgid "Erst wenn offen: %s"
 msgstr "Only once open: %s"
+
+msgid "Erste Pokale"
+msgstr "First Trophies"
+
+msgid "Erster Boss"
+msgstr "First Boss"
 
 msgid "Erstglut"
 msgstr "First Ember"
@@ -1377,6 +1452,12 @@ msgstr "Fireworks"
 msgid "Feuerwolf"
 msgstr "Fire Wolf"
 
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Filter an"
+msgstr "Filter on"
+
 msgid "Finde %d geheime Räume"
 msgstr "Find %d secret rooms"
 
@@ -1428,8 +1509,14 @@ msgstr "Whispers softly in the dark."
 msgid "Folge nicht den Lichtern. Ich bin ihnen gefolgt. Jetzt schreib ich an Wände."
 msgstr "Don't follow the lights. I followed them. Now I write on walls."
 
+msgid "Freigeschaltet"
+msgstr "Unlocked"
+
 msgid "Freigeschaltet: %s"
 msgstr "Unlocked: %s"
+
+msgid "Freischaltungen"
+msgstr "Unlocks"
 
 msgid "Frost und Feuer"
 msgstr "Frost and Fire"
@@ -1502,6 +1589,9 @@ msgstr "Bought five rare things from Egon."
 
 msgid "Fünfmal durch eine Falle gestorben."
 msgstr "Died to a trap five times."
+
+msgid "Fünftausend Gegner besiegt."
+msgstr "Defeated five thousand enemies."
 
 msgid "Fünfzehn Münzen"
 msgstr "Fifteen coins"
@@ -1592,6 +1682,9 @@ msgstr "Money bundle: %d gold"
 
 msgid "Gelernt"
 msgstr "Learned"
+
+msgid "Gemetzel"
+msgstr "Massacre"
 
 msgid "Generalsklinge"
 msgstr "General's Blade"
@@ -1686,6 +1779,9 @@ msgstr "Poison Staff"
 msgid "Giftzahn"
 msgstr "Venom Fang"
 
+msgid "Gipfeljäger"
+msgstr "Summit Hunter"
+
 msgid "Gipfelstürmer"
 msgstr "Summit stormer"
 
@@ -1706,6 +1802,9 @@ msgstr "Ember Essence"
 
 msgid "Glutgeist"
 msgstr "Ember Spirit"
+
+msgid "Glutjäger"
+msgstr "Ember Hunter"
 
 msgid "Glutkern"
 msgstr "Ember Core"
@@ -2010,6 +2109,9 @@ msgstr "Hot. Hot. Hot. I should have become a baker."
 msgid "Heißer Sand"
 msgstr "Hot Sand"
 
+msgid "Held"
+msgstr "Hero"
+
 msgid "Hereinspaziert! Frische Ware!"
 msgstr "Step right up! Fresh goods!"
 
@@ -2036,6 +2138,9 @@ msgstr "Earned today: %d gold"
 
 msgid "Hexenkessel"
 msgstr "Witch's Cauldron"
+
+msgid "Hier ist noch nichts erreicht."
+msgstr "Nothing reached here yet."
 
 msgid "Hier klicken"
 msgstr "Click here"
@@ -2190,11 +2295,17 @@ msgstr "Wisp Opal"
 msgid "Irrlichtkönigin"
 msgstr "Wisp Queen"
 
+msgid "Item"
+msgstr "Item"
+
 msgid "Items"
 msgstr "Items"
 
 msgid "Jadefigur"
 msgstr "Jade Figure"
+
+msgid "Jagd"
+msgstr "Hunt"
 
 msgid "Jagdbogen"
 msgstr "Hunting Bow"
@@ -2207,6 +2318,24 @@ msgstr "The farther the shot flies, the more damage"
 
 msgid "Jede Münze gibt 2 Gold mehr."
 msgstr "Every coin gives 2 more gold."
+
+msgid "Jeden Gegner am Frostgipfel mindestens einmal besiegt."
+msgstr "Defeated every enemy of the Frost Peak at least once."
+
+msgid "Jeden Gegner aus allen Dungeons mindestens einmal besiegt."
+msgstr "Defeated every enemy of every dungeon at least once."
+
+msgid "Jeden Gegner im Dungeon der Glut mindestens einmal besiegt."
+msgstr "Defeated every enemy of the Dungeon of Embers at least once."
+
+msgid "Jeden Gegner im Glutschlund mindestens einmal besiegt."
+msgstr "Defeated every enemy of the Ember Maw at least once."
+
+msgid "Jeden Gegner im Moor der Irrlichter mindestens einmal besiegt."
+msgstr "Defeated every enemy of the Bog of the Wisps at least once."
+
+msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
+msgstr "Defeated every enemy of the Whispering Meadow at least once."
 
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "Every hit frightens enemies"
@@ -2559,6 +2688,9 @@ msgstr "Lexicon"
 msgid "Lichtstab"
 msgstr "Light Staff"
 
+msgid "Liegen lassen unter"
+msgstr "Leave below"
+
 msgid "Links"
 msgstr "Left"
 
@@ -2649,6 +2781,9 @@ msgstr "More damage for every coin you have"
 msgid "Mehr Ware"
 msgstr "More Goods"
 
+msgid "Meisterjäger"
+msgstr "Master Hunter"
+
 msgid "Messerstecher"
 msgstr "Knifer"
 
@@ -2685,6 +2820,9 @@ msgstr "Moon Seal"
 msgid "Mondsturm"
 msgstr "Moon Storm"
 
+msgid "Monsterkundler"
+msgstr "Monster Scholar"
+
 msgid "Moor der Irrlichter"
 msgstr "Bog of the Wisps"
 
@@ -2696,6 +2834,9 @@ msgstr "Bog Ghost"
 
 msgid "Moorherz"
 msgstr "Bog Heart"
+
+msgid "Moorjäger"
+msgstr "Moor Hunter"
 
 msgid "Moorkern"
 msgstr "Bog Core"
@@ -2832,6 +2973,9 @@ msgstr "Up on Frost Peak the final boss has a frost aquamarine. Bring it to me. 
 msgid "Obsidianwächter"
 msgstr "Obsidian Guardian"
 
+msgid "Offen"
+msgstr "Open"
+
 msgid "Offensiv"
 msgstr "Offensive"
 
@@ -2901,6 +3045,9 @@ msgstr "Charge and release arrows: far and strong"
 msgid "Pickups fliegen zu dir, Glück hoch"
 msgstr "Pickups fly to you, luck up"
 
+msgid "Platin"
+msgstr "Platinum"
+
 msgid "Platin-Großschwert"
 msgstr "Platinum Greatsword"
 
@@ -2927,6 +3074,9 @@ msgstr "Plate"
 
 msgid "Pocht leise. Besser nicht drüber nachdenken."
 msgstr "Beats softly. Better not think about it."
+
+msgid "Pokalsammler"
+msgstr "Trophy Collector"
 
 msgid "Prall gefüllt"
 msgstr "Bursting purse"
@@ -3026,6 +3176,9 @@ msgstr "Pure Setting"
 
 msgid "Relikt"
 msgstr "Relic"
+
+msgid "Relikt Stufe %d"
+msgstr "Relic tier %d"
 
 msgid "Relikt-Platz"
 msgstr "Relic slot"
@@ -3134,6 +3287,9 @@ msgstr "Pack Leader"
 
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "Steady hands, faster shots."
+
+msgid "Ruhmeshalle"
+msgstr "Hall of Fame"
 
 msgid "Ruhmeskette"
 msgstr "Chain of Glory"
@@ -3249,6 +3405,12 @@ msgstr "Beat a dungeon and the next one opens."
 msgid "Schakal"
 msgstr "Jackal"
 
+msgid "Schaltet frei"
+msgstr "Unlocks"
+
+msgid "Schaltet frei: %s"
+msgstr "Unlocks: %s"
+
 msgid "Schattenbrut"
 msgstr "Shadow Spawn"
 
@@ -3309,6 +3471,9 @@ msgstr "Slimelet"
 msgid "Schließen"
 msgstr "Close"
 
+msgid "Schlundjäger"
+msgstr "Maw Hunter"
+
 msgid "Schläger"
 msgstr "Thug"
 
@@ -3320,6 +3485,9 @@ msgstr "Snaking shots that bounce"
 
 msgid "Schlüssel"
 msgstr "Keys"
+
+msgid "Schlüssel höchstens"
+msgstr "Max. keys"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Keys broken: %d"
@@ -4041,6 +4209,9 @@ msgstr "Troll Blood"
 msgid "Trollpanzer"
 msgstr "Troll Armor"
 
+msgid "Trophäenwand"
+msgstr "Trophy Wall"
+
 msgid "Trotzdem betreten"
 msgstr "Enter anyway"
 
@@ -4064,6 +4235,9 @@ msgstr "Outline"
 
 msgid "Umriss-Dicke"
 msgstr "Outline thickness"
+
+msgid "Unaufhaltsam"
+msgstr "Unstoppable"
 
 msgid "Unberührt"
 msgstr "Untouched"
@@ -4188,6 +4362,9 @@ msgstr "Fully learned"
 msgid "Vollbild"
 msgstr "Fullscreen"
 
+msgid "Vollendet"
+msgstr "Completionist"
+
 msgid "Von Gegnern oder vom Händler im Dungeon. Bis zu 999 auf einem Feld. Nach dem Run kommt sie in deine Dose; beim Tod ist sie weg, außer im sicheren Platz."
 msgstr "From enemies or the merchant in the dungeon. Up to 999 on one cell. After the run it goes into your box; on death it is lost, unless in the safe place."
 
@@ -4218,6 +4395,9 @@ msgstr "Weapon rack"
 msgid "Wanderbündel"
 msgstr "Wanderer's Bundle"
 
+msgid "Wandflüsterer"
+msgstr "Wall Whisperer"
+
 msgid "Wandgeist"
 msgstr "Wall Wraith"
 
@@ -4235,6 +4415,12 @@ msgstr "Warm. Grey. Everywhere."
 
 msgid "Warme Socken von Egon: eine Socke. Für dreißig Gold."
 msgstr "Warm socks from Egon: one sock. For thirty gold."
+
+msgid "Was der Filter liegen lässt, ist blass."
+msgstr "What the filter leaves behind looks faded."
+
+msgid "Was du im Dungeon nicht mehr aufheben willst"
+msgstr "What you no longer want to pick up in the dungeon"
 
 msgid "Was hier liegt, verlierst du nicht, wenn du stirbst."
 msgstr "What lies here is not lost when you die."
@@ -4307,6 +4493,9 @@ msgstr "Contest Boots"
 
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Like in Counter-Strike 2: the same number turns just as far."
+
+msgid "Wiesenjäger"
+msgstr "Meadow Hunter"
 
 msgid "Wiesenkristall"
 msgstr "Meadow Crystal"
@@ -4407,6 +4596,9 @@ msgstr "Ten bombs"
 msgid "Zehn Bosse besiegt."
 msgstr "Defeated ten bosses."
 
+msgid "Zehn Dungeons bezwungen."
+msgstr "Conquered ten dungeons."
+
 msgid "Zehn Ebenen hinabgestiegen."
 msgstr "Descended ten floors."
 
@@ -4421,6 +4613,9 @@ msgstr "Traded with Egon ten times."
 
 msgid "Zehnmal gestorben und trotzdem wiedergekommen."
 msgstr "Died ten times and still came back."
+
+msgid "Zeigen"
+msgstr "Show"
 
 msgid "Zeit: %d:%02d"
 msgstr "Time: %d:%02d"

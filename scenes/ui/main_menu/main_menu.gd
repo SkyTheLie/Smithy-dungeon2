@@ -5,7 +5,7 @@ extends Control
 ##    or a gamepad button opens the door and pulls the camera inside; another one cuts it short.
 ## 2. Main menu beside the anvil: Weiter (only if the save slot holds a game: Egon's shop),
 ##    Neues Spiel (the slot starts over, after a question if it held a game; then the intro),
-##    Lexikon (all items found so far), Erfolge (the Lexikon on its tab Erfolge), Einstellungen, Beenden. The chosen
+##    Lexikon (all items found so far), Erfolge (AchievementsWindow), Einstellungen, Beenden. The chosen
 ##    word flies onto the anvil and glows, the sledgehammer comes down on it, then the choice happens.
 ## 0. Before the title page on the first start: the language choice (LanguageSelect, flags); also
 ##    from the settings ("Sprache"). The menu then starts again in the chosen language.
@@ -43,6 +43,8 @@ var _black: ColorRect
 @onready var _settings_window: SettingsWindow = %SettingsWindow
 @onready var _lexicon_window: LexiconWindow = %LexiconWindow
 @onready var _language_select: LanguageSelect = %LanguageSelect
+## The achievements page (button Erfolge), built in code next to the Lexikon.
+var _achievements_window: AchievementsWindow
 
 
 func _ready() -> void:
@@ -52,6 +54,8 @@ func _ready() -> void:
 	_menu_page.hide()
 	_settings_window.hide()
 	_lexicon_window.hide()
+	_achievements_window = AchievementsWindow.new()
+	_lexicon_window.get_parent().add_child(_achievements_window)
 	_build_black()
 	_backdrop.entered.connect(_on_entered)
 	if skip_title_page or title_seen or Game.run != null:
@@ -71,7 +75,7 @@ func _ready() -> void:
 	%NewGameButton.pressed.connect(_choose.bind(%NewGameButton, _new_game))
 	_refresh_continue()
 	%LexiconButton.pressed.connect(_choose.bind(%LexiconButton, _toggle_lexicon))
-	%AchievementsButton.pressed.connect(_choose.bind(%AchievementsButton, _toggle_lexicon.bind(2)))
+	%AchievementsButton.pressed.connect(_choose.bind(%AchievementsButton, _toggle_achievements))
 	%SettingsButton.pressed.connect(_choose.bind(%SettingsButton, _toggle_settings))
 	%ExitButton.pressed.connect(_choose.bind(%ExitButton, get_tree().quit))
 	var blink := create_tween().set_loops()
@@ -192,16 +196,28 @@ func _toggle_settings() -> void:
 		_settings_window.hide()
 	else:
 		_lexicon_window.hide()
+		_achievements_window.close()
 		_settings_window.open(true)
 
 
-## `tab`: 0 Items, 2 Erfolge (button Erfolge); -1 = the tab shown last.
+## `tab`: 0 Items, 1 Gegner; -1 = the tab shown last.
 func _toggle_lexicon(tab: int = -1) -> void:
 	if _lexicon_window.visible:
 		_lexicon_window.hide()
 		return
 	_settings_window.hide()
+	_achievements_window.close()
 	_lexicon_window.open(tab)
+
+
+## The achievements page (AchievementsWindow).
+func _toggle_achievements() -> void:
+	if _achievements_window.visible:
+		_achievements_window.close()
+		return
+	_settings_window.hide()
+	_lexicon_window.hide()
+	_achievements_window.open()
 
 
 # --- Save slot, Weiter, Neues Spiel -------------------------------------------------

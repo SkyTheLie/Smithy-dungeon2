@@ -3,5 +3,7 @@
 	"bag": {"columns": 8, "rows": 3, "safe": [2, 2], "stack": 1, "board": [-3, -3, 10, 5], "backpack_slots": 1, "backpack_max": 3},
 	"money_box": {"limit": 200, "steal_part_chance": 0.2, "steal_all_chance": 0.01, "steal_part_share": [0.3, 1.0]},
 	"stash": {"columns": 5, "rows": 4},
+	"_pickup_filter_info": "pickup_filter = Filter im Inventar (Tab, Knopf Filter): was man im Dungeon nicht mehr aufhebt. bombs_max / keys_max = höchste wählbare Grenze für Bomben / Schlüssel im Inventar (darüber: keine Grenze), value_steps = wählbare Mindestwerte in Gold (0 = alles aufheben; gilt nur für Beute mit Wert, nicht für Gold, Bomben, Schlüssel, Quest-Steine und Rollen). Die Wahl des Spielers steht in user://settings.cfg (Abschnitt pickup_filter).",
+	"pickup_filter": {"bombs_max": 20, "keys_max": 9, "value_steps": [0, 1, 2, 3, 5, 10, 15, 20, 30, 50]},
 	"ruby_quest": {"dungeon": "glut", "floor": 0, "item": "ruby", "achievement": "first_boss", "reward_relic": "moorherz", "reward_runs": 4}
 }

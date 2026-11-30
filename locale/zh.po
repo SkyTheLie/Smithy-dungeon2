@@ -27,6 +27,12 @@ msgstr "%s：%d级起"
 msgid "%s: nach %s"
 msgstr "%s：%s之后"
 
+msgid "10 Erfolge erreicht."
+msgstr "达成10个成就。"
+
+msgid "100 Gegner in einem einzigen Run besiegt."
+msgstr "单次冒险中击败100个敌人。"
+
 msgid "100 verschiedene Items gefunden."
 msgstr "找到了100种不同的物品。"
 
@@ -36,11 +42,23 @@ msgstr "在献祭石上献出了20颗心。"
 msgid "20 Tränke getrunken."
 msgstr "喝了20瓶药水。"
 
+msgid "200 verschiedene Items gefunden."
+msgstr "找到200种不同的物品。"
+
 msgid "25 Dinge bei Egon gekauft."
 msgstr "从埃贡那里买了25件东西。"
 
+msgid "25 Erfolge erreicht."
+msgstr "达成25个成就。"
+
+msgid "25 geheime Räume gefunden."
+msgstr "找到25个密室。"
+
 msgid "25 liegende Untote endgültig erledigt."
 msgstr "彻底补刀了25个倒地的亡灵。"
+
+msgid "25 verschiedene Gegner besiegt."
+msgstr "击败25种不同的敌人。"
 
 msgid "25 verschiedene Items gefunden."
 msgstr "找到了25种不同的物品。"
@@ -54,11 +72,17 @@ msgstr "罐子里安全的金币多300。"
 msgid "5 % mehr Chance auf R2 bei Egon."
 msgstr "在埃贡那里出现R2的几率提高5 %。"
 
+msgid "50 Erfolge erreicht."
+msgstr "达成50个成就。"
+
 msgid "50 Gegner in einem einzigen Run besiegt."
 msgstr "在一次冒险中击败了50个敌人。"
 
 msgid "50 Kisten geöffnet."
 msgstr "打开了50个箱子。"
+
+msgid "75 Erfolge erreicht."
+msgstr "达成75个成就。"
 
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "同时携带了99枚硬币。"
@@ -96,8 +120,14 @@ msgstr "对了，钥匙！下面能找到，但你一离开地牢它们就会碎
 msgid "Acht Bomben"
 msgstr "八枚炸弹"
 
+msgid "Alle"
+msgstr "全部"
+
 msgid "Alle Beute verkaufen"
 msgstr "出售全部战利品"
+
+msgid "Alle Erfolge"
+msgstr "全部成就"
 
 msgid "Alle Items abgelegt"
 msgstr "已丢弃所有物品"
@@ -114,14 +144,23 @@ msgstr "所有房间已清空：一张逃脱卷轴！"
 msgid "Alle Werte ein bisschen hoch"
 msgstr "所有属性略微提升"
 
+msgid "Alle anderen Erfolge erreicht."
+msgstr "达成所有其他成就。"
+
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "每击败几个敌人恢复半颗心"
+
+msgid "Alles erreicht!"
+msgstr "全部达成！"
 
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "商店所有东西半价"
 
 msgid "Alles zusammen: %d Gold"
 msgstr "全部加起来: %d 金币"
+
+msgid "Allwissend"
+msgstr "全知者"
 
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "所以最好花掉，伙计。最好花在我这儿！"
@@ -194,6 +233,9 @@ msgstr "去草原吧，伙计。听说那儿长金子。或者长草。"
 
 msgid "Aufgeladene Riesenglut schlägt ein und explodiert"
 msgstr "蓄力的巨型余烬撞击并爆炸"
+
+msgid "Aufheben-Filter"
+msgstr "拾取过滤"
 
 msgid "Aufladen, loslassen: ein gewaltiger Feuerstrahl"
 msgstr "蓄力后松开：巨大的火焰光束"
@@ -273,11 +315,20 @@ msgstr "击败%d个敌人（%d / %d）"
 msgid "Besiege %d Gegner in einem Run"
 msgstr "在一次冒险中击败%d个敌人"
 
+msgid "Besiege %d verschiedene Gegner"
+msgstr "击败%d种不同的敌人"
+
 msgid "Besiege %s %d-mal"
 msgstr "击败%s %d次"
 
 msgid "Besiege einen Boss"
 msgstr "击败一个首领"
+
+msgid "Besiege jeden Gegner aus allen Dungeons"
+msgstr "击败所有地牢中的每种敌人"
+
+msgid "Besiege jeden Gegner: %s"
+msgstr "击败所有敌人：%s"
 
 msgid "Besiege: %s"
 msgstr "击败：%s"
@@ -341,6 +392,9 @@ msgstr "炸弹"
 
 msgid "Bomben"
 msgstr "炸弹"
+
+msgid "Bomben höchstens"
+msgstr "炸弹上限"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
 msgstr "炸弹爆炸时射出火球"
@@ -557,6 +611,9 @@ msgstr "击败了低语草原的猎场看守。"
 
 msgid "Den ersten Boss besiegt und am Seil hinausgeklettert."
 msgstr "击败第一个首领并顺着绳子爬了出去。"
+
+msgid "Den ersten Boss besiegt."
+msgstr "击败了第一个首领。"
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "这瓶免费。死掉的顾客可不会再买东西了。真的！"
@@ -845,6 +902,9 @@ msgstr "地牢尚未开放"
 
 msgid "Dungeon-Brett"
 msgstr "地牢告示板"
+
+msgid "Dungeon-Legende"
+msgstr "地牢传奇"
 
 msgid "Dungeon-Veteran"
 msgstr "地牢老手"
@@ -1284,8 +1344,17 @@ msgstr "补刀一个倒地的亡灵"
 msgid "Erledigt"
 msgstr "已完成"
 
+msgid "Erreiche %d Erfolge"
+msgstr "达成%d个成就"
+
 msgid "Erreiche Ebene %d"
 msgstr "到达第%d层"
+
+msgid "Erreiche alle anderen Erfolge"
+msgstr "达成所有其他成就"
+
+msgid "Erreicht"
+msgstr "已达成"
 
 msgid "Erreicht!"
 msgstr "已达成！"
@@ -1301,6 +1370,12 @@ msgstr "请先学习上一级"
 
 msgid "Erst wenn offen: %s"
 msgstr "开放后才可学：%s"
+
+msgid "Erste Pokale"
+msgstr "第一批奖杯"
+
+msgid "Erster Boss"
+msgstr "第一个首领"
 
 msgid "Erstglut"
 msgstr "初始余烬"
@@ -1377,6 +1452,12 @@ msgstr "烟花"
 msgid "Feuerwolf"
 msgstr "火狼"
 
+msgid "Filter"
+msgstr "过滤"
+
+msgid "Filter an"
+msgstr "过滤开"
+
 msgid "Finde %d geheime Räume"
 msgstr "找到%d个密室"
 
@@ -1428,8 +1509,14 @@ msgstr "天黑时会轻声低语。"
 msgid "Folge nicht den Lichtern. Ich bin ihnen gefolgt. Jetzt schreib ich an Wände."
 msgstr "别跟着那些光走。我跟了。现在我在墙上写字。"
 
+msgid "Freigeschaltet"
+msgstr "已解锁"
+
 msgid "Freigeschaltet: %s"
 msgstr "已解锁：%s"
+
+msgid "Freischaltungen"
+msgstr "解锁"
 
 msgid "Frost und Feuer"
 msgstr "冰与火"
@@ -1502,6 +1589,9 @@ msgstr "从埃贡那里买了五件稀有物品。"
 
 msgid "Fünfmal durch eine Falle gestorben."
 msgstr "死于陷阱五次。"
+
+msgid "Fünftausend Gegner besiegt."
+msgstr "击败了五千个敌人。"
 
 msgid "Fünfzehn Münzen"
 msgstr "十五枚硬币"
@@ -1592,6 +1682,9 @@ msgstr "钱袋:%d 金币"
 
 msgid "Gelernt"
 msgstr "已学会"
+
+msgid "Gemetzel"
+msgstr "大屠杀"
 
 msgid "Generalsklinge"
 msgstr "将军之刃"
@@ -1686,6 +1779,9 @@ msgstr "毒杖"
 msgid "Giftzahn"
 msgstr "毒牙"
 
+msgid "Gipfeljäger"
+msgstr "山巅猎人"
+
 msgid "Gipfelstürmer"
 msgstr "登顶者"
 
@@ -1706,6 +1802,9 @@ msgstr "余烬精华"
 
 msgid "Glutgeist"
 msgstr "余烬之灵"
+
+msgid "Glutjäger"
+msgstr "余烬猎人"
 
 msgid "Glutkern"
 msgstr "余烬之核"
@@ -2010,6 +2109,9 @@ msgstr "热。热。热。我早该去当面包师的。"
 msgid "Heißer Sand"
 msgstr "热沙"
 
+msgid "Held"
+msgstr "英雄"
+
 msgid "Hereinspaziert! Frische Ware!"
 msgstr "快来看！新鲜货！"
 
@@ -2036,6 +2138,9 @@ msgstr "今日收入：%d金币"
 
 msgid "Hexenkessel"
 msgstr "女巫大锅"
+
+msgid "Hier ist noch nichts erreicht."
+msgstr "这里还没有达成任何成就。"
 
 msgid "Hier klicken"
 msgstr "点击这里"
@@ -2190,11 +2295,17 @@ msgstr "鬼火蛋白石"
 msgid "Irrlichtkönigin"
 msgstr "鬼火女王"
 
+msgid "Item"
+msgstr "物品"
+
 msgid "Items"
 msgstr "物品"
 
 msgid "Jadefigur"
 msgstr "玉雕像"
+
+msgid "Jagd"
+msgstr "狩猎"
 
 msgid "Jagdbogen"
 msgstr "狩猎弓"
@@ -2207,6 +2318,24 @@ msgstr "射击飞得越远，伤害越高"
 
 msgid "Jede Münze gibt 2 Gold mehr."
 msgstr "每枚硬币多得2金币。"
+
+msgid "Jeden Gegner am Frostgipfel mindestens einmal besiegt."
+msgstr "霜冻山巅的每种敌人都至少击败过一次。"
+
+msgid "Jeden Gegner aus allen Dungeons mindestens einmal besiegt."
+msgstr "所有地牢的每种敌人都至少击败过一次。"
+
+msgid "Jeden Gegner im Dungeon der Glut mindestens einmal besiegt."
+msgstr "余烬地牢的每种敌人都至少击败过一次。"
+
+msgid "Jeden Gegner im Glutschlund mindestens einmal besiegt."
+msgstr "熔火咽喉的每种敌人都至少击败过一次。"
+
+msgid "Jeden Gegner im Moor der Irrlichter mindestens einmal besiegt."
+msgstr "鬼火沼泽的每种敌人都至少击败过一次。"
+
+msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
+msgstr "低语草原的每种敌人都至少击败过一次。"
 
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "每次命中都让敌人恐惧"
@@ -2559,6 +2688,9 @@ msgstr "图鉴"
 msgid "Lichtstab"
 msgstr "光之杖"
 
+msgid "Liegen lassen unter"
+msgstr "低于此值不捡"
+
 msgid "Links"
 msgstr "左"
 
@@ -2649,6 +2781,9 @@ msgstr "你每有一枚硬币，伤害就更高"
 msgid "Mehr Ware"
 msgstr "更多货物"
 
+msgid "Meisterjäger"
+msgstr "狩猎大师"
+
 msgid "Messerstecher"
 msgstr "刀客"
 
@@ -2685,6 +2820,9 @@ msgstr "月之印"
 msgid "Mondsturm"
 msgstr "月之风暴"
 
+msgid "Monsterkundler"
+msgstr "怪物学者"
+
 msgid "Moor der Irrlichter"
 msgstr "鬼火沼泽"
 
@@ -2696,6 +2834,9 @@ msgstr "沼泽幽灵"
 
 msgid "Moorherz"
 msgstr "沼泽之心"
+
+msgid "Moorjäger"
+msgstr "沼泽猎人"
 
 msgid "Moorkern"
 msgstr "沼泽之核"
@@ -2832,6 +2973,9 @@ msgstr "霜峰顶上的最终首领有一颗霜冻海蓝宝石。拿来给我。
 msgid "Obsidianwächter"
 msgstr "黑曜石守卫"
 
+msgid "Offen"
+msgstr "未达成"
+
 msgid "Offensiv"
 msgstr "进攻"
 
@@ -2901,6 +3045,9 @@ msgstr "蓄力后放箭：又远又强"
 msgid "Pickups fliegen zu dir, Glück hoch"
 msgstr "掉落物飞向你，幸运提升"
 
+msgid "Platin"
+msgstr "白金"
+
 msgid "Platin-Großschwert"
 msgstr "白金巨剑"
 
@@ -2927,6 +3074,9 @@ msgstr "板甲"
 
 msgid "Pocht leise. Besser nicht drüber nachdenken."
 msgstr "轻轻地跳动着。最好别多想。"
+
+msgid "Pokalsammler"
+msgstr "奖杯收藏家"
 
 msgid "Prall gefüllt"
 msgstr "鼓鼓囊囊"
@@ -3026,6 +3176,9 @@ msgstr "纯净镶座"
 
 msgid "Relikt"
 msgstr "圣物"
+
+msgid "Relikt Stufe %d"
+msgstr "遗物 等级%d"
 
 msgid "Relikt-Platz"
 msgstr "圣物格"
@@ -3134,6 +3287,9 @@ msgstr "狼群首领"
 
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "手稳，射得更快。"
+
+msgid "Ruhmeshalle"
+msgstr "名人堂"
 
 msgid "Ruhmeskette"
 msgstr "荣耀之链"
@@ -3249,6 +3405,12 @@ msgstr "通关一个地牢，下一个就会开启。"
 msgid "Schakal"
 msgstr "豺"
 
+msgid "Schaltet frei"
+msgstr "解锁"
+
+msgid "Schaltet frei: %s"
+msgstr "解锁：%s"
+
 msgid "Schattenbrut"
 msgstr "暗影孽种"
 
@@ -3309,6 +3471,9 @@ msgstr "小史莱姆"
 msgid "Schließen"
 msgstr "关闭"
 
+msgid "Schlundjäger"
+msgstr "咽喉猎人"
+
 msgid "Schläger"
 msgstr "打手"
 
@@ -3320,6 +3485,9 @@ msgstr "会反弹的蛇形射击"
 
 msgid "Schlüssel"
 msgstr "钥匙"
+
+msgid "Schlüssel höchstens"
+msgstr "钥匙上限"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "碎掉的钥匙：%d"
@@ -4041,6 +4209,9 @@ msgstr "巨魔之血"
 msgid "Trollpanzer"
 msgstr "巨魔铠甲"
 
+msgid "Trophäenwand"
+msgstr "奖杯墙"
+
 msgid "Trotzdem betreten"
 msgstr "仍然进入"
 
@@ -4064,6 +4235,9 @@ msgstr "轮廓"
 
 msgid "Umriss-Dicke"
 msgstr "轮廓粗细"
+
+msgid "Unaufhaltsam"
+msgstr "势不可挡"
 
 msgid "Unberührt"
 msgstr "毫发无伤"
@@ -4188,6 +4362,9 @@ msgstr "已满级"
 msgid "Vollbild"
 msgstr "全屏"
 
+msgid "Vollendet"
+msgstr "圆满"
+
 msgid "Von Gegnern oder vom Händler im Dungeon. Bis zu 999 auf einem Feld. Nach dem Run kommt sie in deine Dose; beim Tod ist sie weg, außer im sicheren Platz."
 msgstr "来自敌人或地牢里的商人。一格最多999枚。跑图结束后放进你的罐子；死亡时会丢失，安全位置里的除外。"
 
@@ -4218,6 +4395,9 @@ msgstr "武器架"
 msgid "Wanderbündel"
 msgstr "旅人包裹"
 
+msgid "Wandflüsterer"
+msgstr "墙语者"
+
 msgid "Wandgeist"
 msgstr "墙中幽灵"
 
@@ -4235,6 +4415,12 @@ msgstr "温热。灰色。到处都是。"
 
 msgid "Warme Socken von Egon: eine Socke. Für dreißig Gold."
 msgstr "埃贡的保暖袜：一只。三十金币。"
+
+msgid "Was der Filter liegen lässt, ist blass."
+msgstr "被过滤留下的物品会变淡。"
+
+msgid "Was du im Dungeon nicht mehr aufheben willst"
+msgstr "在地牢中不想再捡的东西"
 
 msgid "Was hier liegt, verlierst du nicht, wenn du stirbst."
 msgstr "放在这里的东西死后也不会丢。"
@@ -4307,6 +4493,9 @@ msgstr "竞技靴"
 
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "与 Counter-Strike 2 相同：同样的数值转动同样的角度。"
+
+msgid "Wiesenjäger"
+msgstr "草原猎人"
 
 msgid "Wiesenkristall"
 msgstr "草原水晶"
@@ -4407,6 +4596,9 @@ msgstr "十枚炸弹"
 msgid "Zehn Bosse besiegt."
 msgstr "击败了十个首领。"
 
+msgid "Zehn Dungeons bezwungen."
+msgstr "征服了十个地牢。"
+
 msgid "Zehn Ebenen hinabgestiegen."
 msgstr "下行了十层。"
 
@@ -4421,6 +4613,9 @@ msgstr "与埃贡交换了十次。"
 
 msgid "Zehnmal gestorben und trotzdem wiedergekommen."
 msgstr "死了十次，依然卷土重来。"
+
+msgid "Zeigen"
+msgstr "显示"
 
 msgid "Zeit: %d:%02d"
 msgstr "时间：%d:%02d"

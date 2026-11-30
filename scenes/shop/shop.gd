@@ -110,9 +110,9 @@ var _quest_slot: ShopSlot
 var _quest_label: Label
 var _quest_window: QuestWindow
 var _quests_button: Button
-## "Erfolge" (bottom right, left of Quests): the Lexikon on its tab Erfolge.
+## "Erfolge" (bottom right, left of Quests): the achievements page (AchievementsWindow).
 var _achievements_button: Button
-var _lexicon: LexiconWindow
+var _achievements: AchievementsWindow
 var _cave: TextureRect
 var _location: Label
 var _gold: Label
@@ -374,9 +374,8 @@ func _build() -> void:
 		_quest_window.hide()
 		_deliver(index, from_bag))
 	windows.add_child(_quest_window)
-	_lexicon = (load("res://scenes/ui/menus/lexicon_window.tscn") as PackedScene).instantiate() as LexiconWindow
-	_lexicon.hide()
-	windows.add_child(_lexicon)
+	_achievements = AchievementsWindow.new()
+	windows.add_child(_achievements)
 	var fade_layer := CanvasLayer.new()
 	fade_layer.layer = 10
 	add_child(fade_layer)
@@ -1756,14 +1755,14 @@ func get_skill_window() -> SkillTreeWindow:
 	return _skill_window
 
 
-## The Lexikon on its tab Erfolge (every achievement, reached ones in colour).
+## The achievements page (AchievementsWindow: every achievement by group, what it unlocks).
 func _open_achievements() -> void:
 	if _locked:
 		return
 	_board.hide()
 	_skill_window.hide()
 	_quest_window.hide()
-	_lexicon.open(2)
+	_achievements.open()
 
 
 func _open_skills() -> void:

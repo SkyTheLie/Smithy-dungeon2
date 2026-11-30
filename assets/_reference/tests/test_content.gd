@@ -29,7 +29,7 @@ func run() -> void:
 			check(String(kind) in ["heart", "bomb", "key"], "item %s: known spawn %s (no coins in the dungeon)" % [id, kind])
 		if item.has("unlock"):
 			var unlock: Dictionary = item["unlock"]
-			check(String(unlock.get("type", "")) in ["boss", "wins", "kills", "discovered", "best", "fast_win", "kill", "count"], "item %s: known unlock" % id)
+			check(String(unlock.get("type", "")) in ["boss", "wins", "kills", "discovered", "best", "fast_win", "kill", "count", "achievement"], "item %s: known unlock" % id)
 			if unlock.get("type", "") == "best":
 				var best_key: String = String(unlock.get("key", ""))
 				if best_key.begins_with("loot:"):
@@ -43,6 +43,8 @@ func run() -> void:
 			check(not script("res://scenes/ui/menus/lexicon_window.gd").call("unlock_text", unlock).is_empty(), "item %s: the lexicon can say what unlocks it" % id)
 			if unlock.get("type", "") == "boss":
 				check(bool(enemies_data.get(String(unlock.get("id", "")), {}).get("ai", "") == "boss"), "item %s: unlock boss exists" % id)
+			elif unlock.get("type", "") == "achievement":
+				check(not content.call("achievement", String(unlock.get("id", ""))).is_empty(), "item %s: unlock achievement exists" % id)
 			else:
 				check(int(unlock.get("count", 0)) > 0, "item %s: unlock count > 0" % id)
 				if unlock.get("type", "") == "discovered":

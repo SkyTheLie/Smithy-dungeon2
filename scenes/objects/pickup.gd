@@ -41,6 +41,10 @@ var _time: float = 0.0
 var _ready_to_take: float = 0.4
 var _must_leave: bool = false
 var _warned: bool = false
+## Left by the bag filter (PickupFilter): faded, not pulled, not taken.
+var _filtered: bool = false
+## The filter is asked only this close to the player (metres), not for loot far away.
+const FILTER_RANGE: float = 5.0
 ## Quest stones on the floor sound every few seconds (loot.json quest_sound); < 0 = silent.
 var _hum_left: float = -1.0
 var _hum_every: float = 0.0
@@ -108,6 +112,11 @@ func _physics_process(delta: float) -> void:
 		_warned = false
 	if _must_leave or _ready_to_take > 0.0:
 		return
+	# The bag filter (Tab, Filter): loot the player does not want stays where it lies.
+	if kind == LOOT and offset.length() < FILTER_RANGE:
+		_set_filtered(not PickupFilter.wants(run, material_id))
+		if _filtered:
+			return
 	# Magnet: pickups fly to the player (not loot that does not fit anyway).
 	if run.stats.has("magnet") and not _warned:
 		var effects: Dictionary = Content.player().get("effects", {})
@@ -121,6 +130,15 @@ func _physics_process(delta: float) -> void:
 	if offset.length() < PICK_DISTANCE and _take():
 		Fx.puff(get_parent() as Node3D, global_position + Vector3(0, 0.3, 0), "spark", 0.3)
 		queue_free()
+
+
+## Filtered loot is faded (the player sees it is left on purpose).
+func _set_filtered(on: bool) -> void:
+	if on == _filtered:
+		return
+	_filtered = on
+	if _sprite:
+		_sprite.modulate = Color(1, 1, 1, 0.4) if on else Color.WHITE
 
 
 ## A quest stone on the floor: every few seconds its sound, from where it lies (3D), so the
