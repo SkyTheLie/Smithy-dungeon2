@@ -666,6 +666,9 @@ msgstr "عقیق! می‌درخشد! تقریباً به روشنی آینده�
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "یاقوت مال من است! … بود."
 
+msgid "Der Stand ist verlassen. Heute ist kein Händler da."
+msgstr "غرفه خالی است. امروز فروشنده‌ای نیست."
+
 msgid "Der Stein liegt in deinem Inventar!"
 msgstr "سنگ در کیف توست!"
 
@@ -1002,6 +1005,9 @@ msgstr "پیک تیزرو"
 msgid "Ein Anführer!"
 msgstr "یک سرکرده!"
 
+msgid "Ein Ankäufer! Er kauft deine Beute."
+msgstr "یک خریدار! غنیمت‌هایت را می‌خرد."
+
 msgid "Ein Berg aus Eis, oben tobt der Sturm. Unterwegs Wölfe, Harpyien und ein Greif. Egon empfiehlt warme Socken."
 msgstr "کوهی از یخ که بالایش طوفان می‌غرد. در راه گرگ‌ها، هارپی‌ها و یک شیردال. اگون جوراب گرم توصیه می‌کند."
 
@@ -1080,6 +1086,9 @@ msgstr "یک فروشنده! برو پیشش و با او حرف بزن."
 msgid "Ein Kraut in Herzform. Egon kocht Tee daraus."
 msgstr "گیاهی قلبی‌شکل. اگون از آن چای درست می‌کند."
 
+msgid "Ein Krämer! Er verkauft ein Item und Vorräte."
+msgstr "یک دوره‌گرد! یک آیتم و آذوقه می‌فروشد."
+
 msgid "Ein Licht für Egon"
 msgstr "نوری برای اگون"
 
@@ -1103,6 +1112,9 @@ msgstr "یک دروازه باز می‌شود!"
 
 msgid "Ein Relikt-Platz mehr an deiner Figur."
 msgstr "یک خانه‌ی یادگار بیشتر روی قهرمانت."
+
+msgid "Ein Reliktehändler! Sprich ihn an."
+msgstr "یک فروشنده یادگار! با او حرف بزن."
 
 msgid "Ein Rubin"
 msgstr "یک یاقوت"
@@ -2268,6 +2280,9 @@ msgstr "در مرداب، غول آخر یک عقیق شبتاب دارد. قش�
 msgid "Im Vulkan brodelt die Lava, ganz unten steht ein Tor. Egon war nie dort. Sagt er. Seine Stiefel sind aber angesengt."
 msgstr "در آتشفشان گدازه می‌جوشد و ته آن دروازه‌ای است. اگون هرگز آنجا نبوده. خودش این‌طور می‌گوید. ولی چکمه‌هایش سوخته است."
 
+msgid "Im sicheren Platz höchstens %d Gold (so viel, wie in deine Dose passt)"
+msgstr "حداکثر %d طلا در جای امن (به اندازه گنجایش قلکت)"
+
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "به سیاه‌چال طلا نمی‌بری. آن پایین همکارم غنیمتت را می‌خرد، تقریباً به صداقت من."
 
@@ -2969,6 +2984,9 @@ msgstr "بعدی"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "بالای قلهٔ یخ، غول آخر یک زبرجد یخی دارد. برایم بیاورش. دستکش دارم. با یک مبلغ ناچیز."
+
+msgid "Oben: Relikte kaufen · Tab: schließen"
+msgstr "بالا: خرید یادگار · Tab: بستن"
 
 msgid "Obsidianwächter"
 msgstr "نگهبان ابسیدین"

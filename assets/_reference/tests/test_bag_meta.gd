@@ -289,10 +289,13 @@ func _gold_in_bag() -> void:
 	check_eq(wallet.get("coins"), 1000, "and takes the gold out of the bag")
 	check(not wallet.call("spend", 5000), "not more than there is")
 	check(bag.call("move_to", 0, bag.get("SAFE_ORIGIN"), false), "the gold into the safe place")
+	# Only as much as the money box holds goes there (Bag.safe_gold_limit); the rest stays.
+	var limit: int = int(bag.get("safe_gold_limit"))
+	check(limit > 0 and limit < 979, "the safe place takes at most %d gold" % limit)
 	var kept: Array[Dictionary] = bag.call("lose_unsafe")
-	check_eq(wallet.get("coins"), 979, "death: the gold in the safe place stays")
+	check_eq(wallet.get("coins"), limit, "death: the gold in the safe place stays")
 	meta.call("end_run", 0, kept, RandomNumberGenerator.new())
-	check(int(meta.call("box")) + int(meta.call("last_theft")) == 979, "and goes into the box at home")
+	check(int(meta.call("box")) + int(meta.call("last_theft")) == limit, "and goes into the box at home")
 	check((meta.call("stash") as Array).is_empty(), "not into the inventory")
 
 
