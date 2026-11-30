@@ -63,6 +63,7 @@ func _in_scene(scene_name: String) -> bool:
 
 func _intro_skipped() -> void:
 	game.call("start_intro")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	check(await wait_until(_in_scene.bind("Intro"), 2.0), "Neues Spiel opens the intro")
 	await process_frame
 	var escape := InputEventAction.new()
@@ -75,6 +76,7 @@ func _intro_skipped() -> void:
 ## The whole intro by Space, then Egon's tour in the shop.
 func _intro_and_tour() -> void:
 	game.call("start_intro")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	check(await wait_until(_in_scene.bind("Intro"), 2.0), "intro again (the slot started over)")
 	check(await _click_until(_in_scene.bind("Shop"), 40.0), "Egon calls, you walk to him, he talks, then the shop")
 	await process_frame
@@ -100,6 +102,7 @@ func _intro_and_tour() -> void:
 
 func _board() -> void:
 	game.call("to_shop")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	check(await wait_until(func() -> bool: return _in_scene("Shop") and current_scene.is_node_ready(), 2.0), "back in the shop (Weiter)")
 	await process_frame
 	var shop: Node = current_scene
@@ -119,6 +122,7 @@ func _money_box() -> void:
 	meta.call("start_new")
 	meta.call("finish_tutorial")
 	game.call("to_shop")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	check(await wait_until(func() -> bool: return _in_scene("Shop") and current_scene.is_node_ready(), 2.0), "the shop again")
 	await process_frame
 	var shop: Node = current_scene

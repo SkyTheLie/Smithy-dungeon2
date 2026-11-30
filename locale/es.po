@@ -12,6 +12,9 @@ msgstr "%d corazones"
 msgid "%d Skillpunkte"
 msgstr "%d puntos de habilidad"
 
+msgid "%d Teile für %d Gold. Ein Freundschaftspreis! Nochmal klicken, dann ist's ein Geschäft."
+msgstr "%d piezas por %d de oro. ¡Precio de amigo! Haz clic otra vez y trato hecho."
+
 msgid "%s DPS"
 msgstr "%s DPS"
 
@@ -92,6 +95,9 @@ msgstr "¡Ah, sí, las llaves! Las encontrarás ahí abajo, pero se rompen en cu
 
 msgid "Acht Bomben"
 msgstr "Ocho bombas"
+
+msgid "Alle Beute verkaufen"
+msgstr "Vender todo el botín"
 
 msgid "Alle Items abgelegt"
 msgstr "Todos los objetos soltados"
@@ -437,6 +443,9 @@ msgstr "Cian"
 
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "Ahí detrás se entra a la Mazmorra de las Brasas. ¡Algunos hasta salen!"
+
+msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
+msgstr "No hay botín que pueda comprarte, socio. Qué pena, qué pena."
 
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "Eso no cabe ahí, socio. Haz sitio primero."
@@ -1533,6 +1542,9 @@ msgstr "¡Has huido!"
 msgid "Gegabelter Stab"
 msgstr "Bastón bifurcado"
 
+msgid "Gegen Getragenes:"
+msgstr "Frente a lo equipado:"
+
 msgid "Gegner"
 msgstr "Enemigos"
 
@@ -2019,6 +2031,9 @@ msgstr "Los corazones curan el doble"
 msgid "Heute Verkauftes zum gleichen Preis zurückkaufen"
 msgstr "Recompra lo vendido hoy al mismo precio"
 
+msgid "Heute verdient: %d Gold"
+msgstr "Ganado hoy: %d de oro"
+
 msgid "Hexenkessel"
 msgstr "Caldero de bruja"
 
@@ -2309,6 +2324,9 @@ msgstr "Clic: ponerse este conjunto · Clic derecho: guardar lo que llevas"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Clic: ordenar (T) · Clic derecho: cambiar orden · Ctrl+clic en una pieza: bloquear"
+
+msgid "Klick: zu Egon · %s: direkt wieder rein"
+msgstr "Clic: a Egon · %s: volver a entrar directamente"
 
 msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
 msgstr "Clic: abrir; arrastra objetos encima: guardarlos. Arrástrala a la pestaña Inventario: acoplarla (el contenido va con ella)."
@@ -2708,6 +2726,9 @@ msgstr "Las monedas y corazones vuelan hacia ti"
 
 msgid "Münzsack"
 msgstr "Bolsa de monedas"
+
+msgid "Na sieh mal an, mein bester Kunde! Das schöne Gold… äh, die schöne Mühe. Komm rein, komm rein!"
+msgstr "¡Vaya, mira quién está aquí, mi mejor cliente! Todo ese bonito oro… eh, todo ese bonito esfuerzo. ¡Pasa, pasa!"
 
 msgid "Na, Partner? Neu hier? Sieht man sofort."
 msgstr "¿Qué tal, socio? ¿Nuevo por aquí? Se nota enseguida."
@@ -3462,6 +3483,9 @@ msgstr "Brebaje del vidente"
 msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
 msgstr "Su ojo es verde. No vi nada más."
 
+msgid "Seit deinem letzten Besuch: %d Gold"
+msgstr "Desde tu última visita: %d de oro"
+
 msgid "Seite %d von %d"
 msgstr "Página %d de %d"
 
@@ -3491,6 +3515,9 @@ msgstr "Shift: saltas a donde apuntas"
 
 msgid "Shift: ein schneller Sprint, kurz unverwundbar"
 msgstr "Shift: un sprint rápido, invulnerable un instante"
+
+msgid "Sicher? %d Gold"
+msgstr "¿Seguro? %d de oro"
 
 msgid "Sicherer Platz"
 msgstr "Hueco seguro"
@@ -4106,6 +4133,9 @@ msgstr "Vender: %d de oro"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "Vender: ve al mercader y pulsa %s · Tab: cerrar"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Vende todo el botín del almacén y del inventario. Se queda: lo bloqueado (Ctrl+clic), bombas, llaves, pergaminos, piedras de misión."
 
 msgid "Verkauft für %d Gold"
 msgstr "Vendido por %d de oro"

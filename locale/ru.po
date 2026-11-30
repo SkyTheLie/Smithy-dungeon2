@@ -12,6 +12,9 @@ msgstr "%d сердец"
 msgid "%d Skillpunkte"
 msgstr "%d очков навыков"
 
+msgid "%d Teile für %d Gold. Ein Freundschaftspreis! Nochmal klicken, dann ist's ein Geschäft."
+msgstr "%d вещей за %d золота. Цена по дружбе! Нажми ещё раз — и по рукам."
+
 msgid "%s DPS"
 msgstr "%s УВС"
 
@@ -92,6 +95,9 @@ msgstr "Ах да, ключи! Найдёшь их внизу, но они ло�
 
 msgid "Acht Bomben"
 msgstr "Восемь бомб"
+
+msgid "Alle Beute verkaufen"
+msgstr "Продать всю добычу"
 
 msgid "Alle Items abgelegt"
 msgstr "Все предметы сброшены"
@@ -437,6 +443,9 @@ msgstr "Голубой"
 
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "Вон там вход в Подземелье углей. Некоторые даже возвращаются!"
+
+msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
+msgstr "Тут нет добычи, которую я мог бы купить, партнёр. Увы, увы."
 
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "Туда не влезет, партнёр. Сначала освободи место."
@@ -1533,6 +1542,9 @@ msgstr "Сбежал!"
 msgid "Gegabelter Stab"
 msgstr "Раздвоенный посох"
 
+msgid "Gegen Getragenes:"
+msgstr "По сравнению с надетым:"
+
 msgid "Gegner"
 msgstr "Враги"
 
@@ -2019,6 +2031,9 @@ msgstr "Сердца лечат вдвое"
 msgid "Heute Verkauftes zum gleichen Preis zurückkaufen"
 msgstr "Выкупить проданное сегодня по той же цене"
 
+msgid "Heute verdient: %d Gold"
+msgstr "Заработано сегодня: %d золота"
+
 msgid "Hexenkessel"
 msgstr "Ведьмин котёл"
 
@@ -2309,6 +2324,9 @@ msgstr "Клик: надеть набор · Правый клик: сохран
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Клик: сортировать (T) · Правый клик: другой порядок · Ctrl+клик по предмету: закрепить"
+
+msgid "Klick: zu Egon · %s: direkt wieder rein"
+msgstr "Клик: к Эгону · %s: сразу обратно"
 
 msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
 msgstr "Клик: открыть, перетащить предметы на него: положить внутрь. Перетащить во вкладку «Инвентарь»: пристегнуть (содержимое тоже)."
@@ -2708,6 +2726,9 @@ msgstr "Монеты и сердца летят к тебе"
 
 msgid "Münzsack"
 msgstr "Мешочек монет"
+
+msgid "Na sieh mal an, mein bester Kunde! Das schöne Gold… äh, die schöne Mühe. Komm rein, komm rein!"
+msgstr "Ну надо же, мой лучший клиент! Всё это чудесное золото… э-э, все эти чудесные старания. Заходи, заходи!"
 
 msgid "Na, Partner? Neu hier? Sieht man sofort."
 msgstr "Ну что, партнёр? Новенький? Сразу видно."
@@ -3462,6 +3483,9 @@ msgstr "Отвар провидца"
 msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
 msgstr "Глаз у него зелёный. Больше я ничего не видел."
 
+msgid "Seit deinem letzten Besuch: %d Gold"
+msgstr "С твоего последнего визита: %d золота"
+
 msgid "Seite %d von %d"
 msgstr "Страница %d из %d"
 
@@ -3491,6 +3515,9 @@ msgstr "Shift: прыжок туда, куда целишься"
 
 msgid "Shift: ein schneller Sprint, kurz unverwundbar"
 msgstr "Shift: быстрый рывок, ненадолго неуязвим"
+
+msgid "Sicher? %d Gold"
+msgstr "Точно? %d золота"
 
 msgid "Sicherer Platz"
 msgstr "Надёжное место"
@@ -4106,6 +4133,9 @@ msgstr "Продать: %d золота"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "Продать: подойди к торговцу и нажми %s · Tab: закрыть"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Продаёт всю добычу из склада и инвентаря. Остаётся: запертое (Ctrl+клик), бомбы, ключи, свитки, камни заданий."
 
 msgid "Verkauft für %d Gold"
 msgstr "Продано за %d золотых"

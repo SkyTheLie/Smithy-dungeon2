@@ -95,7 +95,10 @@
 		"no_slot": "Das kann man nicht anziehen, Partner. Glaub mir, ich hab's versucht.",
 		"no_room": "Da passt das nicht hin, Partner. Mach erst Platz.", "not_for_sale": "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest.", "sold": "Ein Schnäppchen! Für mich. Äh… für dich! Ehrlich!", "traded": "Getauscht ist getauscht! Kein Umtausch. Äh … kein Rücktausch.",
 		"bought_back": "Zurück? Na gut. Kein Aufschlag. Diesmal. Ehrlich!",
-		"relic_broken": "Dein Relikt hat den Geist aufgegeben. Passiert. Ich hätte da zufällig ein neues… Freundschaftspreis!"
+		"relic_broken": "Dein Relikt hat den Geist aufgegeben. Passiert. Ich hätte da zufällig ein neues… Freundschaftspreis!",
+		"earned": "Na sieh mal an, mein bester Kunde! Das schöne Gold… äh, die schöne Mühe. Komm rein, komm rein!",
+		"sell_all_none": "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider.",
+		"sell_all_ask": "%d Teile für %d Gold. Ein Freundschaftspreis! Nochmal klicken, dann ist's ein Geschäft."
 	},
 	"place_lines": {
 		"moor_arrive": "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe.",

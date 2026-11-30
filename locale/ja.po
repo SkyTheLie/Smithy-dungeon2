@@ -12,6 +12,9 @@ msgstr "ハート%d個"
 msgid "%d Skillpunkte"
 msgstr "スキルポイント %d"
 
+msgid "%d Teile für %d Gold. Ein Freundschaftspreis! Nochmal klicken, dann ist's ein Geschäft."
+msgstr "%d個で%dゴールド。お友達価格だ！もう一度クリックで取引成立。"
+
 msgid "%s DPS"
 msgstr "%s DPS"
 
@@ -92,6 +95,9 @@ msgstr "そうだ、鍵！下で見つかるが、ダンジョンを出た瞬間
 
 msgid "Acht Bomben"
 msgstr "爆弾8個"
+
+msgid "Alle Beute verkaufen"
+msgstr "戦利品をすべて売る"
 
 msgid "Alle Items abgelegt"
 msgstr "全アイテムを外した"
@@ -437,6 +443,9 @@ msgstr "シアン"
 
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "あっちが残り火のダンジョンの入口だ。戻ってくる奴もいるんだぜ！"
+
+msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
+msgstr "買い取れる戦利品がないな、相棒。残念、残念。"
 
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "そこには入らないよ、相棒。まず場所を空けて。"
@@ -1533,6 +1542,9 @@ msgstr "脱出成功！"
 msgid "Gegabelter Stab"
 msgstr "二股の杖"
 
+msgid "Gegen Getragenes:"
+msgstr "装備中と比べて:"
+
 msgid "Gegner"
 msgstr "敵"
 
@@ -2019,6 +2031,9 @@ msgstr "ハートの回復量が2倍"
 msgid "Heute Verkauftes zum gleichen Preis zurückkaufen"
 msgstr "今日売った物を同じ値段で買い戻す"
 
+msgid "Heute verdient: %d Gold"
+msgstr "今日の稼ぎ: %dゴールド"
+
 msgid "Hexenkessel"
 msgstr "魔女の大釜"
 
@@ -2309,6 +2324,9 @@ msgstr "クリック：このセットを装備・右クリック：今の装備
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "クリック：整理（T）・右クリック：並び順変更・Ctrl+クリック：ロック"
+
+msgid "Klick: zu Egon · %s: direkt wieder rein"
+msgstr "クリック: エゴンの店へ · %s: すぐにもう一度"
 
 msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
 msgstr "クリック：開く。上にドラッグ：中に入れる。インベントリタブへドラッグ：取り付ける（中身も一緒）。"
@@ -2708,6 +2726,9 @@ msgstr "コインとハートが飛んでくる"
 
 msgid "Münzsack"
 msgstr "コイン袋"
+
+msgid "Na sieh mal an, mein bester Kunde! Das schöne Gold… äh, die schöne Mühe. Komm rein, komm rein!"
+msgstr "おやおや、一番のお得意さん！そのきれいな金貨…いや、その立派な努力。さあ入って、入って！"
 
 msgid "Na, Partner? Neu hier? Sieht man sofort."
 msgstr "よう、相棒。ここは初めてか？すぐわかるぜ。"
@@ -3462,6 +3483,9 @@ msgstr "予言者の薬"
 msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
 msgstr "奴の目は緑だ。それ以上は見ていない。"
 
+msgid "Seit deinem letzten Besuch: %d Gold"
+msgstr "前回の来店から: %dゴールド"
+
 msgid "Seite %d von %d"
 msgstr "%d / %d ページ"
 
@@ -3491,6 +3515,9 @@ msgstr "Shift：狙った場所へ瞬間移動"
 
 msgid "Shift: ein schneller Sprint, kurz unverwundbar"
 msgstr "Shift：素早いダッシュ、一瞬無敵"
+
+msgid "Sicher? %d Gold"
+msgstr "本当に？ %dゴールド"
 
 msgid "Sicherer Platz"
 msgstr "安全な枠"
@@ -4106,6 +4133,9 @@ msgstr "売る：%dゴールド"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "売る: 商人のところで %s を押す · Tab: 閉じる"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "倉庫と持ち物の戦利品をすべて売る。残るもの: ロックした物 (Ctrl+クリック)、爆弾、鍵、巻物、クエストの石。"
 
 msgid "Verkauft für %d Gold"
 msgstr "%dゴールドで売った"

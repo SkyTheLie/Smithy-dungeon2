@@ -85,6 +85,7 @@ func _show_in_shop() -> void:
 	meta.call("add_death")
 	var pulls: int = meta.call("pulls_today")
 	game.call("to_shop")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	check(await wait_until(func() -> bool: return current_scene != null and current_scene.name == "Shop" and current_scene.is_node_ready(), 3.0), "the shop opens")
 	var shop: Node = current_scene
 	check(await _click_until(func() -> bool: return not meta.call("potion_tour_due") and not (meta.call("worn_potions") as Array).is_empty() and not shop.get("_locked"), 40.0), "Egon's show ends with the potion in its place")
@@ -104,6 +105,7 @@ func _show_in_shop() -> void:
 	await shop.call("_on_inventory_clicked", 0)
 	check_eq((meta.call("worn_potions") as Array).size(), 1, "a click in the inventory puts it on again")
 	game.call("to_main_menu")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	await process_frame
 	await process_frame
 
@@ -131,6 +133,7 @@ func _click_until(condition: Callable, max_seconds: float) -> bool:
 func _drink_in_dungeon() -> void:
 	check_eq((meta.call("worn_potions") as Array).size(), 1, "the potion is still on the hero")
 	game.call("start_new_run", "magier", "glut")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	check(await wait_until(func() -> bool: return current_scene != null and current_scene.name == "Run" and current_scene.is_node_ready(), 3.0), "the run starts")
 	await physics_frame
 	var run_state: Object = game.get("run")
@@ -154,5 +157,6 @@ func _drink_in_dungeon() -> void:
 	check((meta.call("worn_potions") as Array).is_empty(), "and gone from the hero at home")
 	check(not run_state.call("drink_potion"), "without a potion Q does nothing")
 	game.call("to_main_menu")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	await process_frame
 	await process_frame

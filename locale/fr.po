@@ -12,6 +12,9 @@ msgstr "%d cœurs"
 msgid "%d Skillpunkte"
 msgstr "%d points de compétence"
 
+msgid "%d Teile für %d Gold. Ein Freundschaftspreis! Nochmal klicken, dann ist's ein Geschäft."
+msgstr "%d objets pour %d or. Un prix d'ami ! Clique encore et c'est conclu."
+
 msgid "%s DPS"
 msgstr "%s DPS"
 
@@ -92,6 +95,9 @@ msgstr "Ah oui, les clés ! Tu en trouveras en bas, mais elles se brisent dès q
 
 msgid "Acht Bomben"
 msgstr "Huit bombes"
+
+msgid "Alle Beute verkaufen"
+msgstr "Vendre tout le butin"
 
 msgid "Alle Items abgelegt"
 msgstr "Tous les objets lâchés"
@@ -437,6 +443,9 @@ msgstr "Cyan"
 
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "Là-derrière, c'est l'entrée du Donjon des Braises. Certains en ressortent même !"
+
+msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
+msgstr "Il n'y a aucun butin que je pourrais t'acheter, partenaire. Hélas, hélas."
 
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "Ça ne rentre pas là, partenaire. Fais d'abord de la place."
@@ -1533,6 +1542,9 @@ msgstr "Évadé !"
 msgid "Gegabelter Stab"
 msgstr "Bâton fourchu"
 
+msgid "Gegen Getragenes:"
+msgstr "Par rapport à l'équipement porté :"
+
 msgid "Gegner"
 msgstr "Ennemis"
 
@@ -2019,6 +2031,9 @@ msgstr "Les cœurs soignent deux fois plus"
 msgid "Heute Verkauftes zum gleichen Preis zurückkaufen"
 msgstr "Racheter les ventes du jour au même prix"
 
+msgid "Heute verdient: %d Gold"
+msgstr "Gagné aujourd'hui : %d or"
+
 msgid "Hexenkessel"
 msgstr "Chaudron de sorcière"
 
@@ -2309,6 +2324,9 @@ msgstr "Clic : porter cette tenue · Clic droit : enregistrer ce que tu portes"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Clic : trier (T) · Clic droit : changer le tri · Ctrl+clic sur un objet : verrouiller"
+
+msgid "Klick: zu Egon · %s: direkt wieder rein"
+msgstr "Clic : chez Egon · %s : y retourner directement"
 
 msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
 msgstr "Clic : ouvrir ; glisser des objets dessus : les ranger. Glisser dans l'onglet Inventaire : l'attacher (le contenu suit)."
@@ -2708,6 +2726,9 @@ msgstr "Les pièces et les cœurs volent vers toi"
 
 msgid "Münzsack"
 msgstr "Bourse"
+
+msgid "Na sieh mal an, mein bester Kunde! Das schöne Gold… äh, die schöne Mühe. Komm rein, komm rein!"
+msgstr "Eh bien, regardez-moi ça, mon meilleur client ! Tout ce bel or… euh, tout ce bel effort. Entre, entre !"
 
 msgid "Na, Partner? Neu hier? Sieht man sofort."
 msgstr "Alors, partenaire ? Nouveau ici ? Ça se voit tout de suite."
@@ -3462,6 +3483,9 @@ msgstr "Breuvage du voyant"
 msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
 msgstr "Son œil est vert. Je n'ai rien vu d'autre."
 
+msgid "Seit deinem letzten Besuch: %d Gold"
+msgstr "Depuis ta dernière visite : %d or"
+
 msgid "Seite %d von %d"
 msgstr "Page %d sur %d"
 
@@ -3491,6 +3515,9 @@ msgstr "Maj : tu sautes là où tu vises"
 
 msgid "Shift: ein schneller Sprint, kurz unverwundbar"
 msgstr "Maj : un sprint rapide, invulnérable un instant"
+
+msgid "Sicher? %d Gold"
+msgstr "Sûr ? %d or"
 
 msgid "Sicherer Platz"
 msgstr "Emplacement sûr"
@@ -4106,6 +4133,9 @@ msgstr "Vendre : %d or"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "Vendre : va voir le marchand et appuie sur %s · Tab : fermer"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Vend tout le butin de la réserve et de l'inventaire. Reste : ce qui est verrouillé (Ctrl+clic), bombes, clés, parchemins, pierres de quête."
 
 msgid "Verkauft für %d Gold"
 msgstr "Vendu pour %d or"

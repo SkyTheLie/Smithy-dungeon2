@@ -47,6 +47,7 @@ func _in_shop() -> void:
 	_table_with([{"id": "heal_potion", "potion": true, "price": 25}])
 	var game: Node = root.get_node("Game")
 	game.call("to_shop")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	check(await wait_until(func() -> bool: return current_scene != null and current_scene.name == "Shop" and current_scene.is_node_ready() and not current_scene.get("_locked"), 5.0), "the shop opens")
 	var shop: Node = current_scene
 	var data: Dictionary = {"from": "table", "index": 0, "piece": (meta.call("table") as Array)[0]}
@@ -58,5 +59,6 @@ func _in_shop() -> void:
 	var hero: Node = shop.get("_hero")
 	check(not (hero.call("get_slot", "potion_1") as Node).call("is_empty"), "the potion shows in its place")
 	game.call("to_main_menu")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	await process_frame
 	await process_frame

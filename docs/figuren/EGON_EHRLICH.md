@@ -45,6 +45,7 @@
 
 10. **Das Dankeschön:** Für den Rubin vom ersten Boss schenkt Egon ein Moorherz-Relikt (ein Herz mehr, hält vier Runs) und betont, dass es „diesmal wirklich“ gratis ist.
 11. **Die Strichliste:** Egon zählt heimlich mit, wie oft der Spieler stirbt (Erfolg „Unverwüstlich“: „Fünfzigmal gestorben. Egon führt eine Strichliste.“). Er nennt es „Kundenpflege“.
+12. **Der gierige Blick:** Kommt der Spieler mit viel Beute heim (ab 100 Gold „Heute verdient“), leuchtet Egon golden auf, hüpft und begrüßt ihn überschwänglich, verspricht sich dabei aber („Das schöne Gold… äh, die schöne Mühe.“). Beim Ankauf von allem auf einmal nennt er es einen „Freundschaftspreis“ (`story.json` `barks` `earned`, `sell_all_*`).
 
 ## Was andere über Egon schreiben (Wand-Schriften im Dungeon)
 

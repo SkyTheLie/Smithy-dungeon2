@@ -12,6 +12,9 @@ msgstr "%d颗心"
 msgid "%d Skillpunkte"
 msgstr "%d 技能点"
 
+msgid "%d Teile für %d Gold. Ein Freundschaftspreis! Nochmal klicken, dann ist's ein Geschäft."
+msgstr "%d件，%d金币。友情价！再点一次就成交。"
+
 msgid "%s DPS"
 msgstr "%s DPS"
 
@@ -92,6 +95,9 @@ msgstr "对了，钥匙！下面能找到，但你一离开地牢它们就会碎
 
 msgid "Acht Bomben"
 msgstr "八枚炸弹"
+
+msgid "Alle Beute verkaufen"
+msgstr "出售全部战利品"
 
 msgid "Alle Items abgelegt"
 msgstr "已丢弃所有物品"
@@ -437,6 +443,9 @@ msgstr "青色"
 
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "那边就是余烬地牢的入口。有些人甚至还能出来！"
+
+msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
+msgstr "没有我能收购的战利品，伙伴。可惜，可惜。"
 
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "那儿放不下，伙计。先腾点地方。"
@@ -1533,6 +1542,9 @@ msgstr "逃出来了！"
 msgid "Gegabelter Stab"
 msgstr "分叉法杖"
 
+msgid "Gegen Getragenes:"
+msgstr "与已装备相比："
+
 msgid "Gegner"
 msgstr "敌人"
 
@@ -2019,6 +2031,9 @@ msgstr "心的治疗量翻倍"
 msgid "Heute Verkauftes zum gleichen Preis zurückkaufen"
 msgstr "以原价买回今天卖出的物品"
 
+msgid "Heute verdient: %d Gold"
+msgstr "今日收入：%d金币"
+
 msgid "Hexenkessel"
 msgstr "女巫大锅"
 
@@ -2309,6 +2324,9 @@ msgstr "点击：穿上此套装 · 右键：保存当前装备"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "点击：整理（T）· 右键：切换排序 · Ctrl+点击物品：锁定"
+
+msgid "Klick: zu Egon · %s: direkt wieder rein"
+msgstr "点击：去埃贡那里 · %s：直接再进去"
 
 msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
 msgstr "点击：打开；把物品拖到上面：放进去。拖到“背包”页：挂上（里面的东西一起带上）。"
@@ -2708,6 +2726,9 @@ msgstr "硬币和心会飞向你"
 
 msgid "Münzsack"
 msgstr "钱袋"
+
+msgid "Na sieh mal an, mein bester Kunde! Das schöne Gold… äh, die schöne Mühe. Komm rein, komm rein!"
+msgstr "哎呀，瞧瞧，我最好的顾客！这么漂亮的金子……呃，这么辛苦的努力。快进来，快进来！"
 
 msgid "Na, Partner? Neu hier? Sieht man sofort."
 msgstr "怎么样，伙计？新来的？一眼就看出来了。"
@@ -3462,6 +3483,9 @@ msgstr "先知药剂"
 msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
 msgstr "它的眼睛是绿色的。别的我没看见。"
 
+msgid "Seit deinem letzten Besuch: %d Gold"
+msgstr "自你上次来访：%d金币"
+
 msgid "Seite %d von %d"
 msgstr "第%d页，共%d页"
 
@@ -3491,6 +3515,9 @@ msgstr "Shift：瞬移到你瞄准的位置"
 
 msgid "Shift: ein schneller Sprint, kurz unverwundbar"
 msgstr "Shift：快速冲刺，短暂无敌"
+
+msgid "Sicher? %d Gold"
+msgstr "确定？%d金币"
 
 msgid "Sicherer Platz"
 msgstr "安全格"
@@ -4106,6 +4133,9 @@ msgstr "出售：%d金币"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "出售：走到商人身边按 %s · Tab：关闭"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "出售仓库和背包里的全部战利品。保留：已锁定的（Ctrl+点击）、炸弹、钥匙、卷轴、任务宝石。"
 
 msgid "Verkauft für %d Gold"
 msgstr "以%d金币售出"

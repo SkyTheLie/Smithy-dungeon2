@@ -140,6 +140,8 @@ var _sort_button: Button
 ## "Alle Beute verkaufen" and whether Egon asked already (the next click sells).
 var _sell_all_button: Button
 var _sell_all_asked: bool = false
+## "Heute verdient: …" over Egon after coming home (show_day_earned).
+var _earned_label: Label
 ## Buying back: one place per remembered sale (StashComfort.sold_today).
 var _buy_back_slots: Array[ShopSlot] = []
 ## One line of keys at the bottom (can be switched off in the settings).
@@ -185,6 +187,9 @@ func _ready() -> void:
 	egon.name = "EgonScenes"
 	add_child(egon)
 	egon.setup(self)
+	# What the runs since the last visit brought (gold and the worth of the new loot).
+	var day_earned: Dictionary = MetaState.take_day_earned()
+	var earned: int = int(day_earned.get("gold", 0))
 	if not MetaState.tutorial_done():
 		egon.run_tutorial()
 	elif MetaState.ruby_due():
@@ -198,8 +203,11 @@ func _ready() -> void:
 		_announce_quest(_new_quest())
 	elif not MetaState.last_death_cause().is_empty():
 		_dialog.bark(death_line(MetaState.last_death_cause()))
+	elif earned >= int(_day_earned_rules().get("greedy_from", 0)) and earned > 0:
+		_bark("earned")
 	# Egon comments a death only at the next visit.
 	MetaState.set_last_death_cause("")
+	show_day_earned(earned, int(day_earned.get("days", 1)))
 
 
 # --- Building ---------------------------------------------------------------------
@@ -798,13 +806,14 @@ func sell_all_loot() -> void:
 	var offer: Dictionary = StashComfort.all_loot_offer()
 	if int(offer["pieces"]) <= 0:
 		_sell_all_asked = false
-		_dialog.bark(Language.translate("Da ist keine Beute, die ich dir abkaufen könnte."))
+		_bark("sell_all_none")
 		AudioManager.play_sound("denied")
 		return
 	if not _sell_all_asked:
 		_sell_all_asked = true
 		_sell_all_button.text = Language.translate("Sicher? %d Gold") % int(offer["gold"])
-		_dialog.bark(Language.translate("%d Teile für %d Gold. Nochmal klicken, dann gehört's mir.") % [int(offer["pieces"]), int(offer["gold"])])
+		var ask: String = Language.translate(String((Content.story("barks") as Dictionary).get("sell_all_ask", "")))
+		_dialog.bark(ask % [int(offer["pieces"]), int(offer["gold"])])
 		AudioManager.play_sound("denied", 1.2)
 		return
 	_sell_all_asked = false
@@ -1421,6 +1430,54 @@ func death_line(cause: String) -> String:
 		key = "boss" if String(enemy.get("ai", "")) == "boss" else "enemy"
 	var line: String = Language.translate(String(lines.get(key, lines.get("enemy", ""))))
 	return line % enemy_name if line.contains("%s") else line
+
+
+# --- Coming home: "Heute verdient" (data/shop.json day_earned) -----------------------------
+
+static func _day_earned_rules() -> Dictionary:
+	return Content.shop().get("day_earned", {})
+
+
+## "Heute verdient: 340 Gold" pops up over Egon and floats away; above greedy_from Egon's eyes
+## light up (he flashes gold and hops) and the coins ring. Nothing for 0. After more than one
+## day without a visit (R on the end screen): "Seit deinem letzten Besuch: …".
+func show_day_earned(gold: int, days: int = 1) -> void:
+	if gold <= 0:
+		return
+	var rules: Dictionary = _day_earned_rules()
+	var text: String = Language.translate("Heute verdient: %d Gold") % gold
+	if days > 1:
+		text = Language.translate("Seit deinem letzten Besuch: %d Gold") % gold
+	_earned_label = _label(text, 14, GOLD_COLOR)
+	_earned_label.name = "DayEarned"
+	_earned_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_earned_label.size = Vector2(200, 20)
+	_earned_label.position = _merchant_base + Vector2(-60, -24)
+	_earned_label.pivot_offset = _earned_label.size / 2.0
+	_earned_label.scale = Vector2.ONE * 0.3
+	_frame.add_child(_earned_label)
+	var tween := _earned_label.create_tween()
+	tween.tween_property(_earned_label, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_interval(float(rules.get("show_seconds", 3.0)))
+	tween.tween_property(_earned_label, "position:y", _earned_label.position.y - 16, 0.6)
+	tween.parallel().tween_property(_earned_label, "modulate:a", 0.0, 0.6)
+	tween.tween_callback(_earned_label.queue_free)
+	AudioManager.play_sound("coin")
+	if gold < int(rules.get("greedy_from", 0)):
+		return
+	# Egon's greedy look: a gold flash and a little hop, the coins ring once more, higher.
+	var tint: Color = _merchant.modulate
+	var greedy := _merchant.create_tween()
+	greedy.tween_property(_merchant, "modulate", Color(1.4, 1.25, 0.6), 0.15)
+	greedy.parallel().tween_property(_merchant, "position", _merchant_base + Vector2(0, -6), 0.12)
+	greedy.tween_property(_merchant, "position", _merchant_base, 0.18).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	greedy.tween_property(_merchant, "modulate", tint, 0.5)
+	greedy.tween_callback(AudioManager.play_sound.bind("coin", 1.4))
+
+
+## The "Heute verdient" label while it shows (null otherwise; tests).
+func get_day_earned_label() -> Label:
+	return _earned_label if is_instance_valid(_earned_label) else null
 
 
 func _bark(key: String) -> void:

@@ -1218,6 +1218,8 @@ static func ruby_reward() -> Dictionary:
 ## Death: coins 0 and only the safe places. Returns the gold stolen from the box.
 static func end_run(coins: int, kept: Array[Dictionary], rng: RandomNumberGenerator) -> int:
 	var gold_home: int = maxi(0, coins)
+	# The loot that went into the dungeon (the bag at home), for "Heute verdient".
+	var loot_before: int = _loot_value(read_value("bag", []))
 	var list: Array[Dictionary] = stash()
 	# What comes home stays in the bag (on its cells); only what has no room there goes into the
 	# stash. Egon's errand ruby goes into the stash (he takes it from there).
@@ -1248,6 +1250,7 @@ static func end_run(coins: int, kept: Array[Dictionary], rng: RandomNumberGenera
 		var over: int = bag.add(id, count)
 		for i in over:
 			list.append({"id": id, "count": 1})
+	_add_day_earned(gold_home + _loot_value(kept) - loot_before)
 	write_value("bag", bag.contents())
 	write_stash(list)
 	if gold_home > 0:
@@ -1262,6 +1265,34 @@ static func end_run(coins: int, kept: Array[Dictionary], rng: RandomNumberGenera
 	write_value("last_theft", stolen)
 	save_game()
 	return stolen
+
+
+## What Egon would pay for the loot in `places` ({id, count}; gold, gear and relics not counted).
+static func _loot_value(places: Variant) -> int:
+	var total: int = 0
+	if not places is Array:
+		return total
+	for entry: Variant in places:
+		if entry is Dictionary and is_loot(entry) and not Bag.is_piece(entry) and String((entry as Dictionary).get("id", "")) != Bag.GOLD:
+			total += ShopGoods.sell_price(entry)
+	return total
+
+
+## Earned since the last visit at Egon's (end_run adds every run, the shop takes it once):
+## gold brought home plus the worth of the new loot (less than 0 counts as 0).
+static func _add_day_earned(gold: int) -> void:
+	var earned: Dictionary = (read_value("day_earned", {}) as Dictionary).duplicate()
+	earned["gold"] = int(earned.get("gold", 0)) + maxi(0, gold)
+	earned["days"] = int(earned.get("days", 0)) + 1
+	write_value("day_earned", earned)
+
+
+## Takes what was earned since the last visit: {gold, days} ({} = nothing, or already taken).
+static func take_day_earned() -> Dictionary:
+	var earned: Variant = read_value("day_earned", {})
+	write_value("day_earned", {})
+	save_game()
+	return (earned as Dictionary).duplicate() if earned is Dictionary else {}
 
 
 # --- The bag at home (what comes back from the dungeon stays in it) --------------------
