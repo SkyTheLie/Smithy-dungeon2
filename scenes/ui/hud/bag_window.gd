@@ -208,6 +208,9 @@ func _build() -> void:
 	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.55))
 	title_row.add_child(title)
 	title_row.add_child(filter_button)
+	title.add_theme_color_override("font_outline_color", UiStyle.OUTLINE)
+	title.add_theme_constant_override("outline_size", 3)
+	column.add_child(UiStyle.divider_line())
 	filter_panel = PickupFilterPanel.new()
 	filter_panel.hide()
 	filter_panel.changed.connect(_refresh_filter_button)
@@ -313,7 +316,7 @@ func _span_of(section: String) -> Vector2i:
 
 func _new_panel() -> PanelContainer:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _box(PANEL_COLOR, PANEL_BORDER, 2, 5))
+	panel.add_theme_stylebox_override("panel", UiStyle.panel())
 	return panel
 
 

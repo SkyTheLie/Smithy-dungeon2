@@ -19,8 +19,6 @@ const LOCK_COLOR := Color(1.0, 0.85, 0.3)
 var show_sell_value: bool = false
 var _alt_was: bool = false
 
-const CELL_COLOR := Color(0.18, 0.14, 0.12, 0.92)
-const CELL_LINE := Color(0.32, 0.27, 0.24)
 const PRICE_COLOR := Color(1.0, 0.86, 0.35)
 const FIT_COLOR := Color(0.3, 0.9, 0.35, 0.45)
 const SWAP_COLOR := Color(1.0, 0.85, 0.3, 0.45)
@@ -120,9 +118,7 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	for y in grid.y:
 		for x in grid.x:
-			var cell := Rect2(Vector2(x, y) * cell_px, Vector2(cell_px, cell_px)).grow(-0.5)
-			draw_rect(cell, CELL_COLOR)
-			draw_rect(cell, CELL_LINE, false, 1.0)
+			UiStyle.draw_cell(self, UiStyle.slot(), Rect2(Vector2(x, y) * cell_px, Vector2(cell_px, cell_px)))
 	var font: Font = get_theme_default_font()
 	for i in pieces.size():
 		if not pieces[i] is Dictionary or not ItemGrid.is_placed(pieces[i]):
@@ -131,8 +127,7 @@ func _draw() -> void:
 		var rect: Rect2 = _local_rect(piece).grow(-1.5)
 		var color: Color = Rarity.color(ShopSlot.rarity_of(piece))
 		var faint: float = 0.35 if i == faint_index else 1.0
-		draw_rect(rect, Color(color, (0.3 if i == _hover else 0.16) * faint))
-		draw_rect(rect, Color(color, faint), false, 1.5)
+		UiStyle.draw_piece(self, rect, color, i == _hover, faint)
 		BagBoard.draw_icon(self, _icons[i] if i < _icons.size() else null, rect.grow(-1.0), bool(piece.get("rot", false)))
 		if faint < 1.0:
 			draw_rect(rect, Color(0, 0, 0, 0.5))

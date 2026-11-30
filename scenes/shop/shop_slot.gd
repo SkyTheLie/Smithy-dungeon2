@@ -135,7 +135,7 @@ func _refresh() -> void:
 		_icon.modulate = Color(1, 1, 1, hint_alpha)
 		_count.text = ""
 		tooltip_text = hint_name
-		add_theme_stylebox_override("panel", box(SLOT_COLOR, EMPTY_BORDER, 2))
+		add_theme_stylebox_override("panel", UiStyle.slot())
 		return
 	_icon.texture = icon_of_piece(entry)
 	_icon.modulate = Color.WHITE
@@ -146,7 +146,7 @@ func _refresh() -> void:
 		_count.text = str(int(entry.get("count", 1))) if int(entry.get("count", 1)) > 1 else ""
 		_count.remove_theme_color_override("font_color")
 	tooltip_text = describe(entry, show_price)
-	add_theme_stylebox_override("panel", box(SLOT_COLOR, Rarity.color(rarity_of(entry)), 2))
+	add_theme_stylebox_override("panel", UiStyle.framed(Rarity.color(rarity_of(entry))))
 
 
 # --- Texts and pictures (also for the hero panel) ----------------------------------------

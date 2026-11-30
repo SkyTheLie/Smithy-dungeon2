@@ -41,7 +41,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 10
 
 [node name="Scroll" type="ScrollContainer" parent="VBox/Body"]
-custom_minimum_size = Vector2(262, 230)
+custom_minimum_size = Vector2(262, 218)
 layout_mode = 2
 horizontal_scroll_mode = 0
 

@@ -16,10 +16,6 @@ signal shift_clicked(index: int)
 signal double_clicked(index: int)
 signal dropped
 
-const CELL_COLOR := Color(0.2, 0.15, 0.13)
-const CELL_LINE := Color(0.33, 0.27, 0.23)
-const SAFE_CELL := Color(0.3, 0.24, 0.1)
-const SAFE_LINE := Color(1.0, 0.78, 0.3)
 const FIT_COLOR := Color(0.3, 0.9, 0.35, 0.45)
 const SWAP_COLOR := Color(1.0, 0.85, 0.3, 0.45)
 const BAD_COLOR := Color(1.0, 0.25, 0.2, 0.45)
@@ -107,20 +103,14 @@ func _draw() -> void:
 	var backpack_colors: Dictionary = {}
 	for cell: Vector2i in bag.section_cells(section):
 		var holder_id: String = bag.cells[cell]
-		var fill: Color = CELL_COLOR
-		var line: Color = CELL_LINE
-		if holder_id == Bag.SAFE:
-			fill = SAFE_CELL
-			line = SAFE_LINE.darkened(0.3)
-		elif not holder_id.is_empty():
+		var rect: Rect2 = _rect_of(cell, Vector2i.ONE)
+		UiStyle.draw_cell(self, UiStyle.slot_safe() if holder_id == Bag.SAFE else UiStyle.slot(), rect)
+		# Backpack cells: the slot tinted in the backpack's colour.
+		if not holder_id.is_empty() and holder_id != Bag.SAFE:
 			if not backpack_colors.has(holder_id):
 				var rgb: Array = BagLayout.backpack(holder_id).get("color", [0.4, 0.3, 0.25])
 				backpack_colors[holder_id] = Color(float(rgb[0]), float(rgb[1]), float(rgb[2]))
-			fill = (backpack_colors[holder_id] as Color).darkened(0.55)
-			line = (backpack_colors[holder_id] as Color).darkened(0.15)
-		var rect: Rect2 = _rect_of(cell, Vector2i.ONE)
-		draw_rect(rect.grow(-0.5), fill)
-		draw_rect(rect.grow(-0.5), line, false, 1.0)
+			draw_rect(rect.grow(-2.0), Color((backpack_colors[holder_id] as Color).darkened(0.15), 0.3))
 	var font: Font = get_theme_default_font()
 	for i in bag.size():
 		var place: Dictionary = bag.get_place(i)
@@ -129,8 +119,7 @@ func _draw() -> void:
 			continue
 		var rect: Rect2 = _rect_of(at, Bag.footprint(place)).grow(-1.5)
 		var tier_color: Color = Rarity.color(ShopSlot.rarity_of(place))
-		draw_rect(rect, Color(tier_color, 0.16 if i != _hover_index else 0.32))
-		draw_rect(rect, tier_color, false, 1.5)
+		UiStyle.draw_piece(self, rect, tier_color, i == _hover_index)
 		draw_icon(self, icon_of_place(place), rect, bool(place["rot"]))
 		# Stackable loot (bombs, coins, ore) always shows its number, also a single one.
 		if (int(place["count"]) > 1 or bag.stack_of(String(place["id"])) > 1) and font:

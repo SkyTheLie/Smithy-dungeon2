@@ -45,10 +45,13 @@ func _ready() -> void:
 	box.add_child(header)
 	var title := _label(Language.translate("Dungeon-Brett"), COLOR_TITLE, 20)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.add_theme_color_override("font_outline_color", UiStyle.OUTLINE)
+	title.add_theme_constant_override("outline_size", 4)
 	header.add_child(title)
 	_close_button = _button(Language.translate("Schließen"))
 	_close_button.pressed.connect(hide)
 	header.add_child(_close_button)
+	box.add_child(UiStyle.divider_line())
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", 10)

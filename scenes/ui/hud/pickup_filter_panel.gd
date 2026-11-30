@@ -19,13 +19,7 @@ var _values: Dictionary[String, Label] = {}
 func _ready() -> void:
 	name = "PickupFilter"
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.07, 0.06, 0.98)
-	style.border_color = ON_COLOR
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(2)
-	style.set_content_margin_all(6)
-	add_theme_stylebox_override("panel", style)
+	add_theme_stylebox_override("panel", UiStyle.panel())
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 3)
 	add_child(column)

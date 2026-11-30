@@ -39,6 +39,8 @@ func _ready() -> void:
 	add_child(column)
 	var title := _label(Language.translate("Einstellungen"), COLOR_TITLE, 18)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_outline_color", UiStyle.OUTLINE)
+	title.add_theme_constant_override("outline_size", 4)
 	column.add_child(title)
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 2)
