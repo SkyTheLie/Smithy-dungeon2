@@ -35,6 +35,9 @@ var _tab_buttons: Array[Button] = []
 
 func _ready() -> void:
 	%Close.pressed.connect(close)
+	var title := get_node_or_null("VBox/Title") as Label
+	if title:
+		title.add_theme_color_override("font_outline_color", UiStyle.OUTLINE)
 	var scroll: Node = _grid.get_parent()
 	scroll.remove_child(_grid)
 	_sections = VBoxContainer.new()
@@ -135,9 +138,18 @@ func _section_title(tier: int) -> Label:
 	return title
 
 
+## A picture in the grid: the slot of the UI kit (gold edge under the mouse).
+static func _slot_look(slot: Button) -> void:
+	slot.add_theme_stylebox_override("normal", UiStyle.slot_padded())
+	slot.add_theme_stylebox_override("pressed", UiStyle.slot_padded(true))
+	slot.add_theme_stylebox_override("hover", UiStyle.slot_padded(true))
+	slot.add_theme_stylebox_override("hover_pressed", UiStyle.slot_padded(true))
+
+
 func _slot(id: String) -> Button:
 	var known: bool = Progress.is_discovered(id)
 	var slot := Button.new()
+	_slot_look(slot)
 	slot.custom_minimum_size = SLOT_SIZE
 	slot.focus_mode = Control.FOCUS_NONE
 	slot.expand_icon = true
@@ -248,6 +260,7 @@ func _build_enemies() -> void:
 
 func _enemy_slot(id: String) -> Button:
 	var slot := Button.new()
+	_slot_look(slot)
 	slot.name = "Enemy_" + id
 	slot.custom_minimum_size = SLOT_SIZE
 	slot.focus_mode = Control.FOCUS_NONE

@@ -29,7 +29,8 @@ var _desc: Label
 var _hint: Label
 var _count: Label
 var _next: Button
-var _style: StyleBoxFlat
+## The line under the title (in the tier colour of an achievement).
+var _line: Panel
 
 
 ## Something new: waits in `pending` and plays the melody (the window comes when there is time).
@@ -56,21 +57,19 @@ func _ready() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "Panel"
 	panel.custom_minimum_size = PANEL_SIZE
-	var style := StyleBoxFlat.new()
-	_style = style
-	style.bg_color = Color(0.13, 0.1, 0.12, 0.97)
-	style.border_color = Color(1.0, 0.8, 0.35)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(3)
-	style.set_content_margin_all(8)
-	panel.add_theme_stylebox_override("panel", style)
+	panel.add_theme_stylebox_override("panel", UiStyle.panel())
 	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 4)
 	panel.add_child(box)
 	_title = _label(13, Color(1.0, 0.82, 0.35))
+	_title.add_theme_color_override("font_outline_color", UiStyle.OUTLINE)
+	_title.add_theme_constant_override("outline_size", 3)
 	box.add_child(_title)
+	_line = UiStyle.divider_line(PANEL_SIZE.x - 40)
+	_line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(_line)
 	var holder := CenterContainer.new()
 	box.add_child(holder)
 	_plate = ColorRect.new()
@@ -162,11 +161,13 @@ func _show_first() -> void:
 	_name.text = Language.translate(String(data.get("name", id)))
 	_desc.text = Language.translate(String(data.get("desc", "")))
 	_hint.text = "" if achievement else Language.translate("Kann ab jetzt im Dungeon auftauchen")
-	_style.border_color = Color(1.0, 0.8, 0.35)
+	_title.add_theme_color_override("font_color", UiStyle.GOLD)
+	_line.modulate = Color.WHITE
 	if achievement:
-		# Its tier (Kupfer … Platin) colours the frame; below: what it unlocks.
+		# Its tier (Kupfer … Platin) colours the title and the line; below: what it unlocks.
 		var tier: int = int(data.get("tier", 1))
-		_style.border_color = Content.achievement_color(tier)
+		_title.add_theme_color_override("font_color", Content.achievement_color(tier).lightened(0.15))
+		_line.modulate = Content.achievement_color(tier).lightened(0.3)
 		_title.text = "%s · %s" % [Language.translate("Erfolg erreicht!"), Language.translate(String(Content.achievement_tier(tier).get("name", "")))]
 		var names: Array[String] = []
 		for reward: String in Content.achievement_rewards(id):

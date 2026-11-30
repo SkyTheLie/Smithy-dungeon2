@@ -666,6 +666,9 @@ msgstr "A opala! Ela brilha! Quase tanto quanto meu futuro."
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "O rubi é meu! … Era."
 
+msgid "Der Stand ist verlassen. Heute ist kein Händler da."
+msgstr "A barraca está abandonada. Hoje não há mercador."
+
 msgid "Der Stein liegt in deinem Inventar!"
 msgstr "A pedra está no seu inventário!"
 
@@ -1002,6 +1005,9 @@ msgstr "Mensageiro veloz"
 msgid "Ein Anführer!"
 msgstr "Um líder!"
 
+msgid "Ein Ankäufer! Er kauft deine Beute."
+msgstr "Um comprador! Ele compra seu saque."
+
 msgid "Ein Berg aus Eis, oben tobt der Sturm. Unterwegs Wölfe, Harpyien und ein Greif. Egon empfiehlt warme Socken."
 msgstr "Uma montanha de gelo, com uma tempestade no topo. No caminho: lobos, harpias e um grifo. Egon recomenda meias quentes."
 
@@ -1080,6 +1086,9 @@ msgstr "Um mercador! Vá até ele e converse."
 msgid "Ein Kraut in Herzform. Egon kocht Tee daraus."
 msgstr "Uma erva em forma de coração. Egon faz chá com ela."
 
+msgid "Ein Krämer! Er verkauft ein Item und Vorräte."
+msgstr "Um mascate! Ele vende um item e suprimentos."
+
 msgid "Ein Licht für Egon"
 msgstr "Uma luz para Egon"
 
@@ -1103,6 +1112,9 @@ msgstr "Um portal se abre!"
 
 msgid "Ein Relikt-Platz mehr an deiner Figur."
 msgstr "Mais um espaço de relíquia no seu herói."
+
+msgid "Ein Reliktehändler! Sprich ihn an."
+msgstr "Um vendedor de relíquias! Fale com ele."
 
 msgid "Ein Rubin"
 msgstr "Um rubi"
@@ -2268,6 +2280,9 @@ msgstr "No pântano o chefe final carrega uma opala fátua. Bonita. Muito bonita
 msgid "Im Vulkan brodelt die Lava, ganz unten steht ein Tor. Egon war nie dort. Sagt er. Seine Stiefel sind aber angesengt."
 msgstr "No vulcão a lava borbulha, e lá no fundo há um portão. Egon nunca esteve lá. É o que ele diz. Mas as botas dele estão chamuscadas."
 
+msgid "Im sicheren Platz höchstens %d Gold (so viel, wie in deine Dose passt)"
+msgstr "No máximo %d de ouro no lugar seguro (o que cabe no seu cofrinho)"
+
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "Você não leva ouro para a masmorra. Lá embaixo meu colega compra seu espólio, quase tão honesto quanto eu."
 
@@ -2969,6 +2984,9 @@ msgstr "Próximo"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "No alto do Pico Gelado o chefe final tem uma água-marinha gelada. Traga para mim. Luvas eu tenho. Por uma pequena taxa."
+
+msgid "Oben: Relikte kaufen · Tab: schließen"
+msgstr "Em cima: comprar relíquias · Tab: fechar"
 
 msgid "Obsidianwächter"
 msgstr "Guardião de obsidiana"

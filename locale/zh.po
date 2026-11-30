@@ -666,6 +666,9 @@ msgstr "蛋白石！它在发光！差不多跟我的前途一样亮。"
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "红宝石是我的！……曾经是。"
 
+msgid "Der Stand ist verlassen. Heute ist kein Händler da."
+msgstr "摊位空无一人。今天没有商人。"
+
 msgid "Der Stein liegt in deinem Inventar!"
 msgstr "石头在你的背包里！"
 
@@ -1002,6 +1005,9 @@ msgstr "疾行信使"
 msgid "Ein Anführer!"
 msgstr "首领！"
 
+msgid "Ein Ankäufer! Er kauft deine Beute."
+msgstr "收购商！他会买下你的战利品。"
+
 msgid "Ein Berg aus Eis, oben tobt der Sturm. Unterwegs Wölfe, Harpyien und ein Greif. Egon empfiehlt warme Socken."
 msgstr "一座冰山，山顶狂风肆虐。路上有狼、鹰身女妖和一只狮鹫。埃贡建议穿厚袜子。"
 
@@ -1080,6 +1086,9 @@ msgstr "一个商人！走过去和他说话。"
 msgid "Ein Kraut in Herzform. Egon kocht Tee daraus."
 msgstr "心形的草药。埃贡拿它泡茶。"
 
+msgid "Ein Krämer! Er verkauft ein Item und Vorräte."
+msgstr "小贩！他出售一件物品和补给。"
+
 msgid "Ein Licht für Egon"
 msgstr "给埃贡的光"
 
@@ -1103,6 +1112,9 @@ msgstr "传送门打开了！"
 
 msgid "Ein Relikt-Platz mehr an deiner Figur."
 msgstr "角色多一个圣物格。"
+
+msgid "Ein Reliktehändler! Sprich ihn an."
+msgstr "遗物商人！和他谈谈。"
 
 msgid "Ein Rubin"
 msgstr "一颗红宝石"
@@ -2268,6 +2280,9 @@ msgstr "沼泽里的最终首领带着一颗鬼火蛋白石。好看。非常好
 msgid "Im Vulkan brodelt die Lava, ganz unten steht ein Tor. Egon war nie dort. Sagt er. Seine Stiefel sind aber angesengt."
 msgstr "火山里岩浆翻滚，最深处有一道门。埃贡从没去过。他是这么说的。可他的靴子被烧焦了。"
 
+msgid "Im sicheren Platz höchstens %d Gold (so viel, wie in deine Dose passt)"
+msgstr "安全位最多放%d金币（与你的存钱罐容量相同）"
+
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "进地牢可不带金币。下面我的同行会收你的战利品，差不多和我一样诚实。"
 
@@ -2969,6 +2984,9 @@ msgstr "下一个"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "霜峰顶上的最终首领有一颗霜冻海蓝宝石。拿来给我。手套我有。收点小钱就行。"
+
+msgid "Oben: Relikte kaufen · Tab: schließen"
+msgstr "上方：购买遗物 · Tab：关闭"
 
 msgid "Obsidianwächter"
 msgstr "黑曜石守卫"

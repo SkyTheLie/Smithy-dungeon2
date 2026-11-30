@@ -18,8 +18,6 @@ signal changed
 signal sell_clicked(index: int)
 
 const AREA_DOT := Color(1.0, 0.9, 0.7, 0.12)
-const BAG_FILL := Color(0.3, 0.22, 0.17)
-const BAG_LINE := Color(0.55, 0.4, 0.28)
 const OK_COLOR := Color(0.3, 0.9, 0.35, 0.45)
 const BAD_COLOR := Color(1.0, 0.25, 0.2, 0.45)
 ## The picture of an attached backpack is faint: its cells and the loot on them stay clear.
@@ -117,9 +115,7 @@ func _draw() -> void:
 			draw_rect(Rect2(Vector2(x, y) * cell_px + Vector2(cell_px, cell_px) / 2.0 - Vector2.ONE, Vector2(2, 2)), AREA_DOT)
 	draw_rect(Rect2(Vector2.ZERO, size), Color(AREA_DOT, 0.3), false, 1.0)
 	for cell: Vector2i in BagLayout.base_cells():
-		var rect: Rect2 = _rect_of(cell, Vector2i.ONE).grow(-0.5)
-		draw_rect(rect, BAG_FILL)
-		draw_rect(rect, BAG_LINE, false, 1.0)
+		UiStyle.draw_cell(self, UiStyle.slot(), _rect_of(cell, Vector2i.ONE))
 	var font: Font = get_theme_default_font()
 	if font:
 		var bag_rect: Rect2 = _rect_of(Vector2i.ZERO, Vector2i.ONE)
@@ -133,9 +129,9 @@ func _draw() -> void:
 		var id: String = String(placement["id"])
 		var color: Color = color_of(id)
 		for cell: Vector2i in BagLayout.cells_of(placement):
-			var rect: Rect2 = _rect_of(cell, Vector2i.ONE).grow(-0.5)
-			draw_rect(rect, color.darkened(0.45))
-			draw_rect(rect, color.darkened(0.1), false, 1.0)
+			var rect: Rect2 = _rect_of(cell, Vector2i.ONE)
+			UiStyle.draw_cell(self, UiStyle.slot(), rect)
+			draw_rect(rect.grow(-2.0), Color(color.darkened(0.2), 0.35))
 		var span: Vector2i = BagLayout.turned(BagLayout.backpack_size(id), bool(placement["rot"]))
 		var whole: Rect2 = _rect_of(Vector2i(int(placement["x"]), int(placement["y"])), span)
 		draw_rect(whole.grow(-1.0), color.lightened(0.2), false, 2.0)
@@ -150,8 +146,7 @@ func _draw() -> void:
 			continue
 		var rect: Rect2 = _rect_of(at, Bag.footprint(place)).grow(-1.0)
 		var color: Color = Rarity.color(ShopSlot.rarity_of(place))
-		draw_rect(rect, Color(color, 0.22))
-		draw_rect(rect, color, false, 1.0)
+		UiStyle.draw_piece(self, rect, color, false)
 		BagBoard.draw_icon(self, _loot_icons[i], rect.grow(-0.5), bool(place.get("rot", false)))
 	if not _drop_hint.is_empty():
 		draw_rect(_rect_of(_drop_hint["cell"], _drop_hint["span"]), _drop_hint["color"])

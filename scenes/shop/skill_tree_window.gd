@@ -30,6 +30,8 @@ func _ready() -> void:
 	title.text = Language.translate("Skillbaum")
 	title.add_theme_font_size_override("font_size", 18)
 	title.add_theme_color_override("font_color", COLOR_TITLE)
+	title.add_theme_color_override("font_outline_color", UiStyle.OUTLINE)
+	title.add_theme_constant_override("outline_size", 4)
 	top.add_child(title)
 	_header = Label.new()
 	_header.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

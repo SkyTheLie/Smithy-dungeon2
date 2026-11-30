@@ -666,6 +666,9 @@ msgstr "オパールだ！光ってる！俺の未来くらい明るい。"
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "ルビーは俺のものだ！……だった。"
 
+msgid "Der Stand ist verlassen. Heute ist kein Händler da."
+msgstr "露店は空っぽだ。今日は商人がいない。"
+
 msgid "Der Stein liegt in deinem Inventar!"
 msgstr "石は君の持ち物にある！"
 
@@ -1002,6 +1005,9 @@ msgstr "早飛脚"
 msgid "Ein Anführer!"
 msgstr "リーダーだ！"
 
+msgid "Ein Ankäufer! Er kauft deine Beute."
+msgstr "買い取り屋だ！戦利品を買ってくれる。"
+
 msgid "Ein Berg aus Eis, oben tobt der Sturm. Unterwegs Wölfe, Harpyien und ein Greif. Egon empfiehlt warme Socken."
 msgstr "氷の山、頂上では嵐が荒れ狂う。道中には狼、ハーピー、グリフォン。エゴンのおすすめは暖かい靴下。"
 
@@ -1080,6 +1086,9 @@ msgstr "商人だ！近づいて話しかけよう。"
 msgid "Ein Kraut in Herzform. Egon kocht Tee daraus."
 msgstr "ハート形の薬草。エゴンはお茶にする。"
 
+msgid "Ein Krämer! Er verkauft ein Item und Vorräte."
+msgstr "行商人だ！アイテムと物資を売っている。"
+
 msgid "Ein Licht für Egon"
 msgstr "エゴンに光を"
 
@@ -1103,6 +1112,9 @@ msgstr "ポータルが開いた！"
 
 msgid "Ein Relikt-Platz mehr an deiner Figur."
 msgstr "キャラのレリック枠が1つ増える。"
+
+msgid "Ein Reliktehändler! Sprich ihn an."
+msgstr "レリック商人だ！話しかけよう。"
 
 msgid "Ein Rubin"
 msgstr "ルビー1つ"
@@ -2268,6 +2280,9 @@ msgstr "沼では最後のボスが鬼火のオパールを持っている。き
 msgid "Im Vulkan brodelt die Lava, ganz unten steht ein Tor. Egon war nie dort. Sagt er. Seine Stiefel sind aber angesengt."
 msgstr "火山の中では溶岩が煮えたぎり、一番下には門がある。エゴンは行ったことがない。と本人は言う。でもブーツが焦げている。"
 
+msgid "Im sicheren Platz höchstens %d Gold (so viel, wie in deine Dose passt)"
+msgstr "安全な場所には最大%dゴールド（貯金箱に入る分だけ）"
+
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "ダンジョンに金は持っていけない。下ではオレの同業者が戦利品を買う。オレとほぼ同じくらい正直なヤツさ。"
 
@@ -2969,6 +2984,9 @@ msgstr "次へ"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "霜の峰の上で、最後のボスが霜のアクアマリンを持っている。持ってきてくれ。手袋ならある。ちょっとした手数料でね。"
+
+msgid "Oben: Relikte kaufen · Tab: schließen"
+msgstr "上：レリックを買う・Tab：閉じる"
 
 msgid "Obsidianwächter"
 msgstr "黒曜石の守護者"

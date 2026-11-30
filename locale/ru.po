@@ -666,6 +666,9 @@ msgstr "Опал! Он светится! Почти как моё будущее
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "Рубин мой! … Был."
 
+msgid "Der Stand ist verlassen. Heute ist kein Händler da."
+msgstr "Прилавок пуст. Сегодня торговца нет."
+
 msgid "Der Stein liegt in deinem Inventar!"
 msgstr "Камень у тебя в инвентаре!"
 
@@ -1002,6 +1005,9 @@ msgstr "Гонец"
 msgid "Ein Anführer!"
 msgstr "Вожак!"
 
+msgid "Ein Ankäufer! Er kauft deine Beute."
+msgstr "Скупщик! Он покупает твою добычу."
+
 msgid "Ein Berg aus Eis, oben tobt der Sturm. Unterwegs Wölfe, Harpyien und ein Greif. Egon empfiehlt warme Socken."
 msgstr "Ледяная гора, на вершине бушует буря. По пути волки, гарпии и грифон. Эгон советует тёплые носки."
 
@@ -1080,6 +1086,9 @@ msgstr "Торговец! Подойди и поговори с ним."
 msgid "Ein Kraut in Herzform. Egon kocht Tee daraus."
 msgstr "Трава в форме сердца. Эгон заваривает из неё чай."
 
+msgid "Ein Krämer! Er verkauft ein Item und Vorräte."
+msgstr "Лавочник! Продаёт предмет и припасы."
+
 msgid "Ein Licht für Egon"
 msgstr "Огонёк для Эгона"
 
@@ -1103,6 +1112,9 @@ msgstr "Открывается портал!"
 
 msgid "Ein Relikt-Platz mehr an deiner Figur."
 msgstr "Ещё одна ячейка реликвии у героя."
+
+msgid "Ein Reliktehändler! Sprich ihn an."
+msgstr "Торговец реликвиями! Поговори с ним."
 
 msgid "Ein Rubin"
 msgstr "Рубин"
@@ -2268,6 +2280,9 @@ msgstr "На болоте финальный босс носит огненны�
 msgid "Im Vulkan brodelt die Lava, ganz unten steht ein Tor. Egon war nie dort. Sagt er. Seine Stiefel sind aber angesengt."
 msgstr "В вулкане кипит лава, а в самом низу стоят врата. Эгон там никогда не был. Так он говорит. Но сапоги у него опалены."
 
+msgid "Im sicheren Platz höchstens %d Gold (so viel, wie in deine Dose passt)"
+msgstr "В надёжном месте не больше %d золота (сколько влезает в твою копилку)"
+
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "В подземелье золото не берёшь. Внизу мой коллега купит у тебя добычу, почти такой же честный, как я."
 
@@ -2969,6 +2984,9 @@ msgstr "Далее"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "Наверху Морозной вершины у финального босса морозный аквамарин. Принеси его мне. Перчатки у меня есть. За скромную плату."
+
+msgid "Oben: Relikte kaufen · Tab: schließen"
+msgstr "Сверху: купить реликвии · Tab: закрыть"
 
 msgid "Obsidianwächter"
 msgstr "Обсидиановый страж"

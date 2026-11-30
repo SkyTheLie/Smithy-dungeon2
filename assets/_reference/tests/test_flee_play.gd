@@ -40,8 +40,8 @@ func _no_coins() -> void:
 	check(pickups.is_empty(), "no coins lie in the dungeon")
 
 
-## The merchant buys only in his trade window: in the shop room, near him, F (right click there);
-## Tab in the shop room does not sell. He offers a relic once the player found items.
+## The buyer buys only in his trade window: in the shop room, near him, F (right click there);
+## Tab in the shop room does not sell. The relic merchant offers relics once items were found.
 func _sell_in_shop() -> void:
 	var window: CanvasLayer = scene.get("bag_window")
 	var bag: Object = run_state.get("bag")
@@ -59,6 +59,9 @@ func _sell_in_shop() -> void:
 	var room: Node3D = (dungeon.get("rooms") as Dictionary)[shop_cell]
 	player.global_position = room.global_position + Vector3(0, 0, 3.0)
 	check(await wait_until(func() -> bool: return dungeon.get("current_cell") == shop_cell, 1.0), "in the shop room")
+	# Today the buyer stands there (the room can also be empty or have another merchant).
+	dungeon.call("open_shop", "buyer")
+	check_eq(dungeon.get("merchant_kind"), "buyer", "the buyer is there")
 	var right := InputEventMouseButton.new()
 	right.button_index = MOUSE_BUTTON_RIGHT
 	right.pressed = true
@@ -94,13 +97,17 @@ func _sell_in_shop() -> void:
 	bag.call("remove", "gold", int(run_state.get("coins")))
 
 
-## The merchant's relic: bought with the gold of the bag, it goes into the inventory at home.
+## The relic merchant: a relic bought with the gold of the bag goes into the inventory at home.
 func _relic(window: CanvasLayer) -> void:
-	var relic: Dictionary = dungeon.get("merchant_relic")
-	if relic.is_empty():
+	dungeon.call("open_shop", "relics")
+	var relics: Array = dungeon.get("merchant_relics")
+	if relics.is_empty():
 		# Nothing found yet in this save: give him one to offer.
-		relic = script("res://scripts/systems/shop_goods.gd").call("make_relic", "leichte_feder")
-		dungeon.set("merchant_relic", relic)
+		var made: Dictionary = script("res://scripts/systems/shop_goods.gd").call("make_relic", "leichte_feder")
+		(dungeon.get("merchant_relics") as Array).append(made)
+		dungeon.set("merchant_kind", "relics")
+	var relic: Dictionary = (dungeon.get("merchant_relics") as Array)[0]
+	var count_before: int = (dungeon.get("merchant_relics") as Array).size()
 	var price: int = int(relic["price"])
 	check(price > 0, "the relic has a price")
 	check(not dungeon.call("buy_relic"), "not outside the trade window")
@@ -115,7 +122,7 @@ func _relic(window: CanvasLayer) -> void:
 	var stash: Array = meta.call("stash")
 	check_eq(stash.size(), before + 1, "it lies at home in the inventory")
 	check(stash.size() > 0 and bool((stash.back() as Dictionary).get("relic", false)) and String((stash.back() as Dictionary).get("id", "")) == String(relic["id"]), "as a relic")
-	check(not (window.get("_offer") as Control).visible and (dungeon.get("merchant_relic") as Dictionary).is_empty(), "only once")
+	check_eq((dungeon.get("merchant_relics") as Array).size(), count_before - 1, "only once: it left his offers")
 	window.call("close")
 	paused = false
 

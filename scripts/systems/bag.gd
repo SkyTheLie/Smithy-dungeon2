@@ -15,6 +15,9 @@ extends RefCounted
 ## A piece of gear, a relic or a potion brought from the stash at home (is_piece) is a place too,
 ## with its own fields (rarity / relic, left / potion) and count 1; it never stacks, its size is
 ## ShopGoods.piece_size. Put in with put_place / add_piece, not with add / put_at.
+## Gold in the safe place: at most safe_gold_limit (the size of the money box at home,
+## MetaState.box_limit: 200 at first, more with the skill Größere Dose); what does not fit there
+## stays in the bag (add, move_to and put_at keep to it).
 ## Places are addressed by their index in `places`; it changes when a place is taken out.
 ## Cells of the safe place lie far right of the bag (SAFE_ORIGIN), so nothing reaches over both.
 
@@ -36,6 +39,8 @@ var places: Array[Dictionary] = []
 var stack_limit: int = 1
 ## Width and height of the safe place in cells.
 var safe_size := Vector2i(2, 2)
+## At most this much gold in the safe place (-1 = no limit); set from the money box.
+var safe_gold_limit: int = -1
 
 
 func _init() -> void:
@@ -46,6 +51,7 @@ func _init() -> void:
 	var safe: Array = settings.get("safe", [2, 2])
 	safe_size = Vector2i(maxi(1, int(safe[0])), maxi(1, int(safe[1]))) if safe.size() >= 2 else Vector2i(2, 2)
 	_build_safe()
+	safe_gold_limit = MetaState.box_limit()
 
 
 func _build_safe() -> void:
@@ -260,6 +266,26 @@ func remove(id: String, amount: int) -> bool:
 	return true
 
 
+## How much gold may still go into the safe place (safe_gold_limit minus the gold there, without
+## place `ignore`); a big number without a limit.
+func safe_gold_room(ignore: int = -1) -> int:
+	if safe_gold_limit < 0:
+		return 1 << 30
+	var there: int = 0
+	for i in places.size():
+		if i != ignore and is_safe(i) and String(places[i]["id"]) == GOLD:
+			there += int(places[i]["count"])
+	return maxi(0, safe_gold_limit - there)
+
+
+## How many of `id` may go onto `cell` now: all of `count`, or for gold in the safe place only
+## what safe_gold_room allows (without place `ignore`).
+func _allowed_on(cell: Vector2i, id: String, count: int, ignore: int = -1) -> int:
+	if id != GOLD or section_of(cell) != SAFE:
+		return count
+	return mini(count, safe_gold_room(ignore))
+
+
 ## How many of `id` would still fit into the bag (onto stacks, then into free spots).
 func room_for(id: String) -> int:
 	if Content.material(id).is_empty():
@@ -290,14 +316,17 @@ func add(id: String, amount: int) -> int:
 	var left: int = amount
 	for i: int in _bag_first():
 		if left > 0 and String(places[i]["id"]) == id:
-			var put: int = mini(left, stack_of(id) - int(places[i]["count"]))
+			var at := Vector2i(int(places[i]["x"]), int(places[i]["y"]))
+			var put: int = _allowed_on(at, id, mini(left, stack_of(id) - int(places[i]["count"])))
 			places[i]["count"] = int(places[i]["count"]) + put
 			left -= put
 	while left > 0:
 		var spot: Dictionary = _first_free({"id": id})
 		if spot.is_empty():
 			break
-		var put: int = mini(left, stack_of(id))
+		var put: int = _allowed_on(Vector2i(int(spot["x"]), int(spot["y"])), id, mini(left, stack_of(id)))
+		if put <= 0:
+			break
 		places.append({"id": id, "count": put, "x": int(spot["x"]), "y": int(spot["y"]), "rot": bool(spot["rot"])})
 		left -= put
 	if left < amount:
@@ -308,7 +337,7 @@ func add(id: String, amount: int) -> int:
 ## Puts `count` of `id` with its top left on `cell` (also in the safe place). false (nothing
 ## changes) if it does not fit there, the id is unknown or the count <= 0.
 func put_at(cell: Vector2i, id: String, count: int, rot: bool = false) -> bool:
-	if count <= 0 or Content.material(id).is_empty() or not fits(id, cell, rot):
+	if count <= 0 or Content.material(id).is_empty() or not fits(id, cell, rot) or _allowed_on(cell, id, count) < count:
 		return false
 	places.append({"id": id, "count": count, "x": cell.x, "y": cell.y, "rot": rot})
 	changed.emit()
@@ -355,6 +384,15 @@ func move_to(index: int, cell: Vector2i, rot: bool) -> bool:
 	if size_of(source).x == size_of(source).y:
 		rot = false
 	if fits_piece(source, cell, rot, [index]):
+		# Gold into the safe place: only up to its limit; the rest stays where it was.
+		var allowed: int = _allowed_on(cell, id, int(source["count"]), index)
+		if allowed <= 0:
+			return false
+		if allowed < int(source["count"]):
+			source["count"] = int(source["count"]) - allowed
+			places.append({"id": id, "count": allowed, "x": cell.x, "y": cell.y, "rot": rot})
+			changed.emit()
+			return true
 		source["x"] = cell.x
 		source["y"] = cell.y
 		source["rot"] = rot
@@ -375,6 +413,7 @@ func move_to(index: int, cell: Vector2i, rot: bool) -> bool:
 	var target: Dictionary = places[under[0]]
 	if String(target["id"]) == id and stack_of(id) > 1 and not is_piece(source) and not is_piece(target):
 		var put: int = mini(int(source["count"]), stack_of(id) - int(target["count"]))
+		put = _allowed_on(Vector2i(int(target["x"]), int(target["y"])), id, put, index)
 		if put <= 0:
 			return false
 		target["count"] = int(target["count"]) + put
@@ -383,8 +422,12 @@ func move_to(index: int, cell: Vector2i, rot: bool) -> bool:
 			places.remove_at(index)
 		changed.emit()
 		return true
-	# Swap: the dragged one to `cell`, the other one to where the dragged one was.
+	# Swap: the dragged one to `cell`, the other one to where the dragged one was (gold that would
+	# land in the safe place over its limit does not swap).
 	var old := Vector2i(int(source["x"]), int(source["y"]))
+	if _allowed_on(cell, id, int(source["count"]), index) < int(source["count"]) \
+			or _allowed_on(old, String(target["id"]), int(target["count"]), under[0]) < int(target["count"]):
+		return false
 	var old_rot: bool = bool(source["rot"])
 	var other_old := Vector2i(int(target["x"]), int(target["y"]))
 	var other_rot: bool = bool(target["rot"])

@@ -4,10 +4,12 @@ extends Node3D
 ## room side by side, with doors between neighbours. While the player walks around it:
 ##   - entering a room with enemies closes its doors and lets the enemies appear;
 ##   - when the last one falls the doors open and sometimes a reward drops;
-##   - item room: one item on a pedestal; shop: an item and goods for coins; the merchant there
-##     is talked to with F (near_merchant, the bag window opens as his trade window: trading):
-##     he buys loot (right click: sell_from_bag), the only gold of the dungeon, and offers a
-##     relic (merchant_relic, buy_relic: it waits at home in the inventory);
+##   - item room: one item on a pedestal; shop room: only sometimes a merchant (floors.json shop
+##     keeper_chance, else the stall is empty), and then one of three kinds (merchant_kind, shop
+##     kinds): "items" sells an item and goods for coins on pedestals; "relics" offers a few
+##     relics (merchant_relics, buy_relic: they wait at home in the inventory); "buyer" buys loot
+##     (right click: sell_from_bag). Relics and buyer are talked to with F (near_merchant, the bag
+##     window opens as his trade window: trading);
 ##   - boss room: one boss of the theme, picked at random when the floor is built; after it a
 ##     trapdoor down and a boss item. Beating the very first boss (MetaState.rope_due) in the boss
 ##     room also lets a rope fall: the way out of the dungeon (Rope, climb_rope). After the boss of the last floor a portal rises
@@ -129,8 +131,11 @@ var _rope: Rope = null
 var keeper: Node3D = null
 ## true while the bag window is open as the merchant's trade window (only then he buys).
 var trading: bool = false
-## The relic the merchant offers (ShopGoods.make_relic + "price"; {} = none or sold).
-var merchant_relic: Dictionary = {}
+## Who keeps the shop room of this floor (floors.json shop kinds): "items", "relics", "buyer";
+## "" = nobody (or no shop room).
+var merchant_kind: String = ""
+## The relics the relic merchant offers (ShopGoods.make_relic + "price"; bought ones go).
+var merchant_relics: Array[Dictionary] = []
 ## The rope's place in the boss room (next to the trapdoor, which stays in the middle).
 const ROPE_SPOT := Vector3(-2.6, 0, 1.6)
 ## true once the boss of this floor died in its room (only then the rope may come).
@@ -726,24 +731,40 @@ func add_item_pedestal(room: DungeonRoom, at: Vector3, pool_name: String, price:
 	return pedestal
 
 
-func _build_shop(room: DungeonRoom) -> void:
+## `force_kind` ("items", "relics", "buyer"): this merchant for sure (open_shop: tests, admin).
+func _build_shop(room: DungeonRoom, force_kind: String = "") -> void:
 	var shop: Dictionary = Content.floors_extra("shop")
 	# Later dungeons and deeper floors are dearer (dungeons.json shop_mult, shop floor_step).
 	var mult: float = float(floor_data.get("shop_mult", 1.0))
-	var keeper_texture := load(String(shop.get("keeper", ""))) as Texture2D
+	# Who is there today: nobody (keeper_chance), else one kind; with its own random numbers.
+	var merchant_rng := RandomNumberGenerator.new()
+	merchant_rng.seed = hash([run.seed_value, floor_index, "merchant"])
+	merchant_kind = ""
+	merchant_relics.clear()
+	var kinds: Dictionary = shop.get("kinds", {})
+	if force_kind.is_empty():
+		if merchant_rng.randf() >= float(shop.get("keeper_chance", 1.0)):
+			return
+		var weights: Array = []
+		for kind: String in kinds:
+			weights.append([kind, float((kinds[kind] as Dictionary).get("weight", 1.0))])
+		merchant_kind = Content.pick_weighted(weights, merchant_rng)
+	else:
+		merchant_kind = force_kind
+	if merchant_kind == "relics":
+		_stock_relics(int((kinds["relics"] as Dictionary).get("count", 3)), float(shop.get("relic_price_mult", 1.0)) * mult, merchant_rng)
+		# No item found yet, so no relic to offer: a buyer comes instead.
+		if merchant_relics.is_empty():
+			merchant_kind = "buyer"
+	var keeper_texture := load(String((kinds.get(merchant_kind, {}) as Dictionary).get("keeper", ""))) as Texture2D
 	if keeper_texture:
 		var sprite := Fx.billboard(keeper_texture, KEEPER_HEIGHT)
 		sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 		sprite.position = Vector3(0, KEEPER_HEIGHT / 2.0, -RoomBuilder.ROOM_D / 2.0 + 1.6)
 		room.add_child(sprite)
 		keeper = sprite
-	# A relic (an item found before, data/relics.json), with its own random numbers.
-	var relic_rng := RandomNumberGenerator.new()
-	relic_rng.seed = hash([run.seed_value, floor_index, "relic"])
-	var relic_id: String = ShopGoods.pick_relic(relic_rng)
-	if not relic_id.is_empty() and relic_rng.randf() < float(shop.get("relic_chance", 0.0)):
-		merchant_relic = ShopGoods.make_relic(relic_id)
-		merchant_relic["price"] = maxi(1, roundi(float(merchant_relic.get("price", 0)) * float(shop.get("relic_price_mult", 1.0)) * mult))
+	if merchant_kind != "items":
+		return
 	var goods: Array = shop.get("goods", [])
 	var slots: int = goods.size() + 1
 	var x: float = -(slots - 1) * 1.0
@@ -756,6 +777,38 @@ func _build_shop(room: DungeonRoom) -> void:
 		room.add_child(pedestal)
 		pedestal.position = Vector3(x, 0, 0)
 		room.loot.append(pedestal)
+
+
+## The relic merchant's goods: up to `count` different relics (items found before,
+## data/relics.json), each with its price × `price_mult`.
+func _stock_relics(count: int, price_mult: float, rng: RandomNumberGenerator) -> void:
+	var taken: Array[String] = []
+	for attempt in count * 4:
+		if merchant_relics.size() >= count:
+			break
+		var relic_id: String = ShopGoods.pick_relic(rng)
+		if relic_id.is_empty() or taken.has(relic_id):
+			continue
+		taken.append(relic_id)
+		var relic: Dictionary = ShopGoods.make_relic(relic_id)
+		relic["price"] = maxi(1, roundi(float(relic.get("price", 0)) * price_mult))
+		merchant_relics.append(relic)
+
+
+## Puts merchant `kind` into the shop room of this floor (the one there before goes; tests, admin).
+func open_shop(kind: String) -> void:
+	var cell: Vector2i = layout.cell_of(FloorLayout.SHOP)
+	if not rooms.has(cell):
+		return
+	if keeper != null and is_instance_valid(keeper):
+		keeper.queue_free()
+	keeper = null
+	_build_shop(rooms[cell], kind)
+
+
+## true if the merchant of this floor buys loot (the buyer).
+func merchant_buys() -> bool:
+	return merchant_kind == "buyer"
 
 
 ## A boss with "arena" (enemies.json) changes its room: "light" [r, g, b] = a coloured light over
@@ -849,7 +902,15 @@ func _enter_room(cell: Vector2i) -> void:
 		_mystery_room.mystery.on_leave()
 	_mystery_room = room if room.mystery != null else null
 	if room.type == FloorLayout.SHOP and not room.visited:
-		message.emit("Ein Händler! Geh hin und sprich ihn an.")
+		match merchant_kind:
+			"items":
+				message.emit("Ein Krämer! Er verkauft ein Item und Vorräte.")
+			"relics":
+				message.emit("Ein Reliktehändler! Sprich ihn an.")
+			"buyer":
+				message.emit("Ein Ankäufer! Er kauft deine Beute.")
+			_:
+				message.emit("Der Stand ist verlassen. Heute ist kein Händler da.")
 	room.visited = true
 	room_entered.emit(cell)
 	if room.mystery != null:
@@ -1316,10 +1377,10 @@ func in_shop() -> bool:
 	return rooms.has(current_cell) and (rooms[current_cell] as DungeonRoom).type == FloorLayout.SHOP
 
 
-## true when the player is close enough to the merchant to talk to him (F, floors.json shop
-## talk_distance).
+## true when the player is close enough to a merchant to talk to him (F, floors.json shop
+## talk_distance): the relic merchant and the buyer (the item merchant sells on pedestals).
 func near_merchant() -> bool:
-	if keeper == null or player == null or run.is_dead() or not in_shop():
+	if keeper == null or player == null or run.is_dead() or not in_shop() or merchant_kind == "items":
 		return false
 	var offset: Vector3 = (player.global_position - keeper.global_position) * Vector3(1, 0, 1)
 	return offset.length() <= float(Content.floors_extra("shop").get("talk_distance", 3.5))
@@ -1346,7 +1407,7 @@ func near_item_pedestal() -> Pedestal:
 ## Trade window, right click: the merchant buys place `index` (RunState.sell_from_bag).
 ## Returns the gold (0 = nothing sold: not talking to him, or nothing to sell).
 func sell_from_bag(index: int) -> int:
-	if not trading or not in_shop():
+	if not trading or not in_shop() or not merchant_buys():
 		return 0
 	var gold: int = run.sell_from_bag(index)
 	if gold > 0:
@@ -1354,16 +1415,17 @@ func sell_from_bag(index: int) -> int:
 	return gold
 
 
-## Trade window: buys the merchant's relic with the gold of the bag. It goes home at once (into
-## the inventory at Egon's, MetaState.give_piece), so it stays even if the player dies.
-func buy_relic() -> bool:
-	if not trading or merchant_relic.is_empty() or run.is_dead():
+## Trade window: buys relic `index` of the relic merchant with the gold of the bag. It goes home
+## at once (into the inventory at Egon's, MetaState.give_piece), so it stays even if the player dies.
+func buy_relic(index: int = 0) -> bool:
+	if not trading or index < 0 or index >= merchant_relics.size() or run.is_dead():
 		return false
-	if not run.spend(int(merchant_relic.get("price", 0))):
+	var relic: Dictionary = merchant_relics[index]
+	if not run.spend(int(relic.get("price", 0))):
 		message.emit("Dafür reicht dein Gold nicht")
 		return false
-	MetaState.give_piece(merchant_relic)
-	merchant_relic = {}
+	MetaState.give_piece(relic)
+	merchant_relics.remove_at(index)
 	AudioManager.play_sound("coin")
 	message.emit("Gekauft! Das Relikt wartet zu Hause im Inventar.")
 	return true

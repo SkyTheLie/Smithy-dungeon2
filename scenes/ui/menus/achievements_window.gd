@@ -50,12 +50,13 @@ func _ready() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "Panel"
 	panel.custom_minimum_size = PANEL_SIZE
-	panel.add_theme_stylebox_override("panel", _box(Color(0.08, 0.065, 0.08, 0.98), GOLD, 2, 8))
+	panel.add_theme_stylebox_override("panel", UiStyle.panel())
 	center.add_child(panel)
 	var page := VBoxContainer.new()
 	page.add_theme_constant_override("separation", 6)
 	panel.add_child(page)
 	page.add_child(_header())
+	page.add_child(UiStyle.divider_line())
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 8)
@@ -63,7 +64,7 @@ func _ready() -> void:
 	body.add_child(_sidebar())
 	var right := PanelContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_theme_stylebox_override("panel", _box(Color(0.05, 0.04, 0.05), Color(0.3, 0.24, 0.2), 1, 3))
+	right.add_theme_stylebox_override("panel", UiStyle.inset())
 	body.add_child(right)
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -214,10 +215,8 @@ func _group_button(group: String, text: String, button_group: ButtonGroup) -> Bu
 	button.button_group = button_group
 	button.focus_mode = Control.FOCUS_NONE
 	button.custom_minimum_size = Vector2(SIDEBAR_WIDTH, 22)
-	button.add_theme_stylebox_override("normal", _box(Color(0.13, 0.1, 0.12), Color(0.28, 0.22, 0.2), 1, 0))
-	button.add_theme_stylebox_override("hover", _box(Color(0.2, 0.15, 0.15), Color(0.6, 0.45, 0.3), 1, 0))
-	button.add_theme_stylebox_override("pressed", _box(Color(0.3, 0.2, 0.12), GOLD, 1, 0))
-	button.add_theme_stylebox_override("hover_pressed", _box(Color(0.34, 0.23, 0.14), GOLD, 1, 0))
+	button.add_theme_stylebox_override("pressed", UiStyle.button_on())
+	button.add_theme_stylebox_override("hover_pressed", UiStyle.button_on())
 	button.pressed.connect(_show_group.bind(group))
 	var name_label := _label(text, 11, Color(0.95, 0.9, 0.82))
 	name_label.position = Vector2(5, 1)

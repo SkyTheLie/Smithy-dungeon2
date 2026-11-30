@@ -8,9 +8,9 @@ extends CanvasLayer
 ##     button while dragging turns it; dragging it out of the window drops it on the floor in
 ##     front of the player (Dungeon.drop_from_bag), to make room;
 ##   - the gold of the run lies in the bag like everything else (Bag.GOLD);
-##   - opened with F at the merchant (open(true), Dungeon.trading) it is his trade window: a right
-##     click sells a piece (Dungeon.sell_from_bag), above the bag he offers a relic
-##     (Dungeon.merchant_relic, button: Dungeon.buy_relic);
+##   - opened with F at a merchant (open(true), Dungeon.trading) it is his trade window: at the
+##     buyer a right click sells a piece (Dungeon.sell_from_bag); the relic merchant offers his
+##     relics above the bag (Dungeon.merchant_relics, buttons: Dungeon.buy_relic);
 ##   - left, small: the hero's equipment from home (HeroPanel, only shown) and the values of the
 ##     run; right the whole floor (Minimap.always_big); below the items of the run;
 ##   - the guide of the first run (DungeonGuide) can show a line at the top and let the safe place
@@ -68,10 +68,7 @@ var _hovered: int = -1
 var _drop_held: float = 0.0
 var _guide: Label
 ## The merchant's relic offer (only shown in the trade window).
-var _offer: HBoxContainer
-var _offer_icon: TextureRect
-var _offer_text: Label
-var _offer_button: Button
+var _offer: VBoxContainer
 ## The pickup filter: its button (top right of the bag) and its small window.
 var filter_button: Button
 var filter_panel: PickupFilterPanel
@@ -208,6 +205,9 @@ func _build() -> void:
 	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.55))
 	title_row.add_child(title)
 	title_row.add_child(filter_button)
+	title.add_theme_color_override("font_outline_color", UiStyle.OUTLINE)
+	title.add_theme_constant_override("outline_size", 3)
+	column.add_child(UiStyle.divider_line())
 	filter_panel = PickupFilterPanel.new()
 	filter_panel.hide()
 	filter_panel.changed.connect(_refresh_filter_button)
@@ -251,6 +251,7 @@ func _build() -> void:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom.add_child(info)
 	var safe_text := _small_label(Language.translate("Sicherer Platz: bleibt, wenn du stirbst"), 8)
+	safe_board.tooltip_text = gold_limit_text()
 	safe_text.add_theme_color_override("font_color", SAFE_COLOR)
 	safe_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	safe_text.custom_minimum_size = Vector2(110, 0)
@@ -313,7 +314,7 @@ func _span_of(section: String) -> Vector2i:
 
 func _new_panel() -> PanelContainer:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _box(PANEL_COLOR, PANEL_BORDER, 2, 5))
+	panel.add_theme_stylebox_override("panel", UiStyle.panel())
 	return panel
 
 
@@ -325,8 +326,9 @@ func _small_label(text: String, font_size: int) -> Label:
 	return label
 
 
+## true in the buyer's trade window (only he buys loot: right click sells).
 func _in_shop() -> bool:
-	return dungeon != null and dungeon.trading
+	return dungeon != null and dungeon.trading and dungeon.merchant_buys()
 
 
 ## What the bag is worth: what Egon pays for all the loot in it.
@@ -366,7 +368,9 @@ func _hint_text() -> String:
 	var turn: String = Language.translate("R / Rechtsklick beim Ziehen: drehen") + " · " + Language.translate("X halten: wegwerfen") + " · " + Language.translate("Shift+Klick: sicherer Platz")
 	if _in_shop():
 		return Language.translate("Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen") + "\n" + turn
-	if dungeon != null and dungeon.in_shop():
+	if dungeon != null and dungeon.trading:
+		return Language.translate("Oben: Relikte kaufen · Tab: schließen") + "\n" + turn
+	if dungeon != null and dungeon.in_shop() and dungeon.merchant_buys():
 		return Language.translate("Verkaufen: zum Händler gehen und %s drücken · Tab: schließen") % Controls.key_name(Controls.get_key(Controls.TALK)) + "\n" + turn
 	return Language.translate("Ziehen: sortieren · Aus dem Fenster ziehen: fallen lassen · Tab: schließen") + "\n" + turn
 
@@ -384,53 +388,70 @@ static func _box(fill: Color, border: Color, width: int, corner: int) -> StyleBo
 	return style
 
 
-## The merchant's relic offer: picture, name, runs and price, a button to buy it.
+## The relic merchant's offers (Dungeon.merchant_relics): one row each with picture, name, runs
+## and price and a button to buy it. Rebuilt by _refresh_offer.
 func _build_offer() -> Control:
-	_offer = HBoxContainer.new()
-	_offer.add_theme_constant_override("separation", 4)
-	_offer_icon = TextureRect.new()
-	_offer_icon.custom_minimum_size = ITEM_SIZE
-	_offer_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_offer_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_offer_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_offer.add_child(_offer_icon)
-	_offer_text = _small_label("", 8)
-	_offer_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_offer_text.custom_minimum_size = Vector2(120, 0)
-	_offer_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_offer_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_offer.add_child(_offer_text)
-	_offer_button = Button.new()
-	_offer_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_offer_button.add_theme_font_size_override("font_size", 8)
-	_offer_button.focus_mode = Control.FOCUS_NONE
-	_offer_button.pressed.connect(buy_relic)
-	_offer.add_child(_offer_button)
+	_offer = VBoxContainer.new()
+	_offer.name = "Offers"
+	_offer.add_theme_constant_override("separation", 2)
 	_offer.hide()
 	return _offer
 
 
-## Shows the relic offer in the trade window (hidden without one or outside the trade window).
+## Shows the relic offers in the trade window (hidden without any or outside the trade window).
 func _refresh_offer() -> void:
 	if _offer == null:
 		return
-	var relic: Dictionary = dungeon.merchant_relic if dungeon != null and dungeon.trading else {}
-	_offer.visible = not relic.is_empty()
-	if relic.is_empty():
-		return
+	for child: Node in _offer.get_children():
+		child.queue_free()
+	var relics: Array[Dictionary] = []
+	if dungeon != null and dungeon.trading:
+		relics = dungeon.merchant_relics
+	_offer.visible = not relics.is_empty()
+	for i in relics.size():
+		_offer.add_child(_offer_row(relics[i], i))
+
+
+func _offer_row(relic: Dictionary, index: int) -> Control:
+	var row := HBoxContainer.new()
+	row.name = "Offer%d" % index
+	row.add_theme_constant_override("separation", 4)
 	var data: Dictionary = Content.item(String(relic["id"]))
-	_offer_icon.texture = load(String(data.get("icon", ""))) as Texture2D
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", UiStyle.framed(Rarity.color(ShopGoods.relic_tier(String(relic["id"])))))
+	row.add_child(frame)
+	var icon := TextureRect.new()
+	icon.custom_minimum_size = ITEM_SIZE
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.texture = load(String(data.get("icon", ""))) as Texture2D
+	frame.add_child(icon)
 	var runs: int = int(relic.get("left", -1))
 	var lasts: String = Language.translate("hält für immer") if ShopGoods.relic_forever(relic) else Language.translate("hält %d Runs") % runs
-	_offer_text.text = "%s: %s (%s)\n%s" % [Language.translate("Relikt"), Language.translate(String(data.get("name", ""))), lasts, Language.translate(String(data.get("desc", "")))]
-	_offer_text.modulate = Rarity.color(ShopGoods.relic_tier(String(relic["id"])))
-	_offer_button.text = Language.translate("Kaufen: %d Gold") % int(relic.get("price", 0))
-	_offer_button.disabled = run.coins < int(relic.get("price", 0))
+	var text := _small_label("%s (%s)\n%s" % [Language.translate(String(data.get("name", ""))), lasts, Language.translate(String(data.get("desc", "")))], 8)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size = Vector2(150, 0)
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	text.modulate = Rarity.color(ShopGoods.relic_tier(String(relic["id"]))).lightened(0.3)
+	row.add_child(text)
+	var button := Button.new()
+	button.name = "Buy"
+	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	button.add_theme_font_size_override("font_size", 8)
+	button.focus_mode = Control.FOCUS_NONE
+	button.text = Language.translate("Kaufen: %d Gold") % int(relic.get("price", 0))
+	button.disabled = run.coins < int(relic.get("price", 0))
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.pressed.connect(buy_relic.bind(index))
+	row.add_child(button)
+	return row
 
 
-## Buys the merchant's relic (Dungeon.buy_relic); the offer goes away.
-func buy_relic() -> bool:
-	if dungeon == null or not dungeon.buy_relic():
+## Buys relic `index` of the relic merchant (Dungeon.buy_relic); it leaves the offers.
+func buy_relic(index: int = 0) -> bool:
+	if dungeon == null or not dungeon.buy_relic(index):
 		return false
 	_refresh_offer()
 	_info_name.text = ""
@@ -517,15 +538,25 @@ func shift_move(index: int) -> bool:
 	var from: String = run.bag.section_of(Vector2i(int(place["x"]), int(place["y"])))
 	var target: String = Bag.SAFE if from == Bag.MAIN else Bag.MAIN
 	var spot: Dictionary = run.bag.free_spot_for(place, target)
+	var gold_to_safe: bool = String(place["id"]) == Bag.GOLD and target == Bag.SAFE
+	var count_before: int = int(place.get("count", 1))
 	if spot.is_empty() or not run.bag.move_to(index, Vector2i(int(spot["x"]), int(spot["y"])), bool(spot["rot"])):
 		AudioManager.play_sound("denied")
-		_info_text.text = Language.translate("Kein Platz")
+		_info_text.text = gold_limit_text() if gold_to_safe and run.bag.safe_gold_room() <= 0 else Language.translate("Kein Platz")
 		return false
 	AudioManager.play_sound("pickup", 1.1)
 	main_board.refresh()
 	safe_board.refresh()
 	_show_info(-1)
+	# Only a part of the gold went in: say why.
+	if gold_to_safe and index < run.bag.size() and int(run.bag.get_place(index).get("count", 0)) < count_before and String(run.bag.get_place(index).get("id", "")) == Bag.GOLD:
+		_info_text.text = gold_limit_text()
 	return true
+
+
+## "Im sicheren Platz höchstens 200 Gold (so viel, wie in deine Dose passt)".
+func gold_limit_text() -> String:
+	return Language.translate("Im sicheren Platz höchstens %d Gold (so viel, wie in deine Dose passt)") % run.bag.safe_gold_limit
 
 
 ## Key help on (settings: "Tastenhilfe anzeigen").

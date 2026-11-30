@@ -666,6 +666,9 @@ msgstr "The opal! It glows! Almost as bright as my future."
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "The ruby is mine! … Was."
 
+msgid "Der Stand ist verlassen. Heute ist kein Händler da."
+msgstr "The stall is abandoned. No merchant today."
+
 msgid "Der Stein liegt in deinem Inventar!"
 msgstr "The stone is in your inventory!"
 
@@ -1002,6 +1005,9 @@ msgstr "Express courier"
 msgid "Ein Anführer!"
 msgstr "A leader!"
 
+msgid "Ein Ankäufer! Er kauft deine Beute."
+msgstr "A buyer! He buys your loot."
+
 msgid "Ein Berg aus Eis, oben tobt der Sturm. Unterwegs Wölfe, Harpyien und ein Greif. Egon empfiehlt warme Socken."
 msgstr "A mountain of ice with a storm raging at the top. On the way: wolves, harpies and a griffin. Egon recommends warm socks."
 
@@ -1080,6 +1086,9 @@ msgstr "A merchant! Go over and talk to him."
 msgid "Ein Kraut in Herzform. Egon kocht Tee daraus."
 msgstr "A heart-shaped herb. Egon makes tea from it."
 
+msgid "Ein Krämer! Er verkauft ein Item und Vorräte."
+msgstr "A peddler! He sells an item and supplies."
+
 msgid "Ein Licht für Egon"
 msgstr "A Light for Egon"
 
@@ -1103,6 +1112,9 @@ msgstr "A portal opens!"
 
 msgid "Ein Relikt-Platz mehr an deiner Figur."
 msgstr "One more relic slot on your hero."
+
+msgid "Ein Reliktehändler! Sprich ihn an."
+msgstr "A relic dealer! Talk to him."
 
 msgid "Ein Rubin"
 msgstr "A ruby"
@@ -2268,6 +2280,9 @@ msgstr "In the moor the final boss carries a wisp opal. Pretty. Very pretty. Bri
 msgid "Im Vulkan brodelt die Lava, ganz unten steht ein Tor. Egon war nie dort. Sagt er. Seine Stiefel sind aber angesengt."
 msgstr "Lava bubbles inside the volcano, and at the very bottom stands a gate. Egon was never there. So he says. His boots are scorched, though."
 
+msgid "Im sicheren Platz höchstens %d Gold (so viel, wie in deine Dose passt)"
+msgstr "At most %d gold in the safe slot (as much as fits in your money box)"
+
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "You don't take gold into the dungeon. Down there my colleague buys your loot, almost as honest as me."
 
@@ -2969,6 +2984,9 @@ msgstr "Next"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "Up on Frost Peak the final boss has a frost aquamarine. Bring it to me. I've got gloves. For a small fee."
+
+msgid "Oben: Relikte kaufen · Tab: schließen"
+msgstr "Top: buy relics · Tab: close"
 
 msgid "Obsidianwächter"
 msgstr "Obsidian Guardian"

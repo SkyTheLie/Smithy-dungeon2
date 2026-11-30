@@ -666,6 +666,9 @@ msgstr "L'opale ! Elle brille ! Presque autant que mon avenir."
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "Le rubis est à moi ! … Était."
 
+msgid "Der Stand ist verlassen. Heute ist kein Händler da."
+msgstr "L'étal est abandonné. Pas de marchand aujourd'hui."
+
 msgid "Der Stein liegt in deinem Inventar!"
 msgstr "La pierre est dans ton inventaire !"
 
@@ -1002,6 +1005,9 @@ msgstr "Coursier express"
 msgid "Ein Anführer!"
 msgstr "Un chef !"
 
+msgid "Ein Ankäufer! Er kauft deine Beute."
+msgstr "Un acheteur ! Il achète ton butin."
+
 msgid "Ein Berg aus Eis, oben tobt der Sturm. Unterwegs Wölfe, Harpyien und ein Greif. Egon empfiehlt warme Socken."
 msgstr "Une montagne de glace, au sommet gronde la tempête. En chemin : loups, harpies et un griffon. Egon conseille des chaussettes chaudes."
 
@@ -1080,6 +1086,9 @@ msgstr "Un marchand ! Va lui parler."
 msgid "Ein Kraut in Herzform. Egon kocht Tee daraus."
 msgstr "Une herbe en forme de cœur. Egon en fait du thé."
 
+msgid "Ein Krämer! Er verkauft ein Item und Vorräte."
+msgstr "Un colporteur ! Il vend un objet et des provisions."
+
 msgid "Ein Licht für Egon"
 msgstr "Une lumière pour Egon"
 
@@ -1103,6 +1112,9 @@ msgstr "Un portail s'ouvre !"
 
 msgid "Ein Relikt-Platz mehr an deiner Figur."
 msgstr "Un emplacement de relique de plus sur ton héros."
+
+msgid "Ein Reliktehändler! Sprich ihn an."
+msgstr "Un marchand de reliques ! Parle-lui."
 
 msgid "Ein Rubin"
 msgstr "Un rubis"
@@ -2268,6 +2280,9 @@ msgstr "Dans le marais, le boss final porte une opale follette. Jolie. Très jol
 msgid "Im Vulkan brodelt die Lava, ganz unten steht ein Tor. Egon war nie dort. Sagt er. Seine Stiefel sind aber angesengt."
 msgstr "Dans le volcan bouillonne la lave, tout au fond se dresse une porte. Egon n'y est jamais allé. C'est ce qu'il dit. Ses bottes sont pourtant roussies."
 
+msgid "Im sicheren Platz höchstens %d Gold (so viel, wie in deine Dose passt)"
+msgstr "Au plus %d or dans l'emplacement sûr (autant que ta tirelire peut contenir)"
+
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "Tu n'emportes pas d'or dans le donjon. En bas, mon collègue t'achète ton butin, presque aussi honnête que moi."
 
@@ -2969,6 +2984,9 @@ msgstr "Suivant"
 
 msgid "Oben am Frostgipfel hat der Endboss einen Frost-Aquamarin. Bring ihn mir. Handschuhe hab ich. Gegen einen kleinen Obolus."
 msgstr "Au sommet du Pic du Givre, le boss final a une aigue-marine de givre. Apporte-la-moi. J'ai des gants. Contre une petite obole."
+
+msgid "Oben: Relikte kaufen · Tab: schließen"
+msgstr "En haut : acheter des reliques · Tab : fermer"
 
 msgid "Obsidianwächter"
 msgstr "Gardien d'obsidienne"
