@@ -8,6 +8,8 @@ extends RefCounted
 ##   - burning rooms: the floor burns, slabs wander between the doors (floors.json "fire_floors",
 ##     FireFloor);
 ##   - spiked stones on fixed paths (floors.json "spike_stones", SpikeStone).
+##   - traps on the floor (floors.json "hazards", "hazard_types", Hazard): poison, spikes, lava,
+##     snares …, the ones a boss throws (add_hazard) and the player's own (place_player_trap).
 ## Every room rolls with its own random numbers, so the rest of the floor stays the same for a seed.
 
 var dungeon: Dungeon
@@ -290,7 +292,7 @@ func admin_flame_vents() -> void:
 	var room: DungeonRoom = dungeon.rooms.get(dungeon.current_cell)
 	if room == null:
 		return
-	dungeon.place_hazards(room, [["flame_vent", [4, 6]]], randi())
+	place_hazards(room, [["flame_vent", [4, 6]]], randi())
 
 
 # --- Spiked stones (floors.json "spike_stones") --------------------------------------
@@ -352,3 +354,147 @@ func _tick_spike_stones(delta: float) -> void:
 		return
 	for stone: SpikeStone in room.spike_stones:
 		stone.tick(delta)
+
+
+# --- Traps on the floor (floors.json "hazards", "hazard_types") ------------------------------
+
+## Traps keep this far (metres) from the lines through the doors, so a way stays free.
+const HAZARD_PATH: float = 1.4
+## The player's own traps at the same time in one room (more: the oldest goes).
+const PLAYER_TRAPS_MAX: int = 6
+
+
+## The floor's traps ("hazards": [[kind, [min, max]], …]) in a normal room; how they look and hurt
+## in floors.json "hazard_types". With their own random numbers (the rest of the room stays the
+## same for a seed). Paths through the doors, the middle and the rocks stay free.
+func add_hazards(room: DungeonRoom) -> void:
+	place_hazards(room, dungeon.floor_data.get("hazards", []), hash([dungeon.run.seed_value, dungeon.floor_index, room.cell]))
+
+
+## `list` [[kind, [min, max]], …] of floors.json hazard_types into `room`, rolled with `seed`.
+func place_hazards(room: DungeonRoom, list: Array, seed: int) -> void:
+	if list.is_empty():
+		return
+	var types: Dictionary = Content.floors_extra("hazard_types")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed
+	for entry: Array in list:
+		var kind: String = String(entry[0])
+		if not types.has(kind):
+			continue
+		var data: Dictionary = types[kind]
+		var count_range: Array = entry[1]
+		var sizes: Array = data.get("size", [1.5, 2.0])
+		for i in rng.randi_range(int(count_range[0]), int(count_range[1])):
+			var side: float = rng.randf_range(float(sizes[0]), float(sizes[1]))
+			var spot: Vector3 = _hazard_spot(room, side, rng)
+			if spot == Vector3.INF:
+				continue
+			var hazard := Hazard.new()
+			hazard.setup(kind, data, side, rng.randf() * 3.0)
+			room.add_child(hazard)
+			hazard.position = spot
+			room.hazards.append(hazard)
+
+
+## A place (local) for a trap `side` metres wide: inside the walls, away from the door paths and
+## the middle, not on a rock or another trap. Vector3.INF if none was found.
+func _hazard_spot(room: DungeonRoom, side: float, rng: RandomNumberGenerator) -> Vector3:
+	var half := Vector2(RoomBuilder.ROOM_W / 2.0 - RoomBuilder.WALL_T - side / 2.0 - 0.3, RoomBuilder.ROOM_D / 2.0 - RoomBuilder.WALL_T - side / 2.0 - 0.3)
+	var keep: float = side / 2.0 + HAZARD_PATH
+	if half.x <= keep or half.y <= keep:
+		return Vector3.INF
+	for attempt in 30:
+		var spot := Vector3(rng.randf_range(-half.x, half.x), 0, rng.randf_range(-half.y, half.y))
+		if absf(spot.x) < keep or absf(spot.z) < keep:
+			continue
+		if room.chamber_radius > 0.0 and spot.length() < room.chamber_radius + side / 2.0 + 0.4:
+			continue
+		var blocked: bool = false
+		for rock: Rock in room.rocks:
+			if absf(rock.position.x - spot.x) < side / 2.0 + 0.7 and absf(rock.position.z - spot.z) < side / 2.0 + 0.7:
+				blocked = true
+				break
+		for other: Hazard in room.hazards:
+			if absf(other.position.x - spot.x) < (side + other.size) / 2.0 + 0.4 and absf(other.position.z - spot.z) < (side + other.size) / 2.0 + 0.4:
+				blocked = true
+				break
+		if not blocked:
+			return spot
+	return Vector3.INF
+
+
+## Every physics frame: standing on a dangerous trap of this room is a hit (the player's
+## invulnerable time limits it); a snare snaps shut and holds the player; pigeons on it fly off.
+## The player's own traps hurt the enemies of the room instead (Hazard.touch_enemy), never the player.
+func check_hazards() -> void:
+	if not dungeon.rooms.has(dungeon.current_cell):
+		return
+	var room: DungeonRoom = dungeon.rooms[dungeon.current_cell]
+	for hazard: Hazard in room.hazards:
+		if hazard.from_player:
+			for enemy: Enemy in dungeon.enemies.duplicate():
+				hazard.touch_enemy(enemy)
+	var player: Player = dungeon.player
+	# Flying over the traps (fly, ghost): they do nothing to the player.
+	if player.flying():
+		return
+	for hazard: Hazard in room.hazards:
+		if hazard.hurts_at(player.global_position):
+			hazard.scare()
+			if hazard.holds():
+				hazard.spring(player)
+				dungeon.message.emit("Festgehalten!")
+			else:
+				player.take_hit(hazard.damage, "trap")
+			return
+
+
+## A player shot ended at `at`: every trap of the shot (ShotStats.traps from items and relics:
+## {kind, chance}) is rolled and laid there (place_player_trap).
+func shot_ended(at: Vector3, stats: ShotStats) -> void:
+	for trap: Dictionary in stats.traps:
+		if dungeon.random().randf() < float(trap.get("chance", 0.0)):
+			place_player_trap(String(trap.get("kind", "")), at, stats.damage)
+
+
+## One of the player's own traps (floors.json hazard_types with "owner": "player") at `at` in the
+## room the player is in, hurting enemies with `shot_damage` x its damage_mult. Gone after its
+## "life" seconds; at most PLAYER_TRAPS_MAX in a room (the oldest goes). null if not possible.
+func place_player_trap(kind: String, at: Vector3, shot_damage: float) -> Hazard:
+	var types: Dictionary = Content.floors_extra("hazard_types")
+	if not types.has(kind) or String((types[kind] as Dictionary).get("owner", "")) != "player":
+		return null
+	var room: DungeonRoom = dungeon.rooms.get(dungeon.current_cell)
+	if room == null:
+		return null
+	var own: Array[Hazard] = []
+	for other: Hazard in room.hazards:
+		if other.from_player and other.visible:
+			own.append(other)
+	if own.size() >= PLAYER_TRAPS_MAX:
+		room.hazards.erase(own[0])
+		own[0].queue_free()
+	var hazard: Hazard = add_hazard(kind, at, float((types[kind] as Dictionary).get("life", 6.0)))
+	if hazard:
+		hazard.shot_damage = shot_damage
+	return hazard
+
+
+## A trap of floors.json hazard_types `kind` at `at` (world) in the room the player is in, e.g.
+## the snares a boss throws. `life` > 0: gone after that many seconds. null for an unknown kind.
+func add_hazard(kind: String, at: Vector3, life: float) -> Hazard:
+	var types: Dictionary = Content.floors_extra("hazard_types")
+	if not types.has(kind) or not dungeon.rooms.has(dungeon.current_cell):
+		return null
+	var data: Dictionary = types[kind]
+	var sizes: Array = data.get("size", [1.0, 1.0])
+	var hazard := Hazard.new()
+	hazard.setup(kind, data, float(sizes[0]), 0.0)
+	hazard.life = life
+	var room: DungeonRoom = dungeon.rooms[dungeon.current_cell]
+	room.add_child(hazard)
+	var rect: Rect2 = dungeon.room_rect(float(sizes[0]) / 2.0)
+	hazard.global_position = Vector3(clampf(at.x, rect.position.x, rect.end.x), 0.0, clampf(at.z, rect.position.y, rect.end.y))
+	room.hazards.append(hazard)
+	return hazard

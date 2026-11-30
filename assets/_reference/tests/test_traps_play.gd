@@ -29,13 +29,13 @@ func run() -> void:
 
 func _pigeons() -> void:
 	var at: Vector3 = player.global_position + Vector3(3.0, 0, 0)
-	var lava: Node3D = dungeon.call("add_hazard", "lava", at, 0.0)
+	var lava: Node3D = (dungeon.get("traps") as Object).call("add_hazard", "lava", at, 0.0)
 	await process_frame
 	var birds: Array = lava.get("_decor_sprites")
 	check_eq(birds.size(), 1, "pigeons sit on the lava")
 	var first: int = (birds[0] as Sprite3D).frame
 	check(await wait_until(func() -> bool: return (birds[0] as Sprite3D).frame != first, 1.0), "they peck (the picture changes)")
-	var snare: Node3D = dungeon.call("add_hazard", "snare", at + Vector3(0, 0, 3.0), 0.0)
+	var snare: Node3D = (dungeon.get("traps") as Object).call("add_hazard", "snare", at + Vector3(0, 0, 3.0), 0.0)
 	await process_frame
 	check((snare.get("_decor_sprites") as Array).is_empty(), "no pigeons on a hidden snare")
 	(dungeon.get("rooms") as Dictionary)[dungeon.get("current_cell")].get("hazards").erase(snare)
@@ -43,7 +43,7 @@ func _pigeons() -> void:
 	player.set("invulnerable", 0.0)
 	var before: int = int(run_state.get("health")) + int(run_state.get("shield"))
 	player.global_position = Vector3(lava.global_position.x, player.global_position.y, lava.global_position.z)
-	dungeon.call("_check_hazards")
+	(dungeon.get("traps") as Object).call("check_hazards")
 	check(lava.call("is_scared"), "stepping in scares them off")
 	check(int(run_state.get("health")) + int(run_state.get("shield")) < before, "and the lava hurts")
 	# Off the lava again (standing on it would burn the player down while the pigeons are away).
@@ -62,10 +62,10 @@ func _own_traps() -> void:
 	# Hold them in place for the test (stunned enemies do not move).
 	rat.set("stun_left", 0.0)
 	var rat_hp: float = rat.get("hp")
-	var spikes: Node3D = dungeon.call("place_player_trap", "player_spikes", rat.global_position, 2.0)
+	var spikes: Node3D = (dungeon.get("traps") as Object).call("place_player_trap", "player_spikes", rat.global_position, 2.0)
 	check(spikes != null and spikes.get("from_player"), "an own trap lies there")
 	var bat_hp: float = bat.get("hp")
-	dungeon.call("place_player_trap", "player_fire", bat.global_position, 2.0)
+	(dungeon.get("traps") as Object).call("place_player_trap", "player_fire", bat.global_position, 2.0)
 	check(await wait_until(func() -> bool: return float(rat.get("hp")) < rat_hp, 1.0), "the own trap hurts the rat")
 	var mult: float = float(script("res://scripts/core/content.gd").call("floors_extra", "hazard_types")["player_spikes"]["damage_mult"])
 	check(is_equal_approx(rat_hp - float(rat.get("hp")), 2.0 * mult), "damage_mult x the shot's damage")
@@ -84,10 +84,10 @@ func _own_traps() -> void:
 	# An own snare stuns.
 	var other: Node3D = dungeon.call("spawn_enemy", "giant_rat", base + Vector3(0, 0, -3.5))
 	await physics_frame
-	dungeon.call("place_player_trap", "player_snare", other.global_position, 2.0)
+	(dungeon.get("traps") as Object).call("place_player_trap", "player_snare", other.global_position, 2.0)
 	check(await wait_until(func() -> bool: return float(other.get("stun_left")) > 0.0, 1.0), "the own snare holds the enemy")
 	# A world kind cannot be laid as an own trap.
-	check(dungeon.call("place_player_trap", "lava", base, 2.0) == null, "only owner player kinds")
+	check((dungeon.get("traps") as Object).call("place_player_trap", "lava", base, 2.0) == null, "only owner player kinds")
 	for enemy: Node in (dungeon.call("get_enemies") as Array).duplicate():
 		enemy.call("take_damage", 99999.0, Vector3.ZERO, false)
 	await physics_frame
@@ -103,6 +103,6 @@ func _shot_lays_trap() -> void:
 	dungeon.call("spawn_projectile", player.global_position + Vector3(0, 1.0, 0), Vector3.FORWARD, stats, 0.0, false, [])
 	check(await wait_until(func() -> bool: return int(count_own.call()) > before, 3.0), "the shot lays a glow patch where it ends")
 	for i in 10:
-		dungeon.call("shot_ended", player.global_position + Vector3(float(i) * 0.3 - 1.5, 0, 2.0), stats)
-	check_eq(count_own.call(), int(dungeon.get("PLAYER_TRAPS_MAX")), "at most %d own traps in a room" % int(dungeon.get("PLAYER_TRAPS_MAX")))
+		(dungeon.get("traps") as Object).call("shot_ended", player.global_position + Vector3(float(i) * 0.3 - 1.5, 0, 2.0), stats)
+	check_eq(count_own.call(), int((dungeon.get("traps") as Object).get_script().get_script_constant_map()["PLAYER_TRAPS_MAX"]), "at most %d own traps in a room" % int((dungeon.get("traps") as Object).get_script().get_script_constant_map()["PLAYER_TRAPS_MAX"]))
 	stats.set("traps", [] as Array[Dictionary])

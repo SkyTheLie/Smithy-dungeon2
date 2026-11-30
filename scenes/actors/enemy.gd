@@ -1080,7 +1080,7 @@ func throw_snare(at: Vector3, life: float) -> void:
 	await get_tree().create_timer(0.5, false).timeout
 	if not is_inside_tree() or not alive:
 		return
-	dungeon.add_hazard(String(data.get("snare", "snare_thrown")), at, life)
+	dungeon.traps.add_hazard(String(data.get("snare", "snare_thrown")), at, life)
 	sound("blocked", 1.4)
 
 

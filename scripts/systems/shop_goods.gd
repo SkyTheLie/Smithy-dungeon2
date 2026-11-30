@@ -669,6 +669,40 @@ static func better_than_worn(piece: Dictionary, worn: Dictionary, character: Str
 	return gear_score(piece) > gear_score(worn[slot]) + 0.001
 
 
+## Values where less is better (a shorter pause between shots = faster).
+const LOWER_IS_BETTER: Array[String] = ["fire_delay_mult"]
+
+
+## `piece` (gear) against what is worn in its slot, value by value: [{key, from, to, better}, …]
+## (only values that change; `better` true = an improvement). [] when nothing is worn there,
+## `piece` is no gear, or it has the same values (e.g. it is the worn piece itself).
+static func compare_with_worn(piece: Dictionary, worn: Dictionary) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var id: String = String(piece.get("id", ""))
+	if not is_gear(id):
+		return result
+	var slot: String = String(Content.gear_item(id).get("slot", ""))
+	if not worn.has(slot) or not worn[slot] is Dictionary:
+		return result
+	var mine: Dictionary = piece_stats(piece)
+	var theirs: Dictionary = piece_stats(worn[slot])
+	var keys: Array[String] = []
+	for key: String in theirs:
+		keys.append(key)
+	for key: String in mine:
+		if not keys.has(key):
+			keys.append(key)
+	for key: String in keys:
+		var neutral: float = 1.0 if key.ends_with("_mult") else 0.0
+		var from: float = float(theirs.get(key, neutral))
+		var to: float = float(mine.get(key, neutral))
+		if absf(to - from) < 0.001:
+			continue
+		var better: bool = (to < from) if LOWER_IS_BETTER.has(key) else (to > from)
+		result.append({"key": key, "from": from, "to": to, "better": better})
+	return result
+
+
 static func is_gear(id: String) -> bool:
 	return Content.gear().has(id)
 

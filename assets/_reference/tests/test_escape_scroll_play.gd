@@ -87,7 +87,7 @@ func _secret_keys() -> void:
 	stats.set("luck", 100.0)
 	var room: Node3D = dungeon.call("get_room", dungeon.get("current_cell"))
 	var before: int = _loot_ids(room).count("key")
-	dungeon.call("_build_secret_room", room)
+	(dungeon.get("extra_rooms") as Object).call("build_secret_room", room)
 	check(_loot_ids(room).count("key") > before, "a key lies in the secret room")
 	stats.set("luck", luck)
 

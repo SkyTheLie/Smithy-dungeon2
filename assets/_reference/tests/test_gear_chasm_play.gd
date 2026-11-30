@@ -173,9 +173,9 @@ func _flight(hall: Node3D) -> void:
 	for i in 20:
 		await physics_frame
 	check(not hall.get("falling"), "flying over the chasm: no fall")
-	var lava: Node3D = dungeon.call("add_hazard", "lava", player.global_position, 0.0)
+	var lava: Node3D = (dungeon.get("traps") as Object).call("add_hazard", "lava", player.global_position, 0.0)
 	player.set("invulnerable", 0.0)
-	dungeon.call("_check_hazards")
+	(dungeon.get("traps") as Object).call("check_hazards")
 	check_eq(int(run_state.get("health")), health, "lava does nothing to a flying player")
 	(hall.get("hazards") as Array).erase(lava)
 	check(await wait_until(func() -> bool: return float((player.get("camera") as Node3D).position.y) > 1.7, 2.0), "the view floats higher")

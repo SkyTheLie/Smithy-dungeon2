@@ -201,6 +201,11 @@ func total_sell_value() -> int:
 	return total
 
 
+## Comparison lines (better / worse than worn) in green and red.
+func _make_custom_tooltip(for_text: String) -> Object:
+	return ShopSlot.tooltip_control(for_text)
+
+
 ## Alt pressed or let go while the mouse rests on a piece: the tooltip shows the total or not.
 func _check_alt() -> void:
 	if not show_sell_value or _hover < 0:

@@ -121,10 +121,10 @@ func _floor(content: Script, id: String, index: int) -> void:
 		player.set("invulnerable", 0.0)
 		var before: int = int(run_state.get("health")) + int(run_state.get("shield")) + int(run_state.get("blue"))
 		player.global_position = Vector3(lava.global_position.x, player.global_position.y, lava.global_position.z)
-		dungeon.call("_check_hazards")
+		(dungeon.get("traps") as Object).call("check_hazards")
 		var after: int = int(run_state.get("health")) + int(run_state.get("shield")) + int(run_state.get("blue"))
 		check_eq(before - after, int(lava.get("damage")), "%s: stepping on the %s hurts" % [name, lava.get("kind")])
-		dungeon.call("_check_hazards")
+		(dungeon.get("traps") as Object).call("check_hazards")
 		var again: int = int(run_state.get("health")) + int(run_state.get("shield")) + int(run_state.get("blue"))
 		check_eq(again, after, "%s: not again at once (invulnerable)" % name)
 		stepped += 1
