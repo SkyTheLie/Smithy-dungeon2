@@ -22,6 +22,15 @@ func run() -> void:
 	check(not (again.get_node("%TitlePage") as Control).visible, "back in the main menu: no title page")
 	check(not (again.get_node("%DoorHint") as Control).visible, "no \"Hier klicken\"")
 	check((again.get_node("%MenuPage") as Control).visible, "right at the anvil")
+	# Every button fits on the 640×360 screen (the last one, "Beenden", too), with "Weiter" shown.
+	# The test window has another size: measure the height against the project's screen.
+	(again.get_node("%ContinueButton") as Control).show()
+	await process_frame
+	await process_frame
+	var page: Control = again.get_node("%MenuPage")
+	var screen_height: float = float(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	check(page.size.y <= screen_height - 8.0, "the menu fits on the screen (%d of %d px)" % [roundi(page.size.y), roundi(screen_height)])
+	check(page.get_global_rect().encloses((again.get_node("%ExitButton") as Control).get_global_rect()), "\"Beenden\" is inside the menu")
 	again.queue_free()
 	await process_frame
 

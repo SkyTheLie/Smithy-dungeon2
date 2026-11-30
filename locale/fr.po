@@ -990,6 +990,9 @@ msgstr "La boutique d'Egon"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "La lanterne d'Egon s'est éteinte au bout d'une heure. Garantie : une heure."
 
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "Voir les offres d'échange d'Egon"
+
 msgid "Eigene"
 msgstr "Personnalisée"
 
@@ -1772,6 +1775,9 @@ msgstr "Commun"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "Tout compte à la maison : réserve, inventaire et conteneurs."
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "Compté : la réserve à la maison et ton sac. Tu peux échanger chez Egon."
 
 msgid "Ghul"
 msgstr "Goule"

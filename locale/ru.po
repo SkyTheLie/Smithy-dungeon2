@@ -990,6 +990,9 @@ msgstr "Лавка Эгона"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "Фонарь Эгона погас через час. Гарантия: один час."
 
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "Посмотреть предложения обмена Эгона"
+
 msgid "Eigene"
 msgstr "Своя"
 
@@ -1772,6 +1775,9 @@ msgstr "Обычный"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "Считается всё, что дома: склад, инвентарь и хранилища."
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "Считается: склад дома и твоя сумка. Обменять можно у Эгона."
 
 msgid "Ghul"
 msgstr "Упырь"

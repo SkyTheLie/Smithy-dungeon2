@@ -32,6 +32,7 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-11-30 · feature/brett-gegner-lexikon · Das neue UI-Kit machte Knöpfe höher; das Hauptmenü wurde 405 px hoch (Bildschirm 360), „Beenden“ lag unter dem Rand · neu: Fenster mit fester Knopf-Liste prüfen im Test ihre Höhe gegen die Projekt-Höhe (`display/window/size/viewport_height`), nicht gegen das Test-Fenster
 - 2026-11-30 · ccr-fd52d737-e94rc1 · `run_tests.sh` unter Linux: `ls` mit leerem Glob (nullglob) listete den Projektordner, „scripts“ wurde als Godot gestartet; `user://` hängt dort an `XDG_DATA_HOME` statt `APPDATA` · neu: Globs erst in ein Array, dann prüfen; Test-Ordner für beide Systeme setzen. Außerdem: headless enden 3D-Töne nie (`playing` bleibt an), Tests zählen neue Töne statt laufende
 
 - 2026-11-30 · feature/laden-komfort-3 · Zwei KI-Sitzungen im selben Ordner: ein Branch-Wechsel der einen nahm die ungespeicherten Änderungen der anderen mit, die dann im falschen Commit landeten · neu: arbeiten zwei Sitzungen gleichzeitig, bekommt jede einen eigenen Worktree (`git worktree add ../<ordner> -b <branch>`), nie zwei im selben Ordner

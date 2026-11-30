@@ -4,6 +4,8 @@ extends PanelContainer
 ## left what it costs (picture and "have/need", green when enough is at home), right what you get
 ## (a ShopSlot with its tooltip) and the button "Tauschen". Closed offers are grey and say why.
 ## Built in code; the shop calls refresh and hears `trade_requested`.
+## In the dungeon (Tab, BagWindow) it only shows the offers (show_only): the counts are the stash
+## at home plus the bag of the run, no "Tauschen" (that is only at Egon's).
 
 signal trade_requested(id: String)
 
@@ -15,6 +17,10 @@ const STASH_ICON: Texture2D = preload("res://assets/sprites/props/chest.png")
 
 var _rows: VBoxContainer
 var _buttons: Dictionary[String, Button] = {}
+var _hint: Label
+var _scroll: ScrollContainer
+## Set by show_only: the bag of the run; null = in the shop (trading possible).
+var _run_bag: Bag = null
 
 
 func _init() -> void:
@@ -25,18 +31,35 @@ func _init() -> void:
 	add_child(column)
 	var title := _label(Language.translate("Tausch: Beute gegen Besonderes"), 10, Color(1, 0.86, 0.55))
 	column.add_child(title)
-	var hint := _label(Language.translate("Gezählt wird alles zu Hause: Lager, Inventar und Behälter."), 8, Color(0.75, 0.7, 0.65))
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.custom_minimum_size = Vector2(ROOM.x, 0)
-	column.add_child(hint)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = ROOM
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	column.add_child(scroll)
+	_hint = _label(Language.translate("Gezählt wird alles zu Hause: Lager, Inventar und Behälter."), 8, Color(0.75, 0.7, 0.65))
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.custom_minimum_size = Vector2(ROOM.x, 0)
+	column.add_child(_hint)
+	_scroll = ScrollContainer.new()
+	_scroll.custom_minimum_size = ROOM
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(_scroll)
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override("separation", 3)
 	_rows.custom_minimum_size = Vector2(ROOM.x - 10, 0)
-	scroll.add_child(_rows)
+	_scroll.add_child(_rows)
+
+
+## Only to look at (dungeon, Tab): counts = stash at home + `run_bag`, no "Tauschen"; the list
+## gets `room` (it has to fit into the bag window).
+func show_only(run_bag: Bag, room: Vector2) -> void:
+	_run_bag = run_bag
+	_scroll.custom_minimum_size = room
+	_rows.custom_minimum_size = Vector2(room.x - 10, 0)
+	_hint.custom_minimum_size = Vector2(room.x, 0)
+	_hint.text = Language.translate("Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon.")
+
+
+## How much of loot `id` counts: at home (shop) or stash at home + the run's bag (dungeon).
+func _count(id: String) -> int:
+	if _run_bag != null:
+		return Trades.stash_count(id) + _run_bag.count_of(id)
+	return Trades.home_count(id)
 
 
 func get_button(id: String) -> Button:
@@ -70,7 +93,7 @@ func _row(offer: Dictionary, piece: Dictionary) -> Control:
 	for cost: Array in Trades.costs(offer):
 		var loot: String = String(cost[0])
 		var need: int = int(cost[1])
-		var have: int = Trades.home_count(loot)
+		var have: int = _count(loot)
 		var pair := HBoxContainer.new()
 		pair.add_theme_constant_override("separation", 2)
 		var icon := TextureRect.new()
@@ -85,7 +108,11 @@ func _row(offer: Dictionary, piece: Dictionary) -> Control:
 		costs.add_child(pair)
 	line.add_child(_label("→", 12, Color(1, 0.86, 0.55)))
 	line.add_child(_reward(offer, piece))
-	if open:
+	if open and _run_bag != null:
+		# Dungeon: only a mark that everything is there.
+		var enough: bool = Trades.costs(offer).all(func(cost: Array) -> bool: return _count(String(cost[0])) >= int(cost[1]))
+		line.add_child(_label("✓" if enough else "", 12, ENOUGH))
+	elif open:
 		var button := Button.new()
 		button.name = "Trade_" + id
 		button.text = Language.translate("Tauschen")
