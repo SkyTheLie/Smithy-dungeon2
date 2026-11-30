@@ -1924,11 +1924,22 @@ static func _save() -> void:
 	_load().save(path_of(slot()))
 
 
+## Stash rows come only from trades (stash_rows). Older saves got fewer rows per trade than
+## trades.json gives now: the stash grows to what the trades done give now (never shrinks).
+static func _grow_old_stash_rows() -> void:
+	var rows: int = 0
+	for id: Variant in _config.get_value(SECTION, "trades_done", []):
+		rows += Trades.stash_rows(Trades.find(String(id)))
+	if rows > int(_config.get_value(SECTION, "stash_extra_rows", 0)):
+		_config.set_value(SECTION, "stash_extra_rows", rows)
+
+
 static func _load() -> ConfigFile:
 	if _config == null:
 		_config = ConfigFile.new()
 		_config.load(path_of(slot()))
 		_move_old_gold()
+		_grow_old_stash_rows()
 	return _config
 
 
