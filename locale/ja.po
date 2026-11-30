@@ -486,6 +486,9 @@ msgstr "鬼火が宝のありかを教えてくれた！"
 msgid "Das Lager bekommt %d Reihe mehr. Für immer."
 msgstr "倉庫が%d列（横）増える。ずっと。"
 
+msgid "Das Lager bekommt %d Reihen mehr. Für immer."
+msgstr "倉庫が%d列（横）増える。ずっと。"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "倉庫の列が%d増える。ずっと。"
 

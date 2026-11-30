@@ -617,13 +617,17 @@ func _stash_judge(data: Dictionary, cell: Vector2i, rot: bool) -> int:
 		return 1 if ItemGrid.fits(own, grid, piece, cell, rot) else 0
 	if String(data.get("from", "")) == "table":
 		var price: int = int((data["piece"] as Dictionary).get("price", 0))
-		return 1 if price <= MetaState.box() and ItemGrid.fits(own, grid, data["piece"], cell, rot) else 0
+		if price > MetaState.box():
+			return 0
+		return 1 if _fits_stack(own, data["piece"], cell) or ItemGrid.fits(own, grid, data["piece"], cell, rot) else 0
 	if String(data.get("from", "")) in ["hero", "container"]:
 		return 1 if ItemGrid.fits(own, grid, data["piece"], cell, rot) else 0
 	if String(data.get("from", "")) == "bag":
 		var single: Dictionary = (data["piece"] as Dictionary).duplicate()
 		for key: String in ["x", "y", "rot"]:
 			single.erase(key)
+		if MetaState.loot_stack(String(single.get("id", ""))) > 1 and _fits_stack(own, single, cell):
+			return 1
 		single["count"] = 1
 		return 1 if ItemGrid.fits(own, grid, single, cell, rot) else 0
 	var index: int = int(data.get("index", -1))
@@ -631,6 +635,9 @@ func _stash_judge(data: Dictionary, cell: Vector2i, rot: bool) -> int:
 		return 0
 	# Onto a container that takes it: in it goes.
 	if _container_under(data, cell) >= 0:
+		return 1
+	# Onto a stack of the same loot with room (bombs): it fills up.
+	if MetaState.stash_stack_at(own, cell, String(own[index].get("id", "")), index) >= 0:
 		return 1
 	if ItemGrid.fits(own, grid, own[index], cell, rot, [index]):
 		return 1
@@ -642,6 +649,15 @@ func _stash_judge(data: Dictionary, cell: Vector2i, rot: bool) -> int:
 		if other >= 0 and other != index and not under.has(other):
 			under.append(other)
 	return 2 if under.size() == 1 and ItemGrid.is_placed(own[index]) else 0
+
+
+## true if loot `piece` (its whole count) fits onto the stack of the same loot on `cell`.
+func _fits_stack(own: Array[Dictionary], piece: Dictionary, cell: Vector2i) -> bool:
+	var id: String = String(piece.get("id", ""))
+	if MetaState.loot_stack(id) <= 1:
+		return false
+	var at: int = MetaState.stash_stack_at(own, cell, id)
+	return at >= 0 and int(own[at].get("count", 1)) + maxi(1, int(piece.get("count", 1))) <= MetaState.loot_stack(id)
 
 
 func _on_stash_dropped(data: Dictionary, cell: Vector2i, rot: bool) -> void:

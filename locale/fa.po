@@ -486,6 +486,9 @@ msgstr "شعله‌ی سرگردان گنجی به تو نشان می‌دهد!"
 msgid "Das Lager bekommt %d Reihe mehr. Für immer."
 msgstr "انبار %d ردیف بیشتر می‌گیرد. برای همیشه."
 
+msgid "Das Lager bekommt %d Reihen mehr. Für immer."
+msgstr "انبار %d ردیف بیشتر می‌گیرد. برای همیشه."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "انبار %d ستون بیشتر می‌گیرد. برای همیشه."
 

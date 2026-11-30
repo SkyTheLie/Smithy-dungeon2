@@ -126,7 +126,11 @@ func _reward(offer: Dictionary, piece: Dictionary) -> Control:
 	if Trades.stash_columns(offer) > 0:
 		text = Language.translate("Das Lager bekommt %d Spalten mehr. Für immer.") % Trades.stash_columns(offer)
 	else:
-		text = Language.translate("Das Lager bekommt %d Reihe mehr. Für immer.") % Trades.stash_rows(offer)
+		var rows: int = Trades.stash_rows(offer)
+		if rows == 1:
+			text = Language.translate("Das Lager bekommt %d Reihe mehr. Für immer.") % rows
+		else:
+			text = Language.translate("Das Lager bekommt %d Reihen mehr. Für immer.") % rows
 	if Trades.is_once(offer):
 		text += "\n" + Language.translate("Nur einmal.")
 	chest.tooltip_text = title + "\n" + text

@@ -486,6 +486,9 @@ msgstr "The will-o'-wisp shows you a treasure!"
 msgid "Das Lager bekommt %d Reihe mehr. Für immer."
 msgstr "The stash gets %d more row. Forever."
 
+msgid "Das Lager bekommt %d Reihen mehr. Für immer."
+msgstr "The stash gets %d more rows. Forever."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "The storage gets %d more columns. Forever."
 

@@ -414,8 +414,8 @@ static func is_dungeon_open(id: String) -> bool:
 
 ## The stash (Egon's shop, data/meta.json "stash"): a grid of pieces (ItemGrid), every piece
 ## {id, count, x, y, rot, …}; a piece without "x" has no room in the grid and lies beside it.
-## Loot that older saves stacked ({id, count 5}) becomes single pieces. Always settled: every piece
-## that can lie in the grid lies there.
+## Loot stacks up to its loot.json "stack" (bombs 5); a bigger count (older saves) is split into
+## full stacks. Always settled: every piece that can lie in the grid lies there.
 static func stash() -> Array[Dictionary]:
 	var list: Array = []
 	for entry: Variant in _read("stash", []):
@@ -423,14 +423,18 @@ static func stash() -> Array[Dictionary]:
 			continue
 		var piece: Dictionary = (entry as Dictionary).duplicate()
 		var count: int = int(piece.get("count", 1))
-		if _is_loot(piece) and count > 1:
-			piece["count"] = 1
-			for i in count:
-				var single: Dictionary = piece.duplicate()
-				if i > 0:
-					single.erase("x")
-					single.erase("y")
-				list.append(single)
+		var stack: int = loot_stack(String(piece.get("id", "")))
+		if _is_loot(piece) and count > stack:
+			var first: bool = true
+			while count > 0:
+				var part: Dictionary = piece.duplicate()
+				part["count"] = mini(count, stack)
+				count -= int(part["count"])
+				if not first:
+					part.erase("x")
+					part.erase("y")
+				first = false
+				list.append(part)
 		else:
 			list.append(piece)
 	ItemGrid.settle(list, stash_grid())
@@ -469,6 +473,48 @@ static func _is_loot(piece: Dictionary) -> bool:
 	return not (piece.has("rarity") or ShopGoods.is_relic(piece) or ShopGoods.is_potion(piece) or ShopGoods.is_backpack(piece) or ShopGoods.is_container(piece))
 
 
+## How many of loot `id` lie on one place (loot.json "stack", at least 1).
+static func loot_stack(id: String) -> int:
+	return maxi(1, int(Content.material(id).get("stack", 1)))
+
+
+## Index of the stash piece on `cell` that is loot `id` with room for more (a stack), -1 = none.
+static func stash_stack_at(own: Array[Dictionary], cell: Vector2i, id: String, skip: int = -1) -> int:
+	var at: int = ItemGrid.index_at(own, cell)
+	if at < 0 or at == skip or not _is_loot(own[at]) or String(own[at].get("id", "")) != id:
+		return -1
+	return at if int(own[at].get("count", 1)) < loot_stack(id) else -1
+
+
+## Puts `count` of loot `id` into `own`: first onto stacks of it with room, the rest as new
+## stacks (without a place; _write_stash settles them).
+static func _add_loot(own: Array[Dictionary], id: String, count: int) -> void:
+	var stack: int = loot_stack(id)
+	for piece: Dictionary in own:
+		if count <= 0:
+			return
+		if _is_loot(piece) and String(piece.get("id", "")) == id and int(piece.get("count", 1)) < stack:
+			var add: int = mini(count, stack - int(piece.get("count", 1)))
+			piece["count"] = int(piece.get("count", 1)) + add
+			count -= add
+	while count > 0:
+		var part: int = mini(count, stack)
+		own.append({"id": id, "count": part})
+		count -= part
+
+
+## true if `count` of loot `id` fit into the stash (stacks with room, then free places).
+static func _stash_takes_loot(own: Array[Dictionary], id: String, count: int) -> bool:
+	var test: Array[Dictionary] = []
+	for piece: Dictionary in own:
+		test.append(piece.duplicate())
+	_add_loot(test, id, count)
+	for piece: Dictionary in ItemGrid.settle(test, stash_grid()):
+		if not ItemGrid.is_placed(piece):
+			return false
+	return true
+
+
 static func _write_stash(list: Array) -> void:
 	_write("stash", ItemGrid.settle(list, stash_grid()))
 
@@ -481,6 +527,17 @@ static func move_in_stash(index: int, cell: Vector2i, rot: bool) -> bool:
 	if index < 0 or index >= own.size():
 		return false
 	var piece: Dictionary = own[index]
+	# Onto a stack of the same loot with room: as much as fits goes onto it.
+	var stack_at: int = stash_stack_at(own, cell, String(piece.get("id", "")), index) if _is_loot(piece) else -1
+	if stack_at >= 0:
+		var add: int = mini(int(piece.get("count", 1)), loot_stack(String(piece["id"])) - int(own[stack_at].get("count", 1)))
+		own[stack_at]["count"] = int(own[stack_at].get("count", 1)) + add
+		piece["count"] = int(piece.get("count", 1)) - add
+		if int(piece["count"]) <= 0:
+			own.remove_at(index)
+		_write_stash(own)
+		_save()
+		return true
 	var span: Vector2i = ShopGoods.piece_size(piece)
 	if span.x == span.y:
 		rot = false
@@ -578,8 +635,35 @@ static func buy(index: int, free: bool = false, cell: Vector2i = Vector2i(-1, -1
 	var price: int = 0 if free else int(piece.get("price", 0))
 	if price < 0 or price > box():
 		return false
-	var owned: Dictionary = _owned(piece)
 	var own: Array[Dictionary] = stash()
+	# Loot from the table (bombs): onto a stack of it with room, or a stack of its own.
+	if _is_loot(piece):
+		var id: String = String(piece["id"])
+		var count: int = maxi(1, int(piece.get("count", 1)))
+		var onto: int = stash_stack_at(own, cell, id) if cell != Vector2i(-1, -1) else -1
+		var loot: Dictionary = {"id": id, "count": count}
+		if onto >= 0:
+			if int(own[onto].get("count", 1)) + count > loot_stack(id):
+				return false
+			own[onto]["count"] = int(own[onto].get("count", 1)) + count
+		elif cell != Vector2i(-1, -1):
+			if not ItemGrid.fits(own, stash_grid(), loot, cell, rot):
+				return false
+			loot.merge({"x": cell.x, "y": cell.y, "rot": rot}, true)
+			own.append(loot)
+		elif _stash_takes_loot(own, id, count):
+			_add_loot(own, id, count)
+		else:
+			return false
+		list[index] = {}
+		_write("table", list)
+		_write_stash(own)
+		_write("box", box() - price)
+		_save()
+		if not free:
+			Progress.add_count("egon_buys")
+		return true
+	var owned: Dictionary = _owned(piece)
 	# Dragged onto the stash: it must fit where it was dropped.
 	if cell != Vector2i(-1, -1):
 		if not ItemGrid.fits(own, stash_grid(), owned, cell, rot):
@@ -1349,7 +1433,9 @@ static func give_piece(piece: Dictionary) -> int:
 static func admin_give_loot(id: String) -> bool:
 	if Content.material(id).is_empty():
 		return false
-	_give_to_stash({"id": id, "count": 1})
+	var own: Array[Dictionary] = stash()
+	_add_loot(own, id, 1)
+	_write_stash(own)
 	_save()
 	return true
 
@@ -1691,8 +1777,31 @@ static func bag_to_stash(index: int, cell: Vector2i = Vector2i(-1, -1), rot: boo
 	if Bag.is_piece(place):
 		pieces.append(_owned(place))
 	else:
-		for i in maxi(1, int(place.get("count", 1))):
-			pieces.append({"id": String(place["id"]), "count": 1})
+		var id: String = String(place["id"])
+		var count: int = maxi(1, int(place.get("count", 1)))
+		# A stack (bombs): dropped onto a stack of it with room, or anywhere = fill stacks first.
+		if loot_stack(id) > 1:
+			var onto: int = stash_stack_at(own, cell, id) if cell != Vector2i(-1, -1) else -1
+			if onto >= 0:
+				if int(own[onto].get("count", 1)) + count > loot_stack(id):
+					return false
+				own[onto]["count"] = int(own[onto].get("count", 1)) + count
+			elif cell != Vector2i(-1, -1):
+				var loot: Dictionary = {"id": id, "count": count}
+				if not ItemGrid.fits(own, stash_grid(), loot, cell, rot):
+					return false
+				loot.merge({"x": cell.x, "y": cell.y, "rot": rot}, true)
+				own.append(loot)
+			elif _stash_takes_loot(own, id, count):
+				_add_loot(own, id, count)
+			else:
+				return false
+			bag.take(index)
+			_write_stash(own)
+			_save_bag(bag)
+			return true
+		for i in count:
+			pieces.append({"id": id, "count": 1})
 	if cell != Vector2i(-1, -1):
 		if pieces.size() != 1 or not ItemGrid.fits(own, stash_grid(), pieces[0], cell, rot):
 			return false
@@ -1815,11 +1924,22 @@ static func _save() -> void:
 	_load().save(path_of(slot()))
 
 
+## Stash rows come only from trades (stash_rows). Older saves got fewer rows per trade than
+## trades.json gives now: the stash grows to what the trades done give now (never shrinks).
+static func _grow_old_stash_rows() -> void:
+	var rows: int = 0
+	for id: Variant in _config.get_value(SECTION, "trades_done", []):
+		rows += Trades.stash_rows(Trades.find(String(id)))
+	if rows > int(_config.get_value(SECTION, "stash_extra_rows", 0)):
+		_config.set_value(SECTION, "stash_extra_rows", rows)
+
+
 static func _load() -> ConfigFile:
 	if _config == null:
 		_config = ConfigFile.new()
 		_config.load(path_of(slot()))
 		_move_old_gold()
+		_grow_old_stash_rows()
 	return _config
 
 

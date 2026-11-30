@@ -486,6 +486,9 @@ msgstr "Блуждающий огонёк показывает тебе сокр
 msgid "Das Lager bekommt %d Reihe mehr. Für immer."
 msgstr "Склад получает ещё %d ряд. Навсегда."
 
+msgid "Das Lager bekommt %d Reihen mehr. Für immer."
+msgstr "Склад получает ещё %d ряда. Навсегда."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "На складе станет на %d столбцов больше. Навсегда."
 
