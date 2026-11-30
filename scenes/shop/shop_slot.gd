@@ -216,6 +216,7 @@ static func describe(piece: Dictionary, with_price: bool) -> String:
 		if data.has("class"):
 			var character: Dictionary = Content.character(String(data["class"]))
 			lines.append(Language.translate("Nur für: %s") % Language.translate(String(character.get("name", data["class"]))))
+		lines.append_array(compare_lines(piece))
 	if int(piece.get("count", 1)) > 1:
 		lines.append("×%d" % int(piece["count"]))
 	if with_price:
@@ -284,6 +285,66 @@ static func _describe_container(piece: Dictionary, with_price: bool) -> String:
 	lines.append(Language.translate("Klick: öffnen. Teile darauf ziehen: hineinlegen."))
 	return "
 ".join(lines)
+
+
+## Marks at the start of a comparison line (the custom tooltip colours them green / red).
+const BETTER_MARK: String = "▲"
+const WORSE_MARK: String = "▼"
+const BETTER_COLOR := Color(0.45, 0.95, 0.45)
+const WORSE_COLOR := Color(1.0, 0.45, 0.4)
+
+
+## Gear against what is worn in its slot: "Gegen Getragenes:" and one line per changed value,
+## "▲ Schaden +0.4 → +0.6" (better) or "▼ …" (worse). [] when there is nothing to compare.
+static func compare_lines(piece: Dictionary) -> Array[String]:
+	var lines: Array[String] = []
+	var changes: Array[Dictionary] = ShopGoods.compare_with_worn(piece, MetaState.equipment())
+	if changes.is_empty():
+		return lines
+	lines.append(Language.translate("Gegen Getragenes:"))
+	for change: Dictionary in changes:
+		var key: String = String(change["key"])
+		lines.append("%s %s %s → %s" % [BETTER_MARK if bool(change["better"]) else WORSE_MARK, _value_name(key), _value_text(key, float(change["from"])), _value_text(key, float(change["to"]))])
+	return lines
+
+
+static func _value_name(key: String) -> String:
+	if key == "fire_delay_mult":
+		return Language.translate("Angriffstempo")
+	return stat_name(key.trim_suffix("_mult"))
+
+
+## A value for the comparison (0 and ×1 are shown too: "+0", "×1").
+static func _value_text(key: String, value: float) -> String:
+	if key == "fire_delay_mult":
+		var percent: int = roundi((1.0 / maxf(value, 0.01) - 1.0) * 100.0)
+		return "%s%d %%" % ["+" if percent >= 0 else "-", absi(percent)]
+	if key.ends_with("_mult"):
+		return "×" + String.num(value, 2)
+	return _signed(value)
+
+
+## The tooltip as lines of labels, comparison lines in green / red (null = the normal tooltip,
+## when there is nothing to colour). For _make_custom_tooltip of the shop's places.
+static func tooltip_control(text: String) -> Control:
+	if not (BETTER_MARK in text or WORSE_MARK in text):
+		return null
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 0)
+	for line: String in text.split("\n"):
+		var label := Label.new()
+		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		label.text = line
+		if line.begins_with(BETTER_MARK):
+			label.add_theme_color_override("font_color", BETTER_COLOR)
+		elif line.begins_with(WORSE_MARK):
+			label.add_theme_color_override("font_color", WORSE_COLOR)
+		list.add_child(label)
+	return list
+
+
+func _make_custom_tooltip(for_text: String) -> Object:
+	return tooltip_control(for_text)
 
 
 ## The name of a value from player.json stats (written out for the translation script).

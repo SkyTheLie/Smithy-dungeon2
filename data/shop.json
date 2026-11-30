@@ -12,6 +12,8 @@
 	"roll_prices": [0, 10, 20, 40, 80],
 	"_lever_confirm_info": "Rückfrage beim Hebel: kostet ein Zug Gold und hat die Dose danach weniger als lever_confirm_below Gold, sagt Egon es einmal; nochmal ziehen = los. 0 = nie fragen.",
 	"lever_confirm_below": 100,
+	"_day_earned_info": "Heimkehr im Laden: Heute verdient = Gold, das nach Hause kam, plus Wert der neuen Beute (was Egon zahlt) seit dem letzten Besuch. Steht show_seconds Sekunden über Egon. Ab greedy_from Gold leuchtet Egon golden auf, hüpft und sagt story.json barks earned.",
+	"day_earned": {"show_seconds": 3.0, "greedy_from": 100},
 	"reroll_shift": 5,
 	"reroll_shift_max": 25,
 	"r1_min": 10,

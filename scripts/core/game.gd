@@ -45,21 +45,21 @@ func start_new_run(character: String = "", dungeon: String = "") -> void:
 	Content.active_dungeon = Content.dungeon_id(dungeon)
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
-	run = RunState.new(rng.randi(), character)
+	var fresh := RunState.new(rng.randi(), character)
 	# What the hero wears at home counts in the dungeon (shield hearts, weapon damage).
-	run.use_gear(MetaState.equipment())
+	fresh.use_gear(MetaState.equipment())
 	# The skills learned at Egon's (bag places, hearts, damage …).
-	run.use_skills()
+	fresh.use_skills()
 	# The loot brought home last time is still in the bag (MetaState.bag_places).
 	# (The start bombs leave first and are topped up after, so they never pile up.)
-	run.bag.remove(Bag.BOMB, run.bombs)
-	run.bag.restore(MetaState.bag_places())
-	run.top_up_start()
+	fresh.bag.remove(Bag.BOMB, fresh.bombs)
+	fresh.bag.restore(MetaState.bag_places())
+	fresh.top_up_start()
 	# The very first run: the guide shows walking, shooting, loot and the safe place.
-	run.guided = not MetaState.guide_done()
+	fresh.guided = not MetaState.guide_done()
 	# The gold at home stays in the money box: the run starts without gold.
-	get_tree().paused = false
-	get_tree().change_scene_to_file.call_deferred(RUN_SCENE)
+	# The new run counts from the moment the scene changes (the old one may still show).
+	_fade_to(RUN_SCENE, func() -> void: run = fresh)
 
 
 ## Admin menu (debug builds): the same run goes on in `dungeon` (dungeons.json) on floor
@@ -89,26 +89,100 @@ func is_last_floor() -> bool:
 ## "Neues Spiel": the save slot starts over, then the intro (cave, Egon waves) leads to the shop.
 func start_intro() -> void:
 	MetaState.start_new()
-	run = null
-	_change_scene(INTRO_SCENE)
+	_change_scene(INTRO_SCENE, _forget_run)
 
 
 ## "Weiter", the end of the intro and the end of a run: Egon's shop (between the days).
 func to_shop() -> void:
+	_change_scene(SHOP_SCENE, _forget_run)
+
+
+func _forget_run() -> void:
 	run = null
-	_change_scene(SHOP_SCENE)
 
 
-func _change_scene(path: String) -> void:
-	get_tree().paused = false
+## End screen, R: straight into the same dungeon again without visiting Egon. Only when Egon has
+## nothing to show (no tour, no errand, no new quest) and the dungeon is still open.
+func can_go_straight_back() -> bool:
+	if not MetaState.tutorial_done() or not MetaState.guide_done():
+		return false
+	if MetaState.ruby_due() or MetaState.potion_tour_due() or not MetaState.broken_relic().is_empty():
+		return false
+	for id: String in Quests.open_quests():
+		if not MetaState.quest_announced(id):
+			return false
+	return MetaState.is_dungeon_open(Content.dungeon_id())
+
+
+## Straight back into the dungeon (can_go_straight_back), else to Egon as usual.
+func go_straight_back() -> void:
+	if not can_go_straight_back():
+		to_shop()
+		return
+	start_new_run(MetaState.run_character(), Content.active_dungeon)
+
+
+func _change_scene(path: String, on_change: Callable = Callable()) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	get_tree().change_scene_to_file.call_deferred(path)
+	_fade_to(path, on_change)
 
 
 func to_main_menu() -> void:
-	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	get_tree().change_scene_to_file.call_deferred(MENU_SCENE)
+	_fade_to(MENU_SCENE)
+
+
+# --- Soft cuts: fade to black, change the scene, fade back in ------------------------------
+
+## Seconds of each half of the fade (out, then in).
+const FADE_TIME: float = 0.2
+var _fade: ColorRect
+var _fading: bool = false
+
+
+## Fades to black (also while the game is paused, e.g. under the end screen), then changes to
+## `path` and fades in again; `on_change` runs right before the change. A second change during
+## the fade is ignored.
+func _fade_to(path: String, on_change: Callable = Callable()) -> void:
+	if _fading:
+		return
+	_fading = true
+	var black: ColorRect = _fade_rect()
+	# No clicks on the old screen while it goes dark.
+	black.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(black, "color:a", 1.0, FADE_TIME)
+	await tween.finished
+	if on_change.is_valid():
+		on_change.call()
+	get_tree().paused = false
+	get_tree().change_scene_to_file(path)
+	_fading = false
+	var back := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	back.tween_property(black, "color:a", 0.0, FADE_TIME)
+	back.tween_callback(func() -> void: black.mouse_filter = Control.MOUSE_FILTER_IGNORE)
+
+
+## true while a scene change fades out (the old scene still shows; tests wait for it).
+func is_changing() -> bool:
+	return _fading
+
+
+## The black over everything (built once, a CanvasLayer above all screens, lets the mouse through).
+func _fade_rect() -> ColorRect:
+	if _fade != null:
+		return _fade
+	var layer := CanvasLayer.new()
+	layer.name = "FadeLayer"
+	layer.layer = 128
+	add_child(layer)
+	_fade = ColorRect.new()
+	_fade.name = "Fade"
+	_fade.color = Color(0, 0, 0, 0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(_fade)
+	return _fade
 
 
 # --- Settings ---------------------------------------------------------------------

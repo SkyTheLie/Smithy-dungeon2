@@ -6,7 +6,8 @@ extends CanvasLayer
 ## kills, the run's values and its items. Below the title the EXP bar fills up with the EXP of
 ## the run; a new level makes it burst ("Stufe X!", confetti) and fill again from the start.
 ## No buttons: a click or a key (after a short moment, so nothing is clicked by mistake) and you
-## wake up in front of Egon (Game.to_shop, the next day).
+## wake up in front of Egon (Game.to_shop, the next day). R goes straight back into the same
+## dungeon when Egon has nothing to show (Game.go_straight_back).
 
 @onready var _title: Label = %Title
 @onready var _summary: Label = %Summary
@@ -21,6 +22,9 @@ const EXP_FILL_TIME: float = 0.9
 const EXP_COLOR := Color(0.45, 0.85, 1.0)
 const LEVEL_COLOR := Color(1.0, 0.85, 0.3)
 var _can_go_on: bool = false
+## The key that skips Egon's shop (only shown and used when _straight_back).
+const STRAIGHT_BACK_KEY: Key = KEY_R
+var _straight_back: bool = false
 var _exp_bar: ProgressBar
 var _exp_label: Label
 var _level_burst: Label
@@ -200,6 +204,12 @@ func open(run: RunState, won: bool, fled: bool = false, climbed: bool = false) -
 		icon.tooltip_text = Language.translate(String(Content.item(id).get("name", id)))
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_items.add_child(icon)
+	# R: straight back into the dungeon, when Egon has nothing to show (Game.can_go_straight_back).
+	_straight_back = Game.can_go_straight_back()
+	_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_hint.text = Language.translate("Klicken, um weiterzumachen")
+	if _straight_back:
+		_hint.text = Language.translate("Klick: zu Egon · %s: direkt wieder rein") % OS.get_keycode_string(STRAIGHT_BACK_KEY)
 	show()
 	get_tree().paused = true
 	_play_exp(run)
@@ -226,7 +236,11 @@ func _input(event: InputEvent) -> void:
 	if is_button and event.is_pressed() and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		_can_go_on = false
-		Game.to_shop()
+		var key := event as InputEventKey
+		if _straight_back and key != null and (key.physical_keycode == STRAIGHT_BACK_KEY or key.keycode == STRAIGHT_BACK_KEY):
+			Game.go_straight_back()
+		else:
+			Game.to_shop()
 
 
 func can_go_on() -> bool:

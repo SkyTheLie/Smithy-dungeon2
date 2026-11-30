@@ -173,8 +173,8 @@ Reihenfolge zum Bauen (✅ = gebaut):
 4. ✅ **Tausch-Reiter bei Egon** (`feature/behaelter-tausch`): Sachen eintauschen, z. B. 3 Rubine → Relikt-Behälter, 3 Rubine → Rucksack 3×3.
 5. ✅ (`feature/treffer-gefuehl`) **Treffer-Gefühl:** kurzer Stillstand (~0,05 s) bei starkem Treffer/Kill; leichtes Bildschirmwackeln (Explosion, Boss-Aufprall, eigener Treffer), in den Einstellungen abschaltbar; Gegner blinken weiß und werden zurückgestoßen; Beute fliegt zum Spieler, „Pling“ wird bei mehreren Münzen hintereinander höher.
 6. **Weniger Frust:** ✅ (`feature/tod-zusammenfassung`) Tod-Zusammenfassung (was hat getötet, wie weit, was im sicheren Platz gerettet, Rekord); Egon kommentiert die Todesursache („Schon wieder die Fangeisen? Ich verkauf dir Stiefel… teure.“); bei 1 Herz Musik dumpfer, Herzschlag-Rand stärker, Trank-Taste Q leuchtet; ein Satz zum Boss vor dem Kampf, der sein Muster verrät.
-7. **Laden als Zuhause:** Heimkehr-Moment (Egon sieht die Beute, schaut gierig, „Heute verdient: 340 Gold“); großer Auftritt bei R3+ am Hebel (Licht, eigener Ton, Egon staunt).
-8. **Komfort:** Shift+Klick schiebt direkt ins Lager/Inventar; „Alle Beute verkaufen“ mit Rückfrage; Vergleich beim Darüberfahren (grüne/rote Pfeile gegen das Getragene); Text- und Fadenkreuz-Größe einstellbar; Farbenblind-Modus (Seltenheit auch als Symbol).
+7. **Laden als Zuhause:** ✅ (`feature/laden-komfort-3`, ohne R3-Auftritt) Heimkehr-Moment (Egon sieht die Beute, schaut gierig, „Heute verdient: 340 Gold“); großer Auftritt bei R3+ am Hebel (Licht, eigener Ton, Egon staunt).
+8. **Komfort:** ✅ (`feature/laden-komfort-3`: Alle Beute verkaufen, Vergleich; offen: Textgröße) Shift+Klick schiebt direkt ins Lager/Inventar; „Alle Beute verkaufen“ mit Rückfrage; Vergleich beim Darüberfahren (grüne/rote Pfeile gegen das Getragene); Text- und Fadenkreuz-Größe einstellbar; Farbenblind-Modus (Seltenheit auch als Symbol).
 9. **Gründe für morgen:** Tagesangebot (ein besonderes Teil nur heute); kleine Ziele im Lexikon („10 Wandspinnen besiegt → Egon zahlt 10 % mehr für Spinnenseide“).
 
 ## Aussehen und Stimmung (Nachricht vom 2026-11-28)
@@ -195,7 +195,7 @@ Reihenfolge zum Bauen (zuerst, was schnell geht oder viel bringt; ✅ = gebaut a
 9. **Rahmen in der Seltenheitsfarbe** für jedes Teil auf Tisch und Lager (siehe Abschnitt 3), pulsierendes Leuchten ab R3.
 10. **Lebender Hintergrund bei Egon:** Kerzen flackern, Staub schwebt, beim Hebel-Zug ploppen die Waren nacheinander auf.
 11. **Großer Moment bei R3+ am Hebel:** Licht, kurzes Wackeln, Egon staunt (siehe Punkt 7 oben).
-12. **Weiche Übergänge** zwischen Laden und Dungeon (Abblenden) statt harter Schnitte.
+12. ✅ (`feature/laden-komfort-3`, `Game._fade_to`) **Weiche Übergänge** zwischen Laden und Dungeon (Abblenden) statt harter Schnitte.
 
 ## Besondere Räume und eigene Dungeons (Nachricht vom 2026-11-28)
 

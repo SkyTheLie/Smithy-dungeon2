@@ -149,6 +149,7 @@ func _ruby_in_shop() -> void:
 	meta.call("finish_tutorial")
 	var before: int = (meta.call("stash") as Array).size()
 	game.call("to_shop")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	check(await wait_until(func() -> bool: return current_scene != null and current_scene.name == "Shop" and current_scene.is_node_ready(), 3.0), "the shop opens")
 	var shop: Node = current_scene
 	check(await _click_until(func() -> bool: return not meta.call("ruby_due") and not shop.get("_locked"), 20.0), "Egon takes the ruby and the shop is free again")
@@ -164,6 +165,7 @@ func _ruby_in_shop() -> void:
 	check_eq(int(gift.get("left", 0)), int(rules.get("reward_runs", 0)), "it holds reward_runs runs")
 	check(not meta.call("deliver_ruby"), "only once")
 	game.call("to_main_menu")
+	await wait_until(func() -> bool: return not game.call("is_changing"), 2.0)
 	await process_frame
 	await process_frame
 

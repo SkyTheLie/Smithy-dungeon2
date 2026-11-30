@@ -32,6 +32,8 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-11-30 · feature/laden-komfort-3 · Zwei KI-Sitzungen im selben Ordner: ein Branch-Wechsel der einen nahm die ungespeicherten Änderungen der anderen mit, die dann im falschen Commit landeten · neu: arbeiten zwei Sitzungen gleichzeitig, bekommt jede einen eigenen Worktree (`git worktree add ../<ordner> -b <branch>`), nie zwei im selben Ordner
+
 - 2026-11-29 · feature/moormutter-wandwuermer · Python `open(..., 'w')` schrieb unter Windows CRLF, ganze Dateien standen im Diff · neu: Dateien mit `newline=''` lesen und schreiben (Zeilenenden bleiben, wie sie waren) oder das Edit-Werkzeug nehmen
 
 - 2026-11-29 · fix/rucksaecke · `container_put` speicherte Beute über `_owned` (für Ausrüstung gedacht): aus 5 Erz wurde 1 Stück mit `rarity`, das danach nicht mehr als Beute galt · neu: Beute und Ausrüstung getrennt behandeln (`_is_loot` prüfen), bevor eine Hilfsfunktion ein Teil umbaut

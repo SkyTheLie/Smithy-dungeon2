@@ -12,6 +12,9 @@ msgstr "%d قلب"
 msgid "%d Skillpunkte"
 msgstr "%d امتیاز مهارت"
 
+msgid "%d Teile für %d Gold. Ein Freundschaftspreis! Nochmal klicken, dann ist's ein Geschäft."
+msgstr "%d تکه به %d طلا. قیمت دوستانه! دوباره کلیک کن تا معامله جوش بخورد."
+
 msgid "%s DPS"
 msgstr "%s DPS"
 
@@ -92,6 +95,9 @@ msgstr "آه راستی، کلیدها! آن پایین پیدایشان می‌
 
 msgid "Acht Bomben"
 msgstr "هشت بمب"
+
+msgid "Alle Beute verkaufen"
+msgstr "فروش همه غنیمت‌ها"
 
 msgid "Alle Items abgelegt"
 msgstr "همه آیتم‌ها رها شدند"
@@ -437,6 +443,9 @@ msgstr "فیروزه‌ای"
 
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "اون پشت راه سیاه‌چال اخگره. بعضی‌ها حتی برمی‌گردن بیرون!"
+
+msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
+msgstr "غنیمتی نیست که بتوانم از تو بخرم، رفیق. حیف، حیف."
 
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "آنجا جا نمی‌شود، رفیق. اول جا باز کن."
@@ -1533,6 +1542,9 @@ msgstr "فرار کردی!"
 msgid "Gegabelter Stab"
 msgstr "عصای دوشاخه"
 
+msgid "Gegen Getragenes:"
+msgstr "در مقایسه با تجهیزات پوشیده:"
+
 msgid "Gegner"
 msgstr "دشمنان"
 
@@ -2019,6 +2031,9 @@ msgstr "قلب‌ها دو برابر شفا می‌دهند"
 msgid "Heute Verkauftes zum gleichen Preis zurückkaufen"
 msgstr "بازخرید فروش‌های امروز به همان قیمت"
 
+msgid "Heute verdient: %d Gold"
+msgstr "درآمد امروز: %d طلا"
+
 msgid "Hexenkessel"
 msgstr "دیگ جادوگر"
 
@@ -2309,6 +2324,9 @@ msgstr "کلیک: پوشیدن این دست · کلیک راست: ذخیرهٔ 
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "کلیک: مرتب‌سازی (T) · کلیک راست: تغییر ترتیب · Ctrl+کلیک روی یک تکه: قفل"
+
+msgid "Klick: zu Egon · %s: direkt wieder rein"
+msgstr "کلیک: پیش اگون · %s: مستقیم دوباره داخل"
 
 msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
 msgstr "کلیک: باز کردن، کشیدن اشیا روی آن: گذاشتن داخلش. کشیدن به زبانه کوله: وصل کردن (محتوا هم می‌آید)."
@@ -2708,6 +2726,9 @@ msgstr "سکه‌ها و قلب‌ها به سمتت پرواز می‌کنند"
 
 msgid "Münzsack"
 msgstr "کیسه‌ی سکه"
+
+msgid "Na sieh mal an, mein bester Kunde! Das schöne Gold… äh, die schöne Mühe. Komm rein, komm rein!"
+msgstr "ببین کی اینجاست، بهترین مشتری‌ام! این همه طلای قشنگ… یعنی این همه زحمت قشنگ. بیا تو، بیا تو!"
 
 msgid "Na, Partner? Neu hier? Sieht man sofort."
 msgstr "خب، رفیق؟ تازه اومدی؟ از قیافه‌ات معلومه."
@@ -3462,6 +3483,9 @@ msgstr "معجون پیشگو"
 msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
 msgstr "چشمش سبز است. بیشتر از این ندیدم."
 
+msgid "Seit deinem letzten Besuch: %d Gold"
+msgstr "از آخرین سر زدنت: %d طلا"
+
 msgid "Seite %d von %d"
 msgstr "صفحه %d از %d"
 
@@ -3491,6 +3515,9 @@ msgstr "Shift: به جایی که نشانه می‌گیری می‌پری"
 
 msgid "Shift: ein schneller Sprint, kurz unverwundbar"
 msgstr "Shift: دویدن سریع، لحظه‌ای آسیب‌ناپذیر"
+
+msgid "Sicher? %d Gold"
+msgstr "مطمئنی؟ %d طلا"
 
 msgid "Sicherer Platz"
 msgstr "جای امن"
@@ -4106,6 +4133,9 @@ msgstr "فروش: %d طلا"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "فروش: پیش فروشنده برو و %s را بزن · Tab: بستن"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "همه غنیمت‌های انبار و کوله را می‌فروشد. می‌ماند: موارد قفل‌شده (Ctrl+کلیک)، بمب‌ها، کلیدها، طومارها، سنگ‌های مأموریت."
 
 msgid "Verkauft für %d Gold"
 msgstr "به %d طلا فروخته شد"

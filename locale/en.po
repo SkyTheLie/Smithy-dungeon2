@@ -12,6 +12,9 @@ msgstr "%d hearts"
 msgid "%d Skillpunkte"
 msgstr "%d skill points"
 
+msgid "%d Teile für %d Gold. Ein Freundschaftspreis! Nochmal klicken, dann ist's ein Geschäft."
+msgstr "%d pieces for %d gold. A friendship price! Click again and it's a deal."
+
 msgid "%s DPS"
 msgstr "%s DPS"
 
@@ -92,6 +95,9 @@ msgstr "Oh right, keys! You'll find them down there, but they break as soon as y
 
 msgid "Acht Bomben"
 msgstr "Eight bombs"
+
+msgid "Alle Beute verkaufen"
+msgstr "Sell all loot"
 
 msgid "Alle Items abgelegt"
 msgstr "All items dropped"
@@ -437,6 +443,9 @@ msgstr "Cyan"
 
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "Back there is the way into the Dungeon of Embers. Some even come back out!"
+
+msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
+msgstr "There's no loot I could buy from you, partner. Sadly, sadly."
 
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "That won't fit there, partner. Make room first."
@@ -1533,6 +1542,9 @@ msgstr "Escaped!"
 msgid "Gegabelter Stab"
 msgstr "Forked Staff"
 
+msgid "Gegen Getragenes:"
+msgstr "Compared to worn:"
+
 msgid "Gegner"
 msgstr "Enemies"
 
@@ -2019,6 +2031,9 @@ msgstr "Hearts heal twice as much"
 msgid "Heute Verkauftes zum gleichen Preis zurückkaufen"
 msgstr "Buy back today's sales for the same price"
 
+msgid "Heute verdient: %d Gold"
+msgstr "Earned today: %d gold"
+
 msgid "Hexenkessel"
 msgstr "Witch's Cauldron"
 
@@ -2309,6 +2324,9 @@ msgstr "Click: put on this set · Right click: save what you wear as this set"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Click: sort (T) · Right click: change sorting · Ctrl+click a piece: lock it"
+
+msgid "Klick: zu Egon · %s: direkt wieder rein"
+msgstr "Click: to Egon · %s: straight back in"
 
 msgid "Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."
 msgstr "Click: open, drag pieces onto it: put them in. Drag into the Inventory tab: attach (the contents come along)."
@@ -2708,6 +2726,9 @@ msgstr "Coins and hearts fly to you"
 
 msgid "Münzsack"
 msgstr "Coin bag"
+
+msgid "Na sieh mal an, mein bester Kunde! Das schöne Gold… äh, die schöne Mühe. Komm rein, komm rein!"
+msgstr "Well, look at that, my best customer! All that lovely gold… er, all that lovely effort. Come in, come in!"
 
 msgid "Na, Partner? Neu hier? Sieht man sofort."
 msgstr "Well, partner? New here? Anyone can tell."
@@ -3462,6 +3483,9 @@ msgstr "Seer's Brew"
 msgid "Sein Auge ist grün. Mehr hab ich nicht gesehen."
 msgstr "Its eye is green. That's all I saw."
 
+msgid "Seit deinem letzten Besuch: %d Gold"
+msgstr "Since your last visit: %d gold"
+
 msgid "Seite %d von %d"
 msgstr "Page %d of %d"
 
@@ -3491,6 +3515,9 @@ msgstr "Shift: you jump to where you aim"
 
 msgid "Shift: ein schneller Sprint, kurz unverwundbar"
 msgstr "Shift: a quick dash, briefly invulnerable"
+
+msgid "Sicher? %d Gold"
+msgstr "Sure? %d gold"
 
 msgid "Sicherer Platz"
 msgstr "Safe slot"
@@ -4106,6 +4133,9 @@ msgstr "Sell: %d gold"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "To sell: go to the merchant and press %s · Tab: close"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Sells all loot from stash and inventory. Kept: locked pieces (Ctrl+click), bombs, keys, scrolls, quest stones."
 
 msgid "Verkauft für %d Gold"
 msgstr "Sold for %d gold"
