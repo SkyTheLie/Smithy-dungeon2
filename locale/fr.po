@@ -27,6 +27,12 @@ msgstr "%s : dès le niveau %d"
 msgid "%s: nach %s"
 msgstr "%s : après %s"
 
+msgid "10 Erfolge erreicht."
+msgstr "10 succès obtenus."
+
+msgid "100 Gegner in einem einzigen Run besiegt."
+msgstr "100 ennemis vaincus en une seule partie."
+
 msgid "100 verschiedene Items gefunden."
 msgstr "Trouvé 100 objets différents."
 
@@ -36,11 +42,23 @@ msgstr "Sacrifié 20 cœurs sur la pierre sacrificielle."
 msgid "20 Tränke getrunken."
 msgstr "Bu 20 potions."
 
+msgid "200 verschiedene Items gefunden."
+msgstr "200 objets différents trouvés."
+
 msgid "25 Dinge bei Egon gekauft."
 msgstr "Acheté 25 objets chez Egon."
 
+msgid "25 Erfolge erreicht."
+msgstr "25 succès obtenus."
+
+msgid "25 geheime Räume gefunden."
+msgstr "25 salles secrètes trouvées."
+
 msgid "25 liegende Untote endgültig erledigt."
 msgstr "Achevé pour de bon 25 morts-vivants à terre."
+
+msgid "25 verschiedene Gegner besiegt."
+msgstr "25 ennemis différents vaincus."
 
 msgid "25 verschiedene Items gefunden."
 msgstr "Trouvé 25 objets différents."
@@ -54,11 +72,17 @@ msgstr "300 pièces d'or de plus sont en sécurité dans la boîte."
 msgid "5 % mehr Chance auf R2 bei Egon."
 msgstr "5 % de chance en plus d'avoir du R2 chez Egon."
 
+msgid "50 Erfolge erreicht."
+msgstr "50 succès obtenus."
+
 msgid "50 Gegner in einem einzigen Run besiegt."
 msgstr "Vaincu 50 ennemis en une seule partie."
 
 msgid "50 Kisten geöffnet."
 msgstr "Ouvert 50 coffres."
+
+msgid "75 Erfolge erreicht."
+msgstr "75 succès obtenus."
 
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "Porté 99 pièces en même temps."
@@ -96,8 +120,14 @@ msgstr "Ah oui, les clés ! Tu en trouveras en bas, mais elles se brisent dès q
 msgid "Acht Bomben"
 msgstr "Huit bombes"
 
+msgid "Alle"
+msgstr "Tous"
+
 msgid "Alle Beute verkaufen"
 msgstr "Vendre tout le butin"
+
+msgid "Alle Erfolge"
+msgstr "Tous les succès"
 
 msgid "Alle Items abgelegt"
 msgstr "Tous les objets lâchés"
@@ -114,14 +144,23 @@ msgstr "Toutes les salles nettoyées : un parchemin de fuite !"
 msgid "Alle Werte ein bisschen hoch"
 msgstr "Toutes les stats un peu en hausse"
 
+msgid "Alle anderen Erfolge erreicht."
+msgstr "Tous les autres succès obtenus."
+
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "Tous les quelques ennemis vaincus, tu soignes un demi-cœur"
+
+msgid "Alles erreicht!"
+msgstr "Tout est obtenu !"
 
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Tout coûte moitié prix au magasin"
 
 msgid "Alles zusammen: %d Gold"
 msgstr "Le tout : %d or"
+
+msgid "Allwissend"
+msgstr "Omniscient"
 
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "Alors dépense-le plutôt, partenaire. De préférence chez moi !"
@@ -194,6 +233,9 @@ msgstr "En route pour la prairie, partenaire. Il paraît que l'or y pousse. Ou l
 
 msgid "Aufgeladene Riesenglut schlägt ein und explodiert"
 msgstr "Les braises géantes chargées s'écrasent et explosent"
+
+msgid "Aufheben-Filter"
+msgstr "Filtre de ramassage"
 
 msgid "Aufladen, loslassen: ein gewaltiger Feuerstrahl"
 msgstr "Charge, relâche : un rayon de feu colossal"
@@ -273,11 +315,20 @@ msgstr "Vaincs %d ennemis (%d / %d)"
 msgid "Besiege %d Gegner in einem Run"
 msgstr "Bats %d ennemis en une partie"
 
+msgid "Besiege %d verschiedene Gegner"
+msgstr "Vaincs %d ennemis différents"
+
 msgid "Besiege %s %d-mal"
 msgstr "Bats %s %d fois"
 
 msgid "Besiege einen Boss"
 msgstr "Bats un boss"
+
+msgid "Besiege jeden Gegner aus allen Dungeons"
+msgstr "Vaincs chaque ennemi de chaque donjon"
+
+msgid "Besiege jeden Gegner: %s"
+msgstr "Vaincs chaque ennemi : %s"
 
 msgid "Besiege: %s"
 msgstr "Vaincs : %s"
@@ -341,6 +392,9 @@ msgstr "Bombe"
 
 msgid "Bomben"
 msgstr "Bombes"
+
+msgid "Bomben höchstens"
+msgstr "Bombes max."
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
 msgstr "Les bombes tirent des boules de feu en explosant"
@@ -557,6 +611,9 @@ msgstr "Vaincu le garde-chasse de la Prairie murmurante."
 
 msgid "Den ersten Boss besiegt und am Seil hinausgeklettert."
 msgstr "Vaincu le premier boss et sorti par la corde."
+
+msgid "Den ersten Boss besiegt."
+msgstr "Premier boss vaincu."
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "Celle-ci est offerte. Un client mort n'achète plus rien. Promis !"
@@ -845,6 +902,9 @@ msgstr "Donjon pas encore ouvert"
 
 msgid "Dungeon-Brett"
 msgstr "Tableau des donjons"
+
+msgid "Dungeon-Legende"
+msgstr "Légende des donjons"
 
 msgid "Dungeon-Veteran"
 msgstr "Vétéran des donjons"
@@ -1284,8 +1344,17 @@ msgstr "Achève un mort-vivant à terre"
 msgid "Erledigt"
 msgstr "Terminé"
 
+msgid "Erreiche %d Erfolge"
+msgstr "Obtiens %d succès"
+
 msgid "Erreiche Ebene %d"
 msgstr "Atteins l'étage %d"
+
+msgid "Erreiche alle anderen Erfolge"
+msgstr "Obtiens tous les autres succès"
+
+msgid "Erreicht"
+msgstr "Obtenus"
 
 msgid "Erreicht!"
 msgstr "Obtenu !"
@@ -1301,6 +1370,12 @@ msgstr "Apprends d'abord le niveau précédent"
 
 msgid "Erst wenn offen: %s"
 msgstr "Seulement une fois ouvert : %s"
+
+msgid "Erste Pokale"
+msgstr "Premiers trophées"
+
+msgid "Erster Boss"
+msgstr "Premier boss"
 
 msgid "Erstglut"
 msgstr "Braise première"
@@ -1377,6 +1452,12 @@ msgstr "Feu d'artifice"
 msgid "Feuerwolf"
 msgstr "Loup de feu"
 
+msgid "Filter"
+msgstr "Filtre"
+
+msgid "Filter an"
+msgstr "Filtre actif"
+
 msgid "Finde %d geheime Räume"
 msgstr "Trouve %d salles secrètes"
 
@@ -1428,8 +1509,14 @@ msgstr "Chuchote doucement quand il fait noir."
 msgid "Folge nicht den Lichtern. Ich bin ihnen gefolgt. Jetzt schreib ich an Wände."
 msgstr "Ne suis pas les lumières. Je les ai suivies. Maintenant, j'écris sur les murs."
 
+msgid "Freigeschaltet"
+msgstr "Débloqué"
+
 msgid "Freigeschaltet: %s"
 msgstr "Débloqué : %s"
+
+msgid "Freischaltungen"
+msgstr "Déblocages"
 
 msgid "Frost und Feuer"
 msgstr "Givre et feu"
@@ -1502,6 +1589,9 @@ msgstr "Acheté cinq objets rares chez Egon."
 
 msgid "Fünfmal durch eine Falle gestorben."
 msgstr "Mort cinq fois dans un piège."
+
+msgid "Fünftausend Gegner besiegt."
+msgstr "Cinq mille ennemis vaincus."
 
 msgid "Fünfzehn Münzen"
 msgstr "Quinze pièces"
@@ -1592,6 +1682,9 @@ msgstr "Liasse d'argent : %d or"
 
 msgid "Gelernt"
 msgstr "Appris"
+
+msgid "Gemetzel"
+msgstr "Carnage"
 
 msgid "Generalsklinge"
 msgstr "Lame du général"
@@ -1686,6 +1779,9 @@ msgstr "Bâton de poison"
 msgid "Giftzahn"
 msgstr "Croc venimeux"
 
+msgid "Gipfeljäger"
+msgstr "Chasseur des cimes"
+
 msgid "Gipfelstürmer"
 msgstr "Conquérant des sommets"
 
@@ -1706,6 +1802,9 @@ msgstr "Essence de braise"
 
 msgid "Glutgeist"
 msgstr "Esprit des braises"
+
+msgid "Glutjäger"
+msgstr "Chasseur des braises"
 
 msgid "Glutkern"
 msgstr "Cœur de braise"
@@ -2010,6 +2109,9 @@ msgstr "Chaud. Chaud. Chaud. J'aurais dû devenir boulanger."
 msgid "Heißer Sand"
 msgstr "Sable brûlant"
 
+msgid "Held"
+msgstr "Héros"
+
 msgid "Hereinspaziert! Frische Ware!"
 msgstr "Approchez ! Marchandise fraîche !"
 
@@ -2036,6 +2138,9 @@ msgstr "Gagné aujourd'hui : %d or"
 
 msgid "Hexenkessel"
 msgstr "Chaudron de sorcière"
+
+msgid "Hier ist noch nichts erreicht."
+msgstr "Rien d'obtenu ici pour l'instant."
 
 msgid "Hier klicken"
 msgstr "Cliquez ici"
@@ -2190,11 +2295,17 @@ msgstr "Opale follette"
 msgid "Irrlichtkönigin"
 msgstr "Reine des feux follets"
 
+msgid "Item"
+msgstr "Objet"
+
 msgid "Items"
 msgstr "Objets"
 
 msgid "Jadefigur"
 msgstr "Figurine de jade"
+
+msgid "Jagd"
+msgstr "Chasse"
 
 msgid "Jagdbogen"
 msgstr "Arc de chasse"
@@ -2207,6 +2318,24 @@ msgstr "Plus le tir va loin, plus il fait de dégâts"
 
 msgid "Jede Münze gibt 2 Gold mehr."
 msgstr "Chaque pièce donne 2 or de plus."
+
+msgid "Jeden Gegner am Frostgipfel mindestens einmal besiegt."
+msgstr "Chaque ennemi du Pic du Givre vaincu au moins une fois."
+
+msgid "Jeden Gegner aus allen Dungeons mindestens einmal besiegt."
+msgstr "Chaque ennemi de chaque donjon vaincu au moins une fois."
+
+msgid "Jeden Gegner im Dungeon der Glut mindestens einmal besiegt."
+msgstr "Chaque ennemi du Donjon des Braises vaincu au moins une fois."
+
+msgid "Jeden Gegner im Glutschlund mindestens einmal besiegt."
+msgstr "Chaque ennemi de la Gueule de Braise vaincu au moins une fois."
+
+msgid "Jeden Gegner im Moor der Irrlichter mindestens einmal besiegt."
+msgstr "Chaque ennemi du Marais des Feux Follets vaincu au moins une fois."
+
+msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
+msgstr "Chaque ennemi de la Prairie Murmurante vaincu au moins une fois."
 
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "Chaque coup effraie les ennemis"
@@ -2559,6 +2688,9 @@ msgstr "Lexique"
 msgid "Lichtstab"
 msgstr "Bâton de lumière"
 
+msgid "Liegen lassen unter"
+msgstr "Laisser sous"
+
 msgid "Links"
 msgstr "Gauche"
 
@@ -2649,6 +2781,9 @@ msgstr "Plus de dégâts pour chaque pièce que tu possèdes"
 msgid "Mehr Ware"
 msgstr "Plus de marchandise"
 
+msgid "Meisterjäger"
+msgstr "Maître chasseur"
+
 msgid "Messerstecher"
 msgstr "Surineur"
 
@@ -2685,6 +2820,9 @@ msgstr "Sceau de lune"
 msgid "Mondsturm"
 msgstr "Tempête lunaire"
 
+msgid "Monsterkundler"
+msgstr "Monstrologue"
+
 msgid "Moor der Irrlichter"
 msgstr "Marais des Feux Follets"
 
@@ -2696,6 +2834,9 @@ msgstr "Spectre des marais"
 
 msgid "Moorherz"
 msgstr "Cœur des marais"
+
+msgid "Moorjäger"
+msgstr "Chasseur des marais"
 
 msgid "Moorkern"
 msgstr "Cœur des marais"
@@ -2832,6 +2973,9 @@ msgstr "Au sommet du Pic du Givre, le boss final a une aigue-marine de givre. Ap
 msgid "Obsidianwächter"
 msgstr "Gardien d'obsidienne"
 
+msgid "Offen"
+msgstr "À faire"
+
 msgid "Offensiv"
 msgstr "Offensif"
 
@@ -2901,6 +3045,9 @@ msgstr "Charge et lâche les flèches : loin et fort"
 msgid "Pickups fliegen zu dir, Glück hoch"
 msgstr "Les objets au sol volent vers toi, chance en hausse"
 
+msgid "Platin"
+msgstr "Platine"
+
 msgid "Platin-Großschwert"
 msgstr "Espadon de platine"
 
@@ -2927,6 +3074,9 @@ msgstr "Plates"
 
 msgid "Pocht leise. Besser nicht drüber nachdenken."
 msgstr "Bat doucement. Mieux vaut ne pas y penser."
+
+msgid "Pokalsammler"
+msgstr "Collectionneur de trophées"
 
 msgid "Prall gefüllt"
 msgstr "Bourse pleine"
@@ -3026,6 +3176,9 @@ msgstr "Monture pure"
 
 msgid "Relikt"
 msgstr "Relique"
+
+msgid "Relikt Stufe %d"
+msgstr "Relique niveau %d"
 
 msgid "Relikt-Platz"
 msgstr "Emplacement de relique"
@@ -3134,6 +3287,9 @@ msgstr "Chef de meute"
 
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "Mains sûres, tirs plus rapides."
+
+msgid "Ruhmeshalle"
+msgstr "Panthéon"
 
 msgid "Ruhmeskette"
 msgstr "Chaîne de gloire"
@@ -3249,6 +3405,12 @@ msgstr "Termine un donjon et le suivant s'ouvre."
 msgid "Schakal"
 msgstr "Chacal"
 
+msgid "Schaltet frei"
+msgstr "Débloque"
+
+msgid "Schaltet frei: %s"
+msgstr "Débloque : %s"
+
 msgid "Schattenbrut"
 msgstr "Rejeton d'ombre"
 
@@ -3309,6 +3471,9 @@ msgstr "Petite Gelée"
 msgid "Schließen"
 msgstr "Fermer"
 
+msgid "Schlundjäger"
+msgstr "Chasseur de la gueule"
+
 msgid "Schläger"
 msgstr "Voyou"
 
@@ -3320,6 +3485,9 @@ msgstr "Tirs sinueux qui rebondissent"
 
 msgid "Schlüssel"
 msgstr "Clés"
+
+msgid "Schlüssel höchstens"
+msgstr "Clés max."
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Clés brisées : %d"
@@ -4041,6 +4209,9 @@ msgstr "Sang de troll"
 msgid "Trollpanzer"
 msgstr "Armure de troll"
 
+msgid "Trophäenwand"
+msgstr "Mur de trophées"
+
 msgid "Trotzdem betreten"
 msgstr "Entrer quand même"
 
@@ -4064,6 +4235,9 @@ msgstr "Contour"
 
 msgid "Umriss-Dicke"
 msgstr "Épaisseur du contour"
+
+msgid "Unaufhaltsam"
+msgstr "Inarrêtable"
 
 msgid "Unberührt"
 msgstr "Intouchable"
@@ -4188,6 +4362,9 @@ msgstr "Au maximum"
 msgid "Vollbild"
 msgstr "Plein écran"
 
+msgid "Vollendet"
+msgstr "Accompli"
+
 msgid "Von Gegnern oder vom Händler im Dungeon. Bis zu 999 auf einem Feld. Nach dem Run kommt sie in deine Dose; beim Tod ist sie weg, außer im sicheren Platz."
 msgstr "Des ennemis ou du marchand du donjon. Jusqu'à 999 sur une case. Après la partie, elle va dans ta boîte ; à la mort, elle est perdue, sauf dans la place sûre."
 
@@ -4218,6 +4395,9 @@ msgstr "Râtelier d'armes"
 msgid "Wanderbündel"
 msgstr "Baluchon du voyageur"
 
+msgid "Wandflüsterer"
+msgstr "Murmureur de murs"
+
 msgid "Wandgeist"
 msgstr "Spectre du mur"
 
@@ -4235,6 +4415,12 @@ msgstr "Chaude. Grise. Partout."
 
 msgid "Warme Socken von Egon: eine Socke. Für dreißig Gold."
 msgstr "Chaussettes chaudes d'Egon : une chaussette. Pour trente pièces d'or."
+
+msgid "Was der Filter liegen lässt, ist blass."
+msgstr "Ce que le filtre laisse au sol paraît pâle."
+
+msgid "Was du im Dungeon nicht mehr aufheben willst"
+msgstr "Ce que tu ne veux plus ramasser dans le donjon"
 
 msgid "Was hier liegt, verlierst du nicht, wenn du stirbst."
 msgstr "Ce qui est ici n'est pas perdu si tu meurs."
@@ -4307,6 +4493,9 @@ msgstr "Bottes de compétition"
 
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Comme dans Counter-Strike 2 : le même nombre tourne autant."
+
+msgid "Wiesenjäger"
+msgstr "Chasseur des prés"
 
 msgid "Wiesenkristall"
 msgstr "Cristal de prairie"
@@ -4407,6 +4596,9 @@ msgstr "Dix bombes"
 msgid "Zehn Bosse besiegt."
 msgstr "Vaincu dix boss."
 
+msgid "Zehn Dungeons bezwungen."
+msgstr "Dix donjons conquis."
+
 msgid "Zehn Ebenen hinabgestiegen."
 msgstr "Descendu dix étages."
 
@@ -4421,6 +4613,9 @@ msgstr "Échangé dix fois avec Egon."
 
 msgid "Zehnmal gestorben und trotzdem wiedergekommen."
 msgstr "Mort dix fois et pourtant revenu."
+
+msgid "Zeigen"
+msgstr "Afficher"
 
 msgid "Zeit: %d:%02d"
 msgstr "Temps : %d:%02d"

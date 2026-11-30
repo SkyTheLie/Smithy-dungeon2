@@ -41,6 +41,14 @@ var _time: float = 0.0
 var _ready_to_take: float = 0.4
 var _must_leave: bool = false
 var _warned: bool = false
+## Left by the bag filter (PickupFilter): faded, not pulled, not taken.
+var _filtered: bool = false
+## The filter is asked only this close to the player (metres), not for loot far away.
+const FILTER_RANGE: float = 5.0
+## Quest stones on the floor sound every few seconds (loot.json quest_sound); < 0 = silent.
+var _hum_left: float = -1.0
+var _hum_every: float = 0.0
+var _hum_sound: String = ""
 ## Where it may slide to when it lies on another pickup or on the hole (set by Dungeon; an
 ## empty Rect2 = it stays where it is, e.g. over the chasm of the Räderkluft).
 var spread_rect: Rect2 = Rect2()
@@ -82,12 +90,19 @@ func _ready() -> void:
 	var pop := create_tween()
 	pop.tween_property(_sprite, "position:y", height / 2.0 + 0.05, 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BOUNCE)
 	_time = randf() * TAU
+	if kind == LOOT and Quests.is_stone(material_id):
+		var hum: Dictionary = Content.get_file("loot").get("quest_sound", {})
+		_hum_sound = String(hum.get("sound", ""))
+		_hum_every = float(hum.get("every", 0.0))
+		if not _hum_sound.is_empty() and _hum_every > 0.0:
+			_hum_left = float(hum.get("first", _hum_every))
 
 
 func _physics_process(delta: float) -> void:
 	_time += delta
 	_ready_to_take -= delta
 	_spread(delta)
+	_hum(delta)
 	if player == null or run == null or run.is_dead():
 		return
 	var offset: Vector3 = player.global_position - global_position
@@ -97,6 +112,11 @@ func _physics_process(delta: float) -> void:
 		_warned = false
 	if _must_leave or _ready_to_take > 0.0:
 		return
+	# The bag filter (Tab, Filter): loot the player does not want stays where it lies.
+	if kind == LOOT and offset.length() < FILTER_RANGE:
+		_set_filtered(not PickupFilter.wants(run, material_id))
+		if _filtered:
+			return
 	# Magnet: pickups fly to the player (not loot that does not fit anyway).
 	if run.stats.has("magnet") and not _warned:
 		var effects: Dictionary = Content.player().get("effects", {})
@@ -110,6 +130,27 @@ func _physics_process(delta: float) -> void:
 	if offset.length() < PICK_DISTANCE and _take():
 		Fx.puff(get_parent() as Node3D, global_position + Vector3(0, 0.3, 0), "spark", 0.3)
 		queue_free()
+
+
+## Filtered loot is faded (the player sees it is left on purpose).
+func _set_filtered(on: bool) -> void:
+	if on == _filtered:
+		return
+	_filtered = on
+	if _sprite:
+		_sprite.modulate = Color(1, 1, 1, 0.4) if on else Color.WHITE
+
+
+## A quest stone on the floor: every few seconds its sound, from where it lies (3D), so the
+## player hears where it is. Picked up it is gone (queue_free), so it is silent then.
+func _hum(delta: float) -> void:
+	if _hum_left < 0.0:
+		return
+	_hum_left -= delta
+	if _hum_left > 0.0:
+		return
+	_hum_left = _hum_every
+	AudioManager.play_sound_at(_hum_sound, global_position + Vector3(0, 0.3, 0), get_parent() as Node3D)
 
 
 ## Lying on another pickup or on the hole down: slides a little away (if it can: not out of

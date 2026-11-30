@@ -23,12 +23,13 @@ func run() -> void:
 	test_run.call("add_item", "blasebalg")
 	check(not progress.call("is_discovered", "blasebalg"), "a test room run does not count")
 
-	var opened: Array = progress.call("beat_boss", "rat_king")
-	check(opened.has("gesprengte_fessel"), "beating the Rattenkönig unlocks Gesprengte Fessel")
-	check(progress.call("is_unlocked", "gesprengte_fessel"), "and it stays open")
-	check((progress.call("beat_boss", "rat_king") as Array).is_empty(), "beating it again unlocks nothing new")
+	var opened: Array = progress.call("beat_boss", "troll")
+	check(opened.has("trollpanzer"), "beating the Troll unlocks the Trollpanzer")
+	check(progress.call("is_unlocked", "trollpanzer"), "and it stays open")
+	check((progress.call("beat_boss", "troll") as Array).is_empty(), "beating it again unlocks nothing new")
 
-	check((progress.call("add_kills", 150) as Array).is_empty(), "150 kills: not enough for 200")
+	# 150 kills reach Aufräumer (100, its reward opens), not the Ruhmeskette (200).
+	check(not (progress.call("add_kills", 150) as Array).has("ruhmeskette"), "150 kills: not enough for 200")
 	check((progress.call("add_kills", 50) as Array).has("ruhmeskette"), "200 kills unlock the Ruhmeskette")
 	var characters: Dictionary = script("res://scripts/core/content.gd").call("characters")
 	check(not progress.call("meets", characters["bogenschuetze"]["unlock"]), "Bogenschütze locked at first")
@@ -41,6 +42,6 @@ func run() -> void:
 	check(progress.call("is_discovered", "glutkern"), "discovered after loading")
 	check_eq(progress.call("kills"), 200, "kills after loading")
 	check_eq(progress.call("wins"), 1, "wins after loading")
-	check(progress.call("is_unlocked", "gesprengte_fessel"), "unlocks after loading")
+	check(progress.call("is_unlocked", "trollpanzer"), "unlocks after loading")
 	check(not progress.call("is_unlocked", "goblinkrone"), "Goblinkrone still locked (Ork-Häuptling not beaten)")
 

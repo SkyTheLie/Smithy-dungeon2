@@ -17,6 +17,12 @@ extends RefCounted
 ##        save slots together); keys: COUNT_KEYS
 ##   "best" also takes "kills_run" (enemies in one run) and "loot:<id>" (that many of a loot of
 ##        data/loot.json in the bag at once, e.g. "loot:ruby", "loot:bomb").
+##   {"type": "achievement", "id": "boss_lich"}   that achievement is reached (its reward)
+## Achievements (data/achievements.json) also take:
+##   {"type": "met", "count": 25}           that many different enemies beaten
+##   {"type": "dungeon_enemies", "id": "glut"}   every enemy of that dungeon beaten once (no id: of all)
+##   {"type": "achievements", "count": 10}  that many achievements reached
+##   {"type": "all_achievements"}           every other achievement reached
 ## The functions that count something return the ids unlocked by it (for the "Freigeschaltet"
 ## banner). Runs themselves are still not saved.
 
@@ -65,7 +71,35 @@ static func meets(unlock: Dictionary) -> bool:
 			return enemy_kills(String(unlock.get("id", ""))) >= int(unlock.get("count", 1))
 		"count":
 			return count(String(unlock.get("key", ""))) >= int(unlock.get("count", 1))
+		"achievement":
+			return has_achievement(String(unlock.get("id", "")))
+		"met":
+			return met_enemies().size() >= int(unlock.get("count", 1))
+		"dungeon_enemies":
+			var hunt: Array[int] = dungeon_hunt(String(unlock.get("id", "")))
+			return hunt[1] > 0 and hunt[0] >= hunt[1]
+		"achievements":
+			return achievements().size() >= int(unlock.get("count", 1))
+		"all_achievements":
+			return achievements().size() >= Content.achievements().size() - 1
 	return false
+
+
+## [beaten, all] different enemies of dungeon `dungeon_id` (Content.dungeon_enemies; "" = of every
+## dungeon together, each enemy once).
+static func dungeon_hunt(dungeon_id: String) -> Array[int]:
+	var ids: Array[String] = []
+	for id: String in Content.dungeons():
+		if dungeon_id.is_empty() or id == dungeon_id:
+			for enemy: String in Content.dungeon_enemies(id):
+				if not ids.has(enemy):
+					ids.append(enemy)
+	var met: Array = met_enemies()
+	var beaten: int = 0
+	for enemy: String in ids:
+		if met.has(enemy):
+			beaten += 1
+	return [beaten, ids.size()]
 
 
 ## How often `key` (COUNT_KEYS) was done, in all runs together.
@@ -203,18 +237,28 @@ static func has_achievement(id: String) -> bool:
 ## Every achievement whose "unlock" is met now but was not reached yet becomes reached (saved,
 ## and remembered for take_new_achievements). Returns their ids. Also for progress from before
 ## the achievements existed (the window calls it).
+## One achievement can bring the next (achievements: count), so it checks again until nothing
+## changes. Item and hero achievements (Content.achievements "item"/"hero") are not remembered
+## for the window: their unlock shows already ("Neu freigeschaltet").
 static func check_achievements() -> Array[String]:
 	var reached: Array[String] = []
-	var list: Array = achievements().duplicate()
-	for id: String in Content.achievements():
-		var unlock: Dictionary = Content.achievement(id).get("unlock", {})
-		if unlock.is_empty() or list.has(id) or not meets(unlock):
-			continue
-		list.append(id)
-		reached.append(id)
-		_fresh_achievements.append(id)
+	var all: Dictionary = Content.achievements()
+	var changed: bool = true
+	while changed:
+		changed = false
+		for id: String in all:
+			var data: Dictionary = all[id]
+			var unlock: Dictionary = data.get("unlock", {})
+			if unlock.is_empty() or has_achievement(id) or not meets(unlock):
+				continue
+			var list: Array = achievements().duplicate()
+			list.append(id)
+			_load().set_value(SECTION, "achievements", list)
+			reached.append(id)
+			changed = true
+			if not data.has("item") and not data.has("hero"):
+				_fresh_achievements.append(id)
 	if not reached.is_empty():
-		_load().set_value(SECTION, "achievements", list)
 		_load().save(PATH)
 	return reached
 
@@ -238,19 +282,28 @@ static func achievement_progress(id: String) -> Array[int]:
 		"best": done = best(String(unlock.get("key", "")))
 		"kill": done = enemy_kills(String(unlock.get("id", "")))
 		"count": done = count(String(unlock.get("key", "")))
+		"met": done = met_enemies().size()
+		"achievements": done = achievements().size()
+		"all_achievements":
+			needed = Content.achievements().size() - 1
+			done = achievements().filter(func(other: Variant) -> bool: return String(other) != id).size()
+		"dungeon_enemies":
+			var hunt: Array[int] = dungeon_hunt(String(unlock.get("id", "")))
+			done = hunt[0]
+			needed = hunt[1]
 	if done < 0 or needed <= 1:
 		return []
 	return [mini(done, needed), needed]
 
 
-## Achievement `id` reached: remembered and saved. true if it is new (then the game shows it).
+## Achievement `id` reached: remembered and saved; its reward items open (they wait in take_fresh
+## for the shop). true if it is new (then the game shows it).
 static func unlock_achievement(id: String) -> bool:
 	if has_achievement(id) or Content.achievement(id).is_empty():
 		return false
 	var list: Array = achievements().duplicate()
 	list.append(id)
-	_load().set_value(SECTION, "achievements", list)
-	_load().save(PATH)
+	_change("achievements", list)
 	return true
 
 

@@ -218,9 +218,78 @@ static func meta(section: String) -> Dictionary:
 	return get_file("meta").get(section, {})
 
 
-## Achievements (data/achievements.json): id -> {name, desc, icon}.
+## Every achievement: those of data/achievements.json, then one per item and hero with an
+## "unlock" that is not an achievement reward ("item_<id>", "hero_<id>": condition = its unlock,
+## reward = the thing itself, "item"/"hero" = its id). Each has name, desc, group, tier (1-5) and
+## icon (the trophy of its tier, achievements.json tiers / group_icons). Built once.
 static func achievements() -> Dictionary:
-	return get_file("achievements").get("achievements", {})
+	if _cache.has("_achievements_all"):
+		return _cache["_achievements_all"]
+	var file: Dictionary = get_file("achievements")
+	var all: Dictionary = {}
+	for id: String in file.get("achievements", {}):
+		all[id] = (file["achievements"][id] as Dictionary).duplicate()
+	var rules: Dictionary = file.get("item_achievements", {})
+	var by_relic: Array = rules.get("tier_by_relic", [1])
+	var relics: Dictionary = get_file("relics").get("items", {})
+	for id: String in items():
+		var unlock: Dictionary = item(id).get("unlock", {})
+		if unlock.is_empty() or String(unlock.get("type", "")) == "achievement":
+			continue
+		var relic: int = int(relics.get(id, 0))
+		all["item_" + id] = {"name": item(id).get("name", id), "desc": item(id).get("desc", ""),
+				"group": rules.get("group", ""), "tier": int(by_relic[clampi(relic, 0, by_relic.size() - 1)]),
+				"unlock": unlock, "item": id}
+	for id: String in characters():
+		var unlock: Dictionary = character(id).get("unlock", {})
+		if not unlock.is_empty():
+			all["hero_" + id] = {"name": character(id).get("name", id), "desc": character(id).get("desc", ""),
+					"group": rules.get("group", ""), "tier": int(by_relic[by_relic.size() - 1]), "unlock": unlock, "hero": id}
+	for id: String in all:
+		var data: Dictionary = all[id]
+		if not data.has("icon"):
+			data["icon"] = achievement_icon(String(data.get("group", "")), int(data.get("tier", 1)))
+	_cache["_achievements_all"] = all
+	return all
+
+
+## The trophy of tier `tier` (achievements.json tiers; group_icons for some groups).
+static func achievement_icon(group: String, tier: int) -> String:
+	var list: Array = (get_file("achievements").get("group_icons", {}) as Dictionary).get(group, [])
+	if tier >= 1 and tier <= list.size():
+		return String(list[tier - 1])
+	return String(achievement_tier(tier).get("icon", ""))
+
+
+## Tier `tier` of the achievements (1-5): name, icon, color.
+static func achievement_tier(tier: int) -> Dictionary:
+	return (get_file("achievements").get("tiers", {}) as Dictionary).get(str(tier), {})
+
+
+## Its colour (achievements.json tiers color).
+static func achievement_color(tier: int) -> Color:
+	var rgb: Array = achievement_tier(tier).get("color", [1, 1, 1])
+	return Color(float(rgb[0]), float(rgb[1]), float(rgb[2]))
+
+
+## The groups of the achievements in their order: id -> name.
+static func achievement_groups() -> Dictionary:
+	return get_file("achievements").get("groups", {})
+
+
+## What achievement `id` unlocks: the items whose unlock is {type: achievement, id: `id`}, or for
+## an item/hero achievement that item/hero (ids of items.json / characters.json).
+static func achievement_rewards(id: String) -> Array[String]:
+	var data: Dictionary = achievement(id)
+	var list: Array[String] = []
+	if data.has("item") or data.has("hero"):
+		list.append(String(data.get("item", data.get("hero", ""))))
+		return list
+	for item_id: String in items():
+		var unlock: Dictionary = item(item_id).get("unlock", {})
+		if String(unlock.get("type", "")) == "achievement" and String(unlock.get("id", "")) == id:
+			list.append(item_id)
+	return list
 
 
 static func achievement(id: String) -> Dictionary:

@@ -29,6 +29,7 @@ var _desc: Label
 var _hint: Label
 var _count: Label
 var _next: Button
+var _style: StyleBoxFlat
 
 
 ## Something new: waits in `pending` and plays the melody (the window comes when there is time).
@@ -56,6 +57,7 @@ func _ready() -> void:
 	panel.name = "Panel"
 	panel.custom_minimum_size = PANEL_SIZE
 	var style := StyleBoxFlat.new()
+	_style = style
 	style.bg_color = Color(0.13, 0.1, 0.12, 0.97)
 	style.border_color = Color(1.0, 0.8, 0.35)
 	style.set_border_width_all(2)
@@ -160,6 +162,18 @@ func _show_first() -> void:
 	_name.text = Language.translate(String(data.get("name", id)))
 	_desc.text = Language.translate(String(data.get("desc", "")))
 	_hint.text = "" if achievement else Language.translate("Kann ab jetzt im Dungeon auftauchen")
+	_style.border_color = Color(1.0, 0.8, 0.35)
+	if achievement:
+		# Its tier (Kupfer … Platin) colours the frame; below: what it unlocks.
+		var tier: int = int(data.get("tier", 1))
+		_style.border_color = Content.achievement_color(tier)
+		_title.text = "%s · %s" % [Language.translate("Erfolg erreicht!"), Language.translate(String(Content.achievement_tier(tier).get("name", "")))]
+		var names: Array[String] = []
+		for reward: String in Content.achievement_rewards(id):
+			var reward_data: Dictionary = Content.item(reward) if not Content.item(reward).is_empty() else Content.character(reward)
+			names.append(Language.translate(String(reward_data.get("name", reward))))
+		if not names.is_empty():
+			_hint.text = Language.translate("Schaltet frei: %s") % ", ".join(names)
 	_count.text = "%d / %d" % [1, _queue.size()] if _queue.size() > 1 else ""
 	_next.text = Language.translate("Nächstes") if _queue.size() > 1 else Language.translate("Schließen")
 	AudioManager.play_sound("unlock")

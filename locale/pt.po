@@ -27,6 +27,12 @@ msgstr "%s: a partir do nível %d"
 msgid "%s: nach %s"
 msgstr "%s: depois de %s"
 
+msgid "10 Erfolge erreicht."
+msgstr "10 conquistas alcançadas."
+
+msgid "100 Gegner in einem einzigen Run besiegt."
+msgstr "Derrotou 100 inimigos em uma única partida."
+
 msgid "100 verschiedene Items gefunden."
 msgstr "Encontrou 100 itens diferentes."
 
@@ -36,11 +42,23 @@ msgstr "Sacrificou 20 corações na pedra de sacrifício."
 msgid "20 Tränke getrunken."
 msgstr "Bebeu 20 poções."
 
+msgid "200 verschiedene Items gefunden."
+msgstr "Encontrou 200 itens diferentes."
+
 msgid "25 Dinge bei Egon gekauft."
 msgstr "Comprou 25 coisas do Egon."
 
+msgid "25 Erfolge erreicht."
+msgstr "25 conquistas alcançadas."
+
+msgid "25 geheime Räume gefunden."
+msgstr "Encontrou 25 salas secretas."
+
 msgid "25 liegende Untote endgültig erledigt."
 msgstr "Acabou de vez com 25 mortos-vivos caídos."
+
+msgid "25 verschiedene Gegner besiegt."
+msgstr "Derrotou 25 inimigos diferentes."
 
 msgid "25 verschiedene Items gefunden."
 msgstr "Encontrou 25 itens diferentes."
@@ -54,11 +72,17 @@ msgstr "Mais 300 de ouro ficam seguros na lata."
 msgid "5 % mehr Chance auf R2 bei Egon."
 msgstr "5 % a mais de chance de R2 com o Egon."
 
+msgid "50 Erfolge erreicht."
+msgstr "50 conquistas alcançadas."
+
 msgid "50 Gegner in einem einzigen Run besiegt."
 msgstr "Derrotou 50 inimigos em uma única partida."
 
 msgid "50 Kisten geöffnet."
 msgstr "Abriu 50 baús."
+
+msgid "75 Erfolge erreicht."
+msgstr "75 conquistas alcançadas."
 
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "Carregou 99 moedas ao mesmo tempo."
@@ -96,8 +120,14 @@ msgstr "Ah, é, chaves! Você vai achar lá embaixo, mas elas quebram assim que 
 msgid "Acht Bomben"
 msgstr "Oito bombas"
 
+msgid "Alle"
+msgstr "Todos"
+
 msgid "Alle Beute verkaufen"
 msgstr "Vender todo o saque"
+
+msgid "Alle Erfolge"
+msgstr "Todas as conquistas"
 
 msgid "Alle Items abgelegt"
 msgstr "Todos os itens largados"
@@ -114,14 +144,23 @@ msgstr "Todas as salas limpas: um pergaminho de fuga!"
 msgid "Alle Werte ein bisschen hoch"
 msgstr "Todos os atributos sobem um pouco"
 
+msgid "Alle anderen Erfolge erreicht."
+msgstr "Alcançou todas as outras conquistas."
+
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "A cada poucos inimigos derrotados você cura meio coração"
+
+msgid "Alles erreicht!"
+msgstr "Tudo alcançado!"
 
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Tudo na loja custa metade"
 
 msgid "Alles zusammen: %d Gold"
 msgstr "Tudo junto: %d de ouro"
+
+msgid "Allwissend"
+msgstr "Onisciente"
 
 msgid "Also lieber ausgeben, Partner. Am besten bei mir!"
 msgstr "Então é melhor gastar, parceiro. De preferência comigo!"
@@ -194,6 +233,9 @@ msgstr "Para o prado, parceiro. Dizem que lá cresce ouro. Ou capim."
 
 msgid "Aufgeladene Riesenglut schlägt ein und explodiert"
 msgstr "Brasas gigantes carregadas caem e explodem"
+
+msgid "Aufheben-Filter"
+msgstr "Filtro de coleta"
 
 msgid "Aufladen, loslassen: ein gewaltiger Feuerstrahl"
 msgstr "Carregue, solte: um raio de fogo enorme"
@@ -273,11 +315,20 @@ msgstr "Derrote %d inimigos (%d / %d)"
 msgid "Besiege %d Gegner in einem Run"
 msgstr "Derrote %d inimigos em uma partida"
 
+msgid "Besiege %d verschiedene Gegner"
+msgstr "Derrote %d inimigos diferentes"
+
 msgid "Besiege %s %d-mal"
 msgstr "Derrote %s %d vezes"
 
 msgid "Besiege einen Boss"
 msgstr "Derrote um chefe"
+
+msgid "Besiege jeden Gegner aus allen Dungeons"
+msgstr "Derrote todos os inimigos de todas as masmorras"
+
+msgid "Besiege jeden Gegner: %s"
+msgstr "Derrote todos os inimigos: %s"
 
 msgid "Besiege: %s"
 msgstr "Derrote: %s"
@@ -341,6 +392,9 @@ msgstr "Bomba"
 
 msgid "Bomben"
 msgstr "Bombas"
+
+msgid "Bomben höchstens"
+msgstr "Máx. bombas"
 
 msgid "Bomben schießen beim Explodieren Feuerbälle"
 msgstr "Bombas disparam bolas de fogo ao explodir"
@@ -557,6 +611,9 @@ msgstr "Derrotou o guarda da Campina Sussurrante."
 
 msgid "Den ersten Boss besiegt und am Seil hinausgeklettert."
 msgstr "Derrotou o primeiro chefe e escalou a corda para fora."
+
+msgid "Den ersten Boss besiegt."
+msgstr "Derrotou o primeiro chefe."
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "Essa é por conta da casa. Cliente morto não compra nada. Sério!"
@@ -845,6 +902,9 @@ msgstr "Masmorra ainda não aberta"
 
 msgid "Dungeon-Brett"
 msgstr "Quadro de masmorras"
+
+msgid "Dungeon-Legende"
+msgstr "Lenda das masmorras"
 
 msgid "Dungeon-Veteran"
 msgstr "Veterano de masmorras"
@@ -1284,8 +1344,17 @@ msgstr "Acabe com um morto-vivo caído"
 msgid "Erledigt"
 msgstr "Concluído"
 
+msgid "Erreiche %d Erfolge"
+msgstr "Alcance %d conquistas"
+
 msgid "Erreiche Ebene %d"
 msgstr "Chegue ao andar %d"
+
+msgid "Erreiche alle anderen Erfolge"
+msgstr "Alcance todas as outras conquistas"
+
+msgid "Erreicht"
+msgstr "Alcançadas"
 
 msgid "Erreicht!"
 msgstr "Conquistado!"
@@ -1301,6 +1370,12 @@ msgstr "Aprenda antes o nível anterior"
 
 msgid "Erst wenn offen: %s"
 msgstr "Só quando estiver aberto: %s"
+
+msgid "Erste Pokale"
+msgstr "Primeiros troféus"
+
+msgid "Erster Boss"
+msgstr "Primeiro chefe"
 
 msgid "Erstglut"
 msgstr "Brasa primeira"
@@ -1377,6 +1452,12 @@ msgstr "Fogos de artifício"
 msgid "Feuerwolf"
 msgstr "Lobo de fogo"
 
+msgid "Filter"
+msgstr "Filtro"
+
+msgid "Filter an"
+msgstr "Filtro ligado"
+
 msgid "Finde %d geheime Räume"
 msgstr "Encontre %d salas secretas"
 
@@ -1428,8 +1509,14 @@ msgstr "Sussurra baixinho no escuro."
 msgid "Folge nicht den Lichtern. Ich bin ihnen gefolgt. Jetzt schreib ich an Wände."
 msgstr "Não siga as luzes. Eu segui. Agora escrevo nas paredes."
 
+msgid "Freigeschaltet"
+msgstr "Desbloqueado"
+
 msgid "Freigeschaltet: %s"
 msgstr "Desbloqueado: %s"
+
+msgid "Freischaltungen"
+msgstr "Desbloqueios"
 
 msgid "Frost und Feuer"
 msgstr "Gelo e fogo"
@@ -1502,6 +1589,9 @@ msgstr "Comprou cinco coisas raras do Egon."
 
 msgid "Fünfmal durch eine Falle gestorben."
 msgstr "Morreu cinco vezes em armadilhas."
+
+msgid "Fünftausend Gegner besiegt."
+msgstr "Derrotou cinco mil inimigos."
 
 msgid "Fünfzehn Münzen"
 msgstr "Quinze moedas"
@@ -1592,6 +1682,9 @@ msgstr "Maço de dinheiro: %d de ouro"
 
 msgid "Gelernt"
 msgstr "Aprendido"
+
+msgid "Gemetzel"
+msgstr "Massacre"
 
 msgid "Generalsklinge"
 msgstr "Lâmina do general"
@@ -1686,6 +1779,9 @@ msgstr "Cajado venenoso"
 msgid "Giftzahn"
 msgstr "Presa venenosa"
 
+msgid "Gipfeljäger"
+msgstr "Caçador do pico"
+
 msgid "Gipfelstürmer"
 msgstr "Desbravador de cumes"
 
@@ -1706,6 +1802,9 @@ msgstr "Essência de brasa"
 
 msgid "Glutgeist"
 msgstr "Espírito de brasa"
+
+msgid "Glutjäger"
+msgstr "Caçador das brasas"
 
 msgid "Glutkern"
 msgstr "Núcleo de brasa"
@@ -2010,6 +2109,9 @@ msgstr "Quente. Quente. Quente. Eu devia ter virado padeiro."
 msgid "Heißer Sand"
 msgstr "Areia quente"
 
+msgid "Held"
+msgstr "Herói"
+
 msgid "Hereinspaziert! Frische Ware!"
 msgstr "Cheguem mais! Mercadoria fresquinha!"
 
@@ -2036,6 +2138,9 @@ msgstr "Ganho hoje: %d de ouro"
 
 msgid "Hexenkessel"
 msgstr "Caldeirão de bruxa"
+
+msgid "Hier ist noch nichts erreicht."
+msgstr "Nada alcançado aqui ainda."
 
 msgid "Hier klicken"
 msgstr "Clique aqui"
@@ -2190,11 +2295,17 @@ msgstr "Opala fátua"
 msgid "Irrlichtkönigin"
 msgstr "Rainha dos fogos-fátuos"
 
+msgid "Item"
+msgstr "Item"
+
 msgid "Items"
 msgstr "Itens"
 
 msgid "Jadefigur"
 msgstr "Figura de jade"
+
+msgid "Jagd"
+msgstr "Caçada"
 
 msgid "Jagdbogen"
 msgstr "Arco de Caça"
@@ -2207,6 +2318,24 @@ msgstr "Quanto mais longe o tiro voa, mais dano"
 
 msgid "Jede Münze gibt 2 Gold mehr."
 msgstr "Cada moeda dá 2 de ouro a mais."
+
+msgid "Jeden Gegner am Frostgipfel mindestens einmal besiegt."
+msgstr "Derrotou cada inimigo do Pico Gelado pelo menos uma vez."
+
+msgid "Jeden Gegner aus allen Dungeons mindestens einmal besiegt."
+msgstr "Derrotou cada inimigo de todas as masmorras pelo menos uma vez."
+
+msgid "Jeden Gegner im Dungeon der Glut mindestens einmal besiegt."
+msgstr "Derrotou cada inimigo da Masmorra das Brasas pelo menos uma vez."
+
+msgid "Jeden Gegner im Glutschlund mindestens einmal besiegt."
+msgstr "Derrotou cada inimigo da Goela Ardente pelo menos uma vez."
+
+msgid "Jeden Gegner im Moor der Irrlichter mindestens einmal besiegt."
+msgstr "Derrotou cada inimigo do Pântano dos Fogos-fátuos pelo menos uma vez."
+
+msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
+msgstr "Derrotou cada inimigo do Prado Sussurrante pelo menos uma vez."
 
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "Cada golpe assusta os inimigos"
@@ -2559,6 +2688,9 @@ msgstr "Léxico"
 msgid "Lichtstab"
 msgstr "Cajado de luz"
 
+msgid "Liegen lassen unter"
+msgstr "Deixar abaixo de"
+
 msgid "Links"
 msgstr "Esquerda"
 
@@ -2649,6 +2781,9 @@ msgstr "Mais dano para cada moeda que você tem"
 msgid "Mehr Ware"
 msgstr "Mais mercadoria"
 
+msgid "Meisterjäger"
+msgstr "Mestre caçador"
+
 msgid "Messerstecher"
 msgstr "Faquista"
 
@@ -2685,6 +2820,9 @@ msgstr "Selo lunar"
 msgid "Mondsturm"
 msgstr "Tempestade lunar"
 
+msgid "Monsterkundler"
+msgstr "Estudioso de monstros"
+
 msgid "Moor der Irrlichter"
 msgstr "Pântano dos Fogos-Fátuos"
 
@@ -2696,6 +2834,9 @@ msgstr "Fantasma do pântano"
 
 msgid "Moorherz"
 msgstr "Coração do pântano"
+
+msgid "Moorjäger"
+msgstr "Caçador do pântano"
 
 msgid "Moorkern"
 msgstr "Núcleo do pântano"
@@ -2832,6 +2973,9 @@ msgstr "No alto do Pico Gelado o chefe final tem uma água-marinha gelada. Traga
 msgid "Obsidianwächter"
 msgstr "Guardião de obsidiana"
 
+msgid "Offen"
+msgstr "Pendentes"
+
 msgid "Offensiv"
 msgstr "Ofensivo"
 
@@ -2901,6 +3045,9 @@ msgstr "Carregue e solte flechas: longe e forte"
 msgid "Pickups fliegen zu dir, Glück hoch"
 msgstr "Itens do chão voam até você, mais sorte"
 
+msgid "Platin"
+msgstr "Platina"
+
 msgid "Platin-Großschwert"
 msgstr "Montante de platina"
 
@@ -2927,6 +3074,9 @@ msgstr "Placas"
 
 msgid "Pocht leise. Besser nicht drüber nachdenken."
 msgstr "Pulsa baixinho. Melhor não pensar nisso."
+
+msgid "Pokalsammler"
+msgstr "Colecionador de troféus"
 
 msgid "Prall gefüllt"
 msgstr "Bolsa cheia"
@@ -3026,6 +3176,9 @@ msgstr "Engaste puro"
 
 msgid "Relikt"
 msgstr "Relíquia"
+
+msgid "Relikt Stufe %d"
+msgstr "Relíquia nível %d"
 
 msgid "Relikt-Platz"
 msgstr "Espaço de relíquia"
@@ -3134,6 +3287,9 @@ msgstr "Líder da matilha"
 
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "Mãos firmes, disparos mais rápidos."
+
+msgid "Ruhmeshalle"
+msgstr "Hall da fama"
 
 msgid "Ruhmeskette"
 msgstr "Corrente da glória"
@@ -3249,6 +3405,12 @@ msgstr "Vença uma masmorra e a próxima se abre."
 msgid "Schakal"
 msgstr "Chacal"
 
+msgid "Schaltet frei"
+msgstr "Desbloqueia"
+
+msgid "Schaltet frei: %s"
+msgstr "Desbloqueia: %s"
+
 msgid "Schattenbrut"
 msgstr "Cria sombria"
 
@@ -3309,6 +3471,9 @@ msgstr "Gosminha"
 msgid "Schließen"
 msgstr "Fechar"
 
+msgid "Schlundjäger"
+msgstr "Caçador da goela"
+
 msgid "Schläger"
 msgstr "Capanga"
 
@@ -3320,6 +3485,9 @@ msgstr "Tiros serpenteantes que ricocheteiam"
 
 msgid "Schlüssel"
 msgstr "Chaves"
+
+msgid "Schlüssel höchstens"
+msgstr "Máx. chaves"
 
 msgid "Schlüssel zerbrochen: %d"
 msgstr "Chaves quebradas: %d"
@@ -4041,6 +4209,9 @@ msgstr "Sangue de troll"
 msgid "Trollpanzer"
 msgstr "Armadura de troll"
 
+msgid "Trophäenwand"
+msgstr "Parede de troféus"
+
 msgid "Trotzdem betreten"
 msgstr "Entrar mesmo assim"
 
@@ -4064,6 +4235,9 @@ msgstr "Contorno"
 
 msgid "Umriss-Dicke"
 msgstr "Espessura do contorno"
+
+msgid "Unaufhaltsam"
+msgstr "Imparável"
 
 msgid "Unberührt"
 msgstr "Intocado"
@@ -4188,6 +4362,9 @@ msgstr "No máximo"
 msgid "Vollbild"
 msgstr "Tela cheia"
 
+msgid "Vollendet"
+msgstr "Completo"
+
 msgid "Von Gegnern oder vom Händler im Dungeon. Bis zu 999 auf einem Feld. Nach dem Run kommt sie in deine Dose; beim Tod ist sie weg, außer im sicheren Platz."
 msgstr "De inimigos ou do mercador na masmorra. Até 999 numa casa. Depois da partida vai para a tua caixa; ao morrer perde-se, exceto no lugar seguro."
 
@@ -4218,6 +4395,9 @@ msgstr "Suporte de armas"
 msgid "Wanderbündel"
 msgstr "Trouxa do viajante"
 
+msgid "Wandflüsterer"
+msgstr "Sussurrador de paredes"
+
 msgid "Wandgeist"
 msgstr "Espectro da parede"
 
@@ -4235,6 +4415,12 @@ msgstr "Quente. Cinza. Em todo lugar."
 
 msgid "Warme Socken von Egon: eine Socke. Für dreißig Gold."
 msgstr "Meias quentinhas do Egon: uma meia. Por trinta de ouro."
+
+msgid "Was der Filter liegen lässt, ist blass."
+msgstr "O que o filtro deixa no chão fica pálido."
+
+msgid "Was du im Dungeon nicht mehr aufheben willst"
+msgstr "O que você não quer mais pegar na masmorra"
 
 msgid "Was hier liegt, verlierst du nicht, wenn du stirbst."
 msgstr "O que está aqui não se perde quando você morre."
@@ -4307,6 +4493,9 @@ msgstr "Botas de competição"
 
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Como no Counter-Strike 2: o mesmo número gira a mesma distância."
+
+msgid "Wiesenjäger"
+msgstr "Caçador do prado"
 
 msgid "Wiesenkristall"
 msgstr "Cristal do prado"
@@ -4407,6 +4596,9 @@ msgstr "Dez bombas"
 msgid "Zehn Bosse besiegt."
 msgstr "Derrotou dez chefes."
 
+msgid "Zehn Dungeons bezwungen."
+msgstr "Conquistou dez masmorras."
+
 msgid "Zehn Ebenen hinabgestiegen."
 msgstr "Desceu dez andares."
 
@@ -4421,6 +4613,9 @@ msgstr "Trocou com o Egon dez vezes."
 
 msgid "Zehnmal gestorben und trotzdem wiedergekommen."
 msgstr "Morreu dez vezes e mesmo assim voltou."
+
+msgid "Zeigen"
+msgstr "Mostrar"
 
 msgid "Zeit: %d:%02d"
 msgstr "Tempo: %d:%02d"
