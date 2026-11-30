@@ -27,7 +27,13 @@ for arg in "$@"; do
 	esac
 done
 
-GODOT="${GODOT:-$(ls -1 "$ROOT"/../Godot_v*_console.exe 2>/dev/null | sort -V | tail -n 1)}"
+# With nullglob an unmatched pattern vanishes (a bare `ls` would list the project folder).
+EXES=("$ROOT"/../Godot_v*_console.exe)
+if [ ${#EXES[@]} -gt 0 ]; then
+	GODOT="${GODOT:-$(ls -1 "${EXES[@]}" | sort -V | tail -n 1)}"
+fi
+# Linux (e.g. the cloud): the godot on the PATH.
+GODOT="${GODOT:-$(command -v godot 2>/dev/null)}"
 if [ -z "$GODOT" ]; then
 	echo "Godot console exe not found (next to the project folder, or set GODOT=...)."
 	exit 2
@@ -42,8 +48,11 @@ run_one() {
 	log="$LOGS/$key.log"
 	rm -rf "$data"
 	mkdir -p "$data/Godot/app_userdata/$APP"
+	# Linux keeps user:// under XDG_DATA_HOME/godot (lowercase), Windows under APPDATA/Godot.
+	mkdir -p "$data/godot/app_userdata/$APP"
 	{ echo '[language]'; echo; echo 'locale="de"'; } >"$data/Godot/app_userdata/$APP/settings.cfg"
-	APPDATA="$(cygpath -w "$data" 2>/dev/null || echo "$data")" timeout 180 "$GODOT" --headless --fixed-fps 60 --path "$ROOT" -s "res://$test" >"$log" 2>&1
+	cp "$data/Godot/app_userdata/$APP/settings.cfg" "$data/godot/app_userdata/$APP/settings.cfg"
+	XDG_DATA_HOME="$data" APPDATA="$(cygpath -w "$data" 2>/dev/null || echo "$data")" timeout 180 "$GODOT" --headless --fixed-fps 60 --path "$ROOT" -s "res://$test" >"$log" 2>&1
 	code=$?
 	if [ $code -eq 0 ] && grep -qE '^\s*FAIL|SCRIPT ERROR|Parse Error|Failed to load script' "$log"; then
 		code=1

@@ -82,6 +82,7 @@
 		"blocked": "res://assets/audio/sfx/anvil_good.wav",
 		"altar_wake": "res://assets/audio/sfx/stone_grind.wav",
 		"crystal_chime": "res://assets/audio/sfx/pillar_chime.wav",
+		"quest_hum": "res://assets/audio/sfx/pillar_chime.wav",
 		"crystal_drop": "res://assets/audio/sfx/anvil_perfect.wav",
 		"altar_glow": "res://assets/audio/sfx/item_reveal.wav",
 		"pillar_lit": "res://assets/audio/sfx/rarity_up.wav",
@@ -103,6 +104,7 @@
 		"title_strike": "Interface"
 	},
 	"sound_volume_db": {
+		"quest_hum": -4,
 		"dps_up": -6,
 		"dps_up_big": -8,
 		"spike_rumble": -12,
