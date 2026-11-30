@@ -19,7 +19,7 @@ extends Node3D
 ## room behind the boss: after the boss it may open as Glutpakt (items for heart containers) or
 ## Schrein (a free item), see RunState.roll_special_room.
 ## Tall grass (floors.json "grass", Meadow) in every room but the start room; traps a boss throws
-## come in with add_hazard; a snare holds the player instead of hurting again and again.
+## come in with traps.add_hazard; a snare holds the player instead of hurting again and again.
 ## Start room: the controls on the floor and the way out (DungeonExit, a ladder in a corner):
 ## stepping on it sends exit_entered (the run scene asks whether to flee).
 ## Rules about life, coins and items are in RunState; this node only calls them.
@@ -63,22 +63,12 @@ signal cutscene_changed(active: bool)
 
 const SPAWN_MIN_DISTANCE: float = 3.5
 const MAX_ENEMIES: int = 12
-## Traps keep this far (metres) from the lines through the doors, so a way stays free.
-const HAZARD_PATH: float = 1.4
-## The player's own traps at the same time in one room (more: the oldest goes).
-const PLAYER_TRAPS_MAX: int = 6
 const DOOR_TOUCH: float = 1.7
 const KEEPER_HEIGHT: float = 1.6
 ## Far outside the floor grid (FloorLayout uses 0..8), so no room is next to it.
 const TEST_CELL: Vector2i = Vector2i(-10, -10)
-## 8 columns x 3 rows = one page of items; "Nächste Seite" shows the next ones.
-const TEST_COLUMNS: int = 8
-const TEST_ROWS: int = 3
-const TEST_SPACING := Vector2(1.6, 2.0)
-const TEST_FIRST_ROW: float = -4.0
 ## A bomb this close to a hidden wall blows it open.
 const SECRET_BLAST_REACH: float = 1.2
-const SACRIFICE_STEP: float = 0.7
 ## The Boss-Altar (BossAltar) lies far away from the floor grid, like the test room.
 const ALTAR_CELL: Vector2i = Vector2i(-12, 12)
 ## The Räderkluft (GearChasm), also far away from the floor grid.
@@ -110,26 +100,21 @@ var boss: Enemy = null
 var effects: Node3D
 
 var _rng := RandomNumberGenerator.new()
-## Room traps (arrow holes, monster plates, burning rooms, spiked stones): DungeonTraps.
+## Room traps (arrow holes, monster plates, burning rooms, spiked stones, traps on the floor): DungeonTraps.
 var traps := DungeonTraps.new(self)
 ## Chests and opening things with F: DungeonChests.
 var chests := DungeonChests.new(self)
+## Secret room, Opferstein, Glutpakt/Schrein behind the boss: DungeonExtraRooms.
+var extra_rooms := DungeonExtraRooms.new(self)
 var _fighting: bool = false
 ## A cursed Mysterium-Raum ("double"): enemies hit this many times as hard (Enemy.hit_damage).
 var curse_damage_mult: float = 1.0
 ## The Mysterium-Raum the player was in last (its on_leave when walking on).
 var _mystery_room: DungeonRoom = null
-## Test room: built on the first P; where the player came from.
-var _test_room: DungeonRoom = null
-var _test_pedestals: Array[Pedestal] = []
-var _test_ids: Array[String] = []
-var _test_page: int = 0
+## Test room (P): DungeonTestRoom builds it on the first P; where the player came from.
+var test_room := DungeonTestRoom.new(self)
 var _return_cell: Vector2i = FloorLayout.START
 var _return_position: Vector3 = Vector3.ZERO
-## Sacrifice room: the stone, how often it was used on this floor, and "step off first".
-var _sacrifice_stone: Node3D = null
-var _sacrifices: int = 0
-var _on_stone: bool = false
 ## Boss-Altar: built the first time the player walks into the portal of the boss room.
 var altar: BossAltar = null
 ## Räderkluft: built the first time the player is taken there (enter_gear_chasm).
@@ -353,7 +338,7 @@ func _build_room(cell: Vector2i) -> void:
 			if not chamber:
 				_add_rocks(room)
 			_roll_enemies(room)
-			_add_hazards(room)
+			traps.add_hazards(room)
 			if not chamber:
 				chests.maybe_add_loose_chest(room)
 			traps.maybe_add_arrow_traps(room)
@@ -366,9 +351,9 @@ func _build_room(cell: Vector2i) -> void:
 		FloorLayout.SHOP:
 			_build_shop(room)
 		FloorLayout.SECRET:
-			_build_secret_room(room)
+			extra_rooms.build_secret_room(room)
 		FloorLayout.SACRIFICE:
-			_build_sacrifice_room(room)
+			extra_rooms.build_sacrifice_room(room)
 
 
 ## Lines of earlier adventurers on the walls of some normal rooms (floors.json "writings",
@@ -446,7 +431,7 @@ func _build_quiet_room(room: DungeonRoom) -> void:
 		list.append([entry[0], [int(amount[0]) * 2, int(amount[-1]) * 2]])
 	if list.is_empty():
 		list = rules.get("trap_hazards", [])
-	place_hazards(room, list, rng.randi())
+	traps.place_hazards(room, list, rng.randi())
 	if rng.randf() < float(rules.get("arrow_chance", 0.0)):
 		traps.add_arrow_traps(room, Content.pick_weighted(Content.floors_extra("arrow_traps").get("kinds", [["timed", 1]]), rng), rng)
 	var stones: Array = rules.get("stones", [0, 0])
@@ -788,142 +773,7 @@ func _build_arena(room: DungeonRoom, id: String) -> void:
 		glow.omni_range = 12.0
 		glow.position.y = 3.0
 		room.add_child(glow)
-	place_hazards(room, arena.get("hazards", []), hash([run.seed_value, floor_index, "arena"]))
-
-
-## Traps on the floor of a normal room: floor_data "hazards" [[kind, [min, max]], …], the kinds
-## in floors.json "hazard_types". With their own random numbers (the rest of the room stays the
-## same for a seed). Paths through the doors, the middle and the rocks stay free.
-func _add_hazards(room: DungeonRoom) -> void:
-	place_hazards(room, floor_data.get("hazards", []), hash([run.seed_value, floor_index, room.cell]))
-
-
-## `list` [[kind, [min, max]], …] of floors.json hazard_types into `room`, rolled with `seed`.
-func place_hazards(room: DungeonRoom, list: Array, seed: int) -> void:
-	if list.is_empty():
-		return
-	var types: Dictionary = Content.floors_extra("hazard_types")
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed
-	for entry: Array in list:
-		var kind: String = String(entry[0])
-		if not types.has(kind):
-			continue
-		var data: Dictionary = types[kind]
-		var count_range: Array = entry[1]
-		var sizes: Array = data.get("size", [1.5, 2.0])
-		for i in rng.randi_range(int(count_range[0]), int(count_range[1])):
-			var side: float = rng.randf_range(float(sizes[0]), float(sizes[1]))
-			var spot: Vector3 = _hazard_spot(room, side, rng)
-			if spot == Vector3.INF:
-				continue
-			var hazard := Hazard.new()
-			hazard.setup(kind, data, side, rng.randf() * 3.0)
-			room.add_child(hazard)
-			hazard.position = spot
-			room.hazards.append(hazard)
-
-
-## A place (local) for a trap `side` metres wide: inside the walls, away from the door paths and
-## the middle, not on a rock or another trap. Vector3.INF if none was found.
-func _hazard_spot(room: DungeonRoom, side: float, rng: RandomNumberGenerator) -> Vector3:
-	var half := Vector2(RoomBuilder.ROOM_W / 2.0 - RoomBuilder.WALL_T - side / 2.0 - 0.3, RoomBuilder.ROOM_D / 2.0 - RoomBuilder.WALL_T - side / 2.0 - 0.3)
-	var keep: float = side / 2.0 + HAZARD_PATH
-	if half.x <= keep or half.y <= keep:
-		return Vector3.INF
-	for attempt in 30:
-		var spot := Vector3(rng.randf_range(-half.x, half.x), 0, rng.randf_range(-half.y, half.y))
-		if absf(spot.x) < keep or absf(spot.z) < keep:
-			continue
-		if room.chamber_radius > 0.0 and spot.length() < room.chamber_radius + side / 2.0 + 0.4:
-			continue
-		var blocked: bool = false
-		for rock: Rock in room.rocks:
-			if absf(rock.position.x - spot.x) < side / 2.0 + 0.7 and absf(rock.position.z - spot.z) < side / 2.0 + 0.7:
-				blocked = true
-				break
-		for other: Hazard in room.hazards:
-			if absf(other.position.x - spot.x) < (side + other.size) / 2.0 + 0.4 and absf(other.position.z - spot.z) < (side + other.size) / 2.0 + 0.4:
-				blocked = true
-				break
-		if not blocked:
-			return spot
-	return Vector3.INF
-
-
-## Standing on a dangerous trap of this room: a hit (the player's invulnerable time limits it);
-## a snare snaps shut and holds the player; pigeons on it fly off. The player's own traps hurt
-## the enemies of the room instead (Hazard.touch_enemy), never the player.
-func _check_hazards() -> void:
-	if not rooms.has(current_cell):
-		return
-	var room: DungeonRoom = rooms[current_cell]
-	for hazard: Hazard in room.hazards:
-		if hazard.from_player:
-			for enemy: Enemy in enemies.duplicate():
-				hazard.touch_enemy(enemy)
-	# Flying over the traps (fly, ghost): they do nothing to the player.
-	if player.flying():
-		return
-	for hazard: Hazard in room.hazards:
-		if hazard.hurts_at(player.global_position):
-			hazard.scare()
-			if hazard.holds():
-				hazard.spring(player)
-				message.emit("Festgehalten!")
-			else:
-				player.take_hit(hazard.damage, "trap")
-			return
-
-
-## A player shot ended at `at`: every trap of the shot (ShotStats.traps from items and relics:
-## {kind, chance}) is rolled and laid there (place_player_trap).
-func shot_ended(at: Vector3, stats: ShotStats) -> void:
-	for trap: Dictionary in stats.traps:
-		if _rng.randf() < float(trap.get("chance", 0.0)):
-			place_player_trap(String(trap.get("kind", "")), at, stats.damage)
-
-
-## One of the player's own traps (floors.json hazard_types with "owner": "player") at `at` in the
-## room the player is in, hurting enemies with `shot_damage` x its damage_mult. Gone after its
-## "life" seconds; at most PLAYER_TRAPS_MAX in a room (the oldest goes). null if not possible.
-func place_player_trap(kind: String, at: Vector3, shot_damage: float) -> Hazard:
-	var types: Dictionary = Content.floors_extra("hazard_types")
-	if not types.has(kind) or String((types[kind] as Dictionary).get("owner", "")) != "player":
-		return null
-	var room: DungeonRoom = rooms.get(current_cell)
-	if room == null:
-		return null
-	var own: Array[Hazard] = []
-	for other: Hazard in room.hazards:
-		if other.from_player and other.visible:
-			own.append(other)
-	if own.size() >= PLAYER_TRAPS_MAX:
-		room.hazards.erase(own[0])
-		own[0].queue_free()
-	var hazard: Hazard = add_hazard(kind, at, float((types[kind] as Dictionary).get("life", 6.0)))
-	if hazard:
-		hazard.shot_damage = shot_damage
-	return hazard
-
-
-## A trap of floors.json hazard_types `kind` at `at` (world) in the room the player is in, e.g.
-## the snares a boss throws. `life` > 0: gone after that many seconds. null for an unknown kind.
-func add_hazard(kind: String, at: Vector3, life: float) -> Hazard:
-	var types: Dictionary = Content.floors_extra("hazard_types")
-	if not types.has(kind) or not rooms.has(current_cell):
-		return null
-	var data: Dictionary = types[kind]
-	var sizes: Array = data.get("size", [1.0, 1.0])
-	var hazard := Hazard.new()
-	hazard.setup(kind, data, float(sizes[0]), 0.0)
-	hazard.life = life
-	var room: DungeonRoom = rooms[current_cell]
-	room.add_child(hazard)
-	var rect: Rect2 = room_rect(float(sizes[0]) / 2.0)
-	hazard.global_position = Vector3(clampf(at.x, rect.position.x, rect.end.x), 0.0, clampf(at.z, rect.position.y, rect.end.y))
-	room.hazards.append(hazard)
-	return hazard
+	traps.place_hazards(room, arena.get("hazards", []), hash([run.seed_value, floor_index, "arena"]))
 
 
 ## A random free place in the room (local), away from doors, the middle (if `keep_middle_free`),
@@ -956,9 +806,9 @@ func _physics_process(delta: float) -> void:
 	if player == null or layout == null:
 		return
 	run.tick(delta)
-	_check_hazards()
+	traps.check_hazards()
 	_check_stomp()
-	_check_sacrifice()
+	extra_rooms.check_sacrifice()
 	var pos: Vector3 = player.global_position
 	if in_boss_altar():
 		if altar.tick():
@@ -1148,7 +998,7 @@ func _drop_from_normal(enemy: Enemy) -> void:
 		return
 	var dropped: bool = _drop_enemy_loot(enemy, true) or _drop_coins(enemy)
 	if not dropped and _rng.randf() < float(enemy.data.get("drop_chance", 0.0)) + run.stats.luck * _luck_drop() * 0.5:
-		drop_pickup(room, enemy.global_position, _roll_drop())
+		drop_pickup(room, enemy.global_position, roll_drop())
 		dropped = true
 	if dropped:
 		room.drops_left -= 1
@@ -1228,7 +1078,7 @@ func _clear_room(room: DungeonRoom) -> void:
 		drop_pickup(room, room.position + Vector3(0.8, 0, 0.8), "bomb")
 	var drops: Dictionary = Content.floors_extra("room_drops")
 	if room_drops_left(room) > 0 and _rng.randf() < float(drops.get("chance", 0.4)) + run.stats.luck * _luck_drop():
-		drop_pickup(room, room.position, _roll_drop())
+		drop_pickup(room, room.position, roll_drop())
 		room.drops_left -= 1
 	if room.type == FloorLayout.NORMAL:
 		_check_floor_cleared(room)
@@ -1322,7 +1172,7 @@ func _luck_drop() -> float:
 	return float((Content.player().get("effects", {}) as Dictionary).get("luck_drop", 0.08))
 
 
-func _roll_drop() -> String:
+func roll_drop() -> String:
 	var drops: Dictionary = Content.floors_extra("room_drops")
 	return Content.pick_weighted(drops.get("table", [["heart", 1]]), _rng)
 
@@ -1362,7 +1212,7 @@ func _boss_rewards(room: DungeonRoom, base: Vector3, way_down: bool) -> void:
 	if room == altar or room == chasm or room == hoard:
 		message.emit("Du hast den Dungeon bezwungen!")
 		return
-	_open_special_room()
+	extra_rooms.open_special_room()
 	if not way_down:
 		message.emit("Ein Portal öffnet sich!")
 	elif is_last_floor():
@@ -1520,135 +1370,6 @@ func buy_relic() -> bool:
 
 
 # --- Extra rooms ---------------------------------------------------------------------
-
-## Secret room: a secret item (or, if none is left, a normal one), some pickups and maybe a key.
-func _build_secret_room(room: DungeonRoom) -> void:
-	room.cleared = true
-	if run.pick_item("secret", _rng).is_empty():
-		add_item_pedestal(room, Vector3.ZERO, "item", 0)
-	else:
-		# pick_item marked one as seen; give it back and let the pedestal pick it.
-		run.seen_items.pop_back()
-		add_item_pedestal(room, Vector3.ZERO, "secret", 0)
-	for i in 3:
-		drop_pickup(room, room.position + Vector3(-2.0 + i * 2.0, 0, 2.0), _roll_drop())
-	# Sometimes a key lies there too (data/loot.json secret_room keys; luck helps).
-	var luck_bonus: float = float(Content.get_file("loot").get("luck_bonus", 0.03)) * run.stats.luck
-	var key_index: int = 0
-	for entry: Array in (Content.get_file("loot").get("secret_room", {}) as Dictionary).get("keys", []):
-		if entry.size() < 2 or _rng.randf() >= float(entry[1]) + luck_bonus:
-			continue
-		drop_loot(room, room.position + Vector3(-1.0 + key_index * 2.0, 0, -2.0), String(entry[0]), 1, false)
-		key_index += 1
-
-
-## Sacrifice room: the Opferstein in the middle.
-func _build_sacrifice_room(room: DungeonRoom) -> void:
-	room.cleared = true
-	var stone := Node3D.new()
-	stone.name = "Opferstein"
-	RoomBuilder.box(stone, Vector3(1.2, 0.15, 1.2), Vector3(0, 0.075, 0), RoomBuilder.color_material(Color(0.45, 0.08, 0.06), 0.8), 0)
-	for i in 4:
-		var spike := MeshInstance3D.new()
-		var cone := CylinderMesh.new()
-		cone.top_radius = 0.0
-		cone.bottom_radius = 0.12
-		cone.height = 0.5
-		spike.mesh = cone
-		spike.material_override = RoomBuilder.color_material(Color(0.75, 0.72, 0.7))
-		spike.position = Vector3(-0.3 + (i % 2) * 0.6, 0.4, -0.3 + floori(i / 2.0) * 0.6)
-		stone.add_child(spike)
-	var label := Label3D.new()
-	label.text = Language.translate("Opferstein: ein Herz für eine Gabe")
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	label.pixel_size = 0.01
-	label.font_size = 32
-	label.outline_size = 8
-	label.modulate = Color(1, 0.5, 0.4)
-	label.position.y = 1.6
-	stone.add_child(label)
-	room.add_child(stone)
-	_sacrifice_stone = stone
-
-
-## Standing on the Opferstein: a whole heart for the reward of this step (floors.json "sacrifice").
-## Step off before it works again. Never kills.
-func _check_sacrifice() -> void:
-	if _sacrifice_stone == null or current_cell != RoomBuilder.cell_at(_sacrifice_stone.global_position):
-		return
-	var offset: Vector3 = player.global_position - _sacrifice_stone.global_position
-	offset.y = 0.0
-	if offset.length() > SACRIFICE_STEP:
-		_on_stone = false
-		return
-	if _on_stone:
-		return
-	_on_stone = true
-	if run.health + run.blue <= 2:
-		message.emit("Du hast nicht genug Leben")
-		return
-	run.take_damage(2)
-	run.count("sacrifices")
-	player.invulnerable = Player.INVULNERABLE_TIME
-	AudioManager.play_sound("player_hurt")
-	var rewards: Array = (Content.floors_extra("sacrifice") as Dictionary).get("rewards", [])
-	if rewards.is_empty():
-		return
-	var entry: Array = rewards[mini(_sacrifices, rewards.size() - 1)]
-	_sacrifices += 1
-	if _rng.randf() >= float(entry[1]):
-		message.emit("Nichts geschieht")
-		return
-	var room: DungeonRoom = rooms[current_cell]
-	var at: Vector3 = _sacrifice_stone.global_position + Vector3(0, 0, 1.6)
-	match String(entry[0]):
-		"blue_heart":
-			run.add_blue_hearts(1)
-		"item":
-			add_item_pedestal(room, Vector3(0, 0, -2.5), "item", 0)
-		_:
-			# A loot id (loot.json) falls out as loot, else a pickup (heart, bomb, key).
-			if not Content.material(String(entry[0])).is_empty():
-				drop_loot(room, at, String(entry[0]), 1, false)
-			else:
-				drop_pickup(room, at, String(entry[0]))
-	message.emit("Der Stein nimmt dein Opfer an")
-
-
-## After the boss: maybe the room behind it opens as Glutpakt or Schrein.
-func _open_special_room() -> void:
-	var cell: Vector2i = layout.cell_of(FloorLayout.SPECIAL)
-	if cell == Vector2i(-1, -1):
-		return
-	var kind: String = run.roll_special_room(_rng)
-	if kind.is_empty():
-		return
-	var room: DungeonRoom = rooms[cell]
-	room.cleared = true
-	var settings: Dictionary = Content.floors_extra("special")
-	var glow := OmniLight3D.new()
-	glow.omni_range = 9.0
-	glow.light_energy = 1.4
-	glow.position.y = 2.4
-	room.add_child(glow)
-	if kind == "pact":
-		glow.light_color = Color(1.0, 0.25, 0.15)
-		var count: int = int(settings.get("pact_items", 2))
-		var costs: Array = settings.get("pact_hearts", [1, 2])
-		for i in count:
-			var pedestal: Pedestal = add_item_pedestal(room, Vector3((i - (count - 1) / 2.0) * 2.4, 0, 0), "pact", 0)
-			if pedestal:
-				pedestal.set_heart_price(int(costs[_rng.randi_range(0, costs.size() - 1)]))
-		message.emit("Ein Glutpakt hat sich geöffnet")
-	else:
-		glow.light_color = Color(0.7, 0.85, 1.0)
-		add_item_pedestal(room, Vector3.ZERO, "shrine", 0)
-		run.add_blue_hearts(1)
-		message.emit("Ein Schrein hat sich geöffnet")
-	for door: Door in doors_of(cell):
-		door.reveal()
-
 
 ## Steine zertreten: walking into rocks breaks them.
 func _check_stomp() -> void:
@@ -1966,8 +1687,8 @@ func toggle_test_room() -> void:
 	if _fighting:
 		message.emit("Nicht während eines Kampfes")
 		return
-	if _test_room == null:
-		_build_test_room()
+	if test_room.room == null:
+		test_room.build()
 	# Free items: from now on this run does not count for the Lexikon and unlocks.
 	run.record_progress = false
 	if in_gear_chasm():
@@ -1978,7 +1699,7 @@ func toggle_test_room() -> void:
 	_return_position = player.global_position
 	current_cell = TEST_CELL
 	_show_near(current_cell)
-	_move_player(_test_room.position + Vector3(0, 0, RoomBuilder.ROOM_D / 2.0 - 2.3))
+	_move_player(test_room.room.position + Vector3(0, 0, RoomBuilder.ROOM_D / 2.0 - 2.3))
 	player.rotation.y = 0.0
 	room_entered.emit(current_cell)
 
@@ -1986,84 +1707,6 @@ func toggle_test_room() -> void:
 func _move_player(at: Vector3) -> void:
 	player.global_position = at
 	player.velocity = Vector3.ZERO
-
-
-func _build_test_room() -> void:
-	var room := DungeonRoom.new()
-	room.cell = TEST_CELL
-	room.type = "test"
-	room.name = "TestRoom"
-	room.position = RoomBuilder.cell_center(TEST_CELL)
-	room.visited = true
-	room.cleared = true
-	add_child(room)
-	rooms[TEST_CELL] = room
-	_test_room = room
-	var light: Array = floor_data.get("light", [1.0, 0.75, 0.5])
-	var no_doors: Dictionary[Vector2i, String] = {}
-	RoomBuilder.build_shell(room, String(floor_data.get("floor_texture", "")), String(floor_data.get("wall_texture", "")),
-			no_doors, Color(float(light[0]), float(light[1]), float(light[2])))
-	_test_ids.assign(Content.items().keys())
-	_test_ids.sort()
-	for i in TEST_COLUMNS * TEST_ROWS:
-		var column: int = i % TEST_COLUMNS
-		var row: int = floori(float(i) / TEST_COLUMNS)
-		var at := Vector3((column - (TEST_COLUMNS - 1) / 2.0) * TEST_SPACING.x, 0, TEST_FIRST_ROW + row * TEST_SPACING.y)
-		_add_test_pedestal(room, "", "", at)
-	_show_test_page(0)
-	var reset: Pedestal = _add_test_pedestal(room, "", Pedestal.RESET, Vector3(-6.0, 0, 4.0))
-	reset.taken.connect(_on_test_reset)
-	var next_page: Pedestal = _add_test_pedestal(room, "", Pedestal.PAGE, Vector3(6.0, 0, 4.0))
-	next_page.taken.connect(_on_test_next_page)
-	var label := Label3D.new()
-	label.text = Language.translate("Testraum · P: Admin-Menü")
-	var theme: Theme = ThemeDB.get_project_theme()
-	if theme and theme.default_font:
-		label.font = theme.default_font
-	label.font_size = 48
-	label.outline_size = 10
-	label.pixel_size = 0.01
-	label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	label.modulate = Color(1, 0.86, 0.55)
-	label.rotation.x = -PI / 2.0
-	label.position = Vector3(1.5, 0.02, 4.1)
-	room.add_child(label)
-
-
-func _add_test_pedestal(room: DungeonRoom, item_id: String, goods: String, at: Vector3) -> Pedestal:
-	var pedestal := Pedestal.new()
-	pedestal.setup(item_id, goods, 0, run, player)
-	room.add_child(pedestal)
-	pedestal.position = at
-	room.loot.append(pedestal)
-	_test_pedestals.append(pedestal)
-	return pedestal
-
-
-## The item pedestals (the first TEST_COLUMNS * TEST_ROWS) show page `page` of all items.
-func _show_test_page(page: int) -> void:
-	var per_page: int = TEST_COLUMNS * TEST_ROWS
-	_test_page = page if page * per_page < _test_ids.size() else 0
-	for i in per_page:
-		var index: int = _test_page * per_page + i
-		_test_pedestals[i].show_item(_test_ids[index] if index < _test_ids.size() else "")
-
-
-## Blue pedestal: the next page (after the last one the first again).
-func _on_test_next_page(pedestal: Pedestal) -> void:
-	_show_test_page(_test_page + 1)
-	pedestal.refill()
-	var pages: int = ceili(float(_test_ids.size()) / (TEST_COLUMNS * TEST_ROWS))
-	message.emit(Language.translate("Seite %d von %d") % [_test_page + 1, pages])
-
-
-## Red pedestal: drop every item, all pedestals full again.
-func _on_test_reset(_pedestal: Pedestal) -> void:
-	run.clear_items()
-	for pedestal: Pedestal in _test_pedestals:
-		if pedestal.visible:
-			pedestal.refill()
-	message.emit("Alle Items abgelegt")
 
 
 # --- Shots and explosions ---------------------------------------------------------------

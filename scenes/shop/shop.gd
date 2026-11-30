@@ -137,6 +137,9 @@ var _locked: bool = false
 var _rng := RandomNumberGenerator.new()
 ## Under the stash: sorts it (T), right click changes how.
 var _sort_button: Button
+## "Alle Beute verkaufen" and whether Egon asked already (the next click sells).
+var _sell_all_button: Button
+var _sell_all_asked: bool = false
 ## Buying back: one place per remembered sale (StashComfort.sold_today).
 var _buy_back_slots: Array[ShopSlot] = []
 ## One line of keys at the bottom (can be switched off in the settings).
@@ -569,17 +572,25 @@ func _build_stash() -> void:
 			StashComfort.next_sort_mode()
 			_refresh_sort_button())
 	_refresh_sort_button()
+	_sell_all_button = Button.new()
+	_sell_all_button.name = "SellAllButton"
+	_sell_all_button.focus_mode = Control.FOCUS_NONE
+	_sell_all_button.add_theme_font_size_override("font_size", 8)
+	_sell_all_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_sell_all_button.tooltip_text = Language.translate("Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine.")
+	_sell_all_button.pressed.connect(sell_all_loot)
 	var side := VBoxContainer.new()
 	side.add_theme_constant_override("separation", 2)
 	row.add_child(side)
 	side.add_child(_sort_button)
+	side.add_child(_sell_all_button)
 	var none := _label(Language.translate("Kein Platz"), 9, Color(1.0, 0.55, 0.45))
 	none.add_theme_constant_override("outline_size", 0)
 	none.tooltip_text = Language.translate("Hier liegt, was nicht ins Lager passt. Mach Platz oder verkauf es.")
 	none.mouse_filter = Control.MOUSE_FILTER_STOP
 	side.add_child(none)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(100, 4 * STASH_CELL - 12)
+	scroll.custom_minimum_size = Vector2(100, 4 * STASH_CELL - 26)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	side.add_child(scroll)
 	_overflow = HFlowContainer.new()
@@ -779,6 +790,35 @@ func sort_stash() -> void:
 	_refresh()
 
 
+## "Alle Beute verkaufen": the first click asks (Egon names the gold), the second one sells
+## (StashComfort.sell_all_loot). Every other change in the shop asks again (_refresh).
+func sell_all_loot() -> void:
+	if _locked:
+		return
+	var offer: Dictionary = StashComfort.all_loot_offer()
+	if int(offer["pieces"]) <= 0:
+		_sell_all_asked = false
+		_dialog.bark(Language.translate("Da ist keine Beute, die ich dir abkaufen könnte."))
+		AudioManager.play_sound("denied")
+		return
+	if not _sell_all_asked:
+		_sell_all_asked = true
+		_sell_all_button.text = Language.translate("Sicher? %d Gold") % int(offer["gold"])
+		_dialog.bark(Language.translate("%d Teile für %d Gold. Nochmal klicken, dann gehört's mir.") % [int(offer["pieces"]), int(offer["gold"])])
+		AudioManager.play_sound("denied", 1.2)
+		return
+	_sell_all_asked = false
+	var gold: int = StashComfort.sell_all_loot()
+	_after_sale(gold)
+	if gold > 0:
+		AudioManager.play_sound("coin", 1.2)
+
+
+func _refresh_sell_all_button() -> void:
+	_sell_all_asked = false
+	_sell_all_button.text = Language.translate("Alle Beute verkaufen")
+
+
 func _refresh_sort_button() -> void:
 	var mode: String = Language.translate("Art")
 	match StashComfort.sort_mode():
@@ -853,6 +893,7 @@ func _refresh() -> void:
 	_skills_button.position.x = _dungeons_button.position.x - 6 - _skills_button.get_combined_minimum_size().x
 	_refresh_quest_place()
 	_refresh_buy_back()
+	_refresh_sell_all_button()
 	_quests_button.reset_size()
 	_quests_button.position.x = _skills_button.position.x - 6 - _quests_button.get_combined_minimum_size().x
 	_achievements_button.reset_size()

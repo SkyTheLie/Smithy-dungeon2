@@ -317,5 +317,5 @@ func _end(on_ground: bool) -> void:
 		Fx.puff(dungeon.effects, global_position, "fire", radius * 2.0)
 	# Traps from items and relics (ShotStats.traps) lie where the shot ended (not the small sparks).
 	if not small and not stats.traps.is_empty():
-		dungeon.shot_ended(Vector3(global_position.x, 0.0, global_position.z), stats)
+		dungeon.traps.shot_ended(Vector3(global_position.x, 0.0, global_position.z), stats)
 	queue_free()

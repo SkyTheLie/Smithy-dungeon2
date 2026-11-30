@@ -13,7 +13,7 @@ extends Node3D
 ## pecking, world_props/city_7_walk); stepping into the trap scares them off (scare): they fly
 ## up and away and come back after "return" seconds. Never on hidden traps (they would show them).
 ## "owner": "player" = the player's own trap (from an item or relic: ShotStats.traps, the shot
-## lays it where it ends, Dungeon.place_player_trap): it never hurts the player, only enemies
+## lays it where it ends, DungeonTraps.place_player_trap): it never hurts the player, only enemies
 ## (touch_enemy): "damage_mult" x the damage of the player's shot, at most every "every" seconds
 ## per enemy; with "hold" it snaps shut on the first enemy and stuns it that long. World traps
 ## (all others) never hurt enemies.

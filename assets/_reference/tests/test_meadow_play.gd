@@ -100,9 +100,9 @@ func _every_enemy(index: int) -> void:
 func _snare() -> void:
 	player.set("invulnerable", 0.0)
 	var before: int = _life()
-	var trap: Node3D = dungeon.call("add_hazard", "snare_thrown", player.global_position, 5.0)
+	var trap: Node3D = (dungeon.get("traps") as Object).call("add_hazard", "snare_thrown", player.global_position, 5.0)
 	check(trap != null and trap.call("holds"), "a thrown snare is a snare")
-	dungeon.call("_check_hazards")
+	(dungeon.get("traps") as Object).call("check_hazards")
 	check(player.call("is_held"), "stepping in holds the player")
 	check_eq(before - _life(), 1, "and hurts half a heart")
 	var at: Vector3 = player.global_position

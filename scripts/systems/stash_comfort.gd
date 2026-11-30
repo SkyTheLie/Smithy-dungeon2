@@ -102,6 +102,69 @@ static func buy_back(index: int) -> bool:
 	return true
 
 
+# --- Selling all loot at once ---------------------------------------------------------------
+
+## true for loot that "Alle Beute verkaufen" takes: plain loot with a value, not locked; not
+## gold, bombs, keys, things to use (scroll, rope), quest stones or the ruby Egon waits for.
+static func sells_with_all(piece: Dictionary) -> bool:
+	if not MetaState.is_loot(piece) or bool(piece.get("locked", false)):
+		return false
+	var id: String = String(piece.get("id", ""))
+	var data: Dictionary = Content.material(id)
+	if id == Bag.GOLD or id == Bag.BOMB or bool(data.get("key", false)) or data.has("use") or Quests.is_stone(id):
+		return false
+	if MetaState.ruby_due_for(id):
+		return false
+	return ShopGoods.sell_price(piece) > 0
+
+
+## What "Alle Beute verkaufen" would sell from the stash and the bag at home:
+## {pieces: how many places, gold: what Egon pays}.
+static func all_loot_offer() -> Dictionary:
+	var pieces: int = 0
+	var gold: int = 0
+	for piece: Dictionary in MetaState.stash():
+		if sells_with_all(piece):
+			pieces += 1
+			gold += ShopGoods.sell_price(piece)
+	for place: Dictionary in MetaState.bag_places():
+		if sells_with_all(place):
+			pieces += 1
+			gold += ShopGoods.sell_price(place)
+	return {"pieces": pieces, "gold": gold}
+
+
+## Sells every piece of all_loot_offer to Egon (the gold into the box, the last sales can be
+## bought back as usual). Returns the gold (0 = nothing sold).
+static func sell_all_loot() -> int:
+	var gold: int = 0
+	var own: Array[Dictionary] = MetaState.stash()
+	for i in range(own.size() - 1, -1, -1):
+		if sells_with_all(own[i]):
+			var price: int = ShopGoods.sell_price(own[i])
+			remember_sold(own[i], price)
+			gold += price
+			own.remove_at(i)
+	MetaState.write_stash(own)
+	var bag: Bag = MetaState.bag_model()
+	var from_bag: bool = false
+	for i in range(bag.size() - 1, -1, -1):
+		var place: Dictionary = bag.get_place(i)
+		if not place.is_empty() and sells_with_all(place):
+			var price: int = ShopGoods.sell_price(place)
+			remember_sold(place, price)
+			gold += price
+			bag.take(i)
+			from_bag = true
+	# The bag is only written when something left it (MetaState.sell_from_bag does the same).
+	if from_bag:
+		MetaState.save_bag(bag)
+	if gold > 0:
+		MetaState.write_value("box", MetaState.box() + gold)
+	MetaState.save_game()
+	return gold
+
+
 # --- Comfort in the stash: lock, sort -----------------------------------------------------
 
 ## Strg+click: locks stash place `index` (never sold, never moved by sorting) or unlocks it.

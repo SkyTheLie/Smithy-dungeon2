@@ -35,7 +35,7 @@ static func lob_acid(boss: Enemy, at: Vector3, time: float) -> void:
 		if player and not player.flying() and Vector2(player.global_position.x - target.x, player.global_position.z - target.z).length() < 0.9:
 			player.take_hit(boss.hit_damage(1), "enemy:" + boss.id)
 		if is_instance_valid(boss.dungeon):
-			boss.dungeon.add_hazard("acid", target, float(boss.data.get("acid_life", 6.0)))
+			boss.dungeon.traps.add_hazard("acid", target, float(boss.data.get("acid_life", 6.0)))
 	var tween := blob.create_tween()
 	tween.tween_method(fly, 0.0, 1.0, time)
 	tween.tween_callback(land)
@@ -126,7 +126,7 @@ static func drop_meteor(boss: Enemy, at: Vector3, time: float) -> void:
 		if player:
 			player.shake(0.15)
 		if is_instance_valid(boss.dungeon):
-			boss.dungeon.add_hazard("embers", target, float(boss.data.get("ember_life", 1.5)))
+			boss.dungeon.traps.add_hazard("embers", target, float(boss.data.get("ember_life", 1.5)))
 	AudioManager.play_sound_at("boss_teleport", target, effects, 0.5)
 	var tween := rock.create_tween()
 	tween.tween_method(fall, 0.0, 1.0, time)
