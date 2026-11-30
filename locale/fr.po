@@ -486,6 +486,9 @@ msgstr "Le feu follet te montre un trésor !"
 msgid "Das Lager bekommt %d Reihe mehr. Für immer."
 msgstr "La réserve gagne %d rangée de plus. Pour toujours."
 
+msgid "Das Lager bekommt %d Reihen mehr. Für immer."
+msgstr "La réserve gagne %d rangées de plus. Pour toujours."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "La réserve gagne %d colonnes de plus. Pour toujours."
 

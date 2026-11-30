@@ -486,6 +486,9 @@ msgstr "O fogo-fátuo mostra um tesouro para você!"
 msgid "Das Lager bekommt %d Reihe mehr. Für immer."
 msgstr "O depósito ganha %d fileira a mais. Para sempre."
 
+msgid "Das Lager bekommt %d Reihen mehr. Für immer."
+msgstr "O depósito ganha %d fileiras a mais. Para sempre."
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "O depósito ganha mais %d colunas. Para sempre."
 

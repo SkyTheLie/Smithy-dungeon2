@@ -5,6 +5,8 @@
 	"backpack_chance": 0.15,
 	"container_chance": 0.12,
 	"goods_count": [1, 3],
+	"_loot_offers_info": "Beute, die Egon nach jedem Hebel-Zug mit chance (0-1) zusätzlich auf den Tisch legt (zählt nicht zu goods_count): id aus loot.json, count [min, max] Stück auf einem Feld (höchstens der stack der Beute), price = Gold je Stück.",
+	"loot_offers": [{"id": "bomb", "chance": 0.5, "count": [1, 3], "price": 15}],
 	"roll_prices": [0, 10, 20, 40, 80],
 	"_lever_confirm_info": "Rückfrage beim Hebel: kostet ein Zug Gold und hat die Dose danach weniger als lever_confirm_below Gold, sagt Egon es einmal; nochmal ziehen = los. 0 = nie fragen.",
 	"lever_confirm_below": 100,

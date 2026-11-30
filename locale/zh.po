@@ -486,6 +486,9 @@ msgstr "鬼火为你指出了宝藏！"
 msgid "Das Lager bekommt %d Reihe mehr. Für immer."
 msgstr "仓库永久增加%d行。"
 
+msgid "Das Lager bekommt %d Reihen mehr. Für immer."
+msgstr "仓库永久增加%d行。"
+
 msgid "Das Lager bekommt %d Spalten mehr. Für immer."
 msgstr "仓库多出%d列。永久有效。"
 

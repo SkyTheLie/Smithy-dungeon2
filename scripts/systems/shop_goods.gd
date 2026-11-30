@@ -69,8 +69,27 @@ static func roll(rng: RandomNumberGenerator, pulls_today: int = 0, paid: bool = 
 	# Sometimes a container (containers.json "unlock", shop.json container_chance).
 	var container: String = pick_container(rng)
 	if not container.is_empty() and not cells.is_empty() and rng.randf() < float(Content.shop().get("container_chance", 0.0)):
-		table[cells[rng.randi_range(0, cells.size() - 1)]] = make_container(container)
+		var container_cell: int = cells[rng.randi_range(0, cells.size() - 1)]
+		cells.erase(container_cell)
+		table[container_cell] = make_container(container)
+	# Sometimes loot to buy, e.g. a few bombs (shop.json loot_offers; not counted to goods_count).
+	for entry: Variant in rules.get("loot_offers", []):
+		var offer: Dictionary = entry
+		if cells.is_empty() or rng.randf() >= float(offer.get("chance", 0.0)):
+			continue
+		var offer_cell: int = cells[rng.randi_range(0, cells.size() - 1)]
+		cells.erase(offer_cell)
+		table[offer_cell] = make_loot_offer(offer, rng)
 	return table
+
+
+## Loot on the table (shop.json loot_offers): {id, count, price} with count from offer "count"
+## [min, max] (never above the loot's stack) and price = offer "price" per piece.
+static func make_loot_offer(offer: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+	var id: String = String(offer.get("id", ""))
+	var span: Array = offer.get("count", [1, 1])
+	var count: int = clampi(rng.randi_range(int(span[0]), int(span[1])), 1, MetaState.loot_stack(id))
+	return {"id": id, "count": count, "price": maxi(0, int(offer.get("price", 0))) * count}
 
 
 # --- Containers (data/containers.json) -------------------------------------------------
