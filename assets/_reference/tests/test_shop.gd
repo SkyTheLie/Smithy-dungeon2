@@ -51,7 +51,8 @@ func _lever() -> void:
 	check(meta.call("pull_lever", rng), "the free pull works without gold")
 	var table: Array = meta.call("table")
 	check_eq(table.size(), 10, "10 places on the table")
-	var pieces: int = table.filter(func(place: Dictionary) -> bool: return not place.is_empty()).size()
+	# Only the goods (gear, goods_count); bombs and dungeon loot come on top (shop.json loot_offers, dungeon_loot).
+	var pieces: int = table.filter(func(place: Dictionary) -> bool: return place.has("rarity")).size()
 	check(pieces >= 1 and pieces <= 3, "1 to 3 goods (%d)" % pieces)
 	check_eq(meta.call("lever_price"), 10, "now the lever costs 10")
 	check(not meta.call("pull_lever", rng), "no second pull without gold")

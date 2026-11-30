@@ -82,7 +82,7 @@ Eigenes Repository, Remote `origin` = https://github.com/SkyTheLie/Smithy-dungeo
 
 ## 8. Aktuelle Aufgabe
 
-**Zuletzt gebaut (2026-11-30, `aufraeumen/struktur`):** Verlauf aus diesem Abschnitt nach `docs/VERLAUF.md` verschoben; `dungeon.gd` aufgeteilt (Fallen in `dungeon_traps.gd`, Kisten und F in `dungeon_chests.gd`), Verhalten unverändert; `shop.gd`, `meta_state.gd`, `enemy.gd` folgen später. Im Spiel testen: Dungeon ab Ebene 2 kurz anspielen (Pfeil-Wände, Stachelsteine, Kiste mit F öffnen, Admin P → „Feuer-Raum hier“).
+**Zuletzt gebaut (2026-11-30, `feature/egon-beute-verkauf`):** Egon verkauft Beute aus den offenen Dungeons: nach jedem Hebel-Zug 0–4 Stück auf dem Tisch, Preis = Wert × 1,5 (`shop.json` `dungeon_loot`). Im Spiel testen: Laden → Hebel mehrmals ziehen → Felle/Erz auf dem Tisch → Maus darauf: Preis → kaufen. Davor (`aufraeumen/struktur`): Verlauf nach `docs/VERLAUF.md`, `dungeon.gd` aufgeteilt (`dungeon_traps.gd`, `dungeon_chests.gd`); `shop.gd`, `meta_state.gd`, `enemy.gd` folgen später.
 
 **Alles davor:** `docs/VERLAUF.md` (neueste oben). Neue Einträge dort oben anfügen, hier nur den letzten Stand lassen.
 

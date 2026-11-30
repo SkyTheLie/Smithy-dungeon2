@@ -80,7 +80,84 @@ static func roll(rng: RandomNumberGenerator, pulls_today: int = 0, paid: bool = 
 		var offer_cell: int = cells[rng.randi_range(0, cells.size() - 1)]
 		cells.erase(offer_cell)
 		table[offer_cell] = make_loot_offer(offer, rng)
+	# Loot from the open dungeons (shop.json dungeon_loot): count [min, max] pieces, dearer than
+	# Egon pays for them. A piece only stays if it has room on the table grid and everything that
+	# had room before still has (it never pushes other goods off the table).
+	var dungeon_loot: Dictionary = rules.get("dungeon_loot", {})
+	var pool: Array[String] = dungeon_loot_pool()
+	if not pool.is_empty():
+		var span: Array = dungeon_loot.get("count", [0, 0])
+		for n in rng.randi_range(int(span[0]), int(span[-1])):
+			if cells.is_empty():
+				break
+			var loot_cell: int = cells.pop_back()
+			var before: Array[int] = _laid_places(table)
+			table[loot_cell] = make_dungeon_loot(pool[rng.randi_range(0, pool.size() - 1)])
+			var after: Array[int] = _laid_places(table)
+			if not after.has(loot_cell) or before.any(func(place: int) -> bool: return not after.has(place)):
+				table[loot_cell] = {}
 	return table
+
+
+## The places of `table` whose piece has room on the table grid (table_layout).
+static func _laid_places(table: Array[Dictionary]) -> Array[int]:
+	var places: Array[int] = []
+	var laid: Array = table_layout(table)
+	for i in laid.size():
+		if (laid[i] as Dictionary).has("x"):
+			places.append(i)
+	return places
+
+
+## What Egon may sell of the dungeons' loot (shop.json dungeon_loot): everything the enemies of the
+## open dungeons can drop (loot.json enemies), without quest stones, loot without value and the
+## ids in "skip" (bombs have their own offer).
+static func dungeon_loot_pool() -> Array[String]:
+	var skip: Array = (Content.shop().get("dungeon_loot", {}) as Dictionary).get("skip", [])
+	var pool: Array[String] = []
+	for dungeon_id: String in Content.dungeons():
+		if not MetaState.is_dungeon_open(dungeon_id):
+			continue
+		for enemy_id: String in Content.dungeon_enemies(dungeon_id):
+			for drop: Variant in Content.enemy_loot(enemy_id):
+				var id: String = String((drop as Dictionary).get("id", ""))
+				if pool.has(id) or skip.has(id) or Quests.is_stone(id) or int(Content.material(id).get("value", 0)) <= 0:
+					continue
+				pool.append(id)
+	return pool
+
+
+## One piece of dungeon loot on the table: {id, count 1, price} with price = its loot.json value
+## times shop.json dungeon_loot "price_mult" (at least 1 gold).
+static func make_dungeon_loot(id: String) -> Dictionary:
+	var mult: float = float((Content.shop().get("dungeon_loot", {}) as Dictionary).get("price_mult", 1.0))
+	return {"id": id, "count": 1, "price": maxi(1, roundi(float(Content.material(id).get("value", 0)) * mult))}
+
+
+## Width × height of the table grid (shop.json table_grid).
+static func table_grid() -> Vector2i:
+	var cells: Array = Content.shop().get("table_grid", [8, 4])
+	return Vector2i(int(cells[0]), int(cells[1]))
+
+
+## Egon's table as it lies on the grid: the goods in table order on the first free cells
+## (every place index stays the same; empty places and goods without room get no "x").
+static func table_layout(table: Array[Dictionary]) -> Array:
+	var laid: Array = []
+	for piece: Dictionary in table:
+		laid.append(piece.duplicate())
+	var grid: Vector2i = table_grid()
+	for i in laid.size():
+		var piece: Dictionary = laid[i]
+		if piece.is_empty():
+			continue
+		var others: Array[int] = []
+		for j in range(i, laid.size()):
+			others.append(j)
+		var spot: Dictionary = ItemGrid.free_spot(laid, grid, piece, others)
+		if not spot.is_empty():
+			piece.merge(spot, true)
+	return laid
 
 
 ## Loot on the table (shop.json loot_offers): {id, count, price} with count from offer "count"
