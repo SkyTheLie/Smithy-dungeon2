@@ -129,7 +129,12 @@ func _build() -> void:
 	var found: int = 0
 	_first_id = ""
 	var groups: Dictionary = {}
+	var total: int = 0
 	for id: String in Content.items():
+		# Admin-only items (AK-47) are not part of the game's collection.
+		if Content.is_admin_only(id):
+			continue
+		total += 1
 		var tier: int = ShopGoods.relic_tier(id)
 		if not groups.has(tier):
 			groups[tier] = []
@@ -151,7 +156,7 @@ func _build() -> void:
 			if _first_id.is_empty():
 				_first_id = id
 			grid.add_child(_slot(id))
-	_count.text = Language.translate("Entdeckt: %d / %d") % [found, Content.items().size()]
+	_count.text = Language.translate("Entdeckt: %d / %d") % [found, total]
 
 
 ## "R2 · Relikt · Hält noch 3 Dungeons" in the colour of the tier ("Kein Relikt" for tier 0).

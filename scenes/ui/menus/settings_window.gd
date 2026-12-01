@@ -331,6 +331,9 @@ func _action_name(action: StringName) -> String:
 		Controls.DASH: return Language.translate("Ausweichen")
 		Controls.POTION: return Language.translate("Trank trinken")
 		Controls.TALK: return Language.translate("Reden")
+		Controls.JUMP: return Language.translate("Springen")
+		Controls.CROUCH: return Language.translate("Ducken")
+		Controls.RELOAD: return Language.translate("Nachladen")
 	return String(action)
 
 

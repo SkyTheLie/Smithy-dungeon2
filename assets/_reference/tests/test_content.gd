@@ -14,7 +14,7 @@ const KNOWN_STATS: Array[String] = ["damage", "fire_delay", "reach", "shot_speed
 func run() -> void:
 	var content: Script = script("res://scripts/core/content.gd")
 	var items: Dictionary = content.call("items")
-	check_eq(items.size(), 213, "213 items (210 + the three start weapons)")
+	check_eq(items.size(), 214, "214 items (210 + the three start weapons + the admin-only AK-47)")
 	var enemies_data: Dictionary = content.call("enemies")
 	for id: String in items:
 		var item: Dictionary = items[id]
@@ -52,7 +52,11 @@ func run() -> void:
 		_check_bonus("item " + id, item)
 	for pool: String in ["item", "shop", "boss", "pact", "shrine", "secret"]:
 		check((content.call("pool", pool) as Array).size() >= 6, "pool %s has items" % pool)
-	check_eq((content.call("pool", "item") as Array).size() + (content.call("pool", "secret") as Array).size(), items.size(), "item room: every item except the secret ones")
+	var admin_only: int = 0
+	for id: String in items:
+		if bool(items[id].get("admin_only", false)):
+			admin_only += 1
+	check_eq((content.call("pool", "item") as Array).size() + (content.call("pool", "secret") as Array).size(), items.size() - admin_only, "item room: every item except the secret and admin-only ones")
 	var characters: Dictionary = content.call("characters")
 	check(characters.size() >= 3 and characters.has("magier"), "Magier, Bogenschütze, Krieger")
 	check(not (characters["magier"] as Dictionary).has("unlock"), "the Magier is there from the start")
@@ -259,4 +263,6 @@ func _check_bonus(what: String, source: Dictionary) -> void:
 		check(KNOWN_FLAGS.has(flag), "%s: known chance flag %s" % [what, flag])
 		check(float(source["chance"][flag]) > 0.0 and float(source["chance"][flag]) < 1.0, "%s: chance between 0 and 1" % what)
 	if source.has("mode"):
-		check(String(source["mode"]) in ["fire", "beam", "bomb", "melee"], "%s: known mode" % what)
+		check(String(source["mode"]) in ["fire", "beam", "bomb", "melee", "rifle"], "%s: known mode" % what)
+		if String(source["mode"]) == "rifle":
+			check(not (source.get("rifle", {}) as Dictionary).is_empty(), "%s: rifle mode has its rules" % what)

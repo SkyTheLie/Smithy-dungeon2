@@ -4,7 +4,8 @@ extends CanvasLayer
 ## (picture + key, only with a potion; Q drinks it), the map (Minimap, M), the
 ## crosshair, collected items, the boss's life bar, the charge bar (Glutsammler), the name of a
 ## new item or synergy, short messages, the red flash when hit and "[F] Mit dem Händler handeln"
-## near the merchant of the dungeon shop (Dungeon.near_merchant). Only shows values; the rules are
+## near the merchant of the dungeon shop (Dungeon.near_merchant), the bullets of the AK-47
+## (bottom right, only with it; the charge bar shows the reload). Only shows values; the rules are
 ## in RunState and Dungeon.
 
 const BANNER_TIME: float = 3.0
@@ -48,6 +49,8 @@ var _talk_kind: String = "merchant"
 var _loot_popups: VBoxContainer
 ## Red pulsing edge while life is low (≤ LOW_LIFE_HALVES).
 var _low_life: TextureRect
+## AK-47: "30 / 30" bottom right (hidden without it).
+var ammo_label: Label
 var _low_tween: Tween
 const LOW_LIFE_HALVES: int = 2
 const POPUP_TIME: float = 1.6
@@ -101,6 +104,7 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	_build_talk_prompt()
 	_build_loot_popups()
 	_build_low_life()
+	_build_ammo()
 	run.loot_picked.connect(_on_loot_picked)
 	dungeon.enemy_damaged.connect(func(_enemy: Enemy, _amount: float, killed: bool) -> void: _crosshair.show_hit(killed))
 	player.weapon.charge_changed.connect(_on_charge_changed)
@@ -244,6 +248,33 @@ func _build_low_life() -> void:
 	_low_life.hide()
 	add_child(_low_life)
 	move_child(_low_life, 0)
+
+
+func _build_ammo() -> void:
+	ammo_label = Label.new()
+	ammo_label.name = "Ammo"
+	# Only numbers: nothing to translate.
+	ammo_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	ammo_label.add_theme_font_size_override("font_size", 20)
+	ammo_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	ammo_label.add_theme_constant_override("outline_size", 4)
+	ammo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	ammo_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	ammo_label.offset_left = -110.0
+	ammo_label.offset_top = -30.0
+	ammo_label.offset_right = -10.0
+	ammo_label.offset_bottom = -6.0
+	ammo_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ammo_label.hide()
+	add_child(ammo_label)
+	player.weapon.rifle.ammo_changed.connect(_on_ammo_changed)
+
+
+## `ammo` < 0: the AK-47 is gone. Red when the magazine is almost empty.
+func _on_ammo_changed(ammo: int, magazine: int) -> void:
+	ammo_label.visible = ammo >= 0
+	ammo_label.text = "%d / %d" % [ammo, magazine]
+	ammo_label.add_theme_color_override("font_color", Color(1.0, 0.35, 0.3) if ammo * 5 <= magazine else Color(1.0, 0.95, 0.85))
 
 
 ## Low life (red + blue halves ≤ LOW_LIFE_HALVES, more than one heart in all): the edge pulses

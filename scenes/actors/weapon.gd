@@ -10,6 +10,7 @@ extends Node3D
 ## Also keeps the Glutmond fireballs circling the player and the helper sparks ("helpers") that
 ## follow the player and shoot at the nearest enemy. Flags here: back (one shot backwards),
 ## cross (chance: shots in all four directions), alternate (every second shot stronger).
+## rifle (AK-47, admin only): everything above is off, the child Rifle shoots by its own rules.
 
 signal charge_changed(amount: float)
 
@@ -60,6 +61,9 @@ var _shot_count: int = 0
 var _blade: Sprite3D
 var _blade_path: String = ""
 var _swing_tween: Tween
+## The AK-47 (rifle mode); `_rifle_on` = it is in use now.
+var rifle: Rifle
+var _rifle_on: bool = false
 
 
 func setup(the_player: Player, run_state: RunState, the_dungeon: Dungeon) -> void:
@@ -77,6 +81,11 @@ func setup(the_player: Player, run_state: RunState, the_dungeon: Dungeon) -> voi
 	player.camera.add_child(_blade)
 	_update_blade_picture()
 	run.changed.connect(_update_blade_picture)
+	rifle = Rifle.new()
+	rifle.name = "Rifle"
+	add_child(rifle)
+	rifle.setup(player, run_state, the_dungeon)
+	rifle.reload_changed.connect(func(amount: float) -> void: charge_changed.emit(amount))
 
 
 ## The picture in the hand: the newest melee item ("hand", else its icon). Only loads when it
@@ -105,6 +114,18 @@ func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	var holding: bool = player.controls_enabled and Input.is_action_pressed(Controls.SHOOT)
 	var s: ShotStats = stats()
+	var rifle_now: bool = s.mode == ShotStats.MODE_RIFLE
+	if rifle_now != _rifle_on:
+		_rifle_on = rifle_now
+		rifle.set_active(rifle_now)
+	if rifle_now:
+		# The AK-47 has its own rules: no fireballs, beam, Glutmond or helpers.
+		_hide_beams(0)
+		_clear_extras()
+		if _blade:
+			_blade.visible = false
+		rifle.update(delta, holding)
+		return
 	if s.mode == ShotStats.MODE_BEAM:
 		_update_beam(delta, holding, s)
 	else:
@@ -117,6 +138,14 @@ func _physics_process(delta: float) -> void:
 	_update_helpers(delta, s)
 	if _blade:
 		_blade.visible = s.mode == ShotStats.MODE_MELEE
+
+
+## Rifle mode: the Glutmond fireballs and helper sparks go away (they come back after it).
+func _clear_extras() -> void:
+	while not _orbitals.is_empty():
+		_orbitals.pop_back().queue_free()
+	while not _helpers.is_empty():
+		_helpers.pop_back().queue_free()
 
 
 # --- fireballs / bombs ----------------------------------------------------------

@@ -87,6 +87,9 @@ msgstr "Получено 75 достижений."
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "Носил с собой 99 монет одновременно."
 
+msgid "AK-47"
+msgstr "АК-47"
+
 msgid "Ab Spielerstufe %d"
 msgstr "С уровня игрока %d"
 
@@ -897,6 +900,9 @@ msgstr "Ты становишься туманом: летаешь и иногд
 msgid "Du wirst zum Geist: du schwebst durch Steine, deine Schüsse auch"
 msgstr "Ты становишься призраком: проплываешь сквозь камни, и твои выстрелы тоже"
 
+msgid "Ducken"
+msgstr "Присесть"
+
 msgid "Dungeon der Glut"
 msgstr "Подземелье углей"
 
@@ -1532,6 +1538,9 @@ msgstr "Открыто: %s"
 
 msgid "Freischaltungen"
 msgstr "Открытия"
+
+msgid "Fremde Waffe mit eigenen Regeln: 30 Schuss, R lädt nach, Leertaste springt, Kopftreffer dreifach"
+msgstr "Странное оружие со своими правилами: 30 патронов, R — перезарядка, Пробел — прыжок, попадание в голову втрое сильнее"
 
 msgid "Frost und Feuer"
 msgstr "Мороз и пламя"
@@ -2904,6 +2913,9 @@ msgstr "После задания: %s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "После каждого босса два предмета на выбор"
 
+msgid "Nachladen"
+msgstr "Перезарядка"
+
 msgid "Nacht"
 msgstr "Ночь"
 
@@ -3872,6 +3884,9 @@ msgstr "Мешок взрывчатки"
 
 msgid "Sprengstrahl"
 msgstr "Взрывной луч"
+
+msgid "Springen"
+msgstr "Прыжок"
 
 msgid "Sprint"
 msgstr "Спринт"

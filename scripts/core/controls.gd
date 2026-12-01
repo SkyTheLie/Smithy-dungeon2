@@ -7,6 +7,7 @@ extends RefCounted
 ##   P  admin menu (only in debug builds: started from the editor): travel, items, gear, cheats
 ##   Shift  dash / blink (with the right item)          Q  drink a potion
 ##   F  talk (to the merchant in the dungeon shop: his trade window)
+##   With the AK-47 (rifle mode, CsMovement): Space jump, Ctrl crouch, R reload, Shift walk.
 ## The first key of every action in REBINDABLE can be changed in the settings (tab "Steuerung",
 ## like in Smithy); it is saved in user://settings.cfg section "keys" (action -> physical key).
 ## The other keys (arrow keys) and the mouse buttons stay.
@@ -28,6 +29,10 @@ const DASH: StringName = &"dash"
 const POTION: StringName = &"potion"
 ## F: talk to the merchant of the dungeon shop (Dungeon.near_merchant).
 const TALK: StringName = &"talk"
+## AK-47 only (rifle mode): Space jumps, Ctrl crouches, R reloads.
+const JUMP: StringName = &"jump"
+const CROUCH: StringName = &"crouch"
+const RELOAD: StringName = &"reload"
 
 const SETTINGS_SECTION: String = "keys"
 ## The keys of every action at the start; the first one can be changed (REBINDABLE).
@@ -44,9 +49,12 @@ const DEFAULT_KEYS: Dictionary = {
 	DASH: [KEY_SHIFT],
 	POTION: [KEY_Q],
 	TALK: [KEY_F],
+	JUMP: [KEY_SPACE],
+	CROUCH: [KEY_CTRL],
+	RELOAD: [KEY_R],
 }
 ## Actions whose first key can be changed in the settings, in the order shown there.
-const REBINDABLE: Array[StringName] = [MOVE_FORWARD, MOVE_BACK, MOVE_LEFT, MOVE_RIGHT, BOMB, BAG, MAP, DASH, POTION, TALK]
+const REBINDABLE: Array[StringName] = [MOVE_FORWARD, MOVE_BACK, MOVE_LEFT, MOVE_RIGHT, BOMB, BAG, MAP, DASH, POTION, TALK, JUMP, CROUCH, RELOAD]
 
 
 static func register() -> void:
