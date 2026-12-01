@@ -95,6 +95,10 @@ var current_cell: Vector2i = FloorLayout.START
 var boss_id: String = ""
 ## The end boss in the Boss-Altar (dungeons.json end_boss): only on the last floor, else "".
 var end_boss_id: String = ""
+## Admin menu, page Bosse (AdminBossPage): {"boss", "place": "room" / "end"} for the next floor
+## that is built: that boss instead of the random one, and the player goes straight to it.
+## Static, so it lasts over the scene change (Game.travel); used up by build().
+static var admin_boss: Dictionary = {}
 ## Alive enemies of the room the player is in.
 var enemies: Array[Enemy] = []
 var boss: Enemy = null
@@ -214,6 +218,14 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	if fresh.is_empty():
 		fresh = bosses
 	boss_id = String(fresh[_rng.randi_range(0, fresh.size() - 1)])
+	var wanted: Dictionary = admin_boss
+	admin_boss = {}
+	if not wanted.is_empty():
+		if String(wanted.get("place", "")) == "end":
+			end_boss_id = String(wanted["boss"])
+		else:
+			boss_id = String(wanted["boss"])
+		_go_to_boss.call_deferred(String(wanted.get("place", "")))
 	if not run.fought_bosses.has(boss_id):
 		run.fought_bosses.append(boss_id)
 	# enemies.json "arena" (light, traps) of the boss in its room; the end boss's goes into the
@@ -1648,6 +1660,23 @@ func teleport_to_cell(cell: Vector2i) -> void:
 		hoard.on_leave()
 	_move_player(RoomBuilder.cell_center(cell) + Vector3(0, 0, 1.5))
 	_enter_room(cell)
+
+
+## Admin menu, page Bosse: once the floor is built, into the room of the wanted boss: the boss
+## room ("room"), or the end hall of this dungeon ("end": Boss-Altar, Räderkluft, Drachenhort).
+func _go_to_boss(place: String) -> void:
+	if not is_inside_tree():
+		return
+	if place != "end":
+		teleport_to_cell(layout.cell_of(FloorLayout.BOSS))
+		return
+	match String(Content.dungeon().get("end_room", "")):
+		GearChasm.TYPE:
+			enter_gear_chasm()
+		DragonHoard.TYPE:
+			enter_dragon_hoard()
+		_:
+			teleport_to_boss_altar()
 
 
 ## Admin menu: straight into the Boss-Altar (ends a fight first).
