@@ -448,6 +448,7 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `Progress.meet_enemy / has_met / met_enemies` (`user://progress.cfg` `enemies`): beim ersten Kill eines Gegners (`Dungeon._on_enemy_died`).
 - `LexiconWindow`: Reiter „Items“ (wie vorher) und „Gegner“ (nach Smithy): Gegner nach Dungeon gruppiert, besiegte mit Bild, Leben, Schaden, Tempo, Boss, Beute (`loot.json` mit Chance) und Fundort; sonst Silhouette und „???“.
 - Seit 2026-11-30 (`feature/brett-gegner-lexikon`): Die Gegner-Bilder auf dem Brett sind Knöpfe; ein Klick öffnet das Lexikon über dem Brett (`DungeonBoard.open_lexicon`, Fenster wird beim ersten Klick neben dem Brett angelegt) beim Gegner-Reiter mit dessen Seite (`LexiconWindow.point_at_enemy`, wie die Lexikon-Links in Smithy): Feld eingerahmt und ins Bild gescrollt, ein noch nicht besiegter Gegner wackelt rot („???“). Esc schließt erst das Lexikon, dann das Brett; geht das Brett zu, geht das Lexikon mit.
+- Seit 2026-12-02 (`feature/lexikon-leben`): Das Lexikon zeigt „Grund-Leben“ (`enemies.json` `hp`) und darunter je Dungeon, in dem der Gegner vorkommt, „Leben in <Dungeon>: 5.4–8.4“ (`LexiconWindow.enemy_hp_lines`, `Content.enemy_hp_range`: `hp` × `hp_mult` der Ebene × `hp_mult` des Dungeons, niedrigste bis höchste Ebene mit diesem Gegner, End-Boss auf der letzten; Anführer ×4 nicht mitgezählt). Rechnung wie `Enemy.setup`. Im Dungeon selbst gibt es kein Lexikon.
 
 ## Mehr Rückmeldung in der Oberfläche („Juice“) – 2026-11-27
 
@@ -515,6 +516,12 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 
 - Rechtsklick auf ein Teil im Lager, Inventar oder sicheren Platz öffnet `ItemMenu` (`scenes/shop/item_menu.gd`) an der Maus: **Untersuchen** (`ItemInfoWindow`: Bild im Seltenheitsrahmen, Text aus `ShopSlot.describe`, was Egon zahlt, wer es fallen lässt mit Chance (`loot.json` enemies, unbekannte Gegner „???“), wofür Egon es tauscht (`trades.json` give), ob gesperrt), **Sperren/Entsperren** (Lager `StashComfort.toggle_lock`, Inventar `MetaState.toggle_bag_lock`; `Bag.put_place` behält „locked“), **Drehen** (`MetaState.turn_in_stash` / `turn_in_bag`, aus bei quadratischen Teilen), unten rot **Wegwerfen** (zweiter Klick „Wirklich wegwerfen?“, `MetaState.discard` / `discard_from_bag`; nicht für Quest-Steine, Egons Rubin und volle Behälter: `can_discard`). Klick daneben oder Escape schließt.
 - **Strg + Rechtsklick** verkauft sofort (`ItemBoard.sell_clicked`, `BackpackBoard.sell_clicked`); ein einfacher Rechtsklick verkauft nicht mehr. Gesperrtes wird auch aus dem Inventar nicht verkauft. Test: `test_item_menu`.
+
+## Aus dem Behälter ins Inventar – 2026-12-02 (`feature/behaelter-ins-inventar`)
+
+- Teile aus einem offenen Behälter lassen sich direkt ins Inventar und in den sicheren Platz ziehen (`StashContainers.container_fits_bag` / `container_to_bag`, `BackpackBoard.dragged_loot` nimmt `"from": "container"`). Shift fragt „Wie viele?“ wie überall (`StackSplit`).
+- Gemeinsame Regel `MetaState.put_into_bag(bag, piece, cell, rot)` für Lager → Inventar und Behälter → Inventar: Beute auf gleiche Beute legt so viele drauf, wie der Stapel noch nimmt (Bomben bis 5), auf freie Felder höchstens einen Stapel; der Rest bleibt, wo er war. Ausrüstung, Relikte, Tränke auf freie Felder. Neu dabei: auch aus dem Lager stapelt Beute jetzt auf einen Inventar-Stapel (vorher nur auf freie Felder).
+- Ziehen innerhalb des Inventars zeigt grün auch beim Stapeln und Tauschen (Vorschau probiert `Bag.move_to` an einer Kopie; `MetaState.bag_fits` entfällt). Test: `test_container_to_bag`.
 
 ## Behälter mit Raster, Schlüsseltasche – 2026-12-02 (`ccr-fd52d737-e94rc1`)
 

@@ -4,7 +4,8 @@ extends PanelContainer
 ## cells are used and its grid, built like the stash (ItemBoard): every piece covers its cells.
 ## Drag a piece of the stash onto the grid = put it in there (R / right mouse button turns it);
 ## drag inside = move it (the same loot stacks); drag it into the stash = take one piece out (the
-## stash calls StashContainers.container_take); Strg+click = one piece back into the stash. X
+## stash calls StashContainers.container_take) or into the inventory / safe place (BackpackBoard:
+## container_to_bag, also onto a stack); Strg+click = one piece back into the stash. X
 ## closes it. Each open container has its own window (several at once); drag the title bar to
 ## move it, a click brings it to the front. Built in code, the shop places it and calls show_box /
 ## refresh after every change. Rules live in StashContainers / ShopGoods; this only shows them.

@@ -66,8 +66,8 @@ func place_at(cell: Vector2i) -> int:
 	return -1
 
 
-## A drag of something the bag can hold, from the bag, the stash or the money box (gold): loot,
-## gear, a relic, a potion (its id; "" = something else, e.g. a backpack).
+## A drag of something the bag can hold, from the bag, the stash, an open container or the money
+## box (gold): loot, gear, a relic, a potion (its id; "" = something else, e.g. a backpack).
 static func dragged_loot(data: Variant) -> String:
 	if not data is Dictionary:
 		return ""
@@ -75,7 +75,7 @@ static func dragged_loot(data: Variant) -> String:
 	var piece: Dictionary = drag.get("piece", {})
 	if String(drag.get("from", "")) in ["bag", "box"]:
 		return String(piece.get("id", ""))
-	if String(drag.get("from", "")) == "stash" and not ShopGoods.is_backpack(piece):
+	if String(drag.get("from", "")) in ["stash", "container"] and not ShopGoods.is_backpack(piece):
 		return String(piece.get("id", ""))
 	return ""
 
@@ -86,7 +86,10 @@ static func loot_allowed(drag: Dictionary, cell: Vector2i) -> bool:
 		# With Shift only part of it may come: one gold must fit.
 		return MetaState.box_fits_bag(1 if StackSplit.wants(drag) else StackSplit.count_of(drag), cell, bool(drag["rot"]))
 	if String(drag.get("from", "")) == "bag":
-		return MetaState.bag_fits(int(drag["index"]), cell, bool(drag["rot"]))
+		# Tried on a copy of the bag: also green onto a stack of the same loot (Bag.move_to stacks).
+		return MetaState.bag_model().move_to(int(drag["index"]), cell, bool(drag["rot"]))
+	if String(drag.get("from", "")) == "container":
+		return StashContainers.container_fits_bag(int(drag.get("uid", 0)), int(drag["index"]), cell, bool(drag["rot"]))
 	return MetaState.stash_fits_bag(int(drag["index"]), cell, bool(drag["rot"]))
 
 
@@ -103,6 +106,8 @@ static func drop_loot(drag: Dictionary, cell: Vector2i, amount: int = -1) -> boo
 		return MetaState.box_to_bag(StackSplit.count_of(drag) if amount < 0 else amount, cell, bool(drag["rot"]))
 	if String(drag.get("from", "")) == "bag":
 		return MetaState.move_in_bag(int(drag["index"]), cell, bool(drag["rot"]))
+	if String(drag.get("from", "")) == "container":
+		return StashContainers.container_to_bag(int(drag.get("uid", 0)), int(drag["index"]), cell, bool(drag["rot"]))
 	return MetaState.stash_to_bag(int(drag["index"]), cell, bool(drag["rot"]))
 
 

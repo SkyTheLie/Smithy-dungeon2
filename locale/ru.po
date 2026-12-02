@@ -2070,6 +2070,9 @@ msgstr "Склепный дух"
 msgid "Gruftschild"
 msgstr "Щит склепа"
 
+msgid "Grund-Leben: %d · Schaden: %d"
+msgstr "Базовое здоровье: %d · Урон: %d"
+
 msgid "Größere Bomben und drei Bomben"
 msgstr "Бомбы больше и три бомбы"
 
@@ -2709,8 +2712,8 @@ msgstr "Лавовый голем"
 msgid "Lavahund"
 msgstr "Лавовая гончая"
 
-msgid "Leben: %d · Schaden: %d"
-msgstr "Здоровье: %d · Урон: %d"
+msgid "Leben in %s: %s"
+msgstr "Здоровье в «%s»: %s"
 
 msgid "Lebendiger Wind"
 msgstr "Живой ветер"

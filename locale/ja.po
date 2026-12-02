@@ -2070,6 +2070,9 @@ msgstr "墓所の亡霊"
 msgid "Gruftschild"
 msgstr "墓所の盾"
 
+msgid "Grund-Leben: %d · Schaden: %d"
+msgstr "基礎体力: %d · ダメージ: %d"
+
 msgid "Größere Bomben und drei Bomben"
 msgstr "爆弾が大きくなり、爆弾3個"
 
@@ -2709,8 +2712,8 @@ msgstr "溶岩ゴーレム"
 msgid "Lavahund"
 msgstr "溶岩の猟犬"
 
-msgid "Leben: %d · Schaden: %d"
-msgstr "体力: %d · ダメージ: %d"
+msgid "Leben in %s: %s"
+msgstr "%sでの体力: %s"
 
 msgid "Lebendiger Wind"
 msgstr "生ける風"

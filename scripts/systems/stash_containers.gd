@@ -167,6 +167,39 @@ static func container_move(uid: int, slot: int, cell: Vector2i, rot: bool) -> bo
 	return true
 
 
+## true if item `slot` of container `uid` may go into the bag at home on `cell` (turned `rot`;
+## also the safe place, also onto a stack of the same loot with room).
+static func container_fits_bag(uid: int, slot: int, cell: Vector2i, rot: bool) -> bool:
+	var items: Array[Dictionary] = container_items(uid)
+	if slot < 0 or slot >= items.size():
+		return false
+	return MetaState.put_into_bag(MetaState.bag_model(), items[slot], cell, rot) > 0
+
+
+## Item `slot` of container `uid` into the bag at home on `cell` (MetaState.put_into_bag): a stack
+## goes as far as there is room, the rest stays in the container. false = nothing changed.
+static func container_to_bag(uid: int, slot: int, cell: Vector2i, rot: bool) -> bool:
+	var own: Array[Dictionary] = MetaState.stash()
+	var at: int = container_index(uid)
+	if at < 0:
+		return false
+	var items: Array[Dictionary] = container_items(uid)
+	if slot < 0 or slot >= items.size():
+		return false
+	var bag: Bag = MetaState.bag_model()
+	var amount: int = MetaState.put_into_bag(bag, items[slot], cell, rot)
+	if amount <= 0:
+		return false
+	if MetaState.is_loot(items[slot]) and int(items[slot].get("count", 1)) > amount:
+		items[slot]["count"] = int(items[slot].get("count", 1)) - amount
+	else:
+		items.remove_at(slot)
+	own[at]["items"] = items
+	MetaState.write_stash(own)
+	MetaState.save_bag(bag)
+	return true
+
+
 ## One piece of item `slot` of container `uid` back into the stash, on `cell` turned `rot`
 ## (cell (-1, -1) = anywhere, also under "Kein Platz"). Loot comes out one at a time. false = no
 ## such piece, or no room on `cell`.

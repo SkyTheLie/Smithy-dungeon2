@@ -155,6 +155,31 @@ static func dungeon_enemies(id: String) -> Array[String]:
 	return list
 
 
+## Life of enemy `enemy_id` in dungeon `where`: x = lowest, y = highest over the floors
+## where it comes (enemies.json hp x floor_data hp_mult, as Enemy.setup counts it; leaders not
+## counted). The end boss counts on the last floor. Vector2.ZERO when it does not come there.
+static func enemy_hp_range(enemy_id: String, where: String) -> Vector2:
+	var base: float = float(enemy(enemy_id).get("hp", 0))
+	var lowest: float = INF
+	var highest: float = 0.0
+	var count: int = floors(where).size()
+	for index in count:
+		var data: Dictionary = floor_data(index, where)
+		var ids: Array = []
+		for entry: Variant in data.get("enemies", []):
+			ids.append(entry[0] if entry is Array else entry)
+		ids.append_array(data.get("first_room_enemies", []))
+		ids.append_array(data.get("bosses", []))
+		if index == count - 1:
+			ids.append(end_boss(where))
+		if not ids.has(enemy_id):
+			continue
+		var hp: float = base * float(data.get("hp_mult", 1.0))
+		lowest = minf(lowest, hp)
+		highest = maxf(highest, hp)
+	return Vector2.ZERO if highest <= 0.0 else Vector2(lowest, highest)
+
+
 ## The picture of enemy `id` for menus: the first frame of its idle (or walk) sheet.
 static func enemy_icon(id: String) -> Texture2D:
 	var data: Dictionary = enemy(id)

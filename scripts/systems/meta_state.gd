@@ -1379,13 +1379,6 @@ static func save_bag(bag: Bag) -> void:
 	save_game()
 
 
-## true if bag place `index` would fit with its top left on `cell` (turned `rot`).
-static func bag_fits(index: int, cell: Vector2i, rot: bool) -> bool:
-	var bag: Bag = bag_model()
-	var place: Dictionary = bag.get_place(index)
-	return not place.is_empty() and bag.fits_piece(place, cell, rot, [index])
-
-
 ## Moves bag place `index` (Bag.move_to: also stacks or swaps). false = nothing changed.
 static func move_in_bag(index: int, cell: Vector2i, rot: bool) -> bool:
 	var bag: Bag = bag_model()
@@ -1405,29 +1398,57 @@ static func _bag_piece(piece: Dictionary) -> Dictionary:
 	return owned_piece(piece)
 
 
+## Puts `piece` (of the stash or of a container) into `bag` with its top left on `cell` (turned
+## `rot`; also the safe place): loot onto the same loot lying there (as many as its stack still
+## takes) or onto free cells (one stack at most), gear / a relic / a potion onto free cells.
+## Returns how many went in; the rest stays where it was. 0 = nothing (the bag is unchanged).
+static func put_into_bag(bag: Bag, piece: Dictionary, cell: Vector2i, rot: bool) -> int:
+	var place: Dictionary = _bag_piece(piece)
+	if place.is_empty() or not Bag.is_known(place):
+		return 0
+	var locked: bool = bool(piece.get("locked", false))
+	if Bag.is_piece(place):
+		place.merge({"x": cell.x, "y": cell.y, "rot": rot, "locked": locked}, true)
+		if not locked:
+			place.erase("locked")
+		return 1 if bag.put_place(place) else 0
+	var id: String = String(place["id"])
+	var room: int = bag.stack_of(id)
+	var under: int = bag.place_at_cell(cell)
+	if under >= 0:
+		room -= int(bag.get_place(under).get("count", 1))
+	var amount: int = mini(int(place["count"]), room)
+	if amount <= 0 or not bag.stack_onto(cell, id, amount, rot):
+		return 0
+	# A locked piece (shop, right click: Sperren) stays locked on its new place.
+	if locked and under < 0:
+		bag.places.back()["locked"] = true
+	return amount
+
+
 ## true if stash piece `index` (loot, gear, a relic or a potion; not a backpack) may go into the
-## bag on `cell`.
+## bag on `cell` (also onto a stack of the same loot with room).
 static func stash_fits_bag(index: int, cell: Vector2i, rot: bool) -> bool:
 	var own: Array[Dictionary] = stash()
 	if index < 0 or index >= own.size():
 		return false
-	var piece: Dictionary = _bag_piece(own[index])
-	if piece.is_empty() or not Bag.is_known(piece):
-		return false
-	return bag_model().fits_piece(piece, cell, rot)
+	return put_into_bag(bag_model(), own[index], cell, rot) > 0
 
 
-## Stash piece `index` into the bag on `cell` (stash_fits_bag). false = nothing changed.
+## Stash piece `index` into the bag on `cell` (put_into_bag: what does not fit onto the stack
+## stays in the stash). false = nothing changed.
 static func stash_to_bag(index: int, cell: Vector2i, rot: bool) -> bool:
-	if not stash_fits_bag(index, cell, rot):
-		return false
 	var own: Array[Dictionary] = stash()
-	var bag: Bag = bag_model()
-	var piece: Dictionary = _bag_piece(own[index])
-	piece.merge({"x": cell.x, "y": cell.y, "rot": rot}, true)
-	if not bag.put_place(piece):
+	if index < 0 or index >= own.size():
 		return false
-	own.remove_at(index)
+	var bag: Bag = bag_model()
+	var amount: int = put_into_bag(bag, own[index], cell, rot)
+	if amount <= 0:
+		return false
+	if is_loot(own[index]) and int(own[index].get("count", 1)) > amount:
+		own[index]["count"] = int(own[index].get("count", 1)) - amount
+	else:
+		own.remove_at(index)
 	write_stash(own)
 	save_bag(bag)
 	return true

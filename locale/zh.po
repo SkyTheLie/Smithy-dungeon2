@@ -2070,6 +2070,9 @@ msgstr "墓穴怨灵"
 msgid "Gruftschild"
 msgstr "墓穴之盾"
 
+msgid "Grund-Leben: %d · Schaden: %d"
+msgstr "基础生命：%d · 伤害：%d"
+
 msgid "Größere Bomben und drei Bomben"
 msgstr "炸弹更大，外加三枚炸弹"
 
@@ -2709,8 +2712,8 @@ msgstr "熔岩魔像"
 msgid "Lavahund"
 msgstr "熔岩猎犬"
 
-msgid "Leben: %d · Schaden: %d"
-msgstr "生命：%d · 伤害：%d"
+msgid "Leben in %s: %s"
+msgstr "在%s的生命：%s"
 
 msgid "Lebendiger Wind"
 msgstr "活之风"

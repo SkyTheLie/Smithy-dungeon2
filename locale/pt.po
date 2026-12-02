@@ -2070,6 +2070,9 @@ msgstr "Espectro da cripta"
 msgid "Gruftschild"
 msgstr "Escudo da cripta"
 
+msgid "Grund-Leben: %d · Schaden: %d"
+msgstr "Vida base: %d · Dano: %d"
+
 msgid "Größere Bomben und drei Bomben"
 msgstr "Bombas maiores e três bombas"
 
@@ -2709,8 +2712,8 @@ msgstr "Golem de lava"
 msgid "Lavahund"
 msgstr "Cão de lava"
 
-msgid "Leben: %d · Schaden: %d"
-msgstr "Vida: %d · Dano: %d"
+msgid "Leben in %s: %s"
+msgstr "Vida em %s: %s"
 
 msgid "Lebendiger Wind"
 msgstr "Vento vivo"
