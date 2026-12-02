@@ -25,6 +25,7 @@ func run() -> void:
 	dungeon = scene.get_node("%Dungeon")
 	player = scene.get_node("%Player") as Node3D
 	player.set("invulnerable", 999.0)
+	await _stretched()
 	await _hits()
 	await _flash_and_torches()
 	await _loot()
@@ -33,13 +34,31 @@ func run() -> void:
 	await _end_screen()
 
 
+## "4:3 gestreckt" (settings): the 3D view and the HUD are 4:3 wide and stretched over the
+## screen; back to "Wie Bildschirm" both fill it unstretched again.
+func _stretched() -> void:
+	var display: Script = script("res://scripts/core/display_settings.gd")
+	var view: Control = scene.get_node("View")
+	var screen: Control = scene.get_node("HUD/Screen")
+	var area: Vector2 = scene.get_viewport().get_visible_rect().size
+	display.call("set_aspect", "4:3")
+	await process_frame
+	check(is_equal_approx(view.size.x, roundf(area.y * 4.0 / 3.0)), "4:3: the world is drawn 4:3 wide (%s)" % view.size)
+	check(is_equal_approx(view.size.x * view.scale.x, area.x), "and stretched over the screen")
+	check(screen.size == view.size and screen.scale == view.scale, "the HUD is stretched the same way")
+	display.call("set_aspect", "screen")
+	await process_frame
+	check(view.size == area and view.scale == Vector2.ONE, "Wie Bildschirm: the world unstretched")
+	check(screen.size == area and screen.scale == Vector2.ONE, "and the HUD too")
+
+
 func _labels_in(node: Node) -> Array:
 	return node.get_children().filter(func(n: Node) -> bool: return n is Label3D)
 
 
 func _hits() -> void:
 	var effects: Node3D = dungeon.get("effects")
-	var crosshair: Control = scene.get_node("HUD/Crosshair")
+	var crosshair: Control = scene.get_node("HUD/Screen/Crosshair")
 	var rat: Node3D = dungeon.call("spawn_enemy", "giant_rat", player.global_position + Vector3(0, 0, -4.0))
 	rat.call("take_damage", 1.0, Vector3.ZERO, false)
 	var numbers: Array = _labels_in(effects)
