@@ -73,7 +73,23 @@ func _ready() -> void:
 	dungeon.escape_read.connect(_on_escape_read)
 	dungeon.escape_rope_grabbed.connect(_on_escape_rope_grabbed)
 	pause_menu.resumed.connect(_capture_mouse)
+	# Aspect ratio of the world (settings, e.g. 4:3 stretched); also when the window changes.
+	get_viewport().size_changed.connect(fit_view)
+	Game.aspect_changed.connect(fit_view)
+	fit_view()
 	_capture_mouse()
+
+
+## The 3D view gets the aspect ratio from the settings (DisplaySettings.view_fit): it is drawn
+## that wide and stretched sideways over the whole screen, like "4:3 gestreckt" in CS2.
+func fit_view() -> void:
+	var view: SubViewportContainer = $View
+	var area: Vector2 = get_viewport().get_visible_rect().size
+	var fit: Array[Vector2] = DisplaySettings.view_fit(area, DisplaySettings.get_aspect())
+	view.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	view.position = Vector2.ZERO
+	view.scale = fit[1]
+	view.size = fit[0]
 
 
 func _capture_mouse() -> void:

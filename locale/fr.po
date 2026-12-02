@@ -18,6 +18,9 @@ msgstr "%d objets pour %d or. Un prix d'ami ! Clique encore et c'est conclu."
 msgid "%s DPS"
 msgstr "%s DPS"
 
+msgid "%s gestreckt"
+msgstr "%s étiré"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "%s t'a eu ? La honte. Je ne le dirai à personne. Contre un petit pourboire."
 
@@ -3756,6 +3759,9 @@ msgstr "Depuis ta dernière visite : %d or"
 msgid "Seite %d von %d"
 msgstr "Page %d sur %d"
 
+msgid "Seitenverhältnis"
+msgstr "Format d'image"
+
 msgid "Selten"
 msgstr "Rare"
 
@@ -4613,6 +4619,9 @@ msgstr "Ours à Guêpes"
 
 msgid "Wettkampfstiefel"
 msgstr "Bottes de compétition"
+
+msgid "Wie Bildschirm"
+msgstr "Comme l'écran"
 
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Comme dans Counter-Strike 2 : le même nombre tourne autant."

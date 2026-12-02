@@ -18,6 +18,9 @@ msgstr "%d pieces for %d gold. A friendship price! Click again and it's a deal."
 msgid "%s DPS"
 msgstr "%s DPS"
 
+msgid "%s gestreckt"
+msgstr "%s stretched"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "%s got you? Embarrassing. I won't tell anyone. For a small tip."
 
@@ -3756,6 +3759,9 @@ msgstr "Since your last visit: %d gold"
 msgid "Seite %d von %d"
 msgstr "Page %d of %d"
 
+msgid "Seitenverhältnis"
+msgstr "Aspect ratio"
+
 msgid "Selten"
 msgstr "Rare"
 
@@ -4613,6 +4619,9 @@ msgstr "Wasp Bear"
 
 msgid "Wettkampfstiefel"
 msgstr "Contest Boots"
+
+msgid "Wie Bildschirm"
+msgstr "Like the screen"
 
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Like in Counter-Strike 2: the same number turns just as far."

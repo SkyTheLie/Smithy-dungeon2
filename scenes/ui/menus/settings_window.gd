@@ -15,7 +15,8 @@ signal closed
 signal language_requested
 
 const FONT_SIZE: int = 12
-const PAGE_SIZE := Vector2(320, 190)
+## Width and height of a page (taller pages scroll inside it).
+const PAGE_SIZE := Vector2(320, 240)
 const COLOR_TITLE := Color(1, 0.86, 0.55)
 const COLOR_HINT := Color(0.62, 0.6, 0.56)
 const KEY_BUTTON_WIDTH: float = 80.0
@@ -57,9 +58,15 @@ func _ready() -> void:
 		tabs.add_child(tab)
 		_tab_buttons.append(tab)
 		var page: Control = builders[i].call()
-		page.custom_minimum_size = PAGE_SIZE
-		column.add_child(page)
-		_pages.append(page)
+		page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# Each page scrolls inside a fixed height, so the window always fits on the screen.
+		var scroll := ScrollContainer.new()
+		scroll.name = "Page%d" % i
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.custom_minimum_size = PAGE_SIZE
+		scroll.add_child(page)
+		column.add_child(scroll)
+		_pages.append(scroll)
 	var close_button := _button(Language.translate("Schließen"))
 	close_button.pressed.connect(close)
 	column.add_child(close_button)
@@ -111,6 +118,12 @@ func _build_graphics() -> Control:
 		_size_button.add_item("%d × %d" % [window_size.x, window_size.y])
 	_size_button.item_selected.connect(DisplaySettings.set_size_index)
 	grid.add_child(_size_button)
+	grid.add_child(_label(Language.translate("Seitenverhältnis")))
+	var aspects: Array[String] = []
+	for aspect: String in DisplaySettings.ASPECTS:
+		aspects.append(Language.translate("Wie Bildschirm") if aspect == "screen" else Language.translate("%s gestreckt") % aspect)
+	grid.add_child(_choice("Aspect", aspects, DisplaySettings.ASPECTS.find(DisplaySettings.get_aspect()),
+			func(index: int) -> void: DisplaySettings.set_aspect(DisplaySettings.ASPECTS[index])))
 	grid.add_child(_label("VSync"))
 	var vsync := CheckBox.new()
 	vsync.focus_mode = Control.FOCUS_NONE

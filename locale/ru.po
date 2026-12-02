@@ -18,6 +18,9 @@ msgstr "%d вещей за %d золота. Цена по дружбе! Нажм
 msgid "%s DPS"
 msgstr "%s УВС"
 
+msgid "%s gestreckt"
+msgstr "%s растянуто"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "Тебя достал %s? Позорище. Никому не скажу. За небольшие чаевые."
 
@@ -3756,6 +3759,9 @@ msgstr "С твоего последнего визита: %d золота"
 msgid "Seite %d von %d"
 msgstr "Страница %d из %d"
 
+msgid "Seitenverhältnis"
+msgstr "Соотношение сторон"
+
 msgid "Selten"
 msgstr "Редкий"
 
@@ -4613,6 +4619,9 @@ msgstr "Осиный медведь"
 
 msgid "Wettkampfstiefel"
 msgstr "Состязательные сапоги"
+
+msgid "Wie Bildschirm"
+msgstr "Как у экрана"
 
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Как в Counter-Strike 2: то же число поворачивает так же."

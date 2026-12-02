@@ -84,6 +84,21 @@ func _display() -> void:
 	check_eq(display.call("get_fov"), 100.0, "the field of view stays at most 100")
 	check_eq(told[0], 100.0, "the player is told about it")
 	display.call("set_mode", "window")
+	# Aspect ratio like "4:3 gestreckt" in CS2.
+	check_eq(display.call("get_aspect"), "screen", "the window's own ratio at first")
+	var aspect_told: Array = [false]
+	root.get_node("Game").connect("aspect_changed", func() -> void: aspect_told[0] = true)
+	display.call("set_aspect", "4:3")
+	check_eq(display.call("get_aspect"), "4:3", "4:3 is remembered")
+	check(aspect_told[0], "the dungeon is told about it")
+	display.call("set_aspect", "3:7")
+	check_eq(display.call("get_aspect"), "4:3", "unknown ratios are ignored")
+	var fit: Array = display.call("view_fit", Vector2(640, 360), "4:3")
+	check_eq(fit[0], Vector2(480, 360), "4:3: the world is drawn 480 × 360")
+	check((fit[1] as Vector2).is_equal_approx(Vector2(640.0 / 480.0, 1.0)), "and stretched sideways over the screen")
+	fit = display.call("view_fit", Vector2(640, 360), "screen")
+	check(fit[0] == Vector2(640, 360) and fit[1] == Vector2.ONE, "screen: nothing is stretched")
+	display.call("set_aspect", "screen")
 
 
 func _window() -> void:
@@ -95,6 +110,14 @@ func _window() -> void:
 	check_eq(tabs.size(), 4, "four tabs: Grafik, Audio, Steuerung, Fadenkreuz")
 	var pages: Array = window.get("_pages")
 	check((pages[0] as Control).visible and not (pages[2] as Control).visible, "Grafik first")
+	var aspect: OptionButton = (pages[0] as Control).find_child("Aspect", true, false)
+	check(aspect != null and aspect.item_count == 5, "Grafik: a choice of aspect ratios")
+	var height: int = int(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	for i in tabs.size():
+		(tabs[i] as Button).pressed.emit()
+		await process_frame
+		check(window.get_combined_minimum_size().y <= height, "tab %d fits on the screen (%d px)" % [i, int(window.get_combined_minimum_size().y)])
+	(tabs[0] as Button).pressed.emit()
 	(tabs[2] as Button).pressed.emit()
 	check((pages[2] as Control).visible, "the Steuerung tab opens")
 	var buttons: Dictionary = window.get("_key_buttons")
