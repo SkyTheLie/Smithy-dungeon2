@@ -371,23 +371,31 @@ static func last_theft() -> int:
 
 
 ## Gold out of the box as a stack (Bag.GOLD) into the bag at home, to take it into the dungeon:
-## `amount` exactly on `cell` (onto a gold stack there with room, or free cells; turned `rot`).
-## Only the box pays at Egon's; after the run the gold of the bag goes back into the box.
-## false (nothing changes) if the box has not that much, amount <= 0 or there is no room.
+## `amount` on `cell` (onto a gold stack there with room, or free cells; turned `rot`). Does not
+## all of it fit there (full stack, safe place only up to the box size), only as much as fits
+## goes, the rest stays in the box. Only the box pays at Egon's; after the run the gold of the
+## bag goes back into the box. false (nothing changes) if the box has not that much, amount <= 0
+## or not one gold fits.
 static func box_to_bag(amount: int, cell: Vector2i, rot: bool = false) -> bool:
 	if amount <= 0 or amount > box():
 		return false
 	var bag: Bag = bag_model()
-	if not bag.stack_onto(cell, Bag.GOLD, amount, rot):
+	var put: int = bag.fit_on(cell, Bag.GOLD, amount)
+	if put <= 0 or not bag.stack_onto(cell, Bag.GOLD, put, rot):
 		return false
-	write_value("box", box() - amount)
+	write_value("box", box() - put)
 	save_bag(bag)
 	return true
 
 
-## true if `amount` gold from the box would go onto `cell` of the bag at home (box_to_bag).
+## true if at least one of `amount` gold from the box would go onto `cell` of the bag at home
+## (box_to_bag puts as much as fits).
 static func box_fits_bag(amount: int, cell: Vector2i, rot: bool = false) -> bool:
-	return amount > 0 and amount <= box() and bag_model().stack_onto(cell, Bag.GOLD, amount, rot)
+	if amount <= 0 or amount > box():
+		return false
+	var bag: Bag = bag_model()
+	var put: int = bag.fit_on(cell, Bag.GOLD, amount)
+	return put > 0 and bag.stack_onto(cell, Bag.GOLD, put, rot)
 
 
 ## The gold stack on bag place `index` back into the box. false if there is no gold.

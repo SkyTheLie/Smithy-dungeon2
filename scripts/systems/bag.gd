@@ -502,6 +502,21 @@ func stack_onto(cell: Vector2i, id: String, count: int, rot: bool = false) -> bo
 	return put_at(cell, id, count, rot)
 
 
+## How many of `count` `id` may go onto `cell` (onto the stack lying there up to its full stack,
+## or a new stack; gold in the safe place only up to safe_gold_room). 0 = none. Whether the free
+## cells really have room is left to stack_onto.
+func fit_on(cell: Vector2i, id: String, count: int) -> int:
+	if count <= 0:
+		return 0
+	var at: int = place_at_cell(cell)
+	if at < 0:
+		return _allowed_on(cell, id, mini(count, stack_of(id)))
+	if String(places[at]["id"]) != id or is_piece(places[at]):
+		return 0
+	var on := Vector2i(int(places[at]["x"]), int(places[at]["y"]))
+	return _allowed_on(on, id, mini(count, stack_of(id) - int(places[at]["count"])))
+
+
 ## Shift while dragging a stack (StackSplit): only `amount` of place `index` goes to `cell` (like
 ## move_to), the rest stays on its cells (or the stack lying there now, else anywhere in the
 ## bag). false (nothing changes) if that is not possible. amount >= the stack = move_to.

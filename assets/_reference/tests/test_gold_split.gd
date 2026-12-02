@@ -48,6 +48,23 @@ func _box_and_bag() -> void:
 	meta.call("store_all", true)
 	check_eq(meta.call("box"), 150, "Alles einlagern: the gold is back in the box")
 	check(not (meta.call("stash") as Array).any(func(p: Dictionary) -> bool: return p.get("id") == "gold"), "and not in the stash")
+	_box_to_safe()
+
+
+## More in the box than the safe place takes: only the limit goes there, the rest stays in the box.
+func _box_to_safe() -> void:
+	var limit: int = meta.call("box_limit")
+	var safe: Vector2i = script("res://scripts/systems/bag.gd").get("SAFE_ORIGIN")
+	meta.call("admin_set_box", limit + 300)
+	check(meta.call("box_fits_bag", limit + 300, safe, false), "too much gold for the safe place is still allowed")
+	check(meta.call("box_to_bag", limit + 300, safe, false), "the safe place takes what it may")
+	check_eq(_gold_in_bag(), limit, "exactly the limit in the safe place")
+	check_eq(meta.call("box"), 300, "the rest stays in the box")
+	check(not meta.call("box_fits_bag", 300, safe, false), "a full safe place takes no more")
+	check(not meta.call("box_to_bag", 300, safe, false), "and refuses")
+	check_eq(meta.call("box"), 300, "the box is unchanged")
+	meta.call("bag_to_box", 0)
+	meta.call("admin_set_box", 150)
 
 
 func _split_home() -> void:
