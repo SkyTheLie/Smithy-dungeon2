@@ -5,7 +5,7 @@ extends Node3D
 ##   - entering a room with enemies closes its doors and lets the enemies appear;
 ##   - when the last one falls the doors open and sometimes a reward drops;
 ##   - item room: one item on a pedestal; shop room: only sometimes a merchant (floors.json shop
-##     keeper_chance, else the stall is empty), and then one of three kinds (merchant_kind, shop
+##     keeper_chance, else the stall is empty, at most once per run: max_empty_shops), and then one of three kinds (merchant_kind, shop
 ##     kinds): "items" sells an item and goods for coins on pedestals; "relics" offers a few
 ##     relics (merchant_relics, buy_relic: they wait at home in the inventory); "buyer" buys loot
 ##     (right click: sell_from_bag). Relics and buyer are talked to with F (near_merchant, the bag
@@ -95,6 +95,10 @@ var current_cell: Vector2i = FloorLayout.START
 var boss_id: String = ""
 ## The end boss in the Boss-Altar (dungeons.json end_boss): only on the last floor, else "".
 var end_boss_id: String = ""
+## Admin menu, page Bosse (AdminBossPage): {"boss", "place": "room" / "end"} for the next floor
+## that is built: that boss instead of the random one, and the player goes straight to it.
+## Static, so it lasts over the scene change (Game.travel); used up by build().
+static var admin_boss: Dictionary = {}
 ## Alive enemies of the room the player is in.
 var enemies: Array[Enemy] = []
 var boss: Enemy = null
@@ -214,6 +218,14 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	if fresh.is_empty():
 		fresh = bosses
 	boss_id = String(fresh[_rng.randi_range(0, fresh.size() - 1)])
+	var wanted: Dictionary = admin_boss
+	admin_boss = {}
+	if not wanted.is_empty():
+		if String(wanted.get("place", "")) == "end":
+			end_boss_id = String(wanted["boss"])
+		else:
+			boss_id = String(wanted["boss"])
+		_go_to_boss.call_deferred(String(wanted.get("place", "")))
 	if not run.fought_bosses.has(boss_id):
 		run.fought_bosses.append(boss_id)
 	# enemies.json "arena" (light, traps) of the boss in its room; the end boss's goes into the
@@ -736,18 +748,24 @@ func _build_shop(room: DungeonRoom, force_kind: String = "") -> void:
 	var shop: Dictionary = Content.floors_extra("shop")
 	# Later dungeons and deeper floors are dearer (dungeons.json shop_mult, shop floor_step).
 	var mult: float = float(floor_data.get("shop_mult", 1.0))
-	# Who is there today: nobody (keeper_chance), else one kind; with its own random numbers.
+	# Who is there today: nobody (keeper_chance, at most max_empty_shops floors per run), else one
+	# kind (each at most on its max_per_run floors, RunState.shop_floor_open); with its own
+	# random numbers.
 	var merchant_rng := RandomNumberGenerator.new()
 	merchant_rng.seed = hash([run.seed_value, floor_index, "merchant"])
 	merchant_kind = ""
 	merchant_relics.clear()
 	var kinds: Dictionary = shop.get("kinds", {})
 	if force_kind.is_empty():
-		if merchant_rng.randf() >= float(shop.get("keeper_chance", 1.0)):
+		var nobody: bool = merchant_rng.randf() >= float(shop.get("keeper_chance", 1.0))
+		if nobody and run.shop_floor_open("", floor_index, int(shop.get("max_empty_shops", 0))):
+			run.note_shop_floor("", floor_index)
 			return
 		var weights: Array = []
 		for kind: String in kinds:
-			weights.append([kind, float((kinds[kind] as Dictionary).get("weight", 1.0))])
+			var kind_data: Dictionary = kinds[kind]
+			if run.shop_floor_open(kind, floor_index, int(kind_data.get("max_per_run", 0))):
+				weights.append([kind, float(kind_data.get("weight", 1.0))])
 		merchant_kind = Content.pick_weighted(weights, merchant_rng)
 	else:
 		merchant_kind = force_kind
@@ -756,6 +774,9 @@ func _build_shop(room: DungeonRoom, force_kind: String = "") -> void:
 		# No item found yet, so no relic to offer: a buyer comes instead.
 		if merchant_relics.is_empty():
 			merchant_kind = "buyer"
+	# Only the rolled merchant counts for the limits (not the one the admin / a test asks for).
+	if force_kind.is_empty():
+		run.note_shop_floor(merchant_kind, floor_index)
 	var keeper_texture := load(String((kinds.get(merchant_kind, {}) as Dictionary).get("keeper", ""))) as Texture2D
 	if keeper_texture:
 		var sprite := Fx.billboard(keeper_texture, KEEPER_HEIGHT)
@@ -1639,6 +1660,23 @@ func teleport_to_cell(cell: Vector2i) -> void:
 		hoard.on_leave()
 	_move_player(RoomBuilder.cell_center(cell) + Vector3(0, 0, 1.5))
 	_enter_room(cell)
+
+
+## Admin menu, page Bosse: once the floor is built, into the room of the wanted boss: the boss
+## room ("room"), or the end hall of this dungeon ("end": Boss-Altar, Räderkluft, Drachenhort).
+func _go_to_boss(place: String) -> void:
+	if not is_inside_tree():
+		return
+	if place != "end":
+		teleport_to_cell(layout.cell_of(FloorLayout.BOSS))
+		return
+	match String(Content.dungeon().get("end_room", "")):
+		GearChasm.TYPE:
+			enter_gear_chasm()
+		DragonHoard.TYPE:
+			enter_dragon_hoard()
+		_:
+			teleport_to_boss_altar()
 
 
 ## Admin menu: straight into the Boss-Altar (ends a fight first).

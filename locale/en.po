@@ -87,6 +87,9 @@ msgstr "75 achievements reached."
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "Carried 99 coins at once."
 
+msgid "AK-47"
+msgstr "AK-47"
+
 msgid "Ab Spielerstufe %d"
 msgstr "From player level %d"
 
@@ -906,6 +909,9 @@ msgstr "You turn into mist: you fly and sometimes dodge"
 msgid "Du wirst zum Geist: du schwebst durch Steine, deine Schüsse auch"
 msgstr "You become a ghost: you float through rocks, and so do your shots"
 
+msgid "Ducken"
+msgstr "Crouch"
+
 msgid "Dungeon der Glut"
 msgstr "Dungeon of Embers"
 
@@ -1007,6 +1013,9 @@ msgstr "Egon's Shop"
 
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "Egon's lantern went out after an hour. Warranty: one hour."
+
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "Look at Egon's trade offers"
 
 msgid "Egons Tisch"
 msgstr "Egon's table"
@@ -1554,6 +1563,9 @@ msgstr "Unlocked: %s"
 msgid "Freischaltungen"
 msgstr "Unlocks"
 
+msgid "Fremde Waffe mit eigenen Regeln: 30 Schuss, R lädt nach, Leertaste springt, Kopftreffer dreifach"
+msgstr "A strange weapon with its own rules: 30 rounds, R reloads, Space jumps, headshots deal triple damage"
+
 msgid "Frost und Feuer"
 msgstr "Frost and Fire"
 
@@ -1802,6 +1814,9 @@ msgstr "Common"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "Everything at home counts: stash, inventory and containers."
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "Counted: the stash at home and your bag. You can trade at Egon's."
 
 msgid "Ghul"
 msgstr "Ghoul"
@@ -2949,6 +2964,9 @@ msgstr "After the quest: %s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "Two items to choose from after every boss"
 
+msgid "Nachladen"
+msgstr "Reload"
+
 msgid "Nacht"
 msgstr "Night"
 
@@ -3929,6 +3947,9 @@ msgstr "Blasting Sack"
 
 msgid "Sprengstrahl"
 msgstr "Blast Beam"
+
+msgid "Springen"
+msgstr "Jump"
 
 msgid "Sprint"
 msgstr "Sprint"

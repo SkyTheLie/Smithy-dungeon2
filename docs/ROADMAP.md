@@ -103,6 +103,8 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 
 - ✅ Boss-Raum = Vorhalle mit Tor; dahinter die große Halle (2 × 2 Räume) mit Altar der Neun und 9 Kristallsäulen; Szene: Kristalle fliegen ein, fallen in den Altar, Energie läuft zu den Säulen, Stille, Boss fällt herein, Rock-Musik.
 - ✅ Admin-Menü auf P (nur im Editor): Reisen, Items, Ausrüstung/Relikte/Tränke, Cheats.
+- ✅ Admin-Seite „Bosse“: alle Bosse als Bilder, Klick = Kampf im eigenen Raum, [Letzter]/[Selber]/[Nächster] (2026-12-01, `feature/admin-bosse`).
+- ✅ AK-47 (nur Admin): CS2-Laufen, Springen, Ducken, 650 rpm, 30 Schuss, Nachladen, Kopftreffer ×3 (2026-12-01, `feature/ak47`).
 - Offen: Szene im Spiel ansehen und Zeiten nachjustieren; echten Rock-Track statt erzeugtem Loop suchen (lizenzfrei).
 
 ### Räderkluft (2026-11-28, `feature/raederkluft`)

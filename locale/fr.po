@@ -87,6 +87,9 @@ msgstr "75 succès obtenus."
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "Porté 99 pièces en même temps."
 
+msgid "AK-47"
+msgstr "AK-47"
+
 msgid "Ab Spielerstufe %d"
 msgstr "À partir du niveau %d"
 
@@ -906,6 +909,9 @@ msgstr "Tu deviens brume : tu voles et esquives parfois"
 msgid "Du wirst zum Geist: du schwebst durch Steine, deine Schüsse auch"
 msgstr "Tu deviens un fantôme : tu traverses les rochers, tes tirs aussi"
 
+msgid "Ducken"
+msgstr "S'accroupir"
+
 msgid "Dungeon der Glut"
 msgstr "Donjon des Braises"
 
@@ -1007,6 +1013,9 @@ msgstr "La boutique d'Egon"
 
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "La lanterne d'Egon s'est éteinte au bout d'une heure. Garantie : une heure."
+
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "Voir les offres d'échange d'Egon"
 
 msgid "Egons Tisch"
 msgstr "Table d'Egon"
@@ -1554,6 +1563,9 @@ msgstr "Débloqué : %s"
 msgid "Freischaltungen"
 msgstr "Déblocages"
 
+msgid "Fremde Waffe mit eigenen Regeln: 30 Schuss, R lädt nach, Leertaste springt, Kopftreffer dreifach"
+msgstr "Une arme étrange aux règles bien à elle : 30 balles, R recharge, Espace saute, tirs à la tête triplés"
+
 msgid "Frost und Feuer"
 msgstr "Givre et feu"
 
@@ -1802,6 +1814,9 @@ msgstr "Commun"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "Tout compte à la maison : réserve, inventaire et conteneurs."
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "Compté : la réserve à la maison et ton sac. Tu peux échanger chez Egon."
 
 msgid "Ghul"
 msgstr "Goule"
@@ -2949,6 +2964,9 @@ msgstr "Après la quête : %s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "Deux objets au choix après chaque boss"
 
+msgid "Nachladen"
+msgstr "Recharger"
+
 msgid "Nacht"
 msgstr "Nuit"
 
@@ -3929,6 +3947,9 @@ msgstr "Sac d'explosifs"
 
 msgid "Sprengstrahl"
 msgstr "Rayon explosif"
+
+msgid "Springen"
+msgstr "Sauter"
 
 msgid "Sprint"
 msgstr "Sprint"

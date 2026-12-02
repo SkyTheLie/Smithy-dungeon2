@@ -19,7 +19,10 @@ extends CanvasLayer
 ##   - holding X over a piece of loot for DROP_HOLD seconds throws it on the floor (no dragging);
 ##   - the values of the run end with the number of active synergies (their names as tooltip);
 ##   - top right a small button Filter opens the pickup filter (PickupFilterPanel: at most so many
-##     bombs / keys, leave loot worth less than N gold); it glows golden while a filter is on.
+##     bombs / keys, leave loot worth less than N gold); it glows golden while a filter is on;
+##   - top left the button Tausch shows Egon's exchange instead of the bag (TradePanel.show_only:
+##     only to look at, counted is the stash at home + this bag; trading is at Egon's), a second
+##     click (Inventar) brings the bag back (show_trade).
 ## Only shows and forwards; the rules are in Bag and Dungeon. Built in code (no .tscn).
 
 signal closed
@@ -42,8 +45,10 @@ const SAFE_COLOR := Color(1.0, 0.78, 0.3)
 const GUIDE_COLOR := Color(0.55, 1.0, 0.6)
 const PANEL_COLOR := Color(0.11, 0.08, 0.07, 0.96)
 const PANEL_BORDER := Color(0.55, 0.38, 0.2)
-## Width of the filter button (and of the empty box left of the title, so it stays centred).
+## Width of the filter button and of the Tausch button left of the title (so it stays centred).
 const FILTER_WIDTH: float = 44.0
+## Room of the offer list on the Tausch page (inside PANEL_SIZE).
+const TRADE_ROOM := Vector2(280, 198)
 
 var run: RunState
 var dungeon: Dungeon
@@ -72,6 +77,11 @@ var _offer: VBoxContainer
 ## The pickup filter: its button (top right of the bag) and its small window.
 var filter_button: Button
 var filter_panel: PickupFilterPanel
+## The Tausch page (only to look at) and its button; _bag_page = everything of the bag below the title.
+var trade_button: Button
+var trade_panel: TradePanel
+var _bag_page: VBoxContainer
+var _title: Label
 
 
 func _init() -> void:
@@ -90,6 +100,7 @@ func setup(run_state: RunState, the_dungeon: Dungeon) -> void:
 func open(trade: bool = false) -> void:
 	if dungeon:
 		dungeon.trading = trade and dungeon.in_shop()
+	show_trade(false)
 	_refresh_offer()
 	_hint.text = _hint_text()
 	_hint.visible = key_help_on()
@@ -180,12 +191,12 @@ func _build() -> void:
 	map.setup(dungeon, dungeon.player)
 	outer.add_child(_build_items())
 
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 4)
-	_panel.add_child(column)
-	# Title in the middle, the filter button at the right edge (an empty box of its width left).
+	var frame := VBoxContainer.new()
+	frame.add_theme_constant_override("separation", 4)
+	_panel.add_child(frame)
+	# Title in the middle, the filter button at the right edge, the Tausch button at the left.
 	var title_row := HBoxContainer.new()
-	column.add_child(title_row)
+	frame.add_child(title_row)
 	filter_button = Button.new()
 	filter_button.name = "FilterButton"
 	filter_button.text = Language.translate("Filter")
@@ -195,19 +206,33 @@ func _build() -> void:
 	filter_button.add_theme_font_size_override("font_size", 8)
 	filter_button.custom_minimum_size = Vector2(FILTER_WIDTH, 0)
 	filter_button.pressed.connect(toggle_filter)
-	var balance := Control.new()
-	balance.custom_minimum_size = Vector2(FILTER_WIDTH, 0)
-	balance.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_row.add_child(balance)
-	var title := _small_label(Language.translate("Inventar"), 10)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.55))
-	title_row.add_child(title)
+	trade_button = Button.new()
+	trade_button.name = "TradeButton"
+	trade_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	trade_button.focus_mode = Control.FOCUS_NONE
+	trade_button.add_theme_font_size_override("font_size", 8)
+	trade_button.custom_minimum_size = Vector2(FILTER_WIDTH, 0)
+	trade_button.pressed.connect(func() -> void:
+			AudioManager.play_sound("ui_click")
+			show_trade(not trade_panel.visible))
+	title_row.add_child(trade_button)
+	_title = _small_label(Language.translate("Inventar"), 10)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.55))
+	title_row.add_child(_title)
 	title_row.add_child(filter_button)
-	title.add_theme_color_override("font_outline_color", UiStyle.OUTLINE)
-	title.add_theme_constant_override("outline_size", 3)
-	column.add_child(UiStyle.divider_line())
+	_title.add_theme_color_override("font_outline_color", UiStyle.OUTLINE)
+	_title.add_theme_constant_override("outline_size", 3)
+	frame.add_child(UiStyle.divider_line())
+	trade_panel = TradePanel.new()
+	trade_panel.show_only(run.bag, TRADE_ROOM)
+	trade_panel.hide()
+	frame.add_child(trade_panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 4)
+	frame.add_child(column)
+	_bag_page = column
 	filter_panel = PickupFilterPanel.new()
 	filter_panel.hide()
 	filter_panel.changed.connect(_refresh_filter_button)
@@ -277,6 +302,21 @@ func _build() -> void:
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(180, 0)
 	column.add_child(_hint)
+
+
+## `on` = the Tausch page (Egon's offers, only to look at) instead of the bag; false = the bag.
+func show_trade(on: bool) -> void:
+	if on:
+		trade_panel.refresh()
+		filter_panel.hide()
+	trade_panel.visible = on
+	_bag_page.visible = not on
+	# The filter button stays in its place (the title stays centred), it is only not there to see.
+	filter_button.modulate.a = 0.0 if on else 1.0
+	filter_button.mouse_filter = Control.MOUSE_FILTER_IGNORE if on else Control.MOUSE_FILTER_STOP
+	_title.text = Language.translate("Tausch") if on else Language.translate("Inventar")
+	trade_button.text = Language.translate("Inventar") if on else Language.translate("Tausch")
+	trade_button.tooltip_text = "" if on else Language.translate("Egons Tausch-Angebote ansehen")
 
 
 ## Opens or closes the small filter window, just below the button at the right edge of the bag.

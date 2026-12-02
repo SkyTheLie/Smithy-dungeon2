@@ -9,6 +9,7 @@ extends PanelContainer
 ##     Beaten at least once (Progress.meet_enemy): picture, name, life, damage, speed, boss, its
 ##     loot (loot.json) and where it lives; before that a black silhouette and "???".
 ## The achievements have their own window (AchievementsWindow).
+## Egon's dungeon board opens it at one enemy (point_at_enemy) when you click its picture.
 ## Hover or click a picture to read it.
 
 signal closed
@@ -16,6 +17,9 @@ signal closed
 const SLOT_SIZE := Vector2(30, 30)
 const HIDDEN_COLOR := Color(0.05, 0.03, 0.05, 0.9)
 const LOCKED_COLOR := Color(0.25, 0.05, 0.05, 0.9)
+## Shake of a slot that is pointed at but not known yet (point_at_enemy): time and angle.
+const SHAKE_TIME: float = 0.4
+const SHAKE_ANGLE: float = 0.3
 const ICON_STATES: Array[String] = ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color", "icon_hover_pressed_color"]
 
 @onready var _grid: GridContainer = %Grid
@@ -70,6 +74,35 @@ func open(tab: int = -1) -> void:
 	show_tab(_tab if tab < 0 else tab)
 
 
+## Opens the Gegner tab at enemy `id` (like Smithy's lexicon links): its page on the right, its
+## slot scrolled into view and framed; a not yet beaten one shakes ("???").
+func point_at_enemy(id: String) -> void:
+	open(1)
+	_show_enemy(id)
+	var slot := _sections.find_child("Enemy_" + id, true, false) as Button
+	if slot == null:
+		return
+	slot.add_theme_stylebox_override("normal", UiStyle.slot_padded(true))
+	if not Progress.has_met(id):
+		_shake(slot)
+	# The new grid has no place yet in this frame: scroll once it is laid out.
+	await get_tree().process_frame
+	if is_instance_valid(slot) and visible:
+		(_sections.get_parent() as ScrollContainer).ensure_control_visible(slot)
+
+
+## Shake of a slot: "not beaten yet". It wiggles (rotation: the grid only sets position and size)
+## and the frame flashes red for a moment.
+func _shake(slot: Control) -> void:
+	slot.pivot_offset = SLOT_SIZE / 2.0
+	slot.modulate = Color(1.0, 0.55, 0.5)
+	var tween := slot.create_tween()
+	var step: float = SHAKE_TIME / 6.0
+	for angle: float in [SHAKE_ANGLE, -SHAKE_ANGLE, SHAKE_ANGLE * 0.66, -SHAKE_ANGLE * 0.66, SHAKE_ANGLE * 0.33, 0.0]:
+		tween.tween_property(slot, "rotation", angle, step)
+	slot.create_tween().tween_property(slot, "modulate", Color.WHITE, SHAKE_TIME)
+
+
 ## 0 = Items, 1 = Gegner.
 func show_tab(index: int) -> void:
 	_tab = clampi(index, 0, 1)
@@ -96,7 +129,12 @@ func _build() -> void:
 	var found: int = 0
 	_first_id = ""
 	var groups: Dictionary = {}
+	var total: int = 0
 	for id: String in Content.items():
+		# Admin-only items (AK-47) are not part of the game's collection.
+		if Content.is_admin_only(id):
+			continue
+		total += 1
 		var tier: int = ShopGoods.relic_tier(id)
 		if not groups.has(tier):
 			groups[tier] = []
@@ -118,7 +156,7 @@ func _build() -> void:
 			if _first_id.is_empty():
 				_first_id = id
 			grid.add_child(_slot(id))
-	_count.text = Language.translate("Entdeckt: %d / %d") % [found, Content.items().size()]
+	_count.text = Language.translate("Entdeckt: %d / %d") % [found, total]
 
 
 ## "R2 · Relikt · Hält noch 3 Dungeons" in the colour of the tier ("Kein Relikt" for tier 0).

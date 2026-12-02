@@ -113,6 +113,9 @@ var pacts: int = 0
 var special_chance: float = 1.0
 ## Bosses of this run so far (the next floor prefers one that did not come yet).
 var fought_bosses: Array[String] = []
+## Who stood in the shop room on which floor of this run: merchant kind ("" = nobody, empty
+## stall) -> floors (shop_floor_open / note_shop_floor).
+var shop_floors: Dictionary = {}
 ## The chosen character (data/characters.json): its values count like an item for the whole run.
 var character: String = "magier"
 ## Loot from the dungeon (Tab). Lost on death except the safe places.
@@ -125,6 +128,22 @@ var _kills_to_heal: int = 0
 
 const MAX_HEARTS_LIMIT: int = 12
 const MAX_COUNT: int = 99
+
+
+## May merchant `kind` ("" = nobody) stand in the shop room of floor `floor_number`? Each kind
+## only on `max_count` floors per run (floors.json shop max_empty_shops, kinds max_per_run;
+## 0 = no limit); a floor that had it already keeps it (built again: same answer).
+func shop_floor_open(kind: String, floor_number: int, max_count: int) -> bool:
+	var floors: Array = shop_floors.get(kind, [])
+	return max_count <= 0 or floors.has(floor_number) or floors.size() < max_count
+
+
+## Notes that merchant `kind` ("" = nobody) stands on floor `floor_number` (shop_floor_open).
+func note_shop_floor(kind: String, floor_number: int) -> void:
+	if not shop_floors.has(kind):
+		shop_floors[kind] = []
+	if not (shop_floors[kind] as Array).has(floor_number):
+		(shop_floors[kind] as Array).append(floor_number)
 
 
 func _init(run_seed: int = 0, character_id: String = "magier") -> void:
@@ -699,6 +718,7 @@ func compute_stats() -> ShotStats:
 	var has_beam: bool = false
 	var has_bomb: bool = false
 	var has_melee: bool = false
+	var rifle: Dictionary = {}
 	for source: Dictionary in sources:
 		result.apply_adds(source.get("stats", {}))
 		var per_coin: Dictionary = source.get("per_coin", {})
@@ -713,6 +733,8 @@ func compute_stats() -> ShotStats:
 		has_beam = has_beam or mode == ShotStats.MODE_BEAM
 		has_bomb = has_bomb or mode == ShotStats.MODE_BOMB
 		has_melee = has_melee or mode == ShotStats.MODE_MELEE
+		if mode == ShotStats.MODE_RIFLE and rifle.is_empty():
+			rifle = source.get("rifle", {})
 	# Desperate (at most one heart left) and fury (hits on this floor) add damage.
 	var effects: Dictionary = base.get("effects", {})
 	if result.has("desperate") and health <= 2:
@@ -721,7 +743,10 @@ func compute_stats() -> ShotStats:
 		result.damage += float(effects.get("fury_damage", 0.25)) * mini(hits_this_floor, int(effects.get("fury_max", 6)))
 	for source: Dictionary in sources:
 		result.apply_mults(source.get("stats", {}))
-	if has_beam:
+	if not rifle.is_empty():
+		result.mode = ShotStats.MODE_RIFLE
+		result.rifle = rifle
+	elif has_beam:
 		result.mode = ShotStats.MODE_BEAM
 	elif has_bomb:
 		result.mode = ShotStats.MODE_BOMB

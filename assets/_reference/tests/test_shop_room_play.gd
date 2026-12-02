@@ -1,6 +1,6 @@
 extends "res://assets/_reference/_lib/base_test.gd"
 ## The shop room of a floor (Dungeon._build_shop, floors.json shop keeper_chance / kinds): only
-## sometimes a merchant; then a Krämer (items on pedestals, not talked to), a relic merchant
+## sometimes a merchant (an empty stall at most on one floor per run, max_empty_shops; the relic merchant too, max_per_run); then a Krämer (items on pedestals, not talked to), a relic merchant
 ## (several relics, does not buy) or a buyer (buys loot). And gold in the safe place of the bag:
 ## at most as much as the money box holds (Bag.safe_gold_limit = MetaState.box_limit).
 
@@ -82,6 +82,25 @@ func _merchants() -> void:
 	check(int(seen.get("", 0)) > 10, "often nobody is there (%d of 60)" % int(seen.get("", 0)))
 	check(seen.has("items") and seen.has("buyer"), "the Krämer and the buyer come (%s)" % str(seen))
 	check(seen.has("relics") or seen.get("buyer", 0) > seen.get("items", 0), "the relic merchant comes (or the buyer instead, when nothing was found yet)")
+	# Only one floor per run has an empty stall (shop max_empty_shops).
+	check_eq(int(shop.get("max_empty_shops", 0)), 1, "one empty stall per run at most")
+	check_eq(int(((shop.get("kinds", {}) as Dictionary).get("relics", {}) as Dictionary).get("max_per_run", 0)), 1, "one relic merchant per run at most")
+	var rules: Object = script("res://scripts/systems/run_state.gd").new(1)
+	check(rules.call("shop_floor_open", "", 2, 1), "the first empty stall is allowed")
+	rules.call("note_shop_floor", "", 2)
+	check(rules.call("shop_floor_open", "", 2, 1), "the same floor again: still empty")
+	check(not rules.call("shop_floor_open", "", 3, 1), "another floor: a merchant comes")
+	check(rules.call("shop_floor_open", "items", 3, 0), "kinds without a limit come always")
+	# An empty stall and the relic merchant were on another floor already: here always a Krämer or buyer.
+	run_state.set("shop_floors", {"": [0], "relics": [0]})
+	var kinds_seen: Dictionary = {}
+	for seed_value in 30:
+		run_state.set("seed_value", seed_value)
+		dungeon.call("open_shop", "")
+		kinds_seen[String(dungeon.get("merchant_kind"))] = true
+	check(not kinds_seen.has(""), "after an empty stall on another floor there is always a merchant")
+	check(not kinds_seen.has("relics"), "after the relic merchant on another floor no second one (%s)" % str(kinds_seen))
+	check(kinds_seen.has("items") and kinds_seen.has("buyer"), "but Krämer and buyer")
 	# The Krämer sells on pedestals and is not talked to; only the buyer buys.
 	var room: Node3D = (dungeon.get("rooms") as Dictionary)[shop_cell]
 	player.global_position = room.global_position + Vector3(0, 0, 3.0)

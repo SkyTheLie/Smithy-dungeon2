@@ -87,6 +87,9 @@ msgstr "۷۵ دستاورد کسب شد."
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "۹۹ سکه را هم‌زمان همراه داشتی."
 
+msgid "AK-47"
+msgstr "AK-47"
+
 msgid "Ab Spielerstufe %d"
 msgstr "از سطح بازیکن %d"
 
@@ -906,6 +909,9 @@ msgstr "به مه تبدیل می‌شوی: پرواز می‌کنی و گاهی
 msgid "Du wirst zum Geist: du schwebst durch Steine, deine Schüsse auch"
 msgstr "به شبح تبدیل می‌شوی: از میان سنگ‌ها شناور می‌گذری، تیرهایت هم"
 
+msgid "Ducken"
+msgstr "خم شدن"
+
 msgid "Dungeon der Glut"
 msgstr "سیاه‌چال اخگر"
 
@@ -1007,6 +1013,9 @@ msgstr "مغازهٔ اگون"
 
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "فانوس اگون بعد از یک ساعت خاموش شد. ضمانت: یک ساعت."
+
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "دیدن پیشنهادهای معاوضه‌ی اگون"
 
 msgid "Egons Tisch"
 msgstr "میز اگون"
@@ -1554,6 +1563,9 @@ msgstr "باز شد: %s"
 msgid "Freischaltungen"
 msgstr "بازگشایی‌ها"
 
+msgid "Fremde Waffe mit eigenen Regeln: 30 Schuss, R lädt nach, Leertaste springt, Kopftreffer dreifach"
+msgstr "سلاحی عجیب با قوانین خودش: ۳۰ گلوله، R خشاب عوض می‌کند، Space می‌پرد، شلیک به سر سه برابر"
+
 msgid "Frost und Feuer"
 msgstr "یخ و آتش"
 
@@ -1802,6 +1814,9 @@ msgstr "معمولی"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "همه‌چیز در خانه حساب می‌شود: انبار، کوله و ظرف‌ها."
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "شمرده می‌شود: انبار خانه و کیفت. معاوضه فقط پیش اگون."
 
 msgid "Ghul"
 msgstr "غول"
@@ -2949,6 +2964,9 @@ msgstr "پس از مأموریت: %s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "بعد از هر رئیس دو آیتم برای انتخاب"
 
+msgid "Nachladen"
+msgstr "پر کردن خشاب"
+
 msgid "Nacht"
 msgstr "شب"
 
@@ -3929,6 +3947,9 @@ msgstr "کیسه مواد منفجره"
 
 msgid "Sprengstrahl"
 msgstr "پرتو انفجاری"
+
+msgid "Springen"
+msgstr "پریدن"
 
 msgid "Sprint"
 msgstr "دوندگی"

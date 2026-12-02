@@ -7,6 +7,8 @@ extends CanvasLayer
 ##   Items       give any item of the run (data/items.json), drop all
 ##   Ausrüstung  put on gear (gear.json, with rarity), relics (relics.json) and potions, take off
 ##               (MetaState, so it stays after the run; the run takes it at once)
+##   Bosse       every boss as a picture: a click fights it in its own room (AdminBossPage);
+##               [Letzter] [Selber] [Nächster] go through them in order
 ##   Cheats      full life, invulnerable, kill the room, bombs/keys, gold into the box, a level,
 ##               mark the dungeon as won
 ## A tool for the developers: its texts are German only and not translated (on purpose).
@@ -33,6 +35,7 @@ var _gear_filter: LineEdit
 var _gear_list: ItemList
 var _rarity: SpinBox
 var _worn: VBoxContainer
+var _boss_page: AdminBossPage
 var _item_ids: Array[String] = []
 ## Pieces in the gear list: {"kind": "gear" / "relic" / "potion", "id"}.
 var _gear_entries: Array[Dictionary] = []
@@ -56,6 +59,7 @@ func open() -> void:
 	_refresh_items()
 	_refresh_gear()
 	_refresh_worn()
+	_boss_page.refresh()
 	_status.text = "Dungeon: %s · Ebene %d · Raum %s" % [Content.dungeon_id(), run.floor_index + 1, str(dungeon.current_cell)]
 	show()
 	get_tree().paused = true
@@ -113,6 +117,11 @@ func _build() -> void:
 	tabs.add_child(_build_travel())
 	tabs.add_child(_build_items())
 	tabs.add_child(_build_gear())
+	_boss_page = AdminBossPage.new()
+	_boss_page.setup(dungeon)
+	# Closed first, so the game runs again for the travel.
+	_boss_page.chosen.connect(close)
+	tabs.add_child(_boss_page)
 	tabs.add_child(_build_cheats())
 
 

@@ -87,6 +87,9 @@ msgstr "75 logros conseguidos."
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "Llevaste 99 monedas a la vez."
 
+msgid "AK-47"
+msgstr "AK-47"
+
 msgid "Ab Spielerstufe %d"
 msgstr "Desde el nivel de jugador %d"
 
@@ -906,6 +909,9 @@ msgstr "Te conviertes en niebla: vuelas y a veces esquivas"
 msgid "Du wirst zum Geist: du schwebst durch Steine, deine Schüsse auch"
 msgstr "Te conviertes en fantasma: atraviesas rocas flotando, y tus disparos también"
 
+msgid "Ducken"
+msgstr "Agacharse"
+
 msgid "Dungeon der Glut"
 msgstr "Mazmorra de las Brasas"
 
@@ -1007,6 +1013,9 @@ msgstr "La tienda de Egon"
 
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "La linterna de Egon se apagó al cabo de una hora. Garantía: una hora."
+
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "Ver las ofertas de intercambio de Egon"
 
 msgid "Egons Tisch"
 msgstr "Mesa de Egon"
@@ -1554,6 +1563,9 @@ msgstr "Desbloqueado: %s"
 msgid "Freischaltungen"
 msgstr "Desbloqueos"
 
+msgid "Fremde Waffe mit eigenen Regeln: 30 Schuss, R lädt nach, Leertaste springt, Kopftreffer dreifach"
+msgstr "Un arma extraña con sus propias reglas: 30 balas, R recarga, Espacio salta, los disparos a la cabeza hacen el triple"
+
 msgid "Frost und Feuer"
 msgstr "Escarcha y fuego"
 
@@ -1802,6 +1814,9 @@ msgstr "Común"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "Cuenta todo lo de casa: almacén, inventario y contenedores."
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "Se cuenta: el almacén en casa y tu bolsa. Puedes intercambiar con Egon."
 
 msgid "Ghul"
 msgstr "Ghoul"
@@ -2949,6 +2964,9 @@ msgstr "Tras la misión: %s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "Dos objetos a elegir tras cada jefe"
 
+msgid "Nachladen"
+msgstr "Recargar"
+
 msgid "Nacht"
 msgstr "Noche"
 
@@ -3929,6 +3947,9 @@ msgstr "Saco explosivo"
 
 msgid "Sprengstrahl"
 msgstr "Rayo explosivo"
+
+msgid "Springen"
+msgstr "Saltar"
 
 msgid "Sprint"
 msgstr "Carrera"

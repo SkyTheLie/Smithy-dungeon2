@@ -11,8 +11,11 @@ extends RefCounted
 const MODE_FIRE: String = "fire"
 const MODE_BEAM: String = "beam"
 const MODE_BOMB: String = "bomb"
-## Sword / axe swing in front of the player (Krieger, melee items). Order: beam > bomb > melee > fire.
+## Sword / axe swing in front of the player (Krieger, melee items). Order: rifle > beam > bomb > melee > fire.
 const MODE_MELEE: String = "melee"
+## AK-47 (admin only): its own rules in `rifle` (Rifle shoots, CsMovement moves); every other
+## shooting and walking value is left alone while it is on.
+const MODE_RIFLE: String = "rifle"
 
 ## Numbers that items may change with "<name>" (add) or "<name>_mult" (multiply).
 const NUMBERS: Array[String] = ["damage", "fire_delay", "reach", "shot_speed", "size", "spread",
@@ -45,6 +48,8 @@ var orbitals: int = 0
 ## Little sparks following the player that shoot at enemies.
 var helpers: int = 0
 var mode: String = MODE_FIRE
+## The "rifle" rules of the item with mode rifle (data/items.json), empty otherwise.
+var rifle: Dictionary = {}
 ## Flags that are always on (see data/items.json "_info").
 var flags: Dictionary[String, bool] = {}
 ## Flag -> chance 0..1 (per shot, per hit).

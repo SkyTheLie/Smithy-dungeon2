@@ -317,6 +317,51 @@ func hits(point: Vector3, ball_radius: float) -> bool:
 	return offset.length() < radius + ball_radius and point.y > bottom - ball_radius and point.y < bottom + height + ball_radius
 
 
+## A straight bullet (AK-47, Rifle) from `from` along `direction` (length 1): {} if it misses
+## within `max_distance`, else {"distance", "point", "head"}. The body is an upright cylinder
+## (radius, height, like hits()); the head is its top `head_part` of the height, and only within
+## `head_width` × radius of the middle (the edges of the picture are shoulders, not the head).
+func ray_hit(from: Vector3, direction: Vector3, max_distance: float, head_part: float, head_width: float) -> Dictionary:
+	if not alive or hidden_phase:
+		return {}
+	var bottom: float = global_position.y + _jump_y + (FLY_HEIGHT * 0.6 if _ai == "fly" else 0.0)
+	var top: float = bottom + height
+	var offset := Vector2(from.x - global_position.x, from.z - global_position.z)
+	var flat := Vector2(direction.x, direction.z)
+	var t_in: float = 0.0
+	var t_out: float = max_distance
+	var flat_sq: float = flat.length_squared()
+	# Seen from above: where the line enters and leaves the circle.
+	var closest: float = offset.length()
+	if flat_sq < 0.000001:
+		if closest > radius:
+			return {}
+	else:
+		var b: float = offset.dot(flat)
+		var c: float = offset.length_squared() - radius * radius
+		var disc: float = b * b - flat_sq * c
+		if disc < 0.0:
+			return {}
+		var root: float = sqrt(disc)
+		t_in = maxf(t_in, (-b - root) / flat_sq)
+		t_out = minf(t_out, (-b + root) / flat_sq)
+		closest = absf(offset.cross(flat)) / sqrt(flat_sq)
+	# Seen from the side: where the line is between the feet and the top.
+	if absf(direction.y) < 0.000001:
+		if from.y < bottom or from.y > top:
+			return {}
+	else:
+		var t1: float = (bottom - from.y) / direction.y
+		var t2: float = (top - from.y) / direction.y
+		t_in = maxf(t_in, minf(t1, t2))
+		t_out = minf(t_out, maxf(t1, t2))
+	if t_in > t_out:
+		return {}
+	var point: Vector3 = from + direction * t_in
+	var head: bool = point.y >= top - height * head_part and closest <= radius * head_width
+	return {"distance": t_in, "point": point, "head": head}
+
+
 ## Middle of the body (homing shots aim here).
 func aim_point() -> Vector3:
 	return global_position + Vector3(0, height * 0.5 + (FLY_HEIGHT if _ai == "fly" else 0.0), 0)

@@ -37,13 +37,24 @@ func _board() -> void:
 	check(board.find_child("Dungeon_glut", true, false) != null, "the open dungeon is on the board")
 	check(board.find_child("Dungeon_moor", true, false) == null, "a locked one is not")
 	check_eq(board.call("get_selected"), "glut", "the open one is chosen")
-	var rat: TextureRect = board.find_child("Enemy_rat", true, false)
+	var rat: TextureButton = board.find_child("Enemy_rat", true, false)
 	check(rat != null and rat.tooltip_text == "???", "its enemies: a silhouette before the first kill")
 	progress.call("meet_enemy", "rat")
 	board.call("open")
 	await process_frame
 	rat = board.find_child("Enemy_rat", true, false)
 	check(rat != null and rat.tooltip_text == "Ratte", "after it: the rat by name")
+	rat.pressed.emit()
+	await process_frame
+	var book: Control = board.call("get_lexicon")
+	check(book != null and book.visible, "a click on an enemy opens the lexicon")
+	check_eq((book.get_node("%DetailName") as Label).text, "Ratte", "at that enemy")
+	(board.find_child("Enemy_rat_king", true, false) as TextureButton).pressed.emit()
+	await process_frame
+	check_eq((book.get_node("%DetailName") as Label).text, "???", "an unknown one: ???")
+	board.hide()
+	check(not book.visible, "closing the board closes the lexicon")
+	book.queue_free()
 	meta.call("write_value", "quests_done", ["glutrubin"])
 	board.call("open")
 	await process_frame

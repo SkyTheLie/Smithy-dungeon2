@@ -87,6 +87,9 @@ msgstr "达成75个成就。"
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "同时携带了99枚硬币。"
 
+msgid "AK-47"
+msgstr "AK-47"
+
 msgid "Ab Spielerstufe %d"
 msgstr "玩家等级 %d 起"
 
@@ -906,6 +909,9 @@ msgstr "你化为迷雾：你能飞行，有时闪避"
 msgid "Du wirst zum Geist: du schwebst durch Steine, deine Schüsse auch"
 msgstr "你化为幽灵：飘过岩石，你的子弹也是"
 
+msgid "Ducken"
+msgstr "蹲下"
+
 msgid "Dungeon der Glut"
 msgstr "余烬地牢"
 
@@ -1007,6 +1013,9 @@ msgstr "埃贡的商店"
 
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "埃贡的灯笼一小时后就灭了。保修期：一小时。"
+
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "查看埃贡的交换报价"
 
 msgid "Egons Tisch"
 msgstr "埃贡的桌子"
@@ -1554,6 +1563,9 @@ msgstr "已解锁：%s"
 msgid "Freischaltungen"
 msgstr "解锁"
 
+msgid "Fremde Waffe mit eigenen Regeln: 30 Schuss, R lädt nach, Leertaste springt, Kopftreffer dreifach"
+msgstr "规则独特的奇异武器：30发子弹，R换弹，空格跳跃，爆头三倍伤害"
+
 msgid "Frost und Feuer"
 msgstr "冰与火"
 
@@ -1802,6 +1814,9 @@ msgstr "普通"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "家里的东西都算：仓库、背包和容器。"
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "计算范围：家中仓库和你的背包。交换请到埃贡那里。"
 
 msgid "Ghul"
 msgstr "食尸鬼"
@@ -2949,6 +2964,9 @@ msgstr "完成任务后：%s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "每个首领后可从两件物品中选择"
 
+msgid "Nachladen"
+msgstr "换弹"
+
 msgid "Nacht"
 msgstr "夜晚"
 
@@ -3929,6 +3947,9 @@ msgstr "炸药袋"
 
 msgid "Sprengstrahl"
 msgstr "爆破光束"
+
+msgid "Springen"
+msgstr "跳跃"
 
 msgid "Sprint"
 msgstr "疾跑"

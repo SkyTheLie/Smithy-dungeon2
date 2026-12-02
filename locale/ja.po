@@ -87,6 +87,9 @@ msgstr "実績を75個達成した。"
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "コインを同時に99枚持った。"
 
+msgid "AK-47"
+msgstr "AK-47"
+
 msgid "Ab Spielerstufe %d"
 msgstr "プレイヤーレベル %d から"
 
@@ -906,6 +909,9 @@ msgstr "霧になる：飛べて、時々回避する"
 msgid "Du wirst zum Geist: du schwebst durch Steine, deine Schüsse auch"
 msgstr "幽霊になる：岩をすり抜けて漂い、弾もすり抜ける"
 
+msgid "Ducken"
+msgstr "しゃがむ"
+
 msgid "Dungeon der Glut"
 msgstr "残り火のダンジョン"
 
@@ -1007,6 +1013,9 @@ msgstr "エゴンの店"
 
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "エゴンのランタンは一時間で消えた。保証期間：一時間。"
+
+msgid "Egons Tausch-Angebote ansehen"
+msgstr "エゴンの交換品を見る"
 
 msgid "Egons Tisch"
 msgstr "エゴンの台"
@@ -1554,6 +1563,9 @@ msgstr "解放：%s"
 msgid "Freischaltungen"
 msgstr "解放"
 
+msgid "Fremde Waffe mit eigenen Regeln: 30 Schuss, R lädt nach, Leertaste springt, Kopftreffer dreifach"
+msgstr "独自のルールを持つ奇妙な武器: 30発、Rでリロード、スペースでジャンプ、ヘッドショットは3倍"
+
 msgid "Frost und Feuer"
 msgstr "霜と炎"
 
@@ -1802,6 +1814,9 @@ msgstr "コモン"
 
 msgid "Gezählt wird alles zu Hause: Lager, Inventar und Behälter."
 msgstr "家にあるものは全部数える：倉庫、インベントリ、入れ物。"
+
+msgid "Gezählt: Lager zu Hause und deine Tasche. Tauschen kannst du bei Egon."
+msgstr "数えるのは家の倉庫とカバンの中身。交換はエゴンの店で。"
 
 msgid "Ghul"
 msgstr "グール"
@@ -2949,6 +2964,9 @@ msgstr "クエスト後：%s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "ボスの後にアイテムを2つから選べる"
 
+msgid "Nachladen"
+msgstr "リロード"
+
 msgid "Nacht"
 msgstr "夜"
 
@@ -3929,6 +3947,9 @@ msgstr "爆薬袋"
 
 msgid "Sprengstrahl"
 msgstr "爆裂ビーム"
+
+msgid "Springen"
+msgstr "ジャンプ"
 
 msgid "Sprint"
 msgstr "スプリント"
