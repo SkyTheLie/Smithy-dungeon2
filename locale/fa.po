@@ -2976,6 +2976,9 @@ msgstr "تاجریزی"
 msgid "Nachtschattensamen"
 msgstr "دانه تاجریزی"
 
+msgid "Nehmen"
+msgstr "برداشتن"
+
 msgid "Neu freigeschaltet!"
 msgstr "تازه باز شد!"
 
@@ -4353,6 +4356,9 @@ msgstr "و آن همه طلایی که آن‌جا ریخته بود؟ تو … 
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "و این اهرم منه. افتخار من. نگاه کن!"
 
+msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Ab damit in deine Dose."
+msgstr "و این هم یک پیش‌پرداخت کوچک: ۵۰ طلا. بینداز توی قوطی‌ات."
+
 msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Dein Gold liegt als Münzsack im Inventar."
 msgstr "و این هم یه پیش‌پرداخت کوچیک: ۵۰ طلا. طلات به شکل کیسه‌ی سکه در کوله است."
 
@@ -4611,6 +4617,9 @@ msgstr "چکمه مسابقه"
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "مثل Counter-Strike 2: همان عدد همان‌قدر می‌چرخاند."
 
+msgid "Wie viele?"
+msgstr "چند تا؟"
+
 msgid "Wiesenjäger"
 msgstr "شکارچی چمنزار"
 
@@ -4628,6 +4637,9 @@ msgstr "گراز وحشی"
 
 msgid "Willkommen in meinem bescheidenen Laden! Oben auf dem Tisch liegt die Ware. Also… gleich."
 msgstr "به مغازه‌ی کوچیک من خوش اومدی! جنس‌ها اون بالا روی میزن. یعنی… الان میان."
+
+msgid "Willst du Gold mitnehmen, zieh es aus der Dose ins Inventar. Stirbst du, ist es weg, außer im sicheren Platz. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
+msgstr "می‌خواهی طلا با خودت ببری؟ از قوطی بکشش توی کوله. اگر بمیری، از دست می‌رود، مگر اینکه در جای امن باشد. پایین همکارم غنیمتت را می‌خرد، تقریباً به صداقت من."
 
 msgid "Wind von unten trägt dich: du fliegst, Tempo +1"
 msgstr "باد از پایین تو را می‌برد: پرواز می‌کنی، سرعت +۱"
@@ -4748,6 +4760,9 @@ msgstr "%d سنگ را نابود کن"
 
 msgid "Zerstöre einen Stein"
 msgstr "یک سنگ را نابود کن"
+
+msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
+msgstr "طلا را به کوله بکش تا به سیاهچال ببری (Shift: انتخاب مقدار)."
 
 msgid "Zieh das Rattenfell in den goldenen sicheren Platz. Was dort liegt, behältst du, wenn du stirbst."
 msgstr "پوست موش را به جای امن طلایی بکش. هرچه آنجا باشد، وقتی بمیری برایت می‌ماند."

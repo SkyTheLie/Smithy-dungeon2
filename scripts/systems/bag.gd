@@ -484,6 +484,54 @@ func _fits_with(index: int, at: Vector2i, rot: bool) -> bool:
 	return true
 
 
+## Puts `count` of loot `id` exactly on `cell`: onto the same loot lying there (if its stack has
+## room) or onto free cells (turned `rot`). false (nothing changes) if neither works.
+func stack_onto(cell: Vector2i, id: String, count: int, rot: bool = false) -> bool:
+	if count <= 0:
+		return false
+	var at: int = place_at_cell(cell)
+	if at >= 0:
+		if String(places[at]["id"]) != id or is_piece(places[at]) or int(places[at]["count"]) + count > stack_of(id):
+			return false
+		var on := Vector2i(int(places[at]["x"]), int(places[at]["y"]))
+		if _allowed_on(on, id, count) < count:
+			return false
+		places[at]["count"] = int(places[at]["count"]) + count
+		changed.emit()
+		return true
+	return put_at(cell, id, count, rot)
+
+
+## Shift while dragging a stack (StackSplit): only `amount` of place `index` goes to `cell` (like
+## move_to), the rest stays on its cells (or the stack lying there now, else anywhere in the
+## bag). false (nothing changes) if that is not possible. amount >= the stack = move_to.
+func split_move(index: int, amount: int, cell: Vector2i, rot: bool) -> bool:
+	var place: Dictionary = get_place(index).duplicate()
+	if place.is_empty() or amount <= 0:
+		return false
+	var count: int = int(place.get("count", 1))
+	if amount >= count or is_piece(place):
+		return move_to(index, cell, rot)
+	var before: Array[Dictionary] = contents()
+	places[index]["count"] = amount
+	if move_to(index, cell, rot) and put_back(place, count - amount):
+		changed.emit()
+		return true
+	places = before
+	changed.emit()
+	return false
+
+
+## The rest `count` of a split stack `place` (with its old "x", "y", "rot") back: onto its old
+## cells or the same loot there, else anywhere. false if not all of it found room (then the
+## caller puts everything back as it was).
+func put_back(place: Dictionary, count: int) -> bool:
+	var id: String = String(place.get("id", ""))
+	if stack_onto(Vector2i(int(place.get("x", 0)), int(place.get("y", 0))), id, count, bool(place.get("rot", false))):
+		return true
+	return add(id, count) == 0
+
+
 ## Takes the whole place out (to drop it on the floor or sell it). Returns what was there.
 func take(index: int) -> Dictionary:
 	if index < 0 or index >= places.size():

@@ -2976,6 +2976,9 @@ msgstr "Belladona"
 msgid "Nachtschattensamen"
 msgstr "Semillas de belladona"
 
+msgid "Nehmen"
+msgstr "Tomar"
+
 msgid "Neu freigeschaltet!"
 msgstr "¡Nuevo desbloqueado!"
 
@@ -4353,6 +4356,9 @@ msgstr "¿Y todo ese oro que había por ahí? ¿Has … no? Lástima. Quiero dec
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "Y esta es mi palanca. Mi mayor orgullo. ¡Mira!"
 
+msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Ab damit in deine Dose."
+msgstr "Y aquí, un pequeño adelanto: 50 de oro. Directo a tu lata."
+
 msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Dein Gold liegt als Münzsack im Inventar."
 msgstr "Y toma, un pequeño adelanto: 50 de oro. Tu oro está en el inventario como bolsa de monedas."
 
@@ -4611,6 +4617,9 @@ msgstr "Botas de competición"
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Como en Counter-Strike 2: el mismo número gira lo mismo."
 
+msgid "Wie viele?"
+msgstr "¿Cuántos?"
+
 msgid "Wiesenjäger"
 msgstr "Cazador de la pradera"
 
@@ -4628,6 +4637,9 @@ msgstr "Jabalí"
 
 msgid "Willkommen in meinem bescheidenen Laden! Oben auf dem Tisch liegt die Ware. Also… gleich."
 msgstr "¡Bienvenido a mi humilde tienda! Arriba, en la mesa, está la mercancía. Bueno… enseguida."
+
+msgid "Willst du Gold mitnehmen, zieh es aus der Dose ins Inventar. Stirbst du, ist es weg, außer im sicheren Platz. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
+msgstr "¿Quieres llevar oro? Arrástralo de la lata a tu inventario. Si mueres, se pierde, salvo en el hueco seguro. Abajo mi colega te compra el botín, casi tan honrado como yo."
 
 msgid "Wind von unten trägt dich: du fliegst, Tempo +1"
 msgstr "El viento de abajo te lleva: vuelas, velocidad +1"
@@ -4748,6 +4760,9 @@ msgstr "Destruye %d rocas"
 
 msgid "Zerstöre einen Stein"
 msgstr "Destruye una roca"
+
+msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
+msgstr "Arrastra oro al inventario para llevarlo a la mazmorra (Shift: elegir cantidad)."
 
 msgid "Zieh das Rattenfell in den goldenen sicheren Platz. Was dort liegt, behältst du, wenn du stirbst."
 msgstr "Arrastra la piel de rata al lugar seguro dorado. Lo que esté ahí lo conservas al morir."

@@ -254,8 +254,9 @@ func _get_drag_data(at: Vector2) -> Variant:
 	holder.add_child(preview)
 	set_drag_preview(holder)
 	AudioManager.play_sound("pickup", 1.4)
+	# "split": Shift held at the start = ask how many on the drop (SplitMenu).
 	return {"bag_index": index, "id": String(place["id"]), "piece": place.duplicate(), "rot": bool(place["rot"]), "grab": grab,
-			"preview": preview, "size": Bag.size_of(place)}
+			"preview": preview, "size": Bag.size_of(place), "split": Input.is_key_pressed(KEY_SHIFT)}
 
 
 func _can_drop_data(at: Vector2, data: Variant) -> bool:
@@ -294,7 +295,23 @@ func _drop_data(at: Vector2, data: Variant) -> void:
 	var drag: Dictionary = data
 	var cell: Vector2i = cell_at(at) - (drag["grab"] as Vector2i)
 	_drop_hint = {}
-	if bag.move_to(int(drag["bag_index"]), cell, bool(drag["rot"])):
+	queue_redraw()
+	# Shift on a stack (gold, bombs): how many? Only that many move, the rest stays.
+	if StackSplit.wants(drag):
+		var index: int = int(drag["bag_index"])
+		var id: String = String(drag["id"])
+		SplitMenu.ask(self, StackSplit.count_of(drag), func(amount: int) -> void:
+				if not is_instance_valid(self):
+					return
+				# The bag may have changed meanwhile: only if the stack is still there.
+				var still: bool = String(bag.get_place(index).get("id", "")) == id
+				_moved(still and bag.split_move(index, amount, cell, bool(drag["rot"]))))
+		return
+	_moved(bag.move_to(int(drag["bag_index"]), cell, bool(drag["rot"])))
+
+
+func _moved(done: bool) -> void:
+	if done:
 		AudioManager.play_sound("pickup", 1.3)
 		dropped.emit()
 	else:

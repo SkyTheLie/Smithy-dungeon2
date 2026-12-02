@@ -59,6 +59,16 @@ func _board() -> void:
 	board.call("open")
 	await process_frame
 	check(board.find_child("Dungeon_moor", true, false) != null, "Egon's quest opens the next dungeon on the board")
+	# The board keeps its size, whatever dungeon is chosen and with Egon's warning.
+	var sizes: Array[Vector2] = [board.size]
+	(board.find_child("Dungeon_glut", true, false) as Button).pressed.emit()
+	await process_frame
+	sizes.append(board.size)
+	board.call("show_warning", "Ein sehr langer Warnhinweis von Egon, der über mehrere Zeilen geht und das Brett trotzdem nicht größer machen darf, egal wie viel er redet.")
+	await process_frame
+	sizes.append(board.size)
+	for size: Vector2 in sizes:
+		check_eq(size, board.get("SIZE"), "the board always has the same size")
 	board.queue_free()
 	await process_frame
 

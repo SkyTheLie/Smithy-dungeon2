@@ -2976,6 +2976,9 @@ msgstr "Nightshade"
 msgid "Nachtschattensamen"
 msgstr "Nightshade Seeds"
 
+msgid "Nehmen"
+msgstr "Take"
+
 msgid "Neu freigeschaltet!"
 msgstr "Newly unlocked!"
 
@@ -4353,6 +4356,9 @@ msgstr "And all that gold lying around? Did you … no? Pity. I mean: good. Hone
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "And this is my lever. My pride and joy. Watch this!"
 
+msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Ab damit in deine Dose."
+msgstr "And here, a little advance: 50 gold. Straight into your money box with it."
+
 msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Dein Gold liegt als Münzsack im Inventar."
 msgstr "And here, a little advance: 50 gold. Your gold lies in the inventory as a coin bag."
 
@@ -4611,6 +4617,9 @@ msgstr "Contest Boots"
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Like in Counter-Strike 2: the same number turns just as far."
 
+msgid "Wie viele?"
+msgstr "How many?"
+
 msgid "Wiesenjäger"
 msgstr "Meadow Hunter"
 
@@ -4628,6 +4637,9 @@ msgstr "Wild Boar"
 
 msgid "Willkommen in meinem bescheidenen Laden! Oben auf dem Tisch liegt die Ware. Also… gleich."
 msgstr "Welcome to my humble shop! The goods lie up there on the table. Well… in a moment."
+
+msgid "Willst du Gold mitnehmen, zieh es aus der Dose ins Inventar. Stirbst du, ist es weg, außer im sicheren Platz. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
+msgstr "Want to take gold along? Drag it from the money box into your inventory. If you die, it's gone, unless it's in the safe slot. Down there my colleague buys your loot, almost as honest as me."
 
 msgid "Wind von unten trägt dich: du fliegst, Tempo +1"
 msgstr "Wind from below carries you: you fly, speed +1"
@@ -4748,6 +4760,9 @@ msgstr "Destroy %d rocks"
 
 msgid "Zerstöre einen Stein"
 msgstr "Destroy a rock"
+
+msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
+msgstr "Drag gold into your inventory to take it into the dungeon (Shift: choose amount)."
 
 msgid "Zieh das Rattenfell in den goldenen sicheren Platz. Was dort liegt, behältst du, wenn du stirbst."
 msgstr "Drag the rat fur into the golden safe spot. What lies there stays with you when you die."
