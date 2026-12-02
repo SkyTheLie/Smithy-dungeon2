@@ -16,6 +16,7 @@
 		{"id": "waffenschrank", "give": {"onyx": 2, "ember_essence": 3}, "get": {"container": "waffenschrank"}, "unlock": {"quest": "frostsaphir"}},
 		{"id": "drachenherz_relikt", "give": {"diamond": 1, "dragon_hide": 2}, "get": {"relic": "diamantherz", "runs": 6}, "unlock": {"quest": "frostsaphir"}},
 		{"id": "lager_reihe_glut", "give": {"rat_fur": 4, "copper_ore": 3, "rat_venom_fang": 2}, "get": {"stash_rows": 2}, "once": true},
+		{"id": "schluesseltasche", "give": {"swamp_hide": 2, "bog_core": 1}, "get": {"container": "schluesseltasche"}, "unlock": {"open": "moor"}},
 		{"id": "lager_reihe_moor", "give": {"swamp_hide": 3, "bog_core": 2, "serpent_scale": 2}, "get": {"stash_rows": 2}, "once": true, "unlock": {"open": "moor"}},
 		{"id": "lager_reihe_wiese", "give": {"feather": 3, "wolf_leather": 2, "topaz": 2}, "get": {"stash_rows": 2}, "once": true, "unlock": {"open": "wiese"}},
 		{"id": "lager_reihe_frost", "give": {"frost_pelt": 3, "harpy_feather": 2, "storm_essence": 2}, "get": {"stash_rows": 2}, "once": true, "unlock": {"open": "frost"}},

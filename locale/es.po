@@ -153,6 +153,9 @@ msgstr "Conseguiste todos los demás logros."
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "Cada pocos enemigos derrotados curas medio corazón"
 
+msgid "Alles einlagern"
+msgstr "Guardar todo"
+
 msgid "Alles erreicht!"
 msgstr "¡Todo conseguido!"
 
@@ -513,6 +516,9 @@ msgstr "No tienes oro suficiente para eso"
 msgid "Dafür reicht dein Gold nicht, Partner. Leider, leider."
 msgstr "No te alcanza el oro, socio. Qué pena, qué pena."
 
+msgid "Dafür tauscht Egon nichts."
+msgstr "Egon no cambia nada por esto."
+
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "Pero la mercancía mejora con cada giro. Lo pone en la barra, ¡de verdad!"
 
@@ -798,6 +804,9 @@ msgstr "Capa de dragón"
 msgid "Drachentöter"
 msgstr "Matadragones"
 
+msgid "Drehen"
+msgstr "Girar"
+
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Superaste tres pisos seguidos sin recibir un golpe."
 
@@ -975,11 +984,20 @@ msgstr "Egon no tiene ningún encargo ahora."
 msgid "Egon hat gesagt, hier unten ist es sicher. Egon hat gelogen. – B."
 msgstr "Egon dijo que aquí abajo es seguro. Egon mintió. – B."
 
+msgid "Egon kauft das nicht."
+msgstr "Egon no compra esto."
+
 msgid "Egon könnte klauen!"
 msgstr "¡Egon podría robar!"
 
 msgid "Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?"
 msgstr "Egon nunca estuvo aquí, dice. ¿Y de quién son estas huellas de botas chamuscadas?"
+
+msgid "Egon zahlt %d Gold"
+msgstr "Egon paga %d de oro"
+
+msgid "Egon zahlt %d Gold (je Stück %d)"
+msgstr "Egon paga %d de oro (%d cada uno)"
 
 msgid "Egon zahlt: %d Gold"
 msgstr "Egon paga: %d de oro"
@@ -998,6 +1016,9 @@ msgstr "La linterna de Egon se apagó al cabo de una hora. Garantía: una hora."
 
 msgid "Egons Tausch-Angebote ansehen"
 msgstr "Ver las ofertas de intercambio de Egon"
+
+msgid "Egons Tisch"
+msgstr "Mesa de Egon"
 
 msgid "Eigene"
 msgstr "Personalizado"
@@ -1337,6 +1358,9 @@ msgstr "Descubre %d objetos (%d / %d)"
 
 msgid "Entdeckt: %d / %d"
 msgstr "Descubiertos: %d / %d"
+
+msgid "Entsperren"
+msgstr "Desbloquear"
 
 msgid "Episch"
 msgstr "Épico"
@@ -1734,8 +1758,14 @@ msgstr "Bloqueado: supera antes %s."
 msgid "Gesperrt: erst Egons Quest „%s“ erledigen."
 msgstr "Bloqueado: primero completa la misión de Egon «%s»."
 
+msgid "Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)"
+msgstr "Bloqueado: no se venderá (Alt+clic: desbloquear)"
+
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "Bloqueado: no se venderá (Ctrl+clic: desbloquear)"
+
+msgid "Gesperrt: wird nicht verkauft und beim Sortieren nicht bewegt."
+msgstr "Bloqueado: no se vende ni se mueve al ordenar."
 
 msgid "Gesprengte Fessel"
 msgstr "Grillete roto"
@@ -2430,6 +2460,9 @@ msgstr "Compra algo en la mazmorra"
 msgid "Kaufen: %d Gold"
 msgstr "Comprar: %d de oro"
 
+msgid "Kein Gegner lässt es fallen."
+msgstr "Ningún enemigo lo suelta."
+
 msgid "Kein Platz"
 msgstr "Sin sitio"
 
@@ -2480,6 +2513,12 @@ msgstr "Clic o arrastrar a la pestaña Inventario: acoplar al inventario"
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "Clic: ponerse este conjunto · Clic derecho: guardar lo que llevas"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "Clic: comprar · arrastrar al almacén: comprar · arrastrar aquí desde el almacén: vender"
+
+msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
+msgstr "Clic: ordenar (T) · Clic derecho: cambiar orden · Alt+clic en una pieza: bloquear"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Clic: ordenar (T) · Clic derecho: cambiar orden · Ctrl+clic en una pieza: bloquear"
@@ -2634,6 +2673,12 @@ msgstr "Letrero de tienda"
 msgid "Lager"
 msgstr "Almacén"
 
+msgid "Lager: %d Reihen mehr"
+msgstr "Almacén: %d filas más"
+
+msgid "Lager: %d Spalten mehr"
+msgstr "Almacén: %d columnas más"
+
 msgid "Lang und schmal, schwer wie ein Amboss."
 msgstr "Larga y estrecha, pesada como un yunque."
 
@@ -2676,6 +2721,9 @@ msgstr "Rocío vital"
 msgid "Leder"
 msgstr "Cuero"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "Cuero con anilla de latón. Tintinea al correr."
+
 msgid "Lederstiefel"
 msgstr "Botas de cuero"
 
@@ -2690,6 +2738,9 @@ msgstr "Guantes legendarios"
 
 msgid "Legendär"
 msgstr "Legendario"
+
+msgid "Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)"
+msgstr "Pone todo el inventario en el almacén (el lugar seguro solo si está marcado)"
 
 msgid "Leicht"
 msgstr "Ligero"
@@ -3144,6 +3195,9 @@ msgstr "R / clic derecho al arrastrar: girar"
 msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
 msgstr "R: girar · Mayús+clic: al inventario · Clic derecho en el inventario: vender · Ctrl+clic: bloquear · T: ordenar"
 
+msgid "R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"
+msgstr "R: girar · Ctrl+clic: al almacén / al inventario · Clic derecho en el inventario: vender · Alt+clic: bloquear · T: ordenar"
+
 msgid "Rahmenlos"
 msgstr "Sin bordes"
 
@@ -3173,6 +3227,9 @@ msgstr "Clic derecho en algo del inventario para ponerlo aquí."
 
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "Clic derecho en el inventario (Tab): la lees y sales al instante con todo lo que llevas."
+
+msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
+msgstr "Clic derecho: menú · Ctrl+clic derecho: vender · Ctrl+clic: al almacén / al inventario · R: girar · T: ordenar"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Clic derecho: vender al mercader · Arrastrar: ordenar · Tab: cerrar"
@@ -3534,6 +3591,9 @@ msgstr "Llaves:"
 msgid "Schlüsselform"
 msgstr "Molde de llave"
 
+msgid "Schlüsseltasche"
+msgstr "Bolsa de llaves"
+
 msgid "Schmiedehammer"
 msgstr "Martillo de herrero"
 
@@ -3843,6 +3903,9 @@ msgstr "Ordenar: %s"
 msgid "Spardose"
 msgstr "Hucha"
 
+msgid "Sperren"
+msgstr "Bloquear"
+
 msgid "Spielstand %s"
 msgstr "Partida %s"
 
@@ -4143,6 +4206,9 @@ msgstr "Hierba del tambaleo"
 msgid "Tausch"
 msgstr "Trueque"
 
+msgid "Tausch bei Egon"
+msgstr "Cambio con Egon"
+
 msgid "Tausch: Beute gegen Besonderes"
 msgstr "Trueque: botín por algo especial"
 
@@ -4317,6 +4383,9 @@ msgstr "Abajo está tu bolsa. Ahí va todo lo que compras o traes de la mazmorra
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Entre nosotros, socio: el jefe final de las brasas guarda un rubí de brasa. Tráemelo y te enseño el camino al pantano. ¡En serio!"
 
+msgid "Untersuchen"
+msgstr "Examinar"
+
 msgid "Unverwüstlich"
 msgstr "Indestructible"
 
@@ -4346,6 +4415,9 @@ msgstr "Vender: %d de oro"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "Vender: ve al mercader y pulsa %s · Tab: cerrar"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Vende todo el botín del almacén y del inventario. Se queda: lo bloqueado (Alt+clic), bombas, llaves, pergaminos, piedras de misión."
 
 msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
 msgstr "Vende todo el botín del almacén y del inventario. Se queda: lo bloqueado (Ctrl+clic), bombas, llaves, pergaminos, piedras de misión."
@@ -4470,6 +4542,9 @@ msgstr "Bastón de agua"
 msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
 msgstr "No lo despiertes muy fuerte, se pone gruñón. Eso he oído. Yo nunca estuve allí."
 
+msgid "Wegwerfen"
+msgstr "Tirar"
+
 msgid "Wegwerfen …"
 msgstr "Tirando …"
 
@@ -4508,6 +4583,9 @@ msgstr "Quien lea esto: ¡nunca compres nada a precio de amigo!"
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "Quien compra aquí se lleva un carámbano gratis. El de mi nariz. ¡De verdad!"
+
+msgid "Wer lässt es fallen"
+msgstr "Quién lo suelta"
 
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "El disparo que mata sigue con lo que queda"
@@ -4568,6 +4646,9 @@ msgstr "Bastón de viento"
 
 msgid "Wirbelwind"
 msgstr "Torbellino"
+
+msgid "Wirklich wegwerfen?"
+msgstr "¿Tirar de verdad?"
 
 msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
 msgstr "Efecto: %d %% por disparo, más con suerte"
@@ -4784,6 +4865,9 @@ msgstr "Enciende %d bombas"
 
 msgid "Zünde eine Bombe"
 msgstr "Enciende una bomba"
+
+msgid "auch sicherer Platz"
+msgstr "también el lugar seguro"
 
 msgid "dein Inventar ist fast voll"
 msgstr "tu inventario está casi lleno"

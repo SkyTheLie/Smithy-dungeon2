@@ -58,13 +58,21 @@ const SCREEN := Vector2(640, 360)
 const TABLE_CELL: float = 20.0
 const STASH_CELL: float = 26.0
 ## Rows of the stash shown at once; more rows (trades.json stash_rows) scroll.
-const STASH_VISIBLE_ROWS: int = 4
+const STASH_VISIBLE_ROWS: int = 5
+## Width the stash grid may take (with its scroll bar); a wider stash gets smaller cells.
+const STASH_ROOM_W: float = 236.0
 ## Room for the bag and its backpacks in the Inventar tab (the cells shrink to fit).
 const BAG_ROOM := Vector2(212, 140)
 ## Where the things right of the wide left column start.
 const MIDDLE_X: float = 244.0
 const BUTTON_Y: float = 334.0
 const MERCHANT_SCALE: float = 3.0
+const LEVER_SCALE: float = 1.6
+## Egon (bottom right, his feet behind the buttons) and the money box above him.
+const MERCHANT_AT := Vector2(500, 190)
+const MONEY_BOX_AT := Vector2(512, 100)
+## Top of the stash panel (under the table; the speech window is a bubble at Egon now).
+const STASH_Y: float = 122.0
 const FADE_TIME: float = 0.5
 const FLY_TIME: float = 0.45
 const FLIP_TIME: float = 0.18
@@ -78,6 +86,8 @@ var _stash_board: ItemBoard
 var _stash_scroll: ScrollContainer
 ## Pieces of the stash without room in the grid ("Kein Platz"), as single places.
 var _overflow: HFlowContainer
+## The column "Kein Platz" with _overflow (hidden while nothing lies there).
+var _overflow_column: VBoxContainer
 var _overflow_slots: Dictionary[int, ShopSlot] = {}
 var _hero: HeroPanel
 var _hero_stats: HeroStats
@@ -95,6 +105,9 @@ var _backpack_board: BackpackBoard
 var _backpack_count: Label
 ## The safe place of the bag at home (an ItemBoard in its own coordinates, Bag.SAFE_ORIGIN).
 var _safe_board: ItemBoard
+## "Alles einlagern" and its tick "auch sicherer Platz" (Inventar tab).
+var _store_all_button: Button
+var _store_safe_box: CheckBox
 var _lever: TextureButton
 var _lever_price: Label
 var _chance_bar: ChanceBar
@@ -113,6 +126,12 @@ var _quests_button: Button
 ## "Erfolge" (bottom right, left of Quests): the achievements page (AchievementsWindow).
 var _achievements_button: Button
 var _achievements: AchievementsWindow
+## Right click menu on a piece (ItemMenu) and the window "Untersuchen" (ItemInfoWindow); the piece
+## the menu is for: _menu_from ("stash" or "bag") and _menu_index.
+var _item_menu: ItemMenu
+var _item_info: ItemInfoWindow
+var _menu_from: String = ""
+var _menu_index: int = -1
 var _cave: TextureRect
 var _location: Label
 var _gold: Label
@@ -236,7 +255,7 @@ func _build() -> void:
 	merchant.texture = MERCHANT
 	merchant.size = MERCHANT.get_size()
 	merchant.scale = Vector2.ONE * MERCHANT_SCALE
-	merchant.position = Vector2(500, 84)
+	merchant.position = MERCHANT_AT
 	merchant.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(merchant)
 	_merchant = merchant
@@ -288,7 +307,16 @@ func _build() -> void:
 	_table_board.judge = _table_judge
 	_table_board.dropped.connect(_on_table_dropped)
 	_table_board.clicked.connect(_on_table_clicked)
-	_table_panel.add_child(_table_board)
+	var table_column := VBoxContainer.new()
+	table_column.add_theme_constant_override("separation", 2)
+	_table_panel.add_child(table_column)
+	var table_title := _label(Language.translate("Egons Tisch"), 10, Color(1, 0.86, 0.55))
+	table_title.add_theme_constant_override("outline_size", 0)
+	table_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	table_title.tooltip_text = Language.translate("Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen")
+	table_title.mouse_filter = Control.MOUSE_FILTER_STOP
+	table_column.add_child(table_title)
+	table_column.add_child(_table_board)
 
 	_lever = TextureButton.new()
 	_lever.name = "Lever"
@@ -296,15 +324,15 @@ func _build() -> void:
 	_lever.texture_pressed = LEVER_DOWN
 	_lever.ignore_texture_size = true
 	_lever.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	_lever.size = LEVER_UP.get_size() * 2.0
-	_lever.position = Vector2(436, 30)
+	_lever.size = LEVER_UP.get_size() * LEVER_SCALE
+	_lever.position = Vector2(441, 30)
 	_lever.focus_mode = Control.FOCUS_NONE
 	_lever.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_lever.pressed.connect(_on_lever_pressed)
 	_frame.add_child(_lever)
 	_lever_price = _label("", 12, GOLD_COLOR)
 	_lever_price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_lever_price.position = Vector2(418, 114)
+	_lever_price.position = Vector2(410, 30 + LEVER_UP.get_size().y * LEVER_SCALE)
 	_lever_price.size = Vector2(88, 16)
 	_frame.add_child(_lever_price)
 	_chance_bar = ChanceBar.new()
@@ -317,14 +345,15 @@ func _build() -> void:
 
 	_build_stash()
 
-	_dialog = DialogBox.new()
-	_dialog.position = Vector2(MIDDLE_X, 134)
-	_dialog.custom_minimum_size = Vector2(256, 72)
-	_dialog.size = Vector2(256, 72)
+	# Egon speaks in a bubble beside his head (click or X closes it; SpeechBubble).
+	var bubble := SpeechBubble.new()
+	bubble.anchor = Vector2(_merchant_base.x + 46, BUTTON_Y - 4)
+	bubble.tail_target = _merchant_base + Vector2(62, 50)
+	_dialog = bubble
 	_frame.add_child(_dialog)
 	_dialog.hide()
 	_container_window = ContainerWindow.new()
-	_container_window.position = Vector2(MIDDLE_X, 112)
+	_container_window.position = Vector2(MIDDLE_X, STASH_Y + 136)
 	_container_window.changed.connect(_refresh)
 	_frame.add_child(_container_window)
 
@@ -345,7 +374,7 @@ func _build() -> void:
 	_achievements_button.name = "AchievementsButton"
 	_achievements_button.pressed.connect(_open_achievements)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
-	_key_help = _label(Language.translate("R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
+	_key_help = _label(Language.translate("Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
 	_key_help.name = "KeyHelp"
 	_key_help.add_theme_constant_override("outline_size", 0)
 	_key_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -376,6 +405,12 @@ func _build() -> void:
 	windows.add_child(_quest_window)
 	_achievements = AchievementsWindow.new()
 	windows.add_child(_achievements)
+	# Right click on a piece: its menu, and the window of "Untersuchen".
+	_item_info = ItemInfoWindow.new()
+	windows.add_child(_item_info)
+	_item_menu = ItemMenu.new()
+	_item_menu.chosen.connect(_on_item_menu)
+	windows.add_child(_item_menu)
 	var fade_layer := CanvasLayer.new()
 	fade_layer.layer = 10
 	add_child(fade_layer)
@@ -425,6 +460,8 @@ func _build_tabs() -> void:
 	_backpack_board.cell_px = _bag_cell()
 	_backpack_board.changed.connect(_refresh)
 	_backpack_board.sell_clicked.connect(quick_sell_from_bag)
+	_backpack_board.menu_clicked.connect(open_item_menu.bind("bag"))
+	_backpack_board.quick_clicked.connect(quick_to_stash)
 	column.add_child(_backpack_board)
 	var safe_title := _label(Language.translate("Sicherer Platz: bleibt, wenn du stirbst"), 8, Color(1.0, 0.78, 0.3))
 	safe_title.add_theme_constant_override("outline_size", 0)
@@ -439,13 +476,40 @@ func _build_tabs() -> void:
 	_safe_board.dropped.connect(func(data: Dictionary, cell: Vector2i, _rot: bool) -> void:
 		AudioManager.play_sound("pickup" if BackpackBoard.drop_loot(data, cell + Bag.SAFE_ORIGIN) else "denied", 1.2)
 		_refresh())
-	_safe_board.right_clicked.connect(quick_sell_from_bag)
-	column.add_child(_safe_board)
-	var hint := _label(Language.translate("Beute aus dem Dungeon bleibt hier. Ins Lager ziehen, auf den Tisch ziehen (verkaufen) oder wieder mitnehmen. Rucksäcke aus dem Lager an den Rand ziehen (R dreht)."), 8, Color(0.75, 0.7, 0.65))
-	hint.add_theme_constant_override("outline_size", 0)
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.custom_minimum_size = Vector2(BAG_ROOM.x, 0)
-	column.add_child(hint)
+	_safe_board.right_clicked.connect(open_item_menu.bind("bag"))
+	_safe_board.sell_clicked.connect(quick_sell_from_bag)
+	_safe_board.quick_clicked.connect(quick_to_stash)
+	# Beside the safe place: "Alles einlagern" (the whole inventory into the stash; the safe place
+	# only with the tick, remembered in the settings).
+	var safe_row := HBoxContainer.new()
+	safe_row.add_theme_constant_override("separation", 10)
+	column.add_child(safe_row)
+	safe_row.add_child(_safe_board)
+	var store_row := HBoxContainer.new()
+	store_row.add_theme_constant_override("separation", 4)
+	store_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	safe_row.add_child(store_row)
+	_store_all_button = Button.new()
+	_store_all_button.name = "StoreAllButton"
+	_store_all_button.text = Language.translate("Alles einlagern")
+	_store_all_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_store_all_button.focus_mode = Control.FOCUS_NONE
+	_store_all_button.add_theme_font_size_override("font_size", 9)
+	_store_all_button.tooltip_text = Language.translate("Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)")
+	_store_all_button.pressed.connect(store_all)
+	store_row.add_child(_store_all_button)
+	_store_safe_box = CheckBox.new()
+	_store_safe_box.name = "StoreSafeBox"
+	_store_safe_box.text = Language.translate("auch sicherer Platz")
+	_store_safe_box.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_store_safe_box.focus_mode = Control.FOCUS_NONE
+	_store_safe_box.add_theme_font_size_override("font_size", 9)
+	_store_safe_box.button_pressed = bool(WindowLayout.get_setting("shop", "store_safe", false))
+	_store_safe_box.toggled.connect(func(on: bool) -> void: WindowLayout.set_setting("shop", "store_safe", on))
+	store_row.add_child(_store_safe_box)
+	# The long explanation as a tooltip on the title (keeps the tab tidy).
+	title.tooltip_text = Language.translate("Beute aus dem Dungeon bleibt hier. Ins Lager ziehen, auf den Tisch ziehen (verkaufen) oder wieder mitnehmen. Rucksäcke aus dem Lager an den Rand ziehen (R dreht).")
+	title.mouse_filter = Control.MOUSE_FILTER_STOP
 
 
 ## Cell size of the bag in the Inventar tab: the whole board fits into BAG_ROOM.
@@ -539,7 +603,7 @@ func _refresh_bag() -> void:
 
 ## Bottom: the stash grid and beside it what has no room ("Kein Platz").
 func _build_stash() -> void:
-	_stash_panel = _panel(Vector2(MIDDLE_X, 210))
+	_stash_panel = _panel(Vector2(MIDDLE_X, STASH_Y))
 	_stash_panel.name = "StashPanel"
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
@@ -547,10 +611,15 @@ func _build_stash() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 2)
 	row.add_child(column)
+	# Header: "Lager" left, the small icons Sortieren and Alles verkaufen right.
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 3)
+	column.add_child(header)
 	var title := _label(Language.translate("Lager"), 10, Color(1, 0.86, 0.55))
 	title.add_theme_constant_override("outline_size", 0)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(title)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(title)
 	_stash_board = ItemBoard.new()
 	_stash_board.name = "StashBoard"
 	_stash_board.cell_px = STASH_CELL
@@ -560,18 +629,16 @@ func _build_stash() -> void:
 	_stash_board.clicked.connect(_on_inventory_clicked)
 	_stash_board.dropped.connect(_on_stash_dropped)
 	_stash_board.lock_clicked.connect(_on_lock_clicked)
+	_stash_board.quick_clicked.connect(quick_to_bag)
+	_stash_board.right_clicked.connect(open_item_menu.bind("stash"))
+	_stash_board.sell_clicked.connect(quick_sell_stash)
 	_stash_board.show_sell_value = true
 	_stash_scroll = ScrollContainer.new()
 	_stash_scroll.name = "StashScroll"
 	_stash_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	column.add_child(_stash_scroll)
 	_stash_scroll.add_child(_stash_board)
-	_sort_button = Button.new()
-	_sort_button.name = "SortButton"
-	_sort_button.focus_mode = Control.FOCUS_NONE
-	_sort_button.add_theme_font_size_override("font_size", 8)
-	_sort_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_sort_button.tooltip_text = Language.translate("Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren")
+	_sort_button = _icon_button("SortButton", "res://assets/ui/kit/icon_sort.png")
 	_sort_button.pressed.connect(sort_stash)
 	_sort_button.gui_input.connect(func(event: InputEvent) -> void:
 		var click := event as InputEventMouseButton
@@ -579,32 +646,27 @@ func _build_stash() -> void:
 			StashComfort.next_sort_mode()
 			_refresh_sort_button())
 	_refresh_sort_button()
-	_sell_all_button = Button.new()
-	_sell_all_button.name = "SellAllButton"
-	_sell_all_button.focus_mode = Control.FOCUS_NONE
-	_sell_all_button.add_theme_font_size_override("font_size", 8)
-	_sell_all_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_sell_all_button.tooltip_text = Language.translate("Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine.")
+	_sell_all_button = _icon_button("SellAllButton", "res://assets/ui/kit/icon_sell.png")
 	_sell_all_button.pressed.connect(sell_all_loot)
+	_refresh_sell_all_button()
+	header.add_child(_sort_button)
+	header.add_child(_sell_all_button)
+	# Under the grid, only when something lies there: what has no room in the stash.
 	var side := VBoxContainer.new()
+	side.name = "OverflowColumn"
 	side.add_theme_constant_override("separation", 2)
-	row.add_child(side)
-	side.add_child(_sort_button)
-	side.add_child(_sell_all_button)
+	column.add_child(side)
+	_overflow_column = side
 	var none := _label(Language.translate("Kein Platz"), 9, Color(1.0, 0.55, 0.45))
 	none.add_theme_constant_override("outline_size", 0)
 	none.tooltip_text = Language.translate("Hier liegt, was nicht ins Lager passt. Mach Platz oder verkauf es.")
 	none.mouse_filter = Control.MOUSE_FILTER_STOP
 	side.add_child(none)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(100, 4 * STASH_CELL - 26)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	side.add_child(scroll)
 	_overflow = HFlowContainer.new()
-	_overflow.custom_minimum_size = Vector2(96, 0)
+	_overflow.custom_minimum_size = Vector2(5 * STASH_CELL, 0)
 	_overflow.add_theme_constant_override("h_separation", 3)
 	_overflow.add_theme_constant_override("v_separation", 3)
-	scroll.add_child(_overflow)
+	side.add_child(_overflow)
 
 
 func get_hero_stats() -> HeroStats:
@@ -783,7 +845,7 @@ func save_gear_set(number: int) -> void:
 	_dialog.bark(Language.translate("Set %d gespeichert.") % number)
 
 
-# --- Stash comfort: sort (T), lock (Strg+Klick) ----------------------------------------
+# --- Stash comfort: sort (T), lock (Alt+Klick) ----------------------------------------
 
 const SORT_KEY: Key = KEY_T
 
@@ -810,7 +872,9 @@ func sell_all_loot() -> void:
 		return
 	if not _sell_all_asked:
 		_sell_all_asked = true
-		_sell_all_button.text = Language.translate("Sicher? %d Gold") % int(offer["gold"])
+		# Asked once: the icon glows red-gold, a second click sells (the tooltip says how much).
+		_sell_all_button.modulate = Color(1.6, 0.9, 0.5)
+		_sell_all_button.tooltip_text = Language.translate("Sicher? %d Gold") % int(offer["gold"])
 		var ask: String = Language.translate(String((Content.story("barks") as Dictionary).get("sell_all_ask", "")))
 		_dialog.bark(ask % [int(offer["pieces"]), int(offer["gold"])])
 		AudioManager.play_sound("denied", 1.2)
@@ -824,7 +888,20 @@ func sell_all_loot() -> void:
 
 func _refresh_sell_all_button() -> void:
 	_sell_all_asked = false
-	_sell_all_button.text = Language.translate("Alle Beute verkaufen")
+	_sell_all_button.modulate = Color.WHITE
+	_sell_all_button.tooltip_text = Language.translate("Alle Beute verkaufen") + "\n" + Language.translate("Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine.")
+
+
+## A small square button with a picture of the UI kit (the text is in its tooltip).
+func _icon_button(button_name: String, icon_path: String) -> Button:
+	var button := Button.new()
+	button.name = button_name
+	button.focus_mode = Control.FOCUS_NONE
+	button.icon = load(icon_path) as Texture2D
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.custom_minimum_size = Vector2(20, 18)
+	button.add_theme_constant_override("h_separation", 0)
+	return button
 
 
 func _refresh_sort_button() -> void:
@@ -834,7 +911,46 @@ func _refresh_sort_button() -> void:
 			mode = Language.translate("Seltenheit")
 		"value":
 			mode = Language.translate("Wert")
-	_sort_button.text = Language.translate("Sortieren: %s") % mode
+	_sort_button.tooltip_text = Language.translate("Sortieren: %s") % mode + "\n" + Language.translate("Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren")
+
+
+## Strg+click (or Shift+click) on a stash piece: into the inventory wherever it fits first.
+func quick_to_bag(index: int) -> void:
+	if _locked:
+		return
+	if MetaState.stash_to_bag_anywhere(index):
+		AudioManager.play_sound("pickup", 1.1)
+	else:
+		AudioManager.play_sound("denied")
+		_bark("no_room")
+	_refresh()
+
+
+## Strg+click on a piece of the inventory (bag or safe place): into the stash wherever it fits.
+func quick_to_stash(index: int) -> void:
+	if _locked:
+		return
+	if MetaState.bag_to_stash(index):
+		AudioManager.play_sound("pickup", 0.9)
+	else:
+		AudioManager.play_sound("denied")
+		_bark("no_room")
+	_refresh()
+
+
+## "Alles einlagern": the inventory into the stash (MetaState.store_all), the safe place only
+## with the tick; what does not fit stays (Egon says so).
+func store_all() -> void:
+	if _locked:
+		return
+	var result: Array[int] = MetaState.store_all(_store_safe_box.button_pressed)
+	if result[0] > 0:
+		AudioManager.play_sound("pickup", 0.9)
+	if result[1] > 0:
+		if result[0] <= 0:
+			AudioManager.play_sound("denied")
+		_bark("no_room")
+	_refresh()
 
 
 func _on_lock_clicked(index: int) -> void:
@@ -954,11 +1070,14 @@ func _show_unlocks() -> void:
 func _refresh_inventory() -> void:
 	var own: Array[Dictionary] = MetaState.stash()
 	var grid: Vector2i = MetaState.stash_grid()
+	# A stash made wider by trades gets smaller cells, so it keeps to its room.
+	var extra_width: float = 8.0 if grid.y > STASH_VISIBLE_ROWS else 0.0
+	var cell: float = minf(STASH_CELL, floorf((STASH_ROOM_W - extra_width) / float(maxi(1, grid.x))))
+	_stash_board.cell_px = cell
 	_stash_board.show_pieces(own, grid)
 	# Up to STASH_VISIBLE_ROWS rows are shown; the scroll bar appears only for more.
-	var extra_width: float = 8.0 if grid.y > STASH_VISIBLE_ROWS else 0.0
 	_stash_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if grid.y > STASH_VISIBLE_ROWS else ScrollContainer.SCROLL_MODE_DISABLED
-	_stash_scroll.custom_minimum_size = Vector2(grid.x * STASH_CELL + extra_width, mini(grid.y, STASH_VISIBLE_ROWS) * STASH_CELL)
+	_stash_scroll.custom_minimum_size = Vector2(grid.x * cell + extra_width, mini(grid.y, STASH_VISIBLE_ROWS) * cell)
 	for child: Node in _overflow.get_children():
 		child.queue_free()
 	_overflow_slots.clear()
@@ -974,10 +1093,25 @@ func _refresh_inventory() -> void:
 			return ItemBoard.make_drag(place, "stash", index, piece, false, Vector2i.ZERO, STASH_CELL), Callable(), Callable())
 		_overflow.add_child(place)
 		_overflow_slots[i] = place
+	# "Kein Platz" only while something lies there; the stash panel fits its contents.
+	_overflow_column.visible = not _overflow_slots.is_empty()
+	_stash_panel.reset_size()
 	if _container_window.visible:
 		_container_window.refresh()
+		_place_container_window()
 	_refresh_quest_place()
 	_refresh_money_box()
+
+
+## The open container right of the stash, top at the stash, always whole on the screen (over
+## Egon or the money box if it has to be).
+func _place_container_window() -> void:
+	_container_window.reset_size()
+	var window_size: Vector2 = _container_window.size
+	var at := Vector2(_stash_panel.position.x + _stash_panel.size.x + 4.0, STASH_Y)
+	at.x = minf(at.x, SCREEN.x - window_size.x - 4.0)
+	at.y = minf(at.y, BUTTON_Y - window_size.y - 4.0)
+	_container_window.position = at
 
 
 ## Where stash place `index` is on screen (in the grid, under "Kein Platz", else the stash).
@@ -1015,11 +1149,75 @@ func _on_table_dropped(data: Dictionary, _cell: Vector2i, _rot: bool) -> void:
 	_after_sale(gold)
 
 
-## Right click on a piece in the inventory (or the safe place): Egon buys it straight away.
+## Strg + right click on a piece in the inventory (or the safe place): Egon buys it straight away.
 func quick_sell_from_bag(index: int) -> void:
 	if _locked:
 		return
 	_after_sale(MetaState.sell_from_bag(index))
+
+
+## Strg + right click on a piece of the stash: Egon buys it straight away.
+func quick_sell_stash(index: int) -> void:
+	if _locked:
+		return
+	_after_sale(MetaState.sell(index))
+
+
+## Right click on a piece: its menu at the mouse (Untersuchen, Sperren, Drehen, Wegwerfen at the
+## bottom in red). `from`: "stash" or "bag" (the inventory with its safe place).
+func open_item_menu(index: int, from: String) -> void:
+	if _locked:
+		return
+	var piece: Dictionary = _menu_piece(from, index)
+	if piece.is_empty():
+		return
+	_menu_from = from
+	_menu_index = index
+	var locked: bool = bool(piece.get("locked", false))
+	var span: Vector2i = ShopGoods.piece_size(piece)
+	var options: Array = [
+		["examine", Language.translate("Untersuchen")],
+		["lock", Language.translate("Entsperren") if locked else Language.translate("Sperren")],
+		["turn", Language.translate("Drehen"), false, span.x != span.y],
+		["discard", Language.translate("Wegwerfen"), true, MetaState.can_discard(piece)],
+	]
+	_item_menu.open(options, get_viewport().get_mouse_position())
+	AudioManager.play_sound("ui_click")
+
+
+func get_item_menu() -> ItemMenu:
+	return _item_menu
+
+
+func get_item_info() -> ItemInfoWindow:
+	return _item_info
+
+
+func _menu_piece(from: String, index: int) -> Dictionary:
+	var list: Array[Dictionary] = MetaState.stash() if from == "stash" else MetaState.bag_places()
+	return list[index] if index >= 0 and index < list.size() else {}
+
+
+func _on_item_menu(action: String) -> void:
+	var piece: Dictionary = _menu_piece(_menu_from, _menu_index)
+	if piece.is_empty():
+		return
+	var stash: bool = _menu_from == "stash"
+	match action:
+		"examine":
+			_item_info.show_piece(piece)
+		"lock":
+			var now: bool = StashComfort.toggle_lock(_menu_index) if stash else MetaState.toggle_bag_lock(_menu_index)
+			AudioManager.play_sound("unlock", 1.3 if now else 0.9)
+		"turn":
+			var turned: bool = MetaState.turn_in_stash(_menu_index) if stash else MetaState.turn_in_bag(_menu_index)
+			AudioManager.play_sound("pickup" if turned else "denied", 1.1)
+			if not turned:
+				_bark("no_room")
+		"discard":
+			var gone: bool = MetaState.discard(_menu_index) if stash else MetaState.discard_from_bag(_menu_index)
+			AudioManager.play_sound("chest_break" if gone else "denied")
+	_refresh()
 
 
 func _after_sale(gold: int) -> void:
@@ -1377,7 +1575,7 @@ static func _location_background() -> Texture2D:
 # --- The money box (Dose) ------------------------------------------------------------
 
 func _build_money_box() -> void:
-	var panel := _panel(Vector2(500, 226))
+	var panel := _panel(MONEY_BOX_AT)
 	_box_panel = panel
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 2)
@@ -1609,14 +1807,9 @@ func _on_inventory_clicked(index: int) -> void:
 	var own: Array[Dictionary] = MetaState.stash()
 	if _locked or index < 0 or index >= own.size():
 		return
-	# Shift+click: straight into the inventory (the bag of the next run), like in the dungeon.
+	# Shift+click: straight into the inventory (the bag of the next run), like Strg+click.
 	if Input.is_key_pressed(KEY_SHIFT):
-		if MetaState.stash_to_bag_anywhere(index):
-			AudioManager.play_sound("pickup", 1.1)
-		else:
-			AudioManager.play_sound("denied")
-			_bark("no_room")
-		_refresh()
+		quick_to_bag(index)
 		return
 	# A container or a backpack: open it (again: close it). Backpacks are attached by dragging
 	# them into the Inventar tab.
@@ -1626,6 +1819,7 @@ func _on_inventory_clicked(index: int) -> void:
 			_container_window.close_box()
 		else:
 			_container_window.show_box(uid)
+			_place_container_window()
 		AudioManager.play_sound("pickup", 0.9)
 		return
 	# A backpack: attach it to the bag (where it fits first), the Inventar tab shows it.

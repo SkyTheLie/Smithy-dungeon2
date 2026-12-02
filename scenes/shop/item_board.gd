@@ -9,9 +9,14 @@ extends Control
 ## drop would work.
 
 signal clicked(index: int)
+## Right click on a piece (the shop opens its menu).
 signal right_clicked(index: int)
-## Strg + left click on a piece (lock / unlock it).
+## Strg + right click on a piece (quick sell).
+signal sell_clicked(index: int)
+## Alt + left click on a piece (lock / unlock it).
 signal lock_clicked(index: int)
+## Strg + left click on a piece (quick move: stash <-> inventory, the shop decides).
+signal quick_clicked(index: int)
 signal dropped(data: Dictionary, cell: Vector2i, rot: bool)
 
 const LOCK_COLOR := Color(1.0, 0.85, 0.3)
@@ -39,6 +44,8 @@ const BETTER_COLOR := Color(0.35, 1.0, 0.4)
 ## Pieces can be dragged away; the drag data says {"from": drag_from, "index": i, …}.
 var draggable: bool = true
 var drag_from: String = "stash"
+## Added to every drag of this board (a container window: its "uid").
+var drag_extra: Dictionary = {}
 ## (data: Dictionary) -> bool: which drags this board takes at all.
 var accepts: Callable = Callable()
 ## (data: Dictionary, cell: Vector2i, rot: bool) -> int: 0 no, 1 fits, 2 swaps.
@@ -172,7 +179,7 @@ func _tooltip(index: int) -> String:
 	if show_sell_value:
 		var piece: Dictionary = pieces[index]
 		if bool(piece.get("locked", false)):
-			text += "\n" + Language.translate("Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)")
+			text += "\n" + Language.translate("Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)")
 		elif not Quests.is_stone(String(piece.get("id", ""))) and ShopGoods.sell_price(piece) > 0:
 			text += "\n" + Language.translate("Egon zahlt: %d Gold") % ShopGoods.sell_price(piece)
 		# Alt held: what Egon would pay for everything here (not the locked pieces, no stones).
@@ -222,11 +229,14 @@ func _gui_input(event: InputEvent) -> void:
 	var button := event as InputEventMouseButton
 	if button == null:
 		return
-	if button.button_index == MOUSE_BUTTON_LEFT and button.pressed and button.ctrl_pressed:
-		var locking: int = index_at(button.position)
-		if locking >= 0:
+	if button.button_index == MOUSE_BUTTON_LEFT and button.pressed and (button.ctrl_pressed or button.alt_pressed):
+		var target: int = index_at(button.position)
+		if target >= 0:
 			accept_event()
-			lock_clicked.emit(locking)
+			if button.ctrl_pressed:
+				quick_clicked.emit(target)
+			else:
+				lock_clicked.emit(target)
 		return
 	if button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:
@@ -240,7 +250,10 @@ func _gui_input(event: InputEvent) -> void:
 		var index: int = index_at(button.position)
 		if index >= 0:
 			accept_event()
-			right_clicked.emit(index)
+			if button.ctrl_pressed:
+				sell_clicked.emit(index)
+			else:
+				right_clicked.emit(index)
 
 
 func _notification(what: int) -> void:
@@ -260,7 +273,9 @@ func _get_drag_data(at: Vector2) -> Variant:
 		return null
 	var piece: Dictionary = pieces[index]
 	var grab: Vector2i = cell_at(at) - Vector2i(int(piece["x"]), int(piece["y"]))
-	return make_drag(self, drag_from, index, piece, bool(piece.get("rot", false)), grab, cell_px)
+	var data: Dictionary = make_drag(self, drag_from, index, piece, bool(piece.get("rot", false)), grab, cell_px)
+	data.merge(drag_extra, true)
+	return data
 
 
 ## Drag data for `piece` (index `index` of `from`), with the picture under the mouse.

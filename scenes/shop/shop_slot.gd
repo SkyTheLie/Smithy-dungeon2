@@ -266,7 +266,7 @@ static func _describe_backpack(piece: Dictionary, with_price: bool) -> String:
 	if with_price:
 		lines.append(Language.translate("Preis: %d Gold") % int(piece.get("price", 0)))
 	if piece.has("uid"):
-		lines.append(Language.translate("Belegt: %d/%d") % [(piece.get("items", []) as Array).size(), cells.x * cells.y])
+		lines.append(Language.translate("Belegt: %d/%d") % [ShopGoods.cells_used(piece.get("items", [])), cells.x * cells.y])
 	lines.append(Language.translate(String(data.get("desc", ""))))
 	lines.append(Language.translate("Klick: öffnen, Teile darauf ziehen: hineinlegen. In den Reiter Inventar ziehen: anbauen (der Inhalt kommt mit)."))
 	return "\n".join(lines)
@@ -278,7 +278,7 @@ static func _describe_container(piece: Dictionary, with_price: bool) -> String:
 	var data: Dictionary = ShopGoods.container_data(id)
 	var kind: String = String((Content.get_file("containers").get("kinds", {}) as Dictionary).get(String(data.get("kind", "")), ""))
 	var lines: Array[String] = [Language.translate(String(data.get("name", id))), Language.translate("Behälter für %s") % Language.translate(kind)]
-	lines.append(Language.translate("Belegt: %d/%d") % [(piece.get("items", []) as Array).size(), ShopGoods.container_slots(id)])
+	lines.append(Language.translate("Belegt: %d/%d") % [ShopGoods.cells_used(piece.get("items", [])), ShopGoods.container_slots(id)])
 	if with_price:
 		lines.append(Language.translate("Preis: %d Gold") % int(piece.get("price", 0)))
 	lines.append(Language.translate(String(data.get("desc", ""))))

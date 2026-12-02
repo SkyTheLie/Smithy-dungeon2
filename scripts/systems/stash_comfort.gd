@@ -167,7 +167,7 @@ static func sell_all_loot() -> int:
 
 # --- Comfort in the stash: lock, sort -----------------------------------------------------
 
-## Strg+click: locks stash place `index` (never sold, never moved by sorting) or unlocks it.
+## Alt+click: locks stash place `index` (never sold, never moved by sorting) or unlocks it.
 ## Returns the new state.
 static func toggle_lock(index: int) -> bool:
 	var own: Array[Dictionary] = MetaState.stash()

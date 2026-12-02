@@ -15,7 +15,12 @@ extends Control
 ## A right click on a piece of loot sends sell_clicked (the shop: Egon buys it).
 
 signal changed
+## Strg + right click on a piece of the bag: quick sell.
 signal sell_clicked(index: int)
+## Right click on a piece of the bag (the shop opens its menu).
+signal menu_clicked(index: int)
+## Strg + left click on a piece of the bag (index in MetaState.bag_places): quick into the stash.
+signal quick_clicked(index: int)
 
 const AREA_DOT := Color(1.0, 0.9, 0.7, 0.12)
 const OK_COLOR := Color(0.3, 0.9, 0.35, 0.45)
@@ -180,11 +185,21 @@ func make_drag(source: Control, key: String, id: String, rot: bool, grab: Vector
 
 func _gui_input(event: InputEvent) -> void:
 	var button := event as InputEventMouseButton
+	# Strg + left click on loot: quick into the stash (the shop does it).
+	if button and button.pressed and button.button_index == MOUSE_BUTTON_LEFT and button.ctrl_pressed:
+		var quick: int = place_at(cell_at(button.position))
+		if quick >= 0:
+			accept_event()
+			quick_clicked.emit(quick)
+		return
 	if button and button.pressed and button.button_index == MOUSE_BUTTON_RIGHT and not get_viewport().gui_is_dragging():
 		var index: int = place_at(cell_at(button.position))
 		if index >= 0:
 			accept_event()
-			sell_clicked.emit(index)
+			if button.ctrl_pressed:
+				sell_clicked.emit(index)
+			else:
+				menu_clicked.emit(index)
 
 
 func _get_drag_data(at: Vector2) -> Variant:

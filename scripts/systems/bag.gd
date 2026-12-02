@@ -108,9 +108,10 @@ static func size_of(place: Dictionary) -> Vector2i:
 	return ShopGoods.piece_size(place) if is_piece(place) else BagLayout.loot_size(String(place.get("id", "")))
 
 
-## true for a piece of gear, a relic or a potion (not loot).
+## true for a piece of gear, a relic, a potion or a portable container like the key pouch (not
+## loot).
 static func is_piece(place: Dictionary) -> bool:
-	return place.has("rarity") or ShopGoods.is_relic(place) or ShopGoods.is_potion(place)
+	return place.has("rarity") or ShopGoods.is_relic(place) or ShopGoods.is_potion(place) or ShopGoods.is_container(place)
 
 
 ## true if the bag may hold `place`: loot of loot.json, or gear / a relic / a potion that exists.
@@ -120,6 +121,8 @@ static func is_known(place: Dictionary) -> bool:
 		return (Content.relics().get("items", {}) as Dictionary).has(id)
 	if ShopGoods.is_potion(place):
 		return not Content.potion(id).is_empty()
+	if ShopGoods.is_container(place):
+		return ShopGoods.is_portable(place)
 	if place.has("rarity"):
 		return ShopGoods.is_gear(id)
 	return not Content.material(id).is_empty()
@@ -231,12 +234,14 @@ func stack_of(id: String) -> int:
 	return maxi(1, int(Content.material(id).get("stack", stack_limit)))
 
 
-## How many of `id` are in the bag (bag and safe place).
+## How many of `id` are in the bag (bag and safe place, also inside a key pouch lying there).
 func count_of(id: String) -> int:
 	var total: int = 0
 	for place: Dictionary in places:
 		if String(place["id"]) == id:
 			total += int(place["count"])
+		elif ShopGoods.is_container(place):
+			total += ShopGoods.box_count(place, id)
 	return total
 
 
@@ -258,6 +263,10 @@ func remove(id: String, amount: int) -> bool:
 		left -= taken
 		if int(places[i]["count"]) <= 0:
 			emptied.append(i)
+	# The rest out of a key pouch (or another portable container) in the bag.
+	for i: int in order:
+		if left > 0 and ShopGoods.is_container(places[i]):
+			left -= ShopGoods.box_take(places[i], id, left)
 	emptied.sort()
 	emptied.reverse()
 	for i: int in emptied:
@@ -314,6 +323,10 @@ func add(id: String, amount: int) -> int:
 	if amount <= 0 or Content.material(id).is_empty():
 		return maxi(amount, 0)
 	var left: int = amount
+	# Keys go into a key pouch in the bag first (a portable container that takes them).
+	for i: int in _bag_first():
+		if left > 0 and ShopGoods.is_portable(places[i]):
+			left -= ShopGoods.box_add_loot(places[i], id, left)
 	for i: int in _bag_first():
 		if left > 0 and String(places[i]["id"]) == id:
 			var at := Vector2i(int(places[i]["x"]), int(places[i]["y"]))
@@ -350,7 +363,12 @@ func put_place(place: Dictionary) -> bool:
 	var at := Vector2i(int(place.get("x", -9999)), int(place.get("y", -9999)))
 	var rot: bool = bool(place.get("rot", false))
 	if not is_piece(place):
-		return put_at(at, String(place.get("id", "")), int(place.get("count", 1)), rot)
+		if not put_at(at, String(place.get("id", "")), int(place.get("count", 1)), rot):
+			return false
+		# A locked piece (shop, right click: Sperren) stays locked in the bag.
+		if bool(place.get("locked", false)):
+			places.back()["locked"] = true
+		return true
 	if not is_known(place) or not fits_piece(place, at, rot):
 		return false
 	var copy: Dictionary = place.duplicate()

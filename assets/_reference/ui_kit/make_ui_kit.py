@@ -281,6 +281,41 @@ def divider():
     return img
 
 
+def icon_sort():
+    """Three gold bars, longest at the bottom, and a small arrow down on the left (sort)."""
+    p = PALETTE
+    img = new(12, 12)
+    for row, (y, length) in enumerate(((2, 4), (5, 6), (8, 8))):
+        for x in range(4, 4 + length):
+            px(img, x, y, p["gold_hi"] if row == 0 else p["gold"])
+            px(img, x, y + 1, p["bronze_dark"])
+    for y in range(1, 9):
+        px(img, 1, y, p["gold"])
+    for x, y in ((0, 7), (2, 7), (1, 9), (0, 8), (2, 8)):
+        px(img, x, y, p["gold_hi"])
+    return img
+
+
+def icon_sell():
+    """A gold coin with an arrow out of it to the right (sell everything)."""
+    p = PALETTE
+    img = new(12, 12)
+    for y in range(12):
+        for x in range(12):
+            d = ((x - 4.5) ** 2 + (y - 6.0) ** 2) ** 0.5
+            if d <= 3.6:
+                px(img, x, y, p["gold"] if d < 2.6 else p["bronze"])
+    for x, y in ((3, 4), (4, 4), (3, 5)):
+        px(img, x, y, p["gold_hi"])
+    for y in range(5, 8):
+        px(img, 4, y, p["bronze_dark"])
+    for x in range(8, 12):
+        px(img, x, 6, p["gold_hi"])
+    for x, y in ((9, 4), (10, 5), (10, 7), (9, 8)):
+        px(img, x, y, p["gold_hi"])
+    return img
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     p = PALETTE
@@ -304,6 +339,8 @@ def main():
         "grabber_hover": grabber(True),
         "track": track(),
         "divider": divider(),
+        "icon_sort": icon_sort(),
+        "icon_sell": icon_sell(),
     }
     for name, img in pictures.items():
         img.save(os.path.join(OUT, name + ".png"))

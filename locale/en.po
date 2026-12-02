@@ -153,6 +153,9 @@ msgstr "Reached every other achievement."
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "Every few kills heal half a heart"
 
+msgid "Alles einlagern"
+msgstr "Store everything"
+
 msgid "Alles erreicht!"
 msgstr "Everything reached!"
 
@@ -513,6 +516,9 @@ msgstr "You don't have enough gold for that"
 msgid "Dafür reicht dein Gold nicht, Partner. Leider, leider."
 msgstr "You don't have enough gold for that, partner. Such a shame."
 
+msgid "Dafür tauscht Egon nichts."
+msgstr "Egon trades nothing for this."
+
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "But the goods get better with every spin. It says so on the bar, honest!"
 
@@ -798,6 +804,9 @@ msgstr "Dragon Cloak"
 msgid "Drachentöter"
 msgstr "Dragon slayer"
 
+msgid "Drehen"
+msgstr "Turn"
+
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Cleared three floors in a row without a hit."
 
@@ -975,11 +984,20 @@ msgstr "Egon has no job for you right now."
 msgid "Egon hat gesagt, hier unten ist es sicher. Egon hat gelogen. – B."
 msgstr "Egon said it's safe down here. Egon lied. – B."
 
+msgid "Egon kauft das nicht."
+msgstr "Egon doesn't buy this."
+
 msgid "Egon könnte klauen!"
 msgstr "Egon might steal!"
 
 msgid "Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?"
 msgstr "Egon was never here, he says. Then whose are the scorched boot prints?"
+
+msgid "Egon zahlt %d Gold"
+msgstr "Egon pays %d gold"
+
+msgid "Egon zahlt %d Gold (je Stück %d)"
+msgstr "Egon pays %d gold (%d each)"
 
 msgid "Egon zahlt: %d Gold"
 msgstr "Egon pays: %d gold"
@@ -998,6 +1016,9 @@ msgstr "Egon's lantern went out after an hour. Warranty: one hour."
 
 msgid "Egons Tausch-Angebote ansehen"
 msgstr "Look at Egon's trade offers"
+
+msgid "Egons Tisch"
+msgstr "Egon's table"
 
 msgid "Eigene"
 msgstr "Custom"
@@ -1337,6 +1358,9 @@ msgstr "Discover %d items (%d / %d)"
 
 msgid "Entdeckt: %d / %d"
 msgstr "Discovered: %d / %d"
+
+msgid "Entsperren"
+msgstr "Unlock"
 
 msgid "Episch"
 msgstr "Epic"
@@ -1734,8 +1758,14 @@ msgstr "Locked: beat %s first."
 msgid "Gesperrt: erst Egons Quest „%s“ erledigen."
 msgstr "Locked: first finish Egon's quest “%s”."
 
+msgid "Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)"
+msgstr "Locked: will not be sold (Alt+click: unlock)"
+
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "Locked: will not be sold (Ctrl+click: unlock)"
+
+msgid "Gesperrt: wird nicht verkauft und beim Sortieren nicht bewegt."
+msgstr "Locked: not sold and not moved when sorting."
 
 msgid "Gesprengte Fessel"
 msgstr "Broken Shackle"
@@ -2430,6 +2460,9 @@ msgstr "Buy something in the dungeon"
 msgid "Kaufen: %d Gold"
 msgstr "Buy: %d gold"
 
+msgid "Kein Gegner lässt es fallen."
+msgstr "No enemy drops it."
+
 msgid "Kein Platz"
 msgstr "No room"
 
@@ -2480,6 +2513,12 @@ msgstr "Click or drag onto the Inventory tab: attach to your inventory"
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "Click: put on this set · Right click: save what you wear as this set"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "Click: buy · drag into the stash: buy · drag here from the stash: sell"
+
+msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
+msgstr "Click: sort (T) · Right click: change sorting · Alt+click a piece: lock it"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Click: sort (T) · Right click: change sorting · Ctrl+click a piece: lock it"
@@ -2634,6 +2673,12 @@ msgstr "Shop Sign"
 msgid "Lager"
 msgstr "Stash"
 
+msgid "Lager: %d Reihen mehr"
+msgstr "Stash: %d more rows"
+
+msgid "Lager: %d Spalten mehr"
+msgstr "Stash: %d more columns"
+
 msgid "Lang und schmal, schwer wie ein Amboss."
 msgstr "Long and narrow, heavy as an anvil."
 
@@ -2676,6 +2721,9 @@ msgstr "Life Dew"
 msgid "Leder"
 msgstr "Leather"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "Leather with a brass ring. Jingles when you run."
+
 msgid "Lederstiefel"
 msgstr "Leather Boots"
 
@@ -2690,6 +2738,9 @@ msgstr "Legend Gloves"
 
 msgid "Legendär"
 msgstr "Legendary"
+
+msgid "Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)"
+msgstr "Puts everything from the inventory into the stash (the safe slot only when ticked)"
 
 msgid "Leicht"
 msgstr "Light"
@@ -3144,6 +3195,9 @@ msgstr "R / right click while dragging: rotate"
 msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
 msgstr "R: turn · Shift+click: to inventory · Right click in inventory: sell · Ctrl+click: lock · T: sort"
 
+msgid "R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"
+msgstr "R: turn · Ctrl+click: to stash / to inventory · Right click in inventory: sell · Alt+click: lock · T: sort"
+
 msgid "Rahmenlos"
 msgstr "Borderless"
 
@@ -3173,6 +3227,9 @@ msgstr "Right-click something in the inventory to put it here."
 
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "Right-click in the inventory (Tab): you read it and are out at once with everything you carry."
+
+msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
+msgstr "Right click: menu · Ctrl+right click: sell · Ctrl+click: to stash / to inventory · R: turn · T: sort"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Right click: sell to the merchant · Drag: sort · Tab: close"
@@ -3534,6 +3591,9 @@ msgstr "Keys:"
 msgid "Schlüsselform"
 msgstr "Key Mold"
 
+msgid "Schlüsseltasche"
+msgstr "Key pouch"
+
 msgid "Schmiedehammer"
 msgstr "Smith's Hammer"
 
@@ -3843,6 +3903,9 @@ msgstr "Sort: %s"
 msgid "Spardose"
 msgstr "Money Box"
 
+msgid "Sperren"
+msgstr "Lock"
+
 msgid "Spielstand %s"
 msgstr "Save %s"
 
@@ -4143,6 +4206,9 @@ msgstr "Stagger Weed"
 msgid "Tausch"
 msgstr "Trade"
 
+msgid "Tausch bei Egon"
+msgstr "Trade at Egon's"
+
 msgid "Tausch: Beute gegen Besonderes"
 msgstr "Trade: loot for something special"
 
@@ -4317,6 +4383,9 @@ msgstr "Down there is your bag. Everything you buy or bring back from the dungeo
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Between us, partner: the final boss of the embers guards an ember ruby. Bring it to me and I'll show you the way to the moor. Honest!"
 
+msgid "Untersuchen"
+msgstr "Examine"
+
 msgid "Unverwüstlich"
 msgstr "Indestructible"
 
@@ -4346,6 +4415,9 @@ msgstr "Sell: %d gold"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "To sell: go to the merchant and press %s · Tab: close"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Sells all loot from stash and inventory. Kept: locked pieces (Alt+click), bombs, keys, scrolls, quest stones."
 
 msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
 msgstr "Sells all loot from stash and inventory. Kept: locked pieces (Ctrl+click), bombs, keys, scrolls, quest stones."
@@ -4470,6 +4542,9 @@ msgstr "Water Staff"
 msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
 msgstr "Don't wake him too loudly, he gets grumpy. So I've heard. I was never there."
 
+msgid "Wegwerfen"
+msgstr "Throw away"
+
 msgid "Wegwerfen …"
 msgstr "Dropping …"
 
@@ -4508,6 +4583,9 @@ msgstr "Whoever reads this: never buy anything at a friendship price!"
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "Buy here and get a free icicle. The one off my nose. Honest!"
+
+msgid "Wer lässt es fallen"
+msgstr "Who drops it"
 
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "A killing shot flies on with what is left"
@@ -4568,6 +4646,9 @@ msgstr "Wind Staff"
 
 msgid "Wirbelwind"
 msgstr "Whirlwind"
+
+msgid "Wirklich wegwerfen?"
+msgstr "Really throw away?"
 
 msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
 msgstr "Effect: %d %% per shot, more with luck"
@@ -4784,6 +4865,9 @@ msgstr "Light %d bombs"
 
 msgid "Zünde eine Bombe"
 msgstr "Light a bomb"
+
+msgid "auch sicherer Platz"
+msgstr "safe slot too"
 
 msgid "dein Inventar ist fast voll"
 msgstr "your inventory is almost full"

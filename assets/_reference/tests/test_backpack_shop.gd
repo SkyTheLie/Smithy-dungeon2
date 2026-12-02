@@ -65,7 +65,7 @@ func run() -> void:
 	check((meta.call("backpacks") as Array).is_empty(), "a click does not attach the pouch")
 	var window: Control = shop.get("_container_window")
 	check(window.visible and int(window.get("uid")) > 0, "a click opens the pouch")
-	check_eq((window.call("get_slots") as Array).size(), 4, "a 2x2 pouch has four places")
+	check_eq((window.call("get_board").get("grid") as Vector2i), Vector2i(2, 2), "a 2x2 pouch shows a 2 × 2 grid")
 	window.call("close_box")
 	check(meta.call("attach_backpack_anywhere", pouch), "attached where it fits")
 

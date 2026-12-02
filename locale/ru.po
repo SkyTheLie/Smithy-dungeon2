@@ -153,6 +153,9 @@ msgstr "Получены все остальные достижения."
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "Каждые несколько побед лечат полсердца"
 
+msgid "Alles einlagern"
+msgstr "Всё на склад"
+
 msgid "Alles erreicht!"
 msgstr "Всё получено!"
 
@@ -513,6 +516,9 @@ msgstr "На это не хватает золота"
 msgid "Dafür reicht dein Gold nicht, Partner. Leider, leider."
 msgstr "На это золота не хватит, партнёр. Увы, увы."
 
+msgid "Dafür tauscht Egon nichts."
+msgstr "Эгон ничего за это не меняет."
+
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "Зато товар с каждым поворотом лучше. Так на полоске написано, честно!"
 
@@ -798,6 +804,9 @@ msgstr "Драконий плащ"
 msgid "Drachentöter"
 msgstr "Убийца драконов"
 
+msgid "Drehen"
+msgstr "Повернуть"
+
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Пройдено три уровня подряд без единого удара."
 
@@ -975,11 +984,20 @@ msgstr "Сейчас у Эгона нет поручений."
 msgid "Egon hat gesagt, hier unten ist es sicher. Egon hat gelogen. – B."
 msgstr "Эгон сказал, что здесь внизу безопасно. Эгон соврал. – Б."
 
+msgid "Egon kauft das nicht."
+msgstr "Эгон это не покупает."
+
 msgid "Egon könnte klauen!"
 msgstr "Эгон может стащить!"
 
 msgid "Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?"
 msgstr "Эгон говорит, что никогда здесь не был. Чьи же тогда эти подпалённые следы сапог?"
+
+msgid "Egon zahlt %d Gold"
+msgstr "Эгон платит %d золота"
+
+msgid "Egon zahlt %d Gold (je Stück %d)"
+msgstr "Эгон платит %d золота (по %d за штуку)"
 
 msgid "Egon zahlt: %d Gold"
 msgstr "Эгон платит: %d золота"
@@ -998,6 +1016,9 @@ msgstr "Фонарь Эгона погас через час. Гарантия: 
 
 msgid "Egons Tausch-Angebote ansehen"
 msgstr "Посмотреть предложения обмена Эгона"
+
+msgid "Egons Tisch"
+msgstr "Стол Эгона"
 
 msgid "Eigene"
 msgstr "Своя"
@@ -1337,6 +1358,9 @@ msgstr "Найди %d предметов (%d / %d)"
 
 msgid "Entdeckt: %d / %d"
 msgstr "Найдено: %d / %d"
+
+msgid "Entsperren"
+msgstr "Открепить"
 
 msgid "Episch"
 msgstr "Эпический"
@@ -1734,8 +1758,14 @@ msgstr "Закрыто: сначала пройди «%s»."
 msgid "Gesperrt: erst Egons Quest „%s“ erledigen."
 msgstr "Закрыто: сначала выполни задание Эгона «%s»."
 
+msgid "Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)"
+msgstr "Закреплено: не продаётся (Alt+клик: открепить)"
+
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "Закреплено: не продаётся (Ctrl+клик: открепить)"
+
+msgid "Gesperrt: wird nicht verkauft und beim Sortieren nicht bewegt."
+msgstr "Закреплено: не продаётся и не двигается при сортировке."
 
 msgid "Gesprengte Fessel"
 msgstr "Разбитые оковы"
@@ -2430,6 +2460,9 @@ msgstr "Купи что-нибудь в подземелье"
 msgid "Kaufen: %d Gold"
 msgstr "Купить: %d золота"
 
+msgid "Kein Gegner lässt es fallen."
+msgstr "Ни один враг его не роняет."
+
 msgid "Kein Platz"
 msgstr "Нет места"
 
@@ -2480,6 +2513,12 @@ msgstr "Клик или перетащить на вкладку Инвента�
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "Клик: надеть набор · Правый клик: сохранить надетое"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "Клик: купить · перетащить на склад: купить · перетащить сюда со склада: продать"
+
+msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
+msgstr "Клик: сортировать (T) · Правый клик: другой порядок · Alt+клик по предмету: закрепить"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Клик: сортировать (T) · Правый клик: другой порядок · Ctrl+клик по предмету: закрепить"
@@ -2634,6 +2673,12 @@ msgstr "Вывеска лавки"
 msgid "Lager"
 msgstr "Склад"
 
+msgid "Lager: %d Reihen mehr"
+msgstr "Склад: на %d ряда больше"
+
+msgid "Lager: %d Spalten mehr"
+msgstr "Склад: на %d столбца больше"
+
 msgid "Lang und schmal, schwer wie ein Amboss."
 msgstr "Длинный и узкий, тяжёлый как наковальня."
 
@@ -2676,6 +2721,9 @@ msgstr "Роса жизни"
 msgid "Leder"
 msgstr "Кожа"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "Кожа с латунным кольцом. Звенит на бегу."
+
 msgid "Lederstiefel"
 msgstr "Кожаные сапоги"
 
@@ -2690,6 +2738,9 @@ msgstr "Перчатки легенды"
 
 msgid "Legendär"
 msgstr "Легендарный"
+
+msgid "Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)"
+msgstr "Кладёт всё из инвентаря на склад (надёжное место — только с галочкой)"
 
 msgid "Leicht"
 msgstr "Лёгкое"
@@ -3144,6 +3195,9 @@ msgstr "R / ПКМ при перетаскивании: повернуть"
 msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
 msgstr "R: повернуть · Shift+клик: в инвентарь · ПКМ в инвентаре: продать · Ctrl+клик: закрепить · T: сортировать"
 
+msgid "R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"
+msgstr "R: повернуть · Ctrl+клик: на склад / в инвентарь · ПКМ в инвентаре: продать · Alt+клик: закрепить · T: сортировать"
+
 msgid "Rahmenlos"
 msgstr "Без рамки"
 
@@ -3173,6 +3227,9 @@ msgstr "ПКМ по предмету в инвентаре кладёт его �
 
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "ПКМ в инвентаре (Tab): прочитай его — и ты сразу снаружи со всем, что несёшь."
+
+msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
+msgstr "ПКМ: меню · Ctrl+ПКМ: продать · Ctrl+клик: на склад / в инвентарь · R: повернуть · T: сортировать"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Правый клик: продать торговцу · Перетащить: сортировать · Tab: закрыть"
@@ -3534,6 +3591,9 @@ msgstr "Ключи:"
 msgid "Schlüsselform"
 msgstr "Форма для ключей"
 
+msgid "Schlüsseltasche"
+msgstr "Ключница"
+
 msgid "Schmiedehammer"
 msgstr "Кузнечный молот"
 
@@ -3843,6 +3903,9 @@ msgstr "Сортировка: %s"
 msgid "Spardose"
 msgstr "Копилка"
 
+msgid "Sperren"
+msgstr "Закрепить"
+
 msgid "Spielstand %s"
 msgstr "Сохранение %s"
 
@@ -4143,6 +4206,9 @@ msgstr "Шатун-трава"
 msgid "Tausch"
 msgstr "Обмен"
 
+msgid "Tausch bei Egon"
+msgstr "Обмен у Эгона"
+
 msgid "Tausch: Beute gegen Besonderes"
 msgstr "Обмен: добыча на особые вещи"
 
@@ -4317,6 +4383,9 @@ msgstr "Внизу твоя сумка. Туда попадает всё, что
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Между нами, партнёр: финальный босс углей хранит угольный рубин. Принеси его мне, и я покажу дорогу к болоту. Честно!"
 
+msgid "Untersuchen"
+msgstr "Осмотреть"
+
 msgid "Unverwüstlich"
 msgstr "Несокрушимый"
 
@@ -4346,6 +4415,9 @@ msgstr "Продать: %d золота"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "Продать: подойди к торговцу и нажми %s · Tab: закрыть"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Продаёт всю добычу из склада и инвентаря. Остаётся: запертое (Alt+клик), бомбы, ключи, свитки, камни заданий."
 
 msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
 msgstr "Продаёт всю добычу из склада и инвентаря. Остаётся: запертое (Ctrl+клик), бомбы, ключи, свитки, камни заданий."
@@ -4470,6 +4542,9 @@ msgstr "Посох воды"
 msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
 msgstr "Не буди его слишком громко, он просыпается злым. Так я слышал. Я там никогда не был."
 
+msgid "Wegwerfen"
+msgstr "Выбросить"
+
 msgid "Wegwerfen …"
 msgstr "Выбрасываю …"
 
@@ -4508,6 +4583,9 @@ msgstr "Кто это читает: никогда не покупай ниче�
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "Кто тут купит — получит сосульку даром. С моего носа. Честно!"
+
+msgid "Wer lässt es fallen"
+msgstr "Кто роняет"
 
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "Убивший выстрел летит дальше с остатком"
@@ -4568,6 +4646,9 @@ msgstr "Посох ветра"
 
 msgid "Wirbelwind"
 msgstr "Вихрь"
+
+msgid "Wirklich wegwerfen?"
+msgstr "Точно выбросить?"
 
 msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
 msgstr "Эффект: %d %% за выстрел, больше с удачей"
@@ -4784,6 +4865,9 @@ msgstr "Подожги %d бомб"
 
 msgid "Zünde eine Bombe"
 msgstr "Подожги бомбу"
+
+msgid "auch sicherer Platz"
+msgstr "и надёжное место"
 
 msgid "dein Inventar ist fast voll"
 msgstr "инвентарь почти полон"

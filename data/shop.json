@@ -10,6 +10,8 @@
 	"_dungeon_loot_info": "Beute aus den Dungeons, die Egon nach jedem Hebel-Zug zusätzlich verkauft (zählt nicht zu goods_count): count [min, max] Stück, jedes Stück zufällig aus allem, was Gegner der offenen Dungeons fallen lassen (loot.json enemies; ohne Quest-Steine, ohne Beute mit value 0, ohne skip). Preis = value aus loot.json mal price_mult (also teurer, als Egon dafür zahlt). Liegt auf den letzten freien Tisch-Plätzen; ohne Platz im Raster fällt ein Stück weg.",
 	"dungeon_loot": {"count": [0, 4], "price_mult": 1.5, "skip": ["bomb", "key", "iron_key", "gold"]},
 	"roll_prices": [0, 10, 20, 40, 80],
+	"_bubble_info": "bubble = Egons Sprechblase im Laden: eine einzelne Bemerkung verschwindet nach seconds + per_letter je Buchstabe von selbst (ein Klick schließt sie sofort); Egons Führung wartet auf den Klick.",
+	"bubble": {"seconds": 4.0, "per_letter": 0.04},
 	"_lever_confirm_info": "Rückfrage beim Hebel: kostet ein Zug Gold und hat die Dose danach weniger als lever_confirm_below Gold, sagt Egon es einmal; nochmal ziehen = los. 0 = nie fragen.",
 	"lever_confirm_below": 100,
 	"_day_earned_info": "Heimkehr im Laden: Heute verdient = Gold, das nach Hause kam, plus Wert der neuen Beute (was Egon zahlt) seit dem letzten Besuch. Steht show_seconds Sekunden über Egon. Ab greedy_from Gold leuchtet Egon golden auf, hüpft und sagt story.json barks earned.",

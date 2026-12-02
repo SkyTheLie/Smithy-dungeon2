@@ -498,6 +498,39 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - **Rucksäcke:** Die Skills geben keine Rucksäcke mehr. Skill **Rucksack-Platz** (`rucksack`, 2 Stufen, 250/1500 Gold, 2. Stufe ab Moor): je ein Rucksack mehr anbaubar, höchstens `meta.json` `bag.backpack_max` 3. Rucksäcke kommen von Egons Tisch und aus dem Tausch.
 - **Freischalt-Fenster** (`scenes/ui/menus/unlock_popup.gd`, `UnlockPopup`): neues Item als Silhouette auf heller Platte mit Name und Text, Erfolg mit farbigem Pokal; mehrere nacheinander („Nächstes“). Im Dungeon nur bei offenem Tab (`Run._show_unlocks_in_bag`), sonst nur Melodie (`achievement`) und das Fenster wartet (`UnlockPopup.pending`, auch bis in den Laden); Tab zu = es wartet wieder. Im Laden sofort (nicht während Egons Touren). Ersetzt die Banner und die Laden-Meldung oben. Test: `test_unlock_popup`.
 
+## Schlüsseltasche im Dungeon – 2026-12-02 (`ccr-fd52d737-e94rc1`)
+
+- Schlüsseltasche jetzt 1 × 2 groß mit 3 Plätzen innen (Raster 1 × 3, je ein Schlüssel) und `portable: true` (`containers.json`): sie darf ins Inventar und in den sicheren Platz (`Bag.is_piece`/`is_known` nehmen tragbare Behälter, `ShopGoods.is_portable`).
+- Im Run: `Bag.add` legt Schlüssel zuerst in die Tasche (`ShopGoods.box_add_loot`), `Bag.count_of` zählt den Inhalt mit (Schlüssel-Anzeige, Aufheben-Filter), `Bag.remove` nimmt zuletzt aus der Tasche (Türen: `RunState.use_key`, zerbrechliche zuerst). Tod: im Inventar ist die Tasche mit Inhalt weg, im sicheren Platz bleibt sie. Beim Heimkommen zerbrechen zerbrechliche Schlüssel auch in der Tasche (`MetaState.end_run`). Test: `test_containers_trades`.
+
+## Rechtsklick-Menü im Laden – 2026-12-02 (`ccr-fd52d737-e94rc1`)
+
+- Rechtsklick auf ein Teil im Lager, Inventar oder sicheren Platz öffnet `ItemMenu` (`scenes/shop/item_menu.gd`) an der Maus: **Untersuchen** (`ItemInfoWindow`: Bild im Seltenheitsrahmen, Text aus `ShopSlot.describe`, was Egon zahlt, wer es fallen lässt mit Chance (`loot.json` enemies, unbekannte Gegner „???“), wofür Egon es tauscht (`trades.json` give), ob gesperrt), **Sperren/Entsperren** (Lager `StashComfort.toggle_lock`, Inventar `MetaState.toggle_bag_lock`; `Bag.put_place` behält „locked“), **Drehen** (`MetaState.turn_in_stash` / `turn_in_bag`, aus bei quadratischen Teilen), unten rot **Wegwerfen** (zweiter Klick „Wirklich wegwerfen?“, `MetaState.discard` / `discard_from_bag`; nicht für Quest-Steine, Egons Rubin und volle Behälter: `can_discard`). Klick daneben oder Escape schließt.
+- **Strg + Rechtsklick** verkauft sofort (`ItemBoard.sell_clicked`, `BackpackBoard.sell_clicked`); ein einfacher Rechtsklick verkauft nicht mehr. Gesperrtes wird auch aus dem Inventar nicht verkauft. Test: `test_item_menu`.
+
+## Behälter mit Raster, Schlüsseltasche – 2026-12-02 (`ccr-fd52d737-e94rc1`)
+
+- Behälter (`containers.json`) haben statt `slots` ein Raster `grid` = [Breite, Höhe] wie Lager und Inventar: jedes Teil deckt seine Felder (`ShopGoods.piece_size`), liegt mit `x`, `y`, `rot` im Behälter (`StashContainers.container_items` legt alte Listen einmal aus, `ItemGrid.settle`). Rucksäcke im Lager haben ihre eigene Form als Raster. `container_put(uid, index, cell, rot)` (auf ein Feld oder irgendwo, gleiche Beute stapelt bis `stack`), `container_move` (innen verschieben/stapeln), `container_take` (ein Stück zurück ins Lager). `ShopGoods.container_grid`, `cells_used`; Tooltip „Belegt: Felder/Felder“.
+- `ContainerWindow` zeigt den Behälter als `ItemBoard` (ziehen hinein/heraus/innen, R dreht, Strg+Klick = ein Stück zurück ins Lager), steht rechts neben dem Lager und immer ganz auf dem Bildschirm (`Shop._place_container_window`). `ItemBoard.drag_extra` trägt die uid mit.
+- **Schlüsseltasche** (`schluesseltasche`): 1 × 2 im Lager, Raster 2 × 3, Art `key` (neu: `ShopGoods.kind_of` gibt Schlüsseln die Art „key“, Materialbehälter nehmen keine Schlüssel mehr), Schlüssel stapeln bis 3; Tausch bei Egon (2 Sumpfhaut + 1 Moorkern), sobald das Moor (zweiter Dungeon) offen ist. Test: `test_containers_trades`, angepasst `test_home_bag`, `test_backpack_shop`.
+
+## Lager: Icons oben rechts, mitwachsendes Raster – 2026-12-02 (`ccr-fd52d737-e94rc1`)
+
+- Sortieren und Alles verkaufen sind kleine Icon-Knöpfe rechts neben dem Titel „Lager“ (`Shop._icon_button`, Bilder `assets/ui/kit/icon_sort.png`, `icon_sell.png` aus `make_ui_kit.py`); der Text steht im Tooltip (Sortierung, „Sicher? N Gold“). Nach dem ersten Klick auf Alles verkaufen leuchtet das Icon rot-gold, der zweite verkauft.
+- „Kein Platz“ steht jetzt unter dem Raster und nur, wenn dort etwas liegt (`_overflow_column`).
+- Ein durch Tausch breiteres Lager (bis 10 × 14) bekommt kleinere Felder (`STASH_ROOM_W`), es sind 5 Reihen sichtbar (`STASH_VISIBLE_ROWS`), mehr scrollt.
+
+## Laden: Egons Sprechblase, aufgeräumtes Layout – 2026-12-02 (`ccr-fd52d737-e94rc1`)
+
+- `scenes/story/speech_bubble.gd` (`SpeechBubble`, erbt von `DialogBox`): Egon spricht im Laden in einer Blase mit Spitze zu seinem Mund (kein Porträt), X oder Klick auf die Blase schließt sie; eine einzelne Bemerkung (`bark`) verschwindet nach `shop.json` `bubble.seconds` + `per_letter` je Buchstabe von selbst; `speak` (Egons Führung) wartet weiter auf den Klick. Die Blase wächst von ihrer Ecke `anchor` nach oben und links.
+- Layout (`shop.gd` Konstanten `MERCHANT_AT`, `MONEY_BOX_AT`, `STASH_Y`, `LEVER_SCALE`): das feste Sprechfenster zwischen Tisch und Lager ist weg, das Lager rückt nach oben (zeigt bis zu 6 Reihen), Egon steht unten rechts (Blase links von ihm über der Knopfleiste), die Dose unter dem Quest-Platz, der Hebel etwas kleiner mit Preis direkt darunter, über dem Tisch der Titel „Egons Tisch“ (Tooltip erklärt Kaufen/Verkaufen), die lange Erklärung im Reiter Inventar ist jetzt Tooltip am Titel. Test: `test_speech_bubble`.
+
+## Laden: schnell verschieben, Alles einlagern – 2026-12-02 (`ccr-fd52d737-e94rc1`)
+
+- **Strg + Linksklick** verschiebt sofort: im Lager (`ItemBoard.quick_clicked` → `Shop.quick_to_bag`, `MetaState.stash_to_bag_anywhere`) ins Inventar, im Inventar und im sicheren Platz (`BackpackBoard.quick_clicked`, `_safe_board.quick_clicked` → `Shop.quick_to_stash`, `MetaState.bag_to_stash`) ins Lager. Shift+Klick im Lager geht weiter. Kein Platz: Ton „denied“, Egon sagt `no_room`.
+- **Sperren** jetzt mit **Alt + Linksklick** (`ItemBoard.lock_clicked`; vorher Strg), Hinweise und Tooltips angepasst.
+- **Alles einlagern** (Knopf neben dem sicheren Platz im Reiter Inventar, `Shop.store_all` → `MetaState.store_all(with_safe)`): alles aus dem Inventar ins Lager; der sichere Platz nur mit Haken „auch sicherer Platz“ (gemerkt in `settings.cfg` Abschnitt `shop`, `store_safe`). Was nicht passt, bleibt. Test: `test_shop_quick_move`.
+
 ## Händler im Shop-Raum, Gold-Grenze im sicheren Platz – 2026-11-30 (`ccr-fd52d737-e94rc1`)
 
 - `floors.json` `shop.keeper_chance` (0,5): nur in jedem zweiten Shop-Raum steht ein Händler, sonst ist der Stand leer (Meldung beim Betreten). `shop.kinds` (Gewicht, Bild): **Krämer** `items` (ein Item und Vorräte auf Sockeln, wie vorher; nicht ansprechbar), **Reliktehändler** `relics` (`count` = 3 verschiedene Relikte aus schon gefundenen Items, `Dungeon.merchant_relics`; ohne gefundene Items kommt der Ankäufer), **Ankäufer** `buyer` (kauft Beute, Rechtsklick im Handelsfenster). Würfel eigener Zufall je Ebene (`hash(seed, floor, "merchant")`). Seit 2026-11-30: leerer Stand höchstens auf einer Ebene je Run (`shop.max_empty_shops` 1), Reliktehändler auch nur auf einer (`kinds.relics.max_per_run` 1), danach Krämer oder Ankäufer; gemerkt in `RunState.shop_floors` (`shop_floor_open` / `note_shop_floor`; ein vom Admin/Test bestellter Händler zählt nicht). `Dungeon.open_shop(kind)` stellt einen bestimmten Händler hin (Tests, Admin).

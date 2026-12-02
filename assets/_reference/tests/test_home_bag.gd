@@ -83,13 +83,17 @@ func run() -> void:
 	check_eq((script("res://scripts/systems/stash_containers.gd").call("container_items", uid) as Array).size(), 1, "the fur lies in the pouch in the stash")
 	check_eq(meta.call("sell", pouch), 0, "a full pouch is not for sale")
 	# Into the pouch in the stash: more loot.
+	# The pouch is a 2 x 2 grid like the bag: the 2 x 2 fur covers all of it.
+	var containers: Script = script("res://scripts/systems/stash_containers.gd")
 	meta.call("admin_give_loot", "copper_ore")
-	check(script("res://scripts/systems/stash_containers.gd").call("container_put", uid, (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore")), "ore into the pouch")
+	var ore_at: Callable = func() -> int: return (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore")
+	check(not containers.call("container_put", uid, ore_at.call()), "the fur fills the pouch: no room for ore")
+	check(containers.call("container_take", uid, 0), "the fur back into the stash")
+	check(containers.call("container_put", uid, ore_at.call()), "now the ore goes into the pouch")
 	pouch = (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "kraeutertasche")
 	check(meta.call("attach_backpack", pouch, Vector2i(8, 0), false), "attached again")
 	var places: Array = meta.call("bag_places")
-	check(places.any(func(p: Dictionary) -> bool: return p.get("id") == "rat_fur" and int(p["x"]) >= 8), "the fur lies on the pouch again")
-	check(places.any(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore"), "the ore is in the bag")
+	check(places.any(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore" and int(p["x"]) >= 8), "the ore lies on the pouch")
 	# The same kind twice (with a second strap).
 	meta.call("give_piece", {"id": "kraeutertasche", "backpack": true})
 	var second: int = (meta.call("stash") as Array).find_custom(func(p: Dictionary) -> bool: return p.get("id") == "kraeutertasche")
@@ -117,11 +121,13 @@ func _quick_sell(meta: Script, shop: Control, board: Control, area: Rect2i, px: 
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_RIGHT
 	click.pressed = true
+	# Strg + right click sells at once (a plain right click opens the menu).
+	click.ctrl_pressed = true
 	click.position = (Vector2(Vector2i(int(place["x"]), int(place["y"])) - area.position) + Vector2(0.5, 0.5)) * px
 	var box: int = meta.call("box")
 	var count: int = int(place.get("count", 1))
 	board.call("_gui_input", click)
-	check_eq(int(meta.call("box")), box + 3 * count, "a right click sells it")
+	check_eq(int(meta.call("box")), box + 3 * count, "Strg + right click sells it")
 	check(not (meta.call("bag_places") as Array).any(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore" and int(p["x"]) < 1000), "the ore left the bag")
 
 

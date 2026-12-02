@@ -153,6 +153,9 @@ msgstr "达成所有其他成就。"
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "每击败几个敌人恢复半颗心"
 
+msgid "Alles einlagern"
+msgstr "全部存入"
+
 msgid "Alles erreicht!"
 msgstr "全部达成！"
 
@@ -513,6 +516,9 @@ msgstr "你的金币不够"
 msgid "Dafür reicht dein Gold nicht, Partner. Leider, leider."
 msgstr "你的金币不够，伙计。可惜，可惜。"
 
+msgid "Dafür tauscht Egon nichts."
+msgstr "埃贡不拿任何东西换这个。"
+
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "不过每转一次货就更好。条上写着呢，真的！"
 
@@ -798,6 +804,9 @@ msgstr "龙之斗篷"
 msgid "Drachentöter"
 msgstr "屠龙者"
 
+msgid "Drehen"
+msgstr "旋转"
+
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "连续三层未受一次伤害。"
 
@@ -975,11 +984,20 @@ msgstr "埃贡现在没有任务。"
 msgid "Egon hat gesagt, hier unten ist es sicher. Egon hat gelogen. – B."
 msgstr "埃贡说下面很安全。埃贡撒谎了。——B"
 
+msgid "Egon kauft das nicht."
+msgstr "埃贡不收这个。"
+
 msgid "Egon könnte klauen!"
 msgstr "埃贡可能会偷！"
 
 msgid "Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?"
 msgstr "埃贡说他从没来过这儿。那这些烧焦的靴印是谁的？"
+
+msgid "Egon zahlt %d Gold"
+msgstr "埃贡付%d金币"
+
+msgid "Egon zahlt %d Gold (je Stück %d)"
+msgstr "埃贡付%d金币（每个%d）"
 
 msgid "Egon zahlt: %d Gold"
 msgstr "埃贡出价：%d 金币"
@@ -998,6 +1016,9 @@ msgstr "埃贡的灯笼一小时后就灭了。保修期：一小时。"
 
 msgid "Egons Tausch-Angebote ansehen"
 msgstr "查看埃贡的交换报价"
+
+msgid "Egons Tisch"
+msgstr "埃贡的桌子"
 
 msgid "Eigene"
 msgstr "自定义"
@@ -1337,6 +1358,9 @@ msgstr "发现%d件物品（%d / %d）"
 
 msgid "Entdeckt: %d / %d"
 msgstr "已发现：%d / %d"
+
+msgid "Entsperren"
+msgstr "解锁"
 
 msgid "Episch"
 msgstr "史诗"
@@ -1734,8 +1758,14 @@ msgstr "未解锁：先通关%s。"
 msgid "Gesperrt: erst Egons Quest „%s“ erledigen."
 msgstr "未开放：先完成埃贡的任务「%s」。"
 
+msgid "Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)"
+msgstr "已锁定：不会被卖出（Alt+点击：解锁）"
+
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "已锁定：不会被卖出（Ctrl+点击：解锁）"
+
+msgid "Gesperrt: wird nicht verkauft und beim Sortieren nicht bewegt."
+msgstr "已锁定：不会被卖出，整理时也不移动。"
 
 msgid "Gesprengte Fessel"
 msgstr "破碎镣铐"
@@ -2430,6 +2460,9 @@ msgstr "在地牢里买点东西"
 msgid "Kaufen: %d Gold"
 msgstr "购买：%d 金币"
 
+msgid "Kein Gegner lässt es fallen."
+msgstr "没有敌人会掉落它。"
+
 msgid "Kein Platz"
 msgstr "没有空间"
 
@@ -2480,6 +2513,12 @@ msgstr "点击或拖到背包标签：装到背包上"
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "点击：穿上此套装 · 右键：保存当前装备"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "点击：购买 · 拖入仓库：购买 · 从仓库拖到这里：出售"
+
+msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
+msgstr "点击：整理（T）· 右键：切换排序 · Alt+点击物品：锁定"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "点击：整理（T）· 右键：切换排序 · Ctrl+点击物品：锁定"
@@ -2634,6 +2673,12 @@ msgstr "商店招牌"
 msgid "Lager"
 msgstr "仓库"
 
+msgid "Lager: %d Reihen mehr"
+msgstr "仓库：多%d行"
+
+msgid "Lager: %d Spalten mehr"
+msgstr "仓库：多%d列"
+
 msgid "Lang und schmal, schwer wie ein Amboss."
 msgstr "又长又窄，重得像铁砧。"
 
@@ -2676,6 +2721,9 @@ msgstr "生命之露"
 msgid "Leder"
 msgstr "皮革"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "带黄铜环的皮袋。跑起来叮当作响。"
+
 msgid "Lederstiefel"
 msgstr "皮靴"
 
@@ -2690,6 +2738,9 @@ msgstr "传奇手套"
 
 msgid "Legendär"
 msgstr "传说"
+
+msgid "Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)"
+msgstr "把背包里的东西全部放进仓库（勾选后才包括安全位）"
 
 msgid "Leicht"
 msgstr "轻型"
@@ -3144,6 +3195,9 @@ msgstr "拖动时按 R / 右键：旋转"
 msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
 msgstr "R：旋转 · Shift+点击：放入背包 · 背包中右键：出售 · Ctrl+点击：锁定 · T：整理"
 
+msgid "R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"
+msgstr "R：旋转 · Ctrl+点击：放入仓库 / 放入背包 · 背包中右键：出售 · Alt+点击：锁定 · T：整理"
+
 msgid "Rahmenlos"
 msgstr "无边框"
 
@@ -3173,6 +3227,9 @@ msgstr "右键点击背包中的物品放到这里。"
 
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "在背包（Tab）中右键：阅读后立刻带着身上所有东西离开。"
+
+msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
+msgstr "右键：菜单 · Ctrl+右键：出售 · Ctrl+点击：放入仓库 / 放入背包 · R：旋转 · T：整理"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "右键：卖给商人 · 拖动：整理 · Tab：关闭"
@@ -3534,6 +3591,9 @@ msgstr "钥匙："
 msgid "Schlüsselform"
 msgstr "钥匙模具"
 
+msgid "Schlüsseltasche"
+msgstr "钥匙袋"
+
 msgid "Schmiedehammer"
 msgstr "铁匠锤"
 
@@ -3843,6 +3903,9 @@ msgstr "整理：%s"
 msgid "Spardose"
 msgstr "存钱罐"
 
+msgid "Sperren"
+msgstr "锁定"
+
 msgid "Spielstand %s"
 msgstr "存档 %s"
 
@@ -4143,6 +4206,9 @@ msgstr "蹒跚草"
 msgid "Tausch"
 msgstr "交换"
 
+msgid "Tausch bei Egon"
+msgstr "与埃贡交换"
+
 msgid "Tausch: Beute gegen Besonderes"
 msgstr "交换：用战利品换特别物品"
 
@@ -4317,6 +4383,9 @@ msgstr "下面是你的背包。买的东西和从地牢带回来的东西都放
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "跟你说句悄悄话，伙计：余烬的最终首领守着一颗余烬红宝石。拿来给我，我就告诉你去沼泽的路。真的！"
 
+msgid "Untersuchen"
+msgstr "查看"
+
 msgid "Unverwüstlich"
 msgstr "打不死"
 
@@ -4346,6 +4415,9 @@ msgstr "出售：%d金币"
 
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "出售：走到商人身边按 %s · Tab：关闭"
+
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "出售仓库和背包里的全部战利品。保留：已锁定的（Alt+点击）、炸弹、钥匙、卷轴、任务宝石。"
 
 msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
 msgstr "出售仓库和背包里的全部战利品。保留：已锁定的（Ctrl+点击）、炸弹、钥匙、卷轴、任务宝石。"
@@ -4470,6 +4542,9 @@ msgstr "水之杖"
 msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
 msgstr "别太大声吵醒它，它起床气很大。我听说的。我从没去过。"
 
+msgid "Wegwerfen"
+msgstr "丢弃"
+
 msgid "Wegwerfen …"
 msgstr "丢弃中…"
 
@@ -4508,6 +4583,9 @@ msgstr "看到这行字的人：千万别买任何“友情价”的东西！"
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "在这儿买东西送冰柱一根。我鼻子上那根。真的！"
+
+msgid "Wer lässt es fallen"
+msgstr "谁会掉落"
 
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "击杀后射击带着剩余伤害继续飞行"
@@ -4568,6 +4646,9 @@ msgstr "风之杖"
 
 msgid "Wirbelwind"
 msgstr "旋风"
+
+msgid "Wirklich wegwerfen?"
+msgstr "真的丢弃？"
 
 msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
 msgstr "效果：每次射击%d %%，幸运越高越多"
@@ -4784,6 +4865,9 @@ msgstr "点燃%d颗炸弹"
 
 msgid "Zünde eine Bombe"
 msgstr "点燃一颗炸弹"
+
+msgid "auch sicherer Platz"
+msgstr "包括安全位"
 
 msgid "dein Inventar ist fast voll"
 msgstr "你的背包快满了"

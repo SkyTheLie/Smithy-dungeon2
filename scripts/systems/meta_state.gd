@@ -283,8 +283,11 @@ static func detach_backpack(key: String, cell: Vector2i = Vector2i(-1, -1), rot:
 		if not ShopGoods.container_accepts(id, place):
 			return false
 		items.append(place)
-	if items.size() > ShopGoods.container_slots(id):
-		return false
+	# In the backpack's own grid (like the stash); if something has no room there, it stays on.
+	ItemGrid.settle(items, ShopGoods.container_grid(id))
+	for stored: Variant in items:
+		if not ItemGrid.is_placed(stored):
+			return false
 	var own: Array[Dictionary] = stash()
 	var piece: Dictionary = owned_piece({"id": id, "backpack": true, "items": items})
 	if cell == Vector2i(-1, -1):
@@ -1232,6 +1235,13 @@ static func end_run(coins: int, kept: Array[Dictionary], rng: RandomNumberGenera
 		# Fragile keys break when the dungeon is left (loot.json "fragile").
 		if RunState.is_fragile(id):
 			continue
+		# Fragile keys in a key pouch break too.
+		if ShopGoods.is_container(entry):
+			var inside: Array = []
+			for item: Variant in (entry.get("items", []) as Array):
+				if item is Dictionary and not RunState.is_fragile(String((item as Dictionary).get("id", ""))):
+					inside.append(item)
+			entry["items"] = inside
 		# Gear, relics and potions carried along: back onto their cells, else into the stash.
 		if Bag.is_piece(entry):
 			if not bag.put_place(entry) and not bag.add_piece(entry):
@@ -1442,11 +1452,112 @@ static func bag_to_stash(index: int, cell: Vector2i = Vector2i(-1, -1), rot: boo
 	return true
 
 
+## Right click menu in the shop (Sperren): locks bag place `index` at home (not sold by "Alle
+## Beute verkaufen") or unlocks it. Returns whether it is locked now.
+static func toggle_bag_lock(index: int) -> bool:
+	var bag: Bag = bag_model()
+	if index < 0 or index >= bag.size():
+		return false
+	var locked: bool = not bool(bag.places[index].get("locked", false))
+	if locked:
+		bag.places[index]["locked"] = true
+	else:
+		bag.places[index].erase("locked")
+	save_bag(bag)
+	return locked
+
+
+## Right click menu (Drehen): turns stash place `index` by 90 degrees where it lies. false if it
+## is square, has no place in the grid or does not fit turned there.
+static func turn_in_stash(index: int) -> bool:
+	var own: Array[Dictionary] = stash()
+	if index < 0 or index >= own.size() or not ItemGrid.is_placed(own[index]):
+		return false
+	var span: Vector2i = ShopGoods.piece_size(own[index])
+	if span.x == span.y:
+		return false
+	return move_in_stash(index, Vector2i(int(own[index]["x"]), int(own[index]["y"])), not bool(own[index].get("rot", false)))
+
+
+## The same for bag place `index` at home.
+static func turn_in_bag(index: int) -> bool:
+	var bag: Bag = bag_model()
+	var place: Dictionary = bag.get_place(index)
+	if place.is_empty():
+		return false
+	var span: Vector2i = Bag.size_of(place)
+	if span.x == span.y:
+		return false
+	var at := Vector2i(int(place["x"]), int(place["y"]))
+	if not bag.fits_piece(place, at, not bool(place.get("rot", false)), [index]):
+		return false
+	return move_in_bag(index, at, not bool(place.get("rot", false)))
+
+
+## true if `piece` may be thrown away (Wegwerfen): not a quest stone, not Egon's ruby while he
+## waits for it, not a container or backpack with something in it.
+static func can_discard(piece: Dictionary) -> bool:
+	var id: String = String(piece.get("id", ""))
+	if Quests.is_stone(id) or ruby_due_for(id):
+		return false
+	return not (ShopGoods.is_box(piece) and not (piece.get("items", []) as Array).is_empty())
+
+
+## Right click menu (Wegwerfen): destroys stash place `index` (no gold). false if it may not go.
+static func discard(index: int) -> bool:
+	var own: Array[Dictionary] = stash()
+	if index < 0 or index >= own.size() or not can_discard(own[index]):
+		return false
+	own.remove_at(index)
+	write_stash(own)
+	save_game()
+	return true
+
+
+## The same for bag place `index` at home.
+static func discard_from_bag(index: int) -> bool:
+	var bag: Bag = bag_model()
+	var place: Dictionary = bag.get_place(index)
+	if place.is_empty() or not can_discard(place):
+		return false
+	bag.take(index)
+	save_bag(bag)
+	return true
+
+
+## Button "Alles einlagern" in the shop: every place of the bag at home goes into the stash
+## (bag_to_stash, anywhere), the safe place only when `with_safe`. Returns [moved, left]: what did
+## not fit stays in the bag.
+static func store_all(with_safe: bool) -> Array[int]:
+	var moved: int = 0
+	var left: int = 0
+	var skip: Array[Vector2i] = []
+	while true:
+		var bag: Bag = bag_model()
+		var next: int = -1
+		for i in bag.size():
+			var place: Dictionary = bag.get_place(i)
+			var at := Vector2i(int(place["x"]), int(place["y"]))
+			if skip.has(at) or String(place["id"]) == Bag.GOLD or (bag.is_safe(i) and not with_safe):
+				continue
+			next = i
+			break
+		if next < 0:
+			break
+		var place_now: Dictionary = bag.get_place(next)
+		if bag_to_stash(next):
+			moved += 1
+		else:
+			left += 1
+			skip.append(Vector2i(int(place_now["x"]), int(place_now["y"])))
+	return [moved, left]
+
+
 ## Egon buys bag place `index` (like MetaState.sell). Returns the gold (0 = nothing sold).
 static func sell_from_bag(index: int) -> int:
 	var bag: Bag = bag_model()
 	var place: Dictionary = bag.get_place(index)
-	if place.is_empty() or String(place["id"]) == Bag.GOLD or Quests.is_stone(String(place["id"])):
+	if place.is_empty() or String(place["id"]) == Bag.GOLD or Quests.is_stone(String(place["id"])) or bool(place.get("locked", false)):
 		return 0
 	var gold: int = ShopGoods.sell_price(place)
 	StashComfort.remember_sold(place, gold)

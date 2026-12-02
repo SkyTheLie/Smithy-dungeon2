@@ -1,51 +1,59 @@
 class_name ContainerWindow
 extends PanelContainer
-## An open container of the stash (data/containers.json, MetaState.container_*): its name, how
-## full it is and one ShopSlot per place (four in a row). Drag a piece of the stash onto a place =
-## put it in; drag a place into the stash = take one piece out (the stash calls
-## StashContainers.container_take). X closes it. Built in code, the shop places it and calls show_box /
-## refresh after every change. Rules live in MetaState / ShopGoods; this only shows them.
+## An open container of the stash (data/containers.json, StashContainers): its name, how many
+## cells are used and its grid, built like the stash (ItemBoard): every piece covers its cells.
+## Drag a piece of the stash onto the grid = put it in there (R / right mouse button turns it);
+## drag inside = move it (the same loot stacks); drag it into the stash = take one piece out (the
+## stash calls StashContainers.container_take); Strg+click = one piece back into the stash. X
+## closes it. Built in code, the shop places it and calls show_box / refresh after every change.
+## Rules live in StashContainers / ShopGoods; this only shows them.
 
-## Something was put in or taken out (the shop shows everything new).
+## Something was put in, moved or taken out (the shop shows everything new).
 signal changed
 
-const COLUMNS: int = 4
+const CELL: float = 20.0
 
 ## The container shown (its uid in the stash), 0 = none.
 var uid: int = 0
 
 var _title: Label
-var _grid: GridContainer
-var _slots: Array[ShopSlot] = []
+var _board: ItemBoard
 
 
 func _init() -> void:
 	name = "ContainerWindow"
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	add_theme_stylebox_override("panel", ShopSlot.box(Color(0.1, 0.08, 0.07, 0.96), Color(1.0, 0.78, 0.3), 2))
+	add_theme_stylebox_override("panel", UiStyle.panel())
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 3)
 	add_child(column)
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 6)
 	column.add_child(head)
 	_title = Label.new()
 	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_title.add_theme_font_size_override("font_size", 10)
-	_title.add_theme_color_override("font_color", Color(1, 0.86, 0.55))
+	_title.add_theme_color_override("font_color", UiStyle.GOLD)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_title)
 	var close := Button.new()
 	close.name = "Close"
 	close.text = "X"
+	close.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	close.focus_mode = Control.FOCUS_NONE
 	close.add_theme_font_size_override("font_size", 9)
 	close.pressed.connect(close_box)
 	head.add_child(close)
-	_grid = GridContainer.new()
-	_grid.columns = COLUMNS
-	_grid.add_theme_constant_override("h_separation", 2)
-	_grid.add_theme_constant_override("v_separation", 2)
-	column.add_child(_grid)
+	_board = ItemBoard.new()
+	_board.name = "ContainerBoard"
+	_board.cell_px = CELL
+	_board.drag_from = "container"
+	_board.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_board.accepts = func(data: Dictionary) -> bool: return String(data.get("from", "")) in ["stash", "container"]
+	_board.judge = judge
+	_board.dropped.connect(drop)
+	_board.quick_clicked.connect(_take_out)
+	column.add_child(_board)
 	hide()
 
 
@@ -61,58 +69,57 @@ func close_box() -> void:
 	hide()
 
 
-func get_slots() -> Array[ShopSlot]:
-	return _slots
+func get_board() -> ItemBoard:
+	return _board
 
 
-## Builds the places new; closes when the container is gone (sold, …).
+## Shows the container new; closes when it is gone (sold, …).
 func refresh() -> void:
 	var index: int = StashContainers.container_index(uid)
 	if uid <= 0 or index < 0:
 		close_box()
 		return
-	var box: Dictionary = MetaState.stash()[index]
-	var id: String = String(box.get("id", ""))
+	var id: String = String(MetaState.stash()[index].get("id", ""))
 	var items: Array[Dictionary] = StashContainers.container_items(uid)
-	var places: int = ShopGoods.container_slots(id)
-	# A backpack shows its places in its own shape (as wide as it is).
-	_grid.columns = BagLayout.backpack_size(id).x if ShopGoods.is_backpack(box) else COLUMNS
-	_title.text = "%s  %d/%d" % [Language.translate(String(ShopGoods.container_data(id).get("name", id))), items.size(), places]
-	for child: Node in _grid.get_children():
-		child.queue_free()
-	_slots.clear()
-	for i in places:
-		var place := ShopSlot.new()
-		place.name = "Place%d" % i
-		var piece: Dictionary = items[i] if i < items.size() else {}
-		place.show_entry(piece)
-		var slot_index: int = i
-		place.set_drag_forwarding(_drag_out.bind(place, slot_index), _can_drop_in.bind(place), _drop_in)
-		_grid.add_child(place)
-		_slots.append(place)
+	_title.text = "%s  %d/%d" % [Language.translate(String(ShopGoods.container_data(id).get("name", id))), ShopGoods.cells_used(items), ShopGoods.container_slots(id)]
+	_board.drag_extra = {"uid": uid}
+	_board.show_pieces(items, ShopGoods.container_grid(id))
 	reset_size()
 
 
-## Drag data of place `slot` ({from: "container", uid, slot, piece …}); null when empty.
-func _drag_out(_at: Vector2, place: ShopSlot, slot: int) -> Variant:
-	if place.is_empty():
-		return null
-	var piece: Dictionary = place.entry.duplicate()
-	piece["count"] = 1
-	var data: Dictionary = ItemBoard.make_drag(place, "container", slot, piece, false, Vector2i.ZERO, ShopSlot.SIZE.x)
-	data["uid"] = uid
-	return data
+## A piece over the grid: 1 (green) if it goes there, 0 (red) if not.
+func judge(data: Dictionary, cell: Vector2i, rot: bool) -> int:
+	var index: int = int(data.get("index", -1))
+	match String(data.get("from", "")):
+		"stash":
+			return 1 if StashContainers.container_fits(uid, index, cell, rot) else 0
+		"container":
+			if int(data.get("uid", 0)) != uid:
+				return 0
+			var items: Array[Dictionary] = StashContainers.container_items(uid)
+			if index < 0 or index >= items.size():
+				return 0
+			var under: int = ItemGrid.index_at(items, cell)
+			if under >= 0 and under != index and String(items[under].get("id", "")) == String(items[index].get("id", "")):
+				return 1
+			return 1 if ItemGrid.fits(items, StashContainers.container_grid(uid), items[index], cell, rot, [index]) else 0
+	return 0
 
 
-## A piece of the stash over a place: green if it goes in (StashContainers.container_fits), else red.
-func _can_drop_in(_at: Vector2, data: Variant, place: ShopSlot) -> bool:
-	if not data is Dictionary or String((data as Dictionary).get("from", "")) != "stash":
-		return false
-	place.set_drop_hint(1 if StashContainers.container_fits(uid, int((data as Dictionary).get("index", -1))) else 2)
-	return true
-
-
-func _drop_in(_at: Vector2, data: Variant) -> void:
-	var done: bool = StashContainers.container_put(uid, int((data as Dictionary).get("index", -1)))
+## Dropped on the grid: from the stash = put in there, from inside = move.
+func drop(data: Dictionary, cell: Vector2i, rot: bool) -> void:
+	var index: int = int(data.get("index", -1))
+	var done: bool = false
+	if String(data.get("from", "")) == "stash":
+		done = StashContainers.container_put(uid, index, cell, rot)
+	elif String(data.get("from", "")) == "container" and int(data.get("uid", 0)) == uid:
+		done = StashContainers.container_move(uid, index, cell, rot)
 	AudioManager.play_sound("pickup" if done else "denied", 1.2)
+	changed.emit()
+
+
+## Strg+click on a piece: one of it back into the stash, wherever there is room.
+func _take_out(index: int) -> void:
+	var done: bool = StashContainers.container_take(uid, index)
+	AudioManager.play_sound("pickup" if done else "denied", 0.9)
 	changed.emit()
