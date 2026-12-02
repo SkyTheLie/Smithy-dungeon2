@@ -2070,6 +2070,9 @@ msgstr "شبح دخمه"
 msgid "Gruftschild"
 msgstr "سپر دخمه"
 
+msgid "Grund-Leben: %d · Schaden: %d"
+msgstr "جان پایه: %d · آسیب: %d"
+
 msgid "Größere Bomben und drei Bomben"
 msgstr "بمب‌های بزرگ‌تر و سه بمب"
 
@@ -2709,8 +2712,8 @@ msgstr "گولم گدازه"
 msgid "Lavahund"
 msgstr "سگ گدازه"
 
-msgid "Leben: %d · Schaden: %d"
-msgstr "جان: %d · آسیب: %d"
+msgid "Leben in %s: %s"
+msgstr "جان در %s: %s"
 
 msgid "Lebendiger Wind"
 msgstr "باد زنده"

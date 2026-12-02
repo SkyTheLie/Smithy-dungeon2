@@ -2070,6 +2070,9 @@ msgstr "Crypt Wraith"
 msgid "Gruftschild"
 msgstr "Crypt Shield"
 
+msgid "Grund-Leben: %d · Schaden: %d"
+msgstr "Base life: %d · Damage: %d"
+
 msgid "Größere Bomben und drei Bomben"
 msgstr "Bigger bombs and three bombs"
 
@@ -2709,8 +2712,8 @@ msgstr "Lava Golem"
 msgid "Lavahund"
 msgstr "Lava Hound"
 
-msgid "Leben: %d · Schaden: %d"
-msgstr "Life: %d · Damage: %d"
+msgid "Leben in %s: %s"
+msgstr "Life in %s: %s"
 
 msgid "Lebendiger Wind"
 msgstr "Living Wind"

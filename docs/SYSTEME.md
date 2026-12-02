@@ -448,6 +448,7 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - `Progress.meet_enemy / has_met / met_enemies` (`user://progress.cfg` `enemies`): beim ersten Kill eines Gegners (`Dungeon._on_enemy_died`).
 - `LexiconWindow`: Reiter „Items“ (wie vorher) und „Gegner“ (nach Smithy): Gegner nach Dungeon gruppiert, besiegte mit Bild, Leben, Schaden, Tempo, Boss, Beute (`loot.json` mit Chance) und Fundort; sonst Silhouette und „???“.
 - Seit 2026-11-30 (`feature/brett-gegner-lexikon`): Die Gegner-Bilder auf dem Brett sind Knöpfe; ein Klick öffnet das Lexikon über dem Brett (`DungeonBoard.open_lexicon`, Fenster wird beim ersten Klick neben dem Brett angelegt) beim Gegner-Reiter mit dessen Seite (`LexiconWindow.point_at_enemy`, wie die Lexikon-Links in Smithy): Feld eingerahmt und ins Bild gescrollt, ein noch nicht besiegter Gegner wackelt rot („???“). Esc schließt erst das Lexikon, dann das Brett; geht das Brett zu, geht das Lexikon mit.
+- Seit 2026-12-02 (`feature/lexikon-leben`): Das Lexikon zeigt „Grund-Leben“ (`enemies.json` `hp`) und darunter je Dungeon, in dem der Gegner vorkommt, „Leben in <Dungeon>: 5.4–8.4“ (`LexiconWindow.enemy_hp_lines`, `Content.enemy_hp_range`: `hp` × `hp_mult` der Ebene × `hp_mult` des Dungeons, niedrigste bis höchste Ebene mit diesem Gegner, End-Boss auf der letzten; Anführer ×4 nicht mitgezählt). Rechnung wie `Enemy.setup`. Im Dungeon selbst gibt es kein Lexikon.
 
 ## Mehr Rückmeldung in der Oberfläche („Juice“) – 2026-11-27
 

@@ -329,10 +329,27 @@ func _show_enemy(id: String) -> void:
 	var lines: Array[String] = []
 	if String(data.get("ai", "")) == "boss":
 		lines.append(Language.translate("Boss"))
-	lines.append(Language.translate("Leben: %d · Schaden: %d") % [int(data.get("hp", 0)), int(data.get("damage", 0))])
+	lines.append(Language.translate("Grund-Leben: %d · Schaden: %d") % [int(data.get("hp", 0)), int(data.get("damage", 0))])
 	lines.append(Language.translate("Tempo: %s") % PauseMenu.format_number(float(data.get("speed", 0.0))))
+	lines.append_array(enemy_hp_lines(id))
 	_desc.text = "\n".join(lines)
 	_extra.text = (enemy_loot_text(id) + "\n" + enemy_home_text(id)).strip_edges()
+
+
+## The life it really has, one line per dungeon where it comes: "Leben in Wispernde Wiese:
+## 5.4–8.4" (one number when it is the same on every floor; Content.enemy_hp_range).
+static func enemy_hp_lines(id: String) -> Array[String]:
+	var lines: Array[String] = []
+	for dungeon_id: String in Content.dungeons():
+		var hp: Vector2 = Content.enemy_hp_range(id, dungeon_id)
+		if hp == Vector2.ZERO:
+			continue
+		var low: String = PauseMenu.format_number(hp.x)
+		var high: String = PauseMenu.format_number(hp.y)
+		var span: String = low if low == high else "%s–%s" % [low, high]
+		var dungeon_name: String = Language.translate(String(Content.dungeon(dungeon_id).get("name", dungeon_id)))
+		lines.append(Language.translate("Leben in %s: %s") % [dungeon_name, span])
+	return lines
 
 
 ## "Beute: Rattenfell (100 %), Rubin (50 %)" ("" without loot).
