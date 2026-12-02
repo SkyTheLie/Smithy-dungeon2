@@ -81,7 +81,7 @@ func _ready() -> void:
 
 
 ## The 3D view gets the aspect ratio from the settings (DisplaySettings.view_fit): it is drawn
-## that wide and stretched sideways over the whole screen, like "4:3 gestreckt" in CS2.
+## that wide and stretched sideways over the whole screen, like "4:3 gestreckt" in CS2; the HUD too.
 func fit_view() -> void:
 	var view: SubViewportContainer = $View
 	var area: Vector2 = get_viewport().get_visible_rect().size
@@ -90,6 +90,8 @@ func fit_view() -> void:
 	view.position = Vector2.ZERO
 	view.scale = fit[1]
 	view.size = fit[0]
+	# The HUD is stretched the same way (as in CS2).
+	hud.fit_screen(fit[0], fit[1])
 
 
 func _capture_mouse() -> void:

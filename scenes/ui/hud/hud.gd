@@ -54,7 +54,10 @@ var ammo_label: Label
 var _low_tween: Tween
 const LOW_LIFE_HALVES: int = 2
 const POPUP_TIME: float = 1.6
-@onready var _crosshair: Crosshair = $Crosshair
+## Everything of the HUD lies on this area: it gets the size and stretch of the 3D view
+## (fit_screen, e.g. 4:3 stretched like in CS2).
+@onready var screen: Control = $Screen
+@onready var _crosshair: Crosshair = $Screen/Crosshair
 @onready var _hearts: HeartBar = %Hearts
 @onready var _bombs: Label = %Bombs
 @onready var _keys: Label = %Keys
@@ -99,7 +102,7 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	_stat_list = StatList.new()
 	_bombs.get_parent().get_parent().add_child(_stat_list)
 	_dps_meter = DpsMeter.new()
-	add_child(_dps_meter)
+	screen.add_child(_dps_meter)
 	dungeon.enemy_damaged.connect(func(_enemy: Enemy, amount: float, _killed: bool) -> void: _dps_meter.add_hit(amount))
 	_build_talk_prompt()
 	_build_loot_popups()
@@ -122,6 +125,14 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	show_banner(Language.translate("Ebene %d") % number, area)
 	_fade.color.a = 1.0
 	create_tween().tween_property(_fade, "color:a", 0.0, 0.6)
+
+
+## Size and stretch of the HUD, like the 3D view (RunScene.fit_view, DisplaySettings.view_fit).
+func fit_screen(area_size: Vector2, stretch: Vector2) -> void:
+	screen.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	screen.position = Vector2.ZERO
+	screen.scale = stretch
+	screen.size = area_size
 
 
 ## The DPS meter (tests).
@@ -198,7 +209,7 @@ func _build_loot_popups() -> void:
 	_loot_popups.offset_right = -10
 	_loot_popups.offset_top = -10
 	_loot_popups.offset_bottom = 90
-	add_child(_loot_popups)
+	screen.add_child(_loot_popups)
 
 
 ## "+2 Rattenfell" in the rarity colour of the loot: pops in, stays, fades.
@@ -246,7 +257,7 @@ func _build_low_life() -> void:
 	_low_life.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_low_life.modulate.a = 0.0
 	_low_life.hide()
-	add_child(_low_life)
+	screen.add_child(_low_life)
 	move_child(_low_life, 0)
 
 
@@ -266,7 +277,7 @@ func _build_ammo() -> void:
 	ammo_label.offset_bottom = -6.0
 	ammo_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ammo_label.hide()
-	add_child(ammo_label)
+	screen.add_child(ammo_label)
 	player.weapon.rifle.ammo_changed.connect(_on_ammo_changed)
 
 
@@ -337,7 +348,7 @@ func _build_talk_prompt() -> void:
 	talk_prompt.offset_right = 160
 	talk_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	talk_prompt.hide()
-	add_child(talk_prompt)
+	screen.add_child(talk_prompt)
 
 
 ## Shows the first potion taken along (none: the row is hidden).
@@ -394,7 +405,7 @@ func show_guide(text: String) -> void:
 		_guide_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_guide_label.custom_minimum_size = Vector2(260, 0)
 		guide_box.add_child(_guide_label)
-		add_child(guide_box)
+		screen.add_child(guide_box)
 	guide_box.visible = not text.is_empty()
 	if text.is_empty():
 		return

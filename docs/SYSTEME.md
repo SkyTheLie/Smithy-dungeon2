@@ -424,7 +424,7 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 ## Seitenverhältnis (gestreckt wie in CS2) – 2026-12-02
 
 - Einstellungen → Grafik → „Seitenverhältnis“: Wie Bildschirm (Standard), 16:9, 16:10, 4:3, 5:4 gestreckt (`DisplaySettings.ASPECTS`, gespeichert `display/aspect`).
-- Die 3D-Welt wird 360 px hoch und so breit wie das Verhältnis gezeichnet (4:3 = 480 × 360) und dann seitlich über den ganzen Bildschirm gestreckt (`DisplaySettings.view_fit`, `RunScene.fit_view`: Größe und `scale` des `SubViewportContainer` „View“). Sichtfeld bleibt senkrecht gleich, also sieht man bei 4:3 seitlich weniger, alles wirkt breiter. HUD und Menüs bleiben ungestreckt.
+- Die 3D-Welt wird 360 px hoch und so breit wie das Verhältnis gezeichnet (4:3 = 480 × 360) und dann seitlich über den ganzen Bildschirm gestreckt (`DisplaySettings.view_fit`, `RunScene.fit_view`: Größe und `scale` des `SubViewportContainer` „View“). Sichtfeld bleibt senkrecht gleich, also sieht man bei 4:3 seitlich weniger, alles wirkt breiter. Der HUD wird genauso gestreckt (alle Anzeigen liegen in `HUD/Screen`, `Hud.fit_screen`; im Code gebaute Anzeigen kommen mit `screen.add_child` dorthin). Inventar (Tab), Pause-Menü und End-Bildschirm bleiben ungestreckt.
 - Ändert sich das Fenster oder die Einstellung (`Game.aspect_changed`), passt sich die Ansicht sofort an.
 - Einstellungs-Seiten scrollen jetzt in fester Höhe (`PAGE_SIZE` 320 × 240), damit jeder Reiter auf den Bildschirm passt (Steuerung war 435 px hoch).
 
