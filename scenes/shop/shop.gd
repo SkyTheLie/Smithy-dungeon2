@@ -58,7 +58,9 @@ const SCREEN := Vector2(640, 360)
 const TABLE_CELL: float = 20.0
 const STASH_CELL: float = 26.0
 ## Rows of the stash shown at once; more rows (trades.json stash_rows) scroll.
-const STASH_VISIBLE_ROWS: int = 6
+const STASH_VISIBLE_ROWS: int = 5
+## Width the stash grid may take (with its scroll bar); a wider stash gets smaller cells.
+const STASH_ROOM_W: float = 236.0
 ## Room for the bag and its backpacks in the Inventar tab (the cells shrink to fit).
 const BAG_ROOM := Vector2(212, 140)
 ## Where the things right of the wide left column start.
@@ -84,6 +86,8 @@ var _stash_board: ItemBoard
 var _stash_scroll: ScrollContainer
 ## Pieces of the stash without room in the grid ("Kein Platz"), as single places.
 var _overflow: HFlowContainer
+## The column "Kein Platz" with _overflow (hidden while nothing lies there).
+var _overflow_column: VBoxContainer
 var _overflow_slots: Dictionary[int, ShopSlot] = {}
 var _hero: HeroPanel
 var _hero_stats: HeroStats
@@ -593,10 +597,15 @@ func _build_stash() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 2)
 	row.add_child(column)
+	# Header: "Lager" left, the small icons Sortieren and Alles verkaufen right.
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 3)
+	column.add_child(header)
 	var title := _label(Language.translate("Lager"), 10, Color(1, 0.86, 0.55))
 	title.add_theme_constant_override("outline_size", 0)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(title)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(title)
 	_stash_board = ItemBoard.new()
 	_stash_board.name = "StashBoard"
 	_stash_board.cell_px = STASH_CELL
@@ -613,12 +622,7 @@ func _build_stash() -> void:
 	_stash_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	column.add_child(_stash_scroll)
 	_stash_scroll.add_child(_stash_board)
-	_sort_button = Button.new()
-	_sort_button.name = "SortButton"
-	_sort_button.focus_mode = Control.FOCUS_NONE
-	_sort_button.add_theme_font_size_override("font_size", 8)
-	_sort_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_sort_button.tooltip_text = Language.translate("Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren")
+	_sort_button = _icon_button("SortButton", "res://assets/ui/kit/icon_sort.png")
 	_sort_button.pressed.connect(sort_stash)
 	_sort_button.gui_input.connect(func(event: InputEvent) -> void:
 		var click := event as InputEventMouseButton
@@ -626,32 +630,27 @@ func _build_stash() -> void:
 			StashComfort.next_sort_mode()
 			_refresh_sort_button())
 	_refresh_sort_button()
-	_sell_all_button = Button.new()
-	_sell_all_button.name = "SellAllButton"
-	_sell_all_button.focus_mode = Control.FOCUS_NONE
-	_sell_all_button.add_theme_font_size_override("font_size", 8)
-	_sell_all_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_sell_all_button.tooltip_text = Language.translate("Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine.")
+	_sell_all_button = _icon_button("SellAllButton", "res://assets/ui/kit/icon_sell.png")
 	_sell_all_button.pressed.connect(sell_all_loot)
+	_refresh_sell_all_button()
+	header.add_child(_sort_button)
+	header.add_child(_sell_all_button)
+	# Under the grid, only when something lies there: what has no room in the stash.
 	var side := VBoxContainer.new()
+	side.name = "OverflowColumn"
 	side.add_theme_constant_override("separation", 2)
-	row.add_child(side)
-	side.add_child(_sort_button)
-	side.add_child(_sell_all_button)
+	column.add_child(side)
+	_overflow_column = side
 	var none := _label(Language.translate("Kein Platz"), 9, Color(1.0, 0.55, 0.45))
 	none.add_theme_constant_override("outline_size", 0)
 	none.tooltip_text = Language.translate("Hier liegt, was nicht ins Lager passt. Mach Platz oder verkauf es.")
 	none.mouse_filter = Control.MOUSE_FILTER_STOP
 	side.add_child(none)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(100, 4 * STASH_CELL - 26)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	side.add_child(scroll)
 	_overflow = HFlowContainer.new()
-	_overflow.custom_minimum_size = Vector2(96, 0)
+	_overflow.custom_minimum_size = Vector2(5 * STASH_CELL, 0)
 	_overflow.add_theme_constant_override("h_separation", 3)
 	_overflow.add_theme_constant_override("v_separation", 3)
-	scroll.add_child(_overflow)
+	side.add_child(_overflow)
 
 
 func get_hero_stats() -> HeroStats:
@@ -857,7 +856,9 @@ func sell_all_loot() -> void:
 		return
 	if not _sell_all_asked:
 		_sell_all_asked = true
-		_sell_all_button.text = Language.translate("Sicher? %d Gold") % int(offer["gold"])
+		# Asked once: the icon glows red-gold, a second click sells (the tooltip says how much).
+		_sell_all_button.modulate = Color(1.6, 0.9, 0.5)
+		_sell_all_button.tooltip_text = Language.translate("Sicher? %d Gold") % int(offer["gold"])
 		var ask: String = Language.translate(String((Content.story("barks") as Dictionary).get("sell_all_ask", "")))
 		_dialog.bark(ask % [int(offer["pieces"]), int(offer["gold"])])
 		AudioManager.play_sound("denied", 1.2)
@@ -871,7 +872,20 @@ func sell_all_loot() -> void:
 
 func _refresh_sell_all_button() -> void:
 	_sell_all_asked = false
-	_sell_all_button.text = Language.translate("Alle Beute verkaufen")
+	_sell_all_button.modulate = Color.WHITE
+	_sell_all_button.tooltip_text = Language.translate("Alle Beute verkaufen") + "\n" + Language.translate("Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine.")
+
+
+## A small square button with a picture of the UI kit (the text is in its tooltip).
+func _icon_button(button_name: String, icon_path: String) -> Button:
+	var button := Button.new()
+	button.name = button_name
+	button.focus_mode = Control.FOCUS_NONE
+	button.icon = load(icon_path) as Texture2D
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.custom_minimum_size = Vector2(20, 18)
+	button.add_theme_constant_override("h_separation", 0)
+	return button
 
 
 func _refresh_sort_button() -> void:
@@ -881,7 +895,7 @@ func _refresh_sort_button() -> void:
 			mode = Language.translate("Seltenheit")
 		"value":
 			mode = Language.translate("Wert")
-	_sort_button.text = Language.translate("Sortieren: %s") % mode
+	_sort_button.tooltip_text = Language.translate("Sortieren: %s") % mode + "\n" + Language.translate("Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren")
 
 
 ## Strg+click (or Shift+click) on a stash piece: into the inventory wherever it fits first.
@@ -1040,11 +1054,14 @@ func _show_unlocks() -> void:
 func _refresh_inventory() -> void:
 	var own: Array[Dictionary] = MetaState.stash()
 	var grid: Vector2i = MetaState.stash_grid()
+	# A stash made wider by trades gets smaller cells, so it keeps to its room.
+	var extra_width: float = 8.0 if grid.y > STASH_VISIBLE_ROWS else 0.0
+	var cell: float = minf(STASH_CELL, floorf((STASH_ROOM_W - extra_width) / float(maxi(1, grid.x))))
+	_stash_board.cell_px = cell
 	_stash_board.show_pieces(own, grid)
 	# Up to STASH_VISIBLE_ROWS rows are shown; the scroll bar appears only for more.
-	var extra_width: float = 8.0 if grid.y > STASH_VISIBLE_ROWS else 0.0
 	_stash_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if grid.y > STASH_VISIBLE_ROWS else ScrollContainer.SCROLL_MODE_DISABLED
-	_stash_scroll.custom_minimum_size = Vector2(grid.x * STASH_CELL + extra_width, mini(grid.y, STASH_VISIBLE_ROWS) * STASH_CELL)
+	_stash_scroll.custom_minimum_size = Vector2(grid.x * cell + extra_width, mini(grid.y, STASH_VISIBLE_ROWS) * cell)
 	for child: Node in _overflow.get_children():
 		child.queue_free()
 	_overflow_slots.clear()
@@ -1060,6 +1077,9 @@ func _refresh_inventory() -> void:
 			return ItemBoard.make_drag(place, "stash", index, piece, false, Vector2i.ZERO, STASH_CELL), Callable(), Callable())
 		_overflow.add_child(place)
 		_overflow_slots[i] = place
+	# "Kein Platz" only while something lies there; the stash panel fits its contents.
+	_overflow_column.visible = not _overflow_slots.is_empty()
+	_stash_panel.reset_size()
 	if _container_window.visible:
 		_container_window.refresh()
 	_refresh_quest_place()

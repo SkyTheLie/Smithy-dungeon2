@@ -485,6 +485,12 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - **Rucksäcke:** Die Skills geben keine Rucksäcke mehr. Skill **Rucksack-Platz** (`rucksack`, 2 Stufen, 250/1500 Gold, 2. Stufe ab Moor): je ein Rucksack mehr anbaubar, höchstens `meta.json` `bag.backpack_max` 3. Rucksäcke kommen von Egons Tisch und aus dem Tausch.
 - **Freischalt-Fenster** (`scenes/ui/menus/unlock_popup.gd`, `UnlockPopup`): neues Item als Silhouette auf heller Platte mit Name und Text, Erfolg mit farbigem Pokal; mehrere nacheinander („Nächstes“). Im Dungeon nur bei offenem Tab (`Run._show_unlocks_in_bag`), sonst nur Melodie (`achievement`) und das Fenster wartet (`UnlockPopup.pending`, auch bis in den Laden); Tab zu = es wartet wieder. Im Laden sofort (nicht während Egons Touren). Ersetzt die Banner und die Laden-Meldung oben. Test: `test_unlock_popup`.
 
+## Lager: Icons oben rechts, mitwachsendes Raster – 2026-12-02 (`ccr-fd52d737-e94rc1`)
+
+- Sortieren und Alles verkaufen sind kleine Icon-Knöpfe rechts neben dem Titel „Lager“ (`Shop._icon_button`, Bilder `assets/ui/kit/icon_sort.png`, `icon_sell.png` aus `make_ui_kit.py`); der Text steht im Tooltip (Sortierung, „Sicher? N Gold“). Nach dem ersten Klick auf Alles verkaufen leuchtet das Icon rot-gold, der zweite verkauft.
+- „Kein Platz“ steht jetzt unter dem Raster und nur, wenn dort etwas liegt (`_overflow_column`).
+- Ein durch Tausch breiteres Lager (bis 10 × 14) bekommt kleinere Felder (`STASH_ROOM_W`), es sind 5 Reihen sichtbar (`STASH_VISIBLE_ROWS`), mehr scrollt.
+
 ## Laden: Egons Sprechblase, aufgeräumtes Layout – 2026-12-02 (`ccr-fd52d737-e94rc1`)
 
 - `scenes/story/speech_bubble.gd` (`SpeechBubble`, erbt von `DialogBox`): Egon spricht im Laden in einer Blase mit Spitze zu seinem Mund (kein Porträt), X oder Klick auf die Blase schließt sie; eine einzelne Bemerkung (`bark`) verschwindet nach `shop.json` `bubble.seconds` + `per_letter` je Buchstabe von selbst; `speak` (Egons Führung) wartet weiter auf den Klick. Die Blase wächst von ihrer Ecke `anchor` nach oben und links.
