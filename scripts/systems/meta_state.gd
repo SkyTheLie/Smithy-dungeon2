@@ -1235,6 +1235,13 @@ static func end_run(coins: int, kept: Array[Dictionary], rng: RandomNumberGenera
 		# Fragile keys break when the dungeon is left (loot.json "fragile").
 		if RunState.is_fragile(id):
 			continue
+		# Fragile keys in a key pouch break too.
+		if ShopGoods.is_container(entry):
+			var inside: Array = []
+			for item: Variant in (entry.get("items", []) as Array):
+				if item is Dictionary and not RunState.is_fragile(String((item as Dictionary).get("id", ""))):
+					inside.append(item)
+			entry["items"] = inside
 		# Gear, relics and potions carried along: back onto their cells, else into the stash.
 		if Bag.is_piece(entry):
 			if not bag.put_place(entry) and not bag.add_piece(entry):

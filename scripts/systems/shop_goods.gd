@@ -221,6 +221,65 @@ static func container_grid(id: String) -> Vector2i:
 	return Vector2i(maxi(1, int(cells[0])), maxi(1, int(cells[1])))
 
 
+## true for a container that may go into the bag and the dungeon (containers.json "portable").
+static func is_portable(piece: Dictionary) -> bool:
+	return is_container(piece) and bool(container_data(String(piece.get("id", ""))).get("portable", false))
+
+
+## Loot `id` into `box` (a container piece with "items", e.g. the key pouch in the bag): onto its
+## stacks with room, then onto free cells of its grid. Returns how many went in (0 = wrong kind
+## or full).
+static func box_add_loot(box: Dictionary, id: String, count: int) -> int:
+	var box_id: String = String(box.get("id", ""))
+	if count <= 0 or not container_accepts(box_id, {"id": id, "count": 1}):
+		return 0
+	var items: Array = (box.get("items", []) as Array).duplicate(true)
+	var stack: int = container_stack(box_id, id)
+	var grid: Vector2i = container_grid(box_id)
+	var left: int = count
+	for item: Variant in items:
+		var entry: Dictionary = item
+		if left > 0 and String(entry.get("id", "")) == id and int(entry.get("count", 1)) < stack:
+			var put: int = mini(left, stack - int(entry.get("count", 1)))
+			entry["count"] = int(entry.get("count", 1)) + put
+			left -= put
+	while left > 0:
+		var spot: Dictionary = ItemGrid.free_spot(items, grid, {"id": id, "count": 1})
+		if spot.is_empty():
+			break
+		var put: int = mini(left, stack)
+		items.append({"id": id, "count": put, "x": int(spot["x"]), "y": int(spot["y"]), "rot": bool(spot["rot"])})
+		left -= put
+	box["items"] = items
+	return count - left
+
+
+## How many of loot `id` lie in `box`.
+static func box_count(box: Dictionary, id: String) -> int:
+	var total: int = 0
+	for item: Variant in (box.get("items", []) as Array):
+		if item is Dictionary and String((item as Dictionary).get("id", "")) == id:
+			total += int((item as Dictionary).get("count", 1))
+	return total
+
+
+## Takes up to `amount` of loot `id` out of `box`. Returns how many came out.
+static func box_take(box: Dictionary, id: String, amount: int) -> int:
+	var items: Array = (box.get("items", []) as Array).duplicate(true)
+	var left: int = amount
+	for i in range(items.size() - 1, -1, -1):
+		var entry: Dictionary = items[i]
+		if left <= 0 or String(entry.get("id", "")) != id:
+			continue
+		var taken: int = mini(left, int(entry.get("count", 1)))
+		entry["count"] = int(entry.get("count", 1)) - taken
+		left -= taken
+		if int(entry["count"]) <= 0:
+			items.remove_at(i)
+	box["items"] = items
+	return amount - left
+
+
 ## How many cells the pieces of `items` cover (each its piece_size).
 static func cells_used(items: Variant) -> int:
 	var used: int = 0

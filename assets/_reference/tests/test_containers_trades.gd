@@ -242,13 +242,17 @@ func _trade_tab() -> void:
 	await process_frame
 
 
-## The key pouch (Schlüsseltasche): 1 × 2 in the stash, a 2 × 3 grid for keys only; a trade once
-## the second dungeon (Moor) is open.
+## The key pouch (Schlüsseltasche): 1 × 2 in the stash, three places inside (one key each); a trade once
+## the second dungeon (Moor) is open; it goes into the dungeon (inventory or safe place): picked
+## up keys go into it, doors use them, fragile ones break at home, dying loses it unless it lies
+## in the safe place.
 func _key_pouch() -> void:
 	var data: Dictionary = goods.call("container_data", "schluesseltasche")
 	check_eq(String(data.get("kind", "")), "key", "the key pouch holds keys")
 	check_eq(goods.call("piece_size", {"id": "schluesseltasche", "container": true}), Vector2i(1, 2), "1 x 2 in the stash")
-	check_eq(goods.call("container_grid", "schluesseltasche"), Vector2i(2, 3), "a 2 x 3 grid inside")
+	check_eq(goods.call("container_grid", "schluesseltasche"), Vector2i(1, 3), "three places inside (1 x 3)")
+	check(goods.call("is_portable", {"id": "schluesseltasche", "container": true}), "it may go into the dungeon")
+	check(not goods.call("is_portable", {"id": "materialbeutel", "container": true}), "a material bag may not")
 	var offer: Dictionary = {}
 	for entry: Dictionary in script("res://scripts/systems/trades.gd").call("all"):
 		if (entry.get("get", {}) as Dictionary).get("container", "") == "schluesseltasche":
@@ -266,5 +270,36 @@ func _key_pouch() -> void:
 	check(containers.call("container_put", uid, _index_of("iron_key")), "an iron key goes in")
 	check(containers.call("container_put", uid, _index_of("iron_key")), "and a second")
 	var items: Array = containers.call("container_items", uid)
-	check_eq(items.size(), 1, "keys stack in the pouch")
-	check_eq(int((items[0] as Dictionary).get("count", 0)), 2, "two on one cell")
+	check_eq(items.size(), 2, "one key per place")
+	_key_pouch_in_dungeon(uid)
+
+
+func _key_pouch_in_dungeon(uid: int) -> void:
+	var pouch_index: int = _index_of("schluesseltasche")
+	check(meta.call("stash_fits_bag", pouch_index, Vector2i.ZERO, false), "the key pouch goes into the inventory")
+	check(meta.call("stash_to_bag", pouch_index, Vector2i.ZERO, false), "into the inventory")
+	var places: Array = meta.call("bag_places")
+	var pouch: Dictionary = places[places.find_custom(func(p: Dictionary) -> bool: return p.get("id") == "schluesseltasche")]
+	check_eq(int(goods.call("box_count", pouch, "iron_key")), 2, "with its keys")
+	# A run with it: keys count, new keys go into it, a door takes one from it.
+	var run_state: Object = script("res://scripts/systems/run_state.gd").new(5)
+	var bag: Object = run_state.get("bag")
+	bag.call("clear")
+	check(bag.call("put_place", pouch.duplicate(true)), "the pouch lies in the bag of the run")
+	check_eq(int(run_state.get("keys")), 2, "its keys count")
+	var left: int = bag.call("add", "key", 1)
+	check_eq(left, 0, "a picked up key fits")
+	var in_bag: Dictionary = (bag.get("places") as Array)[0]
+	check_eq(int(goods.call("box_count", in_bag, "key")), 1, "it went into the pouch")
+	check(run_state.call("use_key"), "a door takes a key")
+	check_eq(int(goods.call("box_count", in_bag, "key")), 0, "the fragile one first, out of the pouch")
+	check_eq(int(run_state.get("keys")), 2, "two left")
+	# Dying: in the bag it is lost, in the safe place it stays.
+	var lost: Array = bag.call("lose_unsafe")
+	check(not (lost as Array).any(func(p: Dictionary) -> bool: return p.get("id") == "schluesseltasche"), "dying with it in the bag: gone")
+	var safe_bag: Object = script("res://scripts/systems/bag.gd").new()
+	var in_safe: Dictionary = pouch.duplicate(true)
+	in_safe.merge({"x": (safe_bag.get("SAFE_ORIGIN") as Vector2i).x, "y": 0, "rot": false}, true)
+	check(safe_bag.call("put_place", in_safe), "the pouch in the safe place")
+	var kept: Array = safe_bag.call("lose_unsafe")
+	check((kept as Array).any(func(p: Dictionary) -> bool: return p.get("id") == "schluesseltasche"), "dying with it in the safe place: kept")
