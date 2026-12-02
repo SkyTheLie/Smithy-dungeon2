@@ -1082,8 +1082,20 @@ func _refresh_inventory() -> void:
 	_stash_panel.reset_size()
 	if _container_window.visible:
 		_container_window.refresh()
+		_place_container_window()
 	_refresh_quest_place()
 	_refresh_money_box()
+
+
+## The open container right of the stash, top at the stash, always whole on the screen (over
+## Egon or the money box if it has to be).
+func _place_container_window() -> void:
+	_container_window.reset_size()
+	var window_size: Vector2 = _container_window.size
+	var at := Vector2(_stash_panel.position.x + _stash_panel.size.x + 4.0, STASH_Y)
+	at.x = minf(at.x, SCREEN.x - window_size.x - 4.0)
+	at.y = minf(at.y, BUTTON_Y - window_size.y - 4.0)
+	_container_window.position = at
 
 
 ## Where stash place `index` is on screen (in the grid, under "Kein Platz", else the stash).
@@ -1727,6 +1739,7 @@ func _on_inventory_clicked(index: int) -> void:
 			_container_window.close_box()
 		else:
 			_container_window.show_box(uid)
+			_place_container_window()
 		AudioManager.play_sound("pickup", 0.9)
 		return
 	# A backpack: attach it to the bag (where it fits first), the Inventar tab shows it.

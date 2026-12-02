@@ -2676,6 +2676,9 @@ msgstr "Роса жизни"
 msgid "Leder"
 msgstr "Кожа"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "Кожа с латунным кольцом. Звенит на бегу."
+
 msgid "Lederstiefel"
 msgstr "Кожаные сапоги"
 
@@ -3536,6 +3539,9 @@ msgstr "Ключи:"
 
 msgid "Schlüsselform"
 msgstr "Форма для ключей"
+
+msgid "Schlüsseltasche"
+msgstr "Ключница"
 
 msgid "Schmiedehammer"
 msgstr "Кузнечный молот"

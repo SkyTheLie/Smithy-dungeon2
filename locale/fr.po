@@ -2676,6 +2676,9 @@ msgstr "Rosée de vie"
 msgid "Leder"
 msgstr "Cuir"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "Du cuir avec un anneau en laiton. Tinte quand on court."
+
 msgid "Lederstiefel"
 msgstr "Bottes de cuir"
 
@@ -3536,6 +3539,9 @@ msgstr "Clés :"
 
 msgid "Schlüsselform"
 msgstr "Moule à clé"
+
+msgid "Schlüsseltasche"
+msgstr "Pochette à clés"
 
 msgid "Schmiedehammer"
 msgstr "Marteau de forgeron"

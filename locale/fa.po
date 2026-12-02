@@ -2676,6 +2676,9 @@ msgstr "شبنم زندگی"
 msgid "Leder"
 msgstr "چرمی"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "چرم با حلقه برنجی. وقتی می‌دوی جرینگ‌جرینگ می‌کند."
+
 msgid "Lederstiefel"
 msgstr "چکمه چرمی"
 
@@ -3536,6 +3539,9 @@ msgstr "کلیدها:"
 
 msgid "Schlüsselform"
 msgstr "قالب کلید"
+
+msgid "Schlüsseltasche"
+msgstr "کیسه کلید"
 
 msgid "Schmiedehammer"
 msgstr "چکش آهنگری"

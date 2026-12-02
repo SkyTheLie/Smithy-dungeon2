@@ -2676,6 +2676,9 @@ msgstr "Orvalho da vida"
 msgid "Leder"
 msgstr "Couro"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "Couro com argola de latão. Tilinta quando você corre."
+
 msgid "Lederstiefel"
 msgstr "Botas de couro"
 
@@ -3536,6 +3539,9 @@ msgstr "Chaves:"
 
 msgid "Schlüsselform"
 msgstr "Molde de chave"
+
+msgid "Schlüsseltasche"
+msgstr "Bolsa de chaves"
 
 msgid "Schmiedehammer"
 msgstr "Martelo de ferreiro"

@@ -41,6 +41,8 @@ const BETTER_COLOR := Color(0.35, 1.0, 0.4)
 ## Pieces can be dragged away; the drag data says {"from": drag_from, "index": i, …}.
 var draggable: bool = true
 var drag_from: String = "stash"
+## Added to every drag of this board (a container window: its "uid").
+var drag_extra: Dictionary = {}
 ## (data: Dictionary) -> bool: which drags this board takes at all.
 var accepts: Callable = Callable()
 ## (data: Dictionary, cell: Vector2i, rot: bool) -> int: 0 no, 1 fits, 2 swaps.
@@ -265,7 +267,9 @@ func _get_drag_data(at: Vector2) -> Variant:
 		return null
 	var piece: Dictionary = pieces[index]
 	var grab: Vector2i = cell_at(at) - Vector2i(int(piece["x"]), int(piece["y"]))
-	return make_drag(self, drag_from, index, piece, bool(piece.get("rot", false)), grab, cell_px)
+	var data: Dictionary = make_drag(self, drag_from, index, piece, bool(piece.get("rot", false)), grab, cell_px)
+	data.merge(drag_extra, true)
+	return data
 
 
 ## Drag data for `piece` (index `index` of `from`), with the picture under the mouse.

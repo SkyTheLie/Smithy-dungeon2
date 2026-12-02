@@ -283,8 +283,11 @@ static func detach_backpack(key: String, cell: Vector2i = Vector2i(-1, -1), rot:
 		if not ShopGoods.container_accepts(id, place):
 			return false
 		items.append(place)
-	if items.size() > ShopGoods.container_slots(id):
-		return false
+	# In the backpack's own grid (like the stash); if something has no room there, it stays on.
+	ItemGrid.settle(items, ShopGoods.container_grid(id))
+	for stored: Variant in items:
+		if not ItemGrid.is_placed(stored):
+			return false
 	var own: Array[Dictionary] = stash()
 	var piece: Dictionary = owned_piece({"id": id, "backpack": true, "items": items})
 	if cell == Vector2i(-1, -1):

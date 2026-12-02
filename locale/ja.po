@@ -2676,6 +2676,9 @@ msgstr "命の露"
 msgid "Leder"
 msgstr "革"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "真鍮の輪がついた革袋。走るとジャラジャラ鳴る。"
+
 msgid "Lederstiefel"
 msgstr "革のブーツ"
 
@@ -3536,6 +3539,9 @@ msgstr "鍵："
 
 msgid "Schlüsselform"
 msgstr "鍵の鋳型"
+
+msgid "Schlüsseltasche"
+msgstr "鍵袋"
 
 msgid "Schmiedehammer"
 msgstr "鍛冶ハンマー"

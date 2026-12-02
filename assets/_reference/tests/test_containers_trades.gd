@@ -19,6 +19,7 @@ func run() -> void:
 	await _container_window()
 	_trades()
 	await _trade_tab()
+	_key_pouch()
 
 
 ## Every container and offer points at things that exist.
@@ -29,7 +30,10 @@ func _data() -> void:
 		var data: Dictionary = goods.call("container_data", id)
 		check(kinds.has(String(data.get("kind", ""))), "%s: known kind" % id)
 		check(ResourceLoader.exists(String(data.get("icon", ""))), "%s: icon exists" % id)
-		check(int(data.get("slots", 0)) >= 3, "%s: at least 3 places" % id)
+		check(int(goods.call("container_slots", id)) >= 3, "%s: a grid of at least 3 cells" % id)
+		var grid: Vector2i = goods.call("container_grid", id)
+		var size: Array = data.get("size", [1, 1])
+		check(grid.x >= 1 and grid.y >= 1 and size.size() == 2, "%s: grid and size" % id)
 	var trades: Script = script("res://scripts/systems/trades.gd")
 	for offer: Dictionary in trades.call("all"):
 		check(trades.call("gives_something", offer), "trade %s gives something real" % offer.get("id"))
@@ -66,13 +70,23 @@ func _container_rules() -> void:
 	# Gear does not go into a material bag.
 	meta.call("give_piece", goods.call("make_piece", "copper_helmet", 1))
 	check(not script("res://scripts/systems/stash_containers.gd").call("container_put", uid, _index_of("copper_helmet")), "a helmet is no material")
-	# Full: 4 places (materials.json slots).
-	for id: String in ["bat_skin", "coal", "copper_ore", "iron_ore"]:
+	# Every piece covers its cells in the bag's grid (containers.json grid), like in the stash.
+	var containers: Script = script("res://scripts/systems/stash_containers.gd")
+	var first: Dictionary = (containers.call("container_items", uid) as Array)[0]
+	check(first.has("x") and first.has("y"), "a piece inside has its place in the grid")
+	# Full: different loot until the grid has no room left.
+	var refused: String = ""
+	for id: String in ["bat_skin", "coal", "copper_ore", "iron_ore", "amber", "emerald", "silver_ore", "bat_wing", "soul_shard"]:
 		meta.call("admin_give_loot", id)
-		script("res://scripts/systems/stash_containers.gd").call("container_put", uid, _index_of(id))
-	check_eq((script("res://scripts/systems/stash_containers.gd").call("container_items", uid) as Array).size(), 4, "four places used")
-	check_eq(_index_of("iron_ore") >= 0, true, "the fifth kind stays outside (full)")
-	check(not script("res://scripts/systems/stash_containers.gd").call("container_put", uid, _index_of("iron_ore")), "a full container takes nothing new")
+		if _index_of(id) < 0:
+			continue
+		if not containers.call("container_put", uid, _index_of(id)):
+			refused = id
+			break
+	check(not refused.is_empty(), "at some point the grid is full")
+	var used: int = goods.call("cells_used", containers.call("container_items", uid))
+	check(used <= int(goods.call("container_slots", "materialbeutel")), "never more cells used than the grid has (%d)" % used)
+	check(_index_of(refused) >= 0, "what has no room stays outside")
 	check(script("res://scripts/systems/stash_containers.gd").call("container_put", uid, _index_of("rat_fur")), "but the stack still grows")
 	# Never into the bag, sold only empty.
 	check(not meta.call("stash_fits_bag", _index_of("materialbeutel"), Vector2i.ZERO, false), "a container stays at home")
@@ -103,14 +117,17 @@ func _container_window() -> void:
 	check(not window.visible, "no container open at first")
 	shop.call("_on_inventory_clicked", _index_of("reliktdose"))
 	check(window.visible, "a click opens the container")
-	check_eq((window.call("get_slots") as Array).size(), 3, "the relic case shows its 3 places")
-	# Drag a relic from the stash onto a place of the window.
+	check_eq((window.call("get_board").get("grid") as Vector2i), Vector2i(3, 1), "the relic case shows its 3 × 1 grid")
+	# Drag a relic from the stash onto a cell of the window's grid.
 	meta.call("give_piece", {"id": "moorherz", "relic": true, "left": 2})
 	shop.call("refresh_all")
-	var place: Control = (window.call("get_slots") as Array)[1]
 	var drag: Dictionary = {"from": "stash", "index": _index_of("moorherz"), "piece": _stash()[_index_of("moorherz")]}
-	window.call("_can_drop_in", Vector2.ZERO, drag, place)
-	window.call("_drop_in", Vector2.ZERO, drag)
+	var items_now: Array = script("res://scripts/systems/stash_containers.gd").call("container_items", int(window.get("uid")))
+	var taken: Vector2i = Vector2i(int((items_now[0] as Dictionary)["x"]), int((items_now[0] as Dictionary)["y"]))
+	check_eq(window.call("judge", drag, taken, false), 0, "not onto the cell of the relic inside")
+	var open_cell := Vector2i(2, 0) if taken != Vector2i(2, 0) else Vector2i(1, 0)
+	check_eq(window.call("judge", drag, open_cell, false), 1, "onto a free cell")
+	window.call("drop", drag, open_cell, false)
 	await process_frame
 	var uid: int = int(window.get("uid"))
 	check_eq((script("res://scripts/systems/stash_containers.gd").call("container_items", uid) as Array).size(), 2, "dropped onto a place: inside")
@@ -223,3 +240,31 @@ func _trade_tab() -> void:
 	check(potion, "a potion lies in the stash")
 	shop.queue_free()
 	await process_frame
+
+
+## The key pouch (Schlüsseltasche): 1 × 2 in the stash, a 2 × 3 grid for keys only; a trade once
+## the second dungeon (Moor) is open.
+func _key_pouch() -> void:
+	var data: Dictionary = goods.call("container_data", "schluesseltasche")
+	check_eq(String(data.get("kind", "")), "key", "the key pouch holds keys")
+	check_eq(goods.call("piece_size", {"id": "schluesseltasche", "container": true}), Vector2i(1, 2), "1 x 2 in the stash")
+	check_eq(goods.call("container_grid", "schluesseltasche"), Vector2i(2, 3), "a 2 x 3 grid inside")
+	var offer: Dictionary = {}
+	for entry: Dictionary in script("res://scripts/systems/trades.gd").call("all"):
+		if (entry.get("get", {}) as Dictionary).get("container", "") == "schluesseltasche":
+			offer = entry
+	check(not offer.is_empty(), "a trade gives the key pouch")
+	check_eq(String((offer.get("unlock", {}) as Dictionary).get("open", "")), "moor", "once the Moor (second dungeon) is open")
+	meta.call("admin_clear_stash")
+	meta.call("give_piece", {"id": "schluesseltasche", "container": true})
+	var uid: int = int((_stash()[_index_of("schluesseltasche")] as Dictionary).get("uid", 0))
+	var containers: Script = script("res://scripts/systems/stash_containers.gd")
+	meta.call("admin_give_loot", "rat_fur")
+	check(not containers.call("container_put", uid, _index_of("rat_fur")), "no rat fur in the key pouch")
+	meta.call("admin_give_loot", "iron_key")
+	meta.call("admin_give_loot", "iron_key")
+	check(containers.call("container_put", uid, _index_of("iron_key")), "an iron key goes in")
+	check(containers.call("container_put", uid, _index_of("iron_key")), "and a second")
+	var items: Array = containers.call("container_items", uid)
+	check_eq(items.size(), 1, "keys stack in the pouch")
+	check_eq(int((items[0] as Dictionary).get("count", 0)), 2, "two on one cell")

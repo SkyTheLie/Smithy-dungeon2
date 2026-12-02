@@ -2676,6 +2676,9 @@ msgstr "生命之露"
 msgid "Leder"
 msgstr "皮革"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "带黄铜环的皮袋。跑起来叮当作响。"
+
 msgid "Lederstiefel"
 msgstr "皮靴"
 
@@ -3536,6 +3539,9 @@ msgstr "钥匙："
 
 msgid "Schlüsselform"
 msgstr "钥匙模具"
+
+msgid "Schlüsseltasche"
+msgstr "钥匙袋"
 
 msgid "Schmiedehammer"
 msgstr "铁匠锤"

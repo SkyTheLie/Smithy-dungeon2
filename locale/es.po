@@ -2676,6 +2676,9 @@ msgstr "Rocío vital"
 msgid "Leder"
 msgstr "Cuero"
 
+msgid "Leder mit Messingring. Klimpert, wenn man rennt."
+msgstr "Cuero con anilla de latón. Tintinea al correr."
+
 msgid "Lederstiefel"
 msgstr "Botas de cuero"
 
@@ -3536,6 +3539,9 @@ msgstr "Llaves:"
 
 msgid "Schlüsselform"
 msgstr "Molde de llave"
+
+msgid "Schlüsseltasche"
+msgstr "Bolsa de llaves"
 
 msgid "Schmiedehammer"
 msgstr "Martillo de herrero"

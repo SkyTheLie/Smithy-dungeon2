@@ -175,8 +175,8 @@ static func containers() -> Dictionary:
 	return Content.get_file("containers").get("containers", {})
 
 
-## A container of containers.json, or a backpack in the stash used as one (kind "bag": one place
-## per cell, holds everything the bag holds; loot stacks as in the bag).
+## A container of containers.json, or a backpack in the stash used as one (kind "bag": its grid is
+## its own shape, holds everything the bag holds; loot stacks as in the bag).
 static func container_data(id: String) -> Dictionary:
 	if containers().has(id):
 		return containers()[id]
@@ -186,7 +186,7 @@ static func container_data(id: String) -> Dictionary:
 	var cells: Vector2i = BagLayout.backpack_size(id)
 	var data: Dictionary = pack.duplicate()
 	data["kind"] = "bag"
-	data["slots"] = cells.x * cells.y
+	data["grid"] = [cells.x, cells.y]
 	return data
 
 
@@ -213,9 +213,29 @@ static func pick_container(rng: RandomNumberGenerator) -> String:
 	return "" if open.is_empty() else open[rng.randi_range(0, open.size() - 1)]
 
 
-## Places of container `id` (at least 1).
+## The grid inside container `id` (containers.json "grid", a backpack: its shape), at least 1 × 1.
+static func container_grid(id: String) -> Vector2i:
+	var cells: Array = container_data(id).get("grid", [1, 1])
+	if cells.size() < 2:
+		return Vector2i.ONE
+	return Vector2i(maxi(1, int(cells[0])), maxi(1, int(cells[1])))
+
+
+## How many cells the pieces of `items` cover (each its piece_size).
+static func cells_used(items: Variant) -> int:
+	var used: int = 0
+	if items is Array:
+		for entry: Variant in items:
+			if entry is Dictionary:
+				var span: Vector2i = piece_size(entry)
+				used += span.x * span.y
+	return used
+
+
+## Cells of container `id` (the size of its grid).
 static func container_slots(id: String) -> int:
-	return maxi(1, int(container_data(id).get("slots", 1)))
+	var cells: Vector2i = container_grid(id)
+	return cells.x * cells.y
 
 
 ## How many of one loot (`loot_id`) fit on one place of container `id` (a backpack: as in the bag).
@@ -225,8 +245,8 @@ static func container_stack(id: String, loot_id: String = "") -> int:
 	return maxi(1, int(container_data(id).get("stack", 1)))
 
 
-## The kind of a piece for containers: relic, weapon, gear, loot ("" = none: backpacks,
-## containers, potions, coins, quest stones).
+## The kind of a piece for containers: relic, weapon, gear, key (loot.json "key"), loot ("" =
+## none: backpacks, containers, potions, coins, quest stones).
 static func kind_of(piece: Dictionary) -> String:
 	var id: String = String(piece.get("id", ""))
 	if is_relic(piece):
@@ -237,6 +257,8 @@ static func kind_of(piece: Dictionary) -> String:
 		return "weapon" if String(Content.gear_item(id).get("slot", "")) == "weapon" else "gear"
 	if id == Bag.GOLD or Quests.is_stone(id) or Content.material(id).is_empty():
 		return ""
+	if bool(Content.material(id).get("key", false)):
+		return "key"
 	return "loot"
 
 
