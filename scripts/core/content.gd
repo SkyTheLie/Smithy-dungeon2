@@ -33,6 +33,11 @@ static func item(id: String) -> Dictionary:
 	return items().get(id, {})
 
 
+## Items with "admin_only": true (AK-47) come only from the admin menu: no room, shop or lexicon.
+static func is_admin_only(id: String) -> bool:
+	return bool(item(id).get("admin_only", false))
+
+
 static func synergies() -> Dictionary:
 	return get_file("synergies").get("synergies", {})
 
@@ -305,11 +310,13 @@ static func end_boss(id: String = "") -> String:
 ## Ids of all items in `pool`: "item" (item room) = every item that is not "secret": true;
 ## "secret" (secret rooms) = the secret ones;
 ## "shop", "boss" = the items that list it in "pools". Locked items are still in here
-## (RunState.pick_item leaves them out).
+## (RunState.pick_item leaves them out). "admin_only" items (AK-47) are in no pool.
 static func pool(pool_name: String) -> Array[String]:
 	var ids: Array[String] = []
 	for id: String in items():
 		var data: Dictionary = items()[id]
+		if is_admin_only(id):
+			continue
 		if pool_name == "item":
 			if not bool(data.get("secret", false)):
 				ids.append(id)

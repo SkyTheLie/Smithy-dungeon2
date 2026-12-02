@@ -718,6 +718,7 @@ func compute_stats() -> ShotStats:
 	var has_beam: bool = false
 	var has_bomb: bool = false
 	var has_melee: bool = false
+	var rifle: Dictionary = {}
 	for source: Dictionary in sources:
 		result.apply_adds(source.get("stats", {}))
 		var per_coin: Dictionary = source.get("per_coin", {})
@@ -732,6 +733,8 @@ func compute_stats() -> ShotStats:
 		has_beam = has_beam or mode == ShotStats.MODE_BEAM
 		has_bomb = has_bomb or mode == ShotStats.MODE_BOMB
 		has_melee = has_melee or mode == ShotStats.MODE_MELEE
+		if mode == ShotStats.MODE_RIFLE and rifle.is_empty():
+			rifle = source.get("rifle", {})
 	# Desperate (at most one heart left) and fury (hits on this floor) add damage.
 	var effects: Dictionary = base.get("effects", {})
 	if result.has("desperate") and health <= 2:
@@ -740,7 +743,10 @@ func compute_stats() -> ShotStats:
 		result.damage += float(effects.get("fury_damage", 0.25)) * mini(hits_this_floor, int(effects.get("fury_max", 6)))
 	for source: Dictionary in sources:
 		result.apply_mults(source.get("stats", {}))
-	if has_beam:
+	if not rifle.is_empty():
+		result.mode = ShotStats.MODE_RIFLE
+		result.rifle = rifle
+	elif has_beam:
 		result.mode = ShotStats.MODE_BEAM
 	elif has_bomb:
 		result.mode = ShotStats.MODE_BOMB

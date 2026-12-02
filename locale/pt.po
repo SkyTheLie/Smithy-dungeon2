@@ -87,6 +87,9 @@ msgstr "75 conquistas alcançadas."
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "Carregou 99 moedas ao mesmo tempo."
 
+msgid "AK-47"
+msgstr "AK-47"
+
 msgid "Ab Spielerstufe %d"
 msgstr "A partir do nível %d"
 
@@ -897,6 +900,9 @@ msgstr "Você vira névoa: voa e às vezes desvia"
 msgid "Du wirst zum Geist: du schwebst durch Steine, deine Schüsse auch"
 msgstr "Você vira um fantasma: flutua através das pedras, e seus tiros também"
 
+msgid "Ducken"
+msgstr "Agachar"
+
 msgid "Dungeon der Glut"
 msgstr "Masmorra das Brasas"
 
@@ -1532,6 +1538,9 @@ msgstr "Desbloqueado: %s"
 
 msgid "Freischaltungen"
 msgstr "Desbloqueios"
+
+msgid "Fremde Waffe mit eigenen Regeln: 30 Schuss, R lädt nach, Leertaste springt, Kopftreffer dreifach"
+msgstr "Uma arma estranha com regras próprias: 30 balas, R recarrega, Espaço pula, tiros na cabeça dão o triplo"
 
 msgid "Frost und Feuer"
 msgstr "Gelo e fogo"
@@ -2904,6 +2913,9 @@ msgstr "Após a missão: %s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "Dois itens para escolher após cada chefe"
 
+msgid "Nachladen"
+msgstr "Recarregar"
+
 msgid "Nacht"
 msgstr "Noite"
 
@@ -3872,6 +3884,9 @@ msgstr "Saco de explosivos"
 
 msgid "Sprengstrahl"
 msgstr "Raio explosivo"
+
+msgid "Springen"
+msgstr "Pular"
 
 msgid "Sprint"
 msgstr "Corrida"

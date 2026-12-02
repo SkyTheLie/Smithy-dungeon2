@@ -359,7 +359,18 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - **Items:** alle Items mit Suche, Doppelklick gibt eins, „Alle Items ablegen“.
 - **Ausrüstung:** Ausrüstung (mit Seltenheit), Relikte, Tränke – Doppelklick legt an (bleibt im Spielstand, der Run nutzt es sofort); angelegte Teile anklicken = ablegen (ins Inventar zu Hause).
 - **Cheats:** Leben voll, Unverwundbar, Raum leeren, +5 Bomben/Schlüssel, +1000 Gold in die Dose, +1 Spielerstufe, Dungeon als geschafft markieren.
+- **Bosse** (2026-12-01, `feature/admin-bosse`, `scenes/ui/menus/admin_boss_page.gd`): alle Bosse (`enemies.json` `ai: boss`) als Bild-Felder wie im Lexikon (Tooltip: Name, Dungeon, Ebene, Raum). Klick = Kampf: `AdminBossPage.home_of` sucht die Heimat (Endboss eines Dungeons → letzte Ebene, End-Halle; sonst erste Ebene, deren `bosses` ihn nennen → Boss-Raum), setzt `Dungeon.admin_boss` (statisch, übersteht den Szenenwechsel) und reist mit `Game.travel` hin; `Dungeon.build` nimmt diesen Boss statt des zufälligen und springt danach (`_go_to_boss`) in den Boss-Raum bzw. Boss-Altar / Räderkluft / Drachenhort. Oben [◀ Letzter] [Selber] [Nächster ▶]: der Boss davor / derselbe / der nächste in der Liste (`AdminBossPage.current` merkt den letzten). Test: `test_admin_bosses_play`.
 - Texte nur deutsch (Entwickler-Werkzeug, absichtlich ohne Übersetzung).
+
+## AK-47 (Gewehr-Modus, nur Admin) – 2026-12-01, `feature/ak47`
+
+- **Dateien:** `data/items.json` `ak47` (alle Regeln im Feld `rifle`), `scenes/actors/rifle.gd` (`Rifle`, Kind von `Weapon`), `scripts/systems/cs_movement.gd` (`CsMovement`), `scenes/actors/player.gd` (`_rifle_move`, `set_view_punch`), `Enemy.ray_hit`, `Hud.ammo_label`, Test `test_ak47_play`.
+- `"admin_only": true`: in keinem Pool (`Content.pool`), nicht im Lexikon; nur über Admin → Items.
+- `"mode": "rifle"` geht allen Modi vor (`RunState.compute_stats` → `ShotStats.MODE_RIFLE`, `ShotStats.rifle`). Dann gelten nur die `rifle`-Werte: keine Feuerbälle, kein Glutmond/Helfer, kein Dash, `move_speed` egal.
+- **Laufen wie CS2** (`CsMovement`, Zahlen in CS-Einheiten, `unit` = 0,0254 m): am Boden Reibung (`friction`, `stop_speed`), dann Beschleunigen (`accelerate` × `max_speed`, 215 = 5,5 m/s) nur in Wunschrichtung → Gegentaste bremst mit voller Kraft (Counter-Strafe); in der Luft Schwerkraft 800, Sprung 302, Luft-Beschleunigung bis `air_max_wishspeed` 30 (Air-Strafe); Stamina nach Sprung/Landung. Leertaste springt, Strg duckt (34 %, Sicht tiefer), Shift geht (52 %). Boden ist Höhe 0, auf Steinen kann man stehen; `Player.is_hit_by` misst ab den Füßen.
+- **Schießen** (`Rifle`): 650 rpm, 30 Schuss, R (oder Abdrücken bei leerem Magazin) lädt in 1,8 s nach (Balken im HUD, Töne `reload_out`/`reload_in`/`bolt`). Jede Kugel ist ein Strahl (Hitscan): erste Wand/Stein/Kiste oder erster Gegner (`Enemy.ray_hit`, aufrechter Zylinder). Kopf = oberste 30 % der Höhe und innen 75 % des Radius → ×3 Schaden, eigener „Ding“-Ton.
+- **Genauigkeit wie CS2** (Tausendstel Radiant): `stand` 4,81 / `crouch`, + `move` × (Tempo über 34 % bis 95 % der Höchstgeschwindigkeit), + `jump` in der Luft, + `fire` je Schuss (klingt in `recovery_time` auf ein Zehntel ab), + fester `spread`. Rückstoß-Muster `recoil` (Grad rechts/hoch je Kugel), die Kamera zeigt `view_punch` (50 %) davon; das Ziel (`Player.aim_direction`) bleibt, wo die Maus es hinlegt.
+- Alle Töne mit `SoundSynth` aus den `sounds` des Items (Schuss, leer, Nachladen, Kopftreffer, Sprung, Landung).
 
 ## Fliegen (Flags fly, ghost) – 2026-11-28
 

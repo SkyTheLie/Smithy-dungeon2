@@ -7,6 +7,9 @@ extends CharacterBody3D
 ## (longer with "guard_time"). Item flags here: dodge (chance to dodge a hit), still_guard
 ## (standing still without shooting = safe), small (smaller body), fly (flying(): the view floats
 ## higher; Dungeon/GearChasm let traps and the chasm alone), ghost (flies and walks through rocks).
+## With the AK-47 (ShotStats.MODE_RIFLE) the player walks like in Counter-Strike 2 instead
+## (_rifle_move, CsMovement): speeding up and slowing down, counter-strafing, Space jumps,
+## Ctrl crouches, Shift walks; the item's own numbers, no other walking value.
 
 signal hurt
 ## Q was pressed: `drunk` = a potion was drunk (false: none taken along, or full life already).
@@ -49,6 +52,13 @@ var _ring: MeshInstance3D
 ## How high the view floats now (grows to player.json fly_height while flying).
 var _lift: float = 0.0
 var _float_time: float = 0.0
+## Rifle mode: in the air, how far crouched (0..1), stamina (slower after jumps), the recoil
+## kick that is added to the camera now (radians: x right, y up), Space pressed a moment ago.
+var _airborne: bool = false
+var _crouch: float = 0.0
+var _stamina: float = 0.0
+var _punch_applied: Vector2 = Vector2.ZERO
+var _jump_buffer: float = 0.0
 
 @onready var camera: Camera3D = $Camera
 @onready var weapon: Weapon = $Weapon
@@ -81,13 +91,48 @@ func look(relative: Vector2) -> void:
 	camera.rotation.x = clampf(camera.rotation.x - relative.y * speed, -PITCH_LIMIT, PITCH_LIMIT)
 
 
-## Direction the crosshair points to.
+## Direction the crosshair points to (without the recoil kick of the camera: the kick only
+## shows, the aim stays where the mouse put it).
 func aim_direction() -> Vector3:
-	return -camera.global_basis.z
+	if _punch_applied == Vector2.ZERO:
+		return -camera.global_basis.z
+	var pitch: float = camera.rotation.x - _punch_applied.y
+	return -(global_basis * Basis.from_euler(Vector3(pitch, 0.0, 0.0))).z
+
+
+## Rifle recoil: the camera is turned by `punch` (radians, x right, y up) on top of the aim.
+func set_view_punch(punch: Vector2) -> void:
+	camera.rotation.x += punch.y - _punch_applied.y
+	camera.rotation.y = -punch.x
+	_punch_applied = punch
+
+
+func is_rifle_mode() -> bool:
+	return run != null and run.stats.mode == ShotStats.MODE_RIFLE
+
+
+func is_airborne() -> bool:
+	return _airborne
+
+
+func is_crouching() -> bool:
+	return _crouch > 0.5
+
+
+## Speed along the floor in m/s.
+func flat_speed() -> float:
+	return Vector2(velocity.x, velocity.z).length()
 
 
 func _physics_process(delta: float) -> void:
 	invulnerable = maxf(0.0, invulnerable - delta)
+	if is_rifle_mode():
+		_rifle_move(delta)
+		return
+	_airborne = false
+	_crouch = 0.0
+	if _punch_applied != Vector2.ZERO:
+		set_view_punch(Vector2.ZERO)
 	var input := Vector2.ZERO
 	if controls_enabled:
 		input = Input.get_vector(Controls.MOVE_LEFT, Controls.MOVE_RIGHT, Controls.MOVE_FORWARD, Controls.MOVE_BACK)
@@ -194,7 +239,9 @@ func is_guarded() -> bool:
 func is_hit_by(point: Vector3, ball_radius: float) -> bool:
 	var offset := Vector2(point.x - global_position.x, point.z - global_position.z)
 	var top: float = BODY_HEIGHT * (run.stats.body if run else 1.0)
-	return offset.length() < hit_radius() + ball_radius and point.y < top + ball_radius and point.y > -ball_radius
+	# Measured from the feet (with the AK-47 the player can jump over things).
+	var y: float = point.y - global_position.y
+	return offset.length() < hit_radius() + ball_radius and y < top + ball_radius and y > -ball_radius
 
 
 ## Takes `halves` half hearts unless just hit. `cause`: "trap", "bomb" … ("" = an enemy), for
@@ -293,3 +340,90 @@ func _blink() -> void:
 	Fx.puff(dungeon.effects, global_position + Vector3(0, 1.0, 0), "spark", 1.2)
 	invulnerable = maxf(invulnerable, 0.3)
 	AudioManager.play_sound("boss_teleport", 1.4)
+
+
+# --- AK-47: walking like in CS2 -----------------------------------------------------------
+
+## One physics frame in rifle mode (data/items.json ak47.rifle.move, CsMovement): on the floor
+## friction then speeding up, in the air gravity and air strafing. Space jumps (only from the
+## floor), Ctrl crouches (slower, lower view), Shift walks. Snares, webs, ice, pulls and pushes
+## work as always; bombs and potions too.
+func _rifle_move(delta: float) -> void:
+	var rules: Dictionary = (run.stats.rifle.get("move", {}) as Dictionary)
+	var input := Vector2.ZERO
+	var crouching: bool = false
+	var walking: bool = false
+	if controls_enabled:
+		input = Input.get_vector(Controls.MOVE_LEFT, Controls.MOVE_RIGHT, Controls.MOVE_FORWARD, Controls.MOVE_BACK)
+		crouching = Input.is_action_pressed(Controls.CROUCH)
+		walking = Input.is_action_pressed(Controls.DASH)
+		if Input.is_action_just_pressed(Controls.JUMP):
+			_jump_buffer = 0.1
+	_jump_buffer = maxf(0.0, _jump_buffer - delta)
+	_stamina = maxf(0.0, _stamina - float(rules.get("stamina_recover", 0.6)) * delta)
+	_shake_left = maxf(0.0, _shake_left - delta)
+	camera.h_offset = randf_range(-0.06, 0.06) * minf(1.0, _shake_left * 3.0)
+	camera.v_offset = randf_range(-0.06, 0.06) * minf(1.0, _shake_left * 3.0)
+	_slow_left = maxf(0.0, _slow_left - delta)
+	_hold_left = maxf(0.0, _hold_left - delta)
+	_dash_left = 0.0
+	var top: float = CsMovement.max_speed(rules, walking, crouching, _stamina)
+	if _slow_left > 0.0:
+		top *= 0.5
+	var wish: Vector3 = global_basis * Vector3(input.x, 0.0, input.y)
+	wish.y = 0.0
+	if wish.length_squared() > 0.0001:
+		wish = wish.normalized()
+	var wish_speed: float = top if input.length() > 0.1 else 0.0
+	# Ice (Dungeon.floor_grip) makes both the friction and the push weaker.
+	var grip: float = dungeon.floor_grip(global_position) if dungeon else 1.0
+	if not _airborne and _jump_buffer > 0.0 and _hold_left <= 0.0:
+		# Jumping skips this frame's friction (as in CS, so a well-timed jump keeps the speed).
+		_jump_buffer = 0.0
+		velocity.y = CsMovement.jump_speed(rules, _stamina)
+		_stamina = minf(float(rules.get("stamina_max", 0.6)), _stamina + float(rules.get("stamina_jump", 0.2)))
+		_airborne = true
+		weapon.rifle.play_move_sound("jump")
+	if _airborne:
+		velocity.y -= CsMovement.gravity(rules) * delta
+		velocity = CsMovement.air_accelerate(velocity, wish, wish_speed, rules, delta)
+	else:
+		velocity.y = 0.0
+		velocity = CsMovement.friction(velocity, rules, delta * grip)
+		velocity = CsMovement.accelerate(velocity, wish, wish_speed, rules, delta * grip)
+	if _hold_left > 0.0:
+		velocity.x = 0.0
+		velocity.z = 0.0
+	if input.length() > 0.1 or Input.is_action_pressed(Controls.SHOOT):
+		_still_time = 0.0
+	else:
+		_still_time += delta
+	var pulled: Vector3 = _pull if _hold_left <= 0.0 else Vector3.ZERO
+	_pull = Vector3.ZERO
+	velocity += pulled
+	var falling: float = velocity.y
+	move_and_slide()
+	velocity -= pulled
+	# The floor of every room is at height 0; rocks and crates can be stood on.
+	var was_airborne: bool = _airborne
+	if global_position.y <= 0.0:
+		global_position.y = 0.0
+		_airborne = false
+	else:
+		_airborne = not is_on_floor()
+	if not _airborne:
+		velocity.y = 0.0
+		if was_airborne and falling < 0.0:
+			_stamina = minf(float(rules.get("stamina_max", 0.6)), _stamina + float(rules.get("stamina_land", 0.12)))
+			weapon.rifle.play_move_sound("land")
+	elif is_on_ceiling() and velocity.y > 0.0:
+		velocity.y = 0.0
+	_crouch = move_toward(_crouch, 1.0 if crouching else 0.0, delta * 6.0)
+	camera.position.y = EYE_HEIGHT * lerpf(1.0, float(rules.get("crouch_eye", 0.72)), _crouch)
+	_bob_time = 0.0
+	_lift = 0.0
+	_ring.scale = Vector3.ONE
+	if controls_enabled and Input.is_action_just_pressed(Controls.BOMB):
+		_drop_bomb()
+	if controls_enabled and Input.is_action_just_pressed(Controls.POTION):
+		_drink_potion()

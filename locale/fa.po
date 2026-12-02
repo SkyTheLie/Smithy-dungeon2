@@ -87,6 +87,9 @@ msgstr "۷۵ دستاورد کسب شد."
 msgid "99 Münzen gleichzeitig dabei gehabt."
 msgstr "۹۹ سکه را هم‌زمان همراه داشتی."
 
+msgid "AK-47"
+msgstr "AK-47"
+
 msgid "Ab Spielerstufe %d"
 msgstr "از سطح بازیکن %d"
 
@@ -897,6 +900,9 @@ msgstr "به مه تبدیل می‌شوی: پرواز می‌کنی و گاهی
 msgid "Du wirst zum Geist: du schwebst durch Steine, deine Schüsse auch"
 msgstr "به شبح تبدیل می‌شوی: از میان سنگ‌ها شناور می‌گذری، تیرهایت هم"
 
+msgid "Ducken"
+msgstr "خم شدن"
+
 msgid "Dungeon der Glut"
 msgstr "سیاه‌چال اخگر"
 
@@ -1532,6 +1538,9 @@ msgstr "باز شد: %s"
 
 msgid "Freischaltungen"
 msgstr "بازگشایی‌ها"
+
+msgid "Fremde Waffe mit eigenen Regeln: 30 Schuss, R lädt nach, Leertaste springt, Kopftreffer dreifach"
+msgstr "سلاحی عجیب با قوانین خودش: ۳۰ گلوله، R خشاب عوض می‌کند، Space می‌پرد، شلیک به سر سه برابر"
 
 msgid "Frost und Feuer"
 msgstr "یخ و آتش"
@@ -2904,6 +2913,9 @@ msgstr "پس از مأموریت: %s"
 msgid "Nach jedem Boss zwei Items zur Wahl"
 msgstr "بعد از هر رئیس دو آیتم برای انتخاب"
 
+msgid "Nachladen"
+msgstr "پر کردن خشاب"
+
 msgid "Nacht"
 msgstr "شب"
 
@@ -3872,6 +3884,9 @@ msgstr "کیسه مواد منفجره"
 
 msgid "Sprengstrahl"
 msgstr "پرتو انفجاری"
+
+msgid "Springen"
+msgstr "پریدن"
 
 msgid "Sprint"
 msgstr "دوندگی"
