@@ -18,6 +18,9 @@ msgstr "%d件，%d金币。友情价！再点一次就成交。"
 msgid "%s DPS"
 msgstr "%s DPS"
 
+msgid "%s gestreckt"
+msgstr "%s 拉伸"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "被%s干掉了？真丢人。我不会告诉别人的。给点小费就行。"
 
@@ -3756,6 +3759,9 @@ msgstr "自你上次来访：%d金币"
 msgid "Seite %d von %d"
 msgstr "第%d页，共%d页"
 
+msgid "Seitenverhältnis"
+msgstr "宽高比"
+
 msgid "Selten"
 msgstr "稀有"
 
@@ -4613,6 +4619,9 @@ msgstr "黄蜂熊"
 
 msgid "Wettkampfstiefel"
 msgstr "竞技靴"
+
+msgid "Wie Bildschirm"
+msgstr "与屏幕相同"
 
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "与 Counter-Strike 2 相同：同样的数值转动同样的角度。"

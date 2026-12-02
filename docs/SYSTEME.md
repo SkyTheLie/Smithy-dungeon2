@@ -200,7 +200,7 @@ Jedes System: Zweck, Dateien, wie es funktioniert. Neue Systeme hier anhängen.
 
 - **Spielstand löschen:** unter jedem belegten Platz der Spielstand-Wahl ein Knopf „Löschen“, nach Rückfrage `MetaState.delete_slot` (Datei weg).
 - **Einstellungen** (`scenes/ui/menus/settings_window.gd`, im Code gebaut, Reiter wie in Smithy):
-  - Grafik: Anzeige Fenster / Rahmenlos / Vollbild, Fenstergröße (nur im Fenster), VSync, Sichtfeld 60–100° (`DisplaySettings`, `scripts/core/display_settings.gd`; der Spieler hört auf `Game.fov_changed`), Sprache (nur Hauptmenü).
+  - Grafik: Anzeige Fenster / Rahmenlos / Vollbild, Fenstergröße (nur im Fenster), VSync, Sichtfeld 60–100° (`DisplaySettings`, `scripts/core/display_settings.gd`; der Spieler hört auf `Game.fov_changed`), Seitenverhältnis gestreckt (siehe unten), Sprache (nur Hauptmenü).
   - Audio: Lautstärke, Musik, Effekte.
   - Steuerung: Maus und die erste Taste jeder Aktion in `Controls.REBINDABLE` (Taste anklicken, neue drücken, Esc bricht ab); eine Taste, die schon eine andere Aktion hat, wird dort weggenommen (die bekommt ihren Standard zurück); „Standard wiederherstellen“. Gespeichert in `settings.cfg` Abschnitt `keys`; Pfeiltasten und Maustasten bleiben fest.
 
@@ -419,6 +419,14 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 
 - `Game.get_mouse_sensitivity` / `set_mouse_sensitivity` (0,01–20, Standard 2,5, gespeichert als `controls/mouse_sensitivity_cs2`), `Game.look_radians_per_count` = Empfindlichkeit × 0,022° (CS2 `m_yaw`/`m_pitch`) je Zählschritt der Maus, links/rechts und hoch/runter gleich (`Player.look`, mit `screen_relative`, also ohne Skalierung des Fensters).
 - Einstellungen → Steuerung: Schieber (0,1–10) und rechts ein Zahlenfeld (auch mit Komma). Gleiche Zahl wie in CS2 = gleicher Weg pro Zentimeter (gleiche Maus-DPI vorausgesetzt; Windows-Mausbeschleunigung „Zeigerbeschleunigung verbessern“ sollte aus sein).
+- Keine DPI-Einstellung im Spiel (2026-12-02 entschieden): die DPI stellt man an der Maus ein, im Spiel nur die Sens. Damit gilt automatisch cm/360° = 360 × 2,54 / (DPI × Sens × 0,022) wie in CS2.
+
+## Seitenverhältnis (gestreckt wie in CS2) – 2026-12-02
+
+- Einstellungen → Grafik → „Seitenverhältnis“: Wie Bildschirm (Standard), 16:9, 16:10, 4:3, 5:4 gestreckt (`DisplaySettings.ASPECTS`, gespeichert `display/aspect`).
+- Die 3D-Welt wird 360 px hoch und so breit wie das Verhältnis gezeichnet (4:3 = 480 × 360) und dann seitlich über den ganzen Bildschirm gestreckt (`DisplaySettings.view_fit`, `RunScene.fit_view`: Größe und `scale` des `SubViewportContainer` „View“). Sichtfeld bleibt senkrecht gleich, also sieht man bei 4:3 seitlich weniger, alles wirkt breiter. HUD und Menüs bleiben ungestreckt.
+- Ändert sich das Fenster oder die Einstellung (`Game.aspect_changed`), passt sich die Ansicht sofort an.
+- Einstellungs-Seiten scrollen jetzt in fester Höhe (`PAGE_SIZE` 320 × 240), damit jeder Reiter auf den Bildschirm passt (Steuerung war 435 px hoch).
 
 ## Fadenkreuz wie CS2 (Crosshair) – 2026-11-27
 

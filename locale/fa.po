@@ -18,6 +18,9 @@ msgstr "%d تکه به %d طلا. قیمت دوستانه! دوباره کلیک
 msgid "%s DPS"
 msgstr "%s DPS"
 
+msgid "%s gestreckt"
+msgstr "%s کشیده"
+
 msgid "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."
 msgstr "%s گیرت انداخت؟ خجالت‌آور است. به کسی نمی‌گویم. در ازای یک انعام کوچک."
 
@@ -3756,6 +3759,9 @@ msgstr "از آخرین سر زدنت: %d طلا"
 msgid "Seite %d von %d"
 msgstr "صفحه %d از %d"
 
+msgid "Seitenverhältnis"
+msgstr "نسبت تصویر"
+
 msgid "Selten"
 msgstr "کمیاب"
 
@@ -4613,6 +4619,9 @@ msgstr "خرس زنبوری"
 
 msgid "Wettkampfstiefel"
 msgstr "چکمه مسابقه"
+
+msgid "Wie Bildschirm"
+msgstr "مثل صفحه‌نمایش"
 
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "مثل Counter-Strike 2: همان عدد همان‌قدر می‌چرخاند."

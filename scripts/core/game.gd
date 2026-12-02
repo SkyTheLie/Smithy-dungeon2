@@ -16,6 +16,8 @@ const MIN_MOUSE_SENSITIVITY: float = 0.01
 const MAX_MOUSE_SENSITIVITY: float = 20.0
 const CS_YAW: float = 0.022
 
+## The aspect ratio of the dungeon view was changed in the settings (DisplaySettings.set_aspect).
+signal aspect_changed
 ## The field of view of the dungeon camera was changed in the settings (DisplaySettings).
 signal fov_changed(degrees: float)
 ## The crosshair was changed in the settings (Crosshair.set_value).
