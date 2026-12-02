@@ -7,7 +7,8 @@ extends PanelContainer
 ## name, the others as black silhouettes, like the lexicon) and "Betreten". Only dungeons that
 ## are open (MetaState.is_dungeon_open) are on the board; a line says that winning opens the next.
 ## A click on an enemy opens the lexicon over the board at that enemy (open_lexicon).
-## Built in code.
+## The board always has the same size (SIZE): the dungeon list and the details scroll when they
+## are longer, long names are cut with "…". Built in code.
 
 ## "Betreten" for dungeon `id` (the shop then asks for the character).
 signal entered(id: String)
@@ -16,6 +17,8 @@ const FONT_SIZE: int = 12
 const COLOR_TITLE := Color(1, 0.86, 0.55)
 const COLOR_HINT := Color(0.62, 0.6, 0.56)
 const LIST_WIDTH: float = 140.0
+## The fixed size of the board, whatever dungeon is chosen.
+const SIZE := Vector2(460, 270)
 const LEXICON_SCENE: String = "res://scenes/ui/menus/lexicon_window.tscn"
 
 var _selected: String = ""
@@ -39,7 +42,7 @@ var _lexicon: LexiconWindow
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	custom_minimum_size = Vector2(440, 230)
+	custom_minimum_size = SIZE
 	grow_horizontal = Control.GROW_DIRECTION_BOTH
 	grow_vertical = Control.GROW_DIRECTION_BOTH
 	var box := VBoxContainer.new()
@@ -60,21 +63,35 @@ func _ready() -> void:
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", 10)
 	box.add_child(columns)
+	# Left the dungeon list, right the details: both scroll, so the board keeps its size.
+	var list_scroll := _scroll()
+	list_scroll.custom_minimum_size = Vector2(LIST_WIDTH + 10, 0)
+	columns.add_child(list_scroll)
 	_regions = VBoxContainer.new()
 	_regions.custom_minimum_size = Vector2(LIST_WIDTH, 0)
+	_regions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_regions.add_theme_constant_override("separation", 2)
-	columns.add_child(_regions)
+	list_scroll.add_child(_regions)
+	var right := VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_theme_constant_override("separation", 4)
+	columns.add_child(right)
+	var details_scroll := _scroll()
+	details_scroll.name = "DetailsScroll"
+	details_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_child(details_scroll)
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details.add_theme_constant_override("separation", 4)
-	columns.add_child(details)
+	details_scroll.add_child(details)
 	_name_label = _label("", COLOR_TITLE, 16)
+	_name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.add_child(_name_label)
 	_facts_label = _label("", COLOR_HINT, FONT_SIZE)
+	_facts_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.add_child(_facts_label)
 	_desc_label = _label("", Color.WHITE, FONT_SIZE)
 	_desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_desc_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	details.add_child(_desc_label)
 	details.add_child(_label(Language.translate("Gegner:"), COLOR_HINT, 10))
 	_enemies = HFlowContainer.new()
@@ -93,7 +110,8 @@ func _ready() -> void:
 	_enter_button.pressed.connect(func() -> void:
 			if not _selected.is_empty():
 				entered.emit(_selected))
-	details.add_child(_enter_button)
+	# Under the scrolling details, always at the same place.
+	right.add_child(_enter_button)
 
 
 ## Shows the board with every region open and the first dungeon chosen. `must_go` = it cannot
@@ -146,6 +164,7 @@ func _build_regions() -> void:
 		if not lists.has(region):
 			var tab := _button(Language.translate(region))
 			tab.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			_fit(tab)
 			_regions.add_child(tab)
 			var list := VBoxContainer.new()
 			list.add_theme_constant_override("separation", 1)
@@ -155,6 +174,7 @@ func _build_regions() -> void:
 		var button := _button(Language.translate(String(data.get("name", id))))
 		button.name = "Dungeon_" + id
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_fit(button)
 		button.toggle_mode = true
 		button.button_group = _group
 		button.button_pressed = id == _selected
@@ -272,6 +292,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif not forced:
 		get_viewport().set_input_as_handled()
 		hide()
+
+
+## A list that scrolls up and down, never sideways, and does not grow the board.
+func _scroll() -> ScrollContainer:
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	return scroll
+
+
+## A button in the list: a long name is cut with "…" (the whole name as tooltip), so the list
+## keeps its width.
+func _fit(button: Button) -> void:
+	button.clip_text = true
+	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	button.custom_minimum_size = Vector2(40, 0)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.tooltip_text = button.text
 
 
 func _button(text: String) -> Button:

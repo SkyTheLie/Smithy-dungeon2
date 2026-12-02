@@ -5,11 +5,16 @@ extends PanelContainer
 ## Drag a piece of the stash onto the grid = put it in there (R / right mouse button turns it);
 ## drag inside = move it (the same loot stacks); drag it into the stash = take one piece out (the
 ## stash calls StashContainers.container_take); Strg+click = one piece back into the stash. X
-## closes it. Built in code, the shop places it and calls show_box / refresh after every change.
-## Rules live in StashContainers / ShopGoods; this only shows them.
+## closes it. Each open container has its own window (several at once); drag the title bar to
+## move it, a click brings it to the front. Built in code, the shop places it and calls show_box /
+## refresh after every change. Rules live in StashContainers / ShopGoods; this only shows them.
 
 ## Something was put in, moved or taken out (the shop shows everything new).
 signal changed
+## X or the container is gone: the shop forgets this window.
+signal closed
+## Clicked: the shop draws it over the other windows.
+signal raised
 
 const CELL: float = 20.0
 
@@ -18,6 +23,9 @@ var uid: int = 0
 
 var _title: Label
 var _board: ItemBoard
+var _head: HBoxContainer
+## The title bar is held: the window follows the mouse.
+var _dragging: bool = false
 
 
 func _init() -> void:
@@ -28,6 +36,11 @@ func _init() -> void:
 	column.add_theme_constant_override("separation", 3)
 	add_child(column)
 	var head := HBoxContainer.new()
+	head.name = "TitleBar"
+	# Clicks on the title fall through to the window (_gui_input), which moves it.
+	head.mouse_filter = Control.MOUSE_FILTER_PASS
+	head.mouse_default_cursor_shape = Control.CURSOR_MOVE
+	_head = head
 	head.add_theme_constant_override("separation", 6)
 	column.add_child(head)
 	_title = Label.new()
@@ -66,7 +79,40 @@ func show_box(new_uid: int) -> void:
 
 func close_box() -> void:
 	uid = 0
+	_dragging = false
 	hide()
+	closed.emit()
+
+
+## Moves the window by `delta`, always whole inside `area` (the shop's screen).
+func move_by(delta: Vector2, area: Rect2) -> void:
+	position = keep_inside(position + delta, area)
+
+
+## `at` moved so the whole window lies inside `area`.
+func keep_inside(at: Vector2, area: Rect2) -> Vector2:
+	at.x = clampf(at.x, area.position.x, maxf(area.position.x, area.end.x - size.x))
+	at.y = clampf(at.y, area.position.y, maxf(area.position.y, area.end.y - size.y))
+	return at
+
+
+## Left mouse on the window: to the front; on the title bar: hold to move it.
+func _gui_input(event: InputEvent) -> void:
+	var button := event as InputEventMouseButton
+	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
+		if button.pressed:
+			raised.emit()
+			_dragging = button.position.y <= _head.position.y + _head.size.y + 2.0
+		else:
+			_dragging = false
+		accept_event()
+		return
+	var motion := event as InputEventMouseMotion
+	if motion != null and _dragging:
+		var parent := get_parent() as Control
+		var area := Rect2(Vector2.ZERO, parent.size if parent != null else get_viewport_rect().size)
+		move_by(motion.relative, area)
+		accept_event()
 
 
 func get_board() -> ItemBoard:

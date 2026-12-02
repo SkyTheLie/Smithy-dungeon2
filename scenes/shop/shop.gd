@@ -39,8 +39,8 @@ extends Control
 ## Egon's ruby (MetaState.ruby_due: after climbing out at the rope of the first boss): the ruby
 ## shines in the inventory and flies over to Egon (MetaState.deliver_ruby); without one he asks
 ## for it again (until one comes home).
-## Containers (data/containers.json) lie in the stash: a click opens one (ContainerWindow above
-## the stash); drag a piece onto a container or one of its places = put it in, a place into the
+## Containers (data/containers.json) lie in the stash: a click opens one in its own window
+## (ContainerWindow, several at once, moved by its title bar); drag a piece onto a container or one of its places = put it in, a place into the
 ## stash = take one out (StashContainers.container_put / container_take).
 ## P (only in debug builds, started from the editor): the admin menu of the shop (ShopAdminMenu).
 ## All rules live in MetaState / ShopGoods; this screen only shows them and plays the animations.
@@ -91,8 +91,8 @@ var _overflow_column: VBoxContainer
 var _overflow_slots: Dictionary[int, ShopSlot] = {}
 var _hero: HeroPanel
 var _hero_stats: HeroStats
-## An open container of the stash (click on it; ContainerWindow).
-var _container_window: ContainerWindow
+## The open containers of the stash (click on one; ContainerWindow): container uid -> its window.
+var _container_windows: Dictionary = {}
 ## Left: the tabs Ausrüstung / Inventar.
 var _equipment_tab: Button
 var _inventory_tab_button: Button
@@ -352,10 +352,6 @@ func _build() -> void:
 	_dialog = bubble
 	_frame.add_child(_dialog)
 	_dialog.hide()
-	_container_window = ContainerWindow.new()
-	_container_window.position = Vector2(MIDDLE_X, STASH_Y + 136)
-	_container_window.changed.connect(_refresh)
-	_frame.add_child(_container_window)
 
 	# The buttons along the bottom edge.
 	_menu_button = _button(Language.translate("Hauptmenü"), Vector2(8, BUTTON_Y))
@@ -681,8 +677,55 @@ func get_table_board() -> ItemBoard:
 	return _table_board
 
 
-func get_container_window() -> ContainerWindow:
-	return _container_window
+## The open window of container `uid`; uid 0 = the window opened last. null = none open.
+func get_container_window(uid: int = 0) -> ContainerWindow:
+	if uid == 0:
+		var all: Array[ContainerWindow] = container_windows()
+		return all.back() if not all.is_empty() else null
+	return _container_windows.get(uid, null) as ContainerWindow
+
+
+## All open container windows, in the order they were opened.
+func container_windows() -> Array[ContainerWindow]:
+	var list: Array[ContainerWindow] = []
+	for key: int in _container_windows:
+		list.append(_container_windows[key] as ContainerWindow)
+	return list
+
+
+## Opens container `uid` in a new window (it is open already: closes it). Each new window starts
+## right of the stash, a bit lower and further right than the one before, whole on the screen.
+func toggle_container(uid: int) -> void:
+	if _container_windows.has(uid):
+		(_container_windows[uid] as ContainerWindow).close_box()
+		return
+	var window := ContainerWindow.new()
+	window.name = "ContainerWindow_%d" % uid
+	window.changed.connect(_refresh)
+	window.raised.connect(_raise_container_window.bind(window))
+	window.closed.connect(_forget_container_window.bind(uid, window))
+	_frame.add_child(window)
+	_container_windows[uid] = window
+	window.show_box(uid)
+	var step: float = 12.0 * float(_container_windows.size() - 1)
+	window.reset_size()
+	var at := Vector2(_stash_panel.position.x + _stash_panel.size.x + 4.0 + step, STASH_Y + step)
+	window.position = window.keep_inside(at, Rect2(Vector2.ZERO, Vector2(SCREEN.x, BUTTON_Y)))
+	_raise_container_window(window)
+
+
+## Draws `window` over the other windows (the quest popup stays on top of all).
+func _raise_container_window(window: ContainerWindow) -> void:
+	if not is_instance_valid(window):
+		return
+	_frame.move_child(window, -1)
+	_frame.move_child(_quest_popup, -1)
+
+
+func _forget_container_window(uid: int, window: ContainerWindow) -> void:
+	if _container_windows.get(uid) == window:
+		_container_windows.erase(uid)
+	window.queue_free()
 
 
 ## The stash takes pieces of the stash (also from "Kein Platz"), goods from the table (buy),
@@ -1096,22 +1139,13 @@ func _refresh_inventory() -> void:
 	# "Kein Platz" only while something lies there; the stash panel fits its contents.
 	_overflow_column.visible = not _overflow_slots.is_empty()
 	_stash_panel.reset_size()
-	if _container_window.visible:
-		_container_window.refresh()
-		_place_container_window()
+	for window: ContainerWindow in container_windows():
+		window.refresh()
+		if window.visible:
+			window.reset_size()
+			window.position = window.keep_inside(window.position, Rect2(Vector2.ZERO, Vector2(SCREEN.x, BUTTON_Y)))
 	_refresh_quest_place()
 	_refresh_money_box()
-
-
-## The open container right of the stash, top at the stash, always whole on the screen (over
-## Egon or the money box if it has to be).
-func _place_container_window() -> void:
-	_container_window.reset_size()
-	var window_size: Vector2 = _container_window.size
-	var at := Vector2(_stash_panel.position.x + _stash_panel.size.x + 4.0, STASH_Y)
-	at.x = minf(at.x, SCREEN.x - window_size.x - 4.0)
-	at.y = minf(at.y, BUTTON_Y - window_size.y - 4.0)
-	_container_window.position = at
 
 
 ## Where stash place `index` is on screen (in the grid, under "Kein Platz", else the stash).
@@ -1814,12 +1848,7 @@ func _on_inventory_clicked(index: int) -> void:
 	# A container or a backpack: open it (again: close it). Backpacks are attached by dragging
 	# them into the Inventar tab.
 	if ShopGoods.is_box(own[index]):
-		var uid: int = StashContainers.box_uid(index)
-		if _container_window.visible and _container_window.uid == uid:
-			_container_window.close_box()
-		else:
-			_container_window.show_box(uid)
-			_place_container_window()
+		toggle_container(StashContainers.box_uid(index))
 		AudioManager.play_sound("pickup", 0.9)
 		return
 	# A backpack: attach it to the bag (where it fits first), the Inventar tab shows it.

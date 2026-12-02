@@ -113,10 +113,10 @@ func _container_window() -> void:
 	current_scene = shop
 	await process_frame
 	await process_frame
-	var window: Control = shop.call("get_container_window")
-	check(not window.visible, "no container open at first")
+	check(shop.call("get_container_window") == null, "no container open at first")
 	shop.call("_on_inventory_clicked", _index_of("reliktdose"))
-	check(window.visible, "a click opens the container")
+	var window: Control = shop.call("get_container_window")
+	check(window != null and window.visible, "a click opens the container")
 	check_eq((window.call("get_board").get("grid") as Vector2i), Vector2i(3, 1), "the relic case shows its 3 × 1 grid")
 	# Drag a relic from the stash onto a cell of the window's grid.
 	meta.call("give_piece", {"id": "moorherz", "relic": true, "left": 2})
@@ -147,8 +147,31 @@ func _container_window() -> void:
 	check_eq(shop.call("_container_under", onto, at), uid, "a relic over the relic case")
 	shop.call("_on_stash_dropped", onto, at, false)
 	check_eq((script("res://scripts/systems/stash_containers.gd").call("container_items", uid) as Array).size(), 2, "dropped on the case: inside")
+	# A second container opens in its own window; both stay open.
+	meta.call("give_piece", {"id": "materialbeutel", "container": true, "items": []})
+	shop.call("refresh_all")
+	shop.call("_on_inventory_clicked", _index_of("materialbeutel"))
+	await process_frame
+	var second: Control = shop.call("get_container_window")
+	check(second != null and second != window, "the second container has its own window")
+	check(window.visible and second.visible, "both windows are open at once")
+	check_eq((shop.call("container_windows") as Array).size(), 2, "two open windows")
+	check(second.position != window.position, "the new window lies a bit beside the first")
+	# Moved by its title bar, but never off the screen.
+	var area := Rect2(Vector2.ZERO, Vector2(640, 334))
+	var before: Vector2 = second.position
+	second.call("move_by", Vector2(-20, 10), area)
+	check_eq(second.position, before + Vector2(-20, 10), "the window moves")
+	second.call("move_by", Vector2(5000, 5000), area)
+	check(second.get_rect().end.x <= 640.0 and second.get_rect().end.y <= 334.0, "but stays on the screen")
+	# The X of the second closes only that one.
+	second.call("close_box")
+	await process_frame
+	check_eq((shop.call("container_windows") as Array).size(), 1, "X closes only its window")
+	check(shop.call("get_container_window", uid) == window, "the first stays open")
 	shop.call("_on_inventory_clicked", _index_of("reliktdose"))
-	check(not window.visible, "a second click closes it")
+	await process_frame
+	check(shop.call("get_container_window") == null, "a second click closes it")
 	shop.queue_free()
 	await process_frame
 
