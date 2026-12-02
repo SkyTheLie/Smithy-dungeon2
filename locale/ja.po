@@ -3243,6 +3243,9 @@ msgstr "右クリック：メニュー・Ctrl+右クリック：売る・Ctrl+�
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "右クリック：商人に売る · ドラッグ：並べ替え · Tab：閉じる"
 
+msgid "Rechtsklick: hineinschauen"
+msgstr "右クリック：中を見る"
+
 msgid "Rechtsklick: lesen"
 msgstr "右クリック：読む"
 

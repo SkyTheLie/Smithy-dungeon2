@@ -21,6 +21,8 @@ signal sell_clicked(index: int)
 signal menu_clicked(index: int)
 ## Strg + left click on a piece of the bag (index in MetaState.bag_places): quick into the stash.
 signal quick_clicked(index: int)
+## Left click (no drag) on a piece of the bag (the shop opens a container, e.g. the key pouch).
+signal clicked(index: int)
 
 const AREA_DOT := Color(1.0, 0.9, 0.7, 0.12)
 const OK_COLOR := Color(0.3, 0.9, 0.35, 0.45)
@@ -35,6 +37,9 @@ var _icons: Dictionary = {}
 ## The bag at home (MetaState.bag_places) and the pictures of its loot, read in refresh.
 var _places: Array[Dictionary] = []
 var _loot_icons: Array[Texture2D] = []
+## The piece the left mouse button went down on (-1 = none) and whether a drag started since.
+var _press: int = -1
+var _dragging: bool = false
 
 
 func _ready() -> void:
@@ -175,8 +180,11 @@ func _draw() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_DRAG_END:
+	if what == NOTIFICATION_DRAG_BEGIN:
+		_dragging = true
+	elif what == NOTIFICATION_DRAG_END:
 		_drop_hint = {}
+		_press = -1
 		queue_redraw()
 
 
@@ -208,6 +216,16 @@ func _gui_input(event: InputEvent) -> void:
 		if quick >= 0:
 			accept_event()
 			quick_clicked.emit(quick)
+		return
+	# A plain left click (pressed and let go on the same piece, no drag): clicked.
+	if button and button.button_index == MOUSE_BUTTON_LEFT:
+		if button.pressed:
+			_press = place_at(cell_at(button.position))
+			_dragging = false
+		elif not _dragging and _press >= 0 and _press == place_at(cell_at(button.position)):
+			accept_event()
+			clicked.emit(_press)
+			_press = -1
 		return
 	if button and button.pressed and button.button_index == MOUSE_BUTTON_RIGHT and not get_viewport().gui_is_dragging():
 		var index: int = place_at(cell_at(button.position))

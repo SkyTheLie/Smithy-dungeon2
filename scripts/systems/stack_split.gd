@@ -97,12 +97,11 @@ static func _set_count(drag: Dictionary, index: int, amount: int) -> bool:
 			return true
 		"container":
 			var uid: int = int(drag.get("uid", 0))
-			var own: Array[Dictionary] = MetaState.stash()
 			var items: Array[Dictionary] = StashContainers.container_items(uid)
+			if index < 0 or index >= items.size():
+				return false
 			items[index]["count"] = amount
-			own[StashContainers.container_index(uid)]["items"] = items
-			MetaState.write_stash(own)
-			return true
+			return StashContainers.write_items(uid, items)
 	return false
 
 
@@ -127,17 +126,13 @@ static func _put_back(drag: Dictionary, place: Dictionary, count: int) -> bool:
 			return true
 		"container":
 			var uid: int = int(drag.get("uid", 0))
-			var at: int = StashContainers.container_index(uid)
-			if at < 0:
+			var box_id: String = String(StashContainers.box_of(uid).get("id", ""))
+			if box_id.is_empty():
 				return false
-			var own: Array[Dictionary] = MetaState.stash()
-			var box_id: String = String(own[at].get("id", ""))
 			var items: Array[Dictionary] = StashContainers.container_items(uid)
 			if not _into_list(items, ShopGoods.container_grid(box_id), id, count, cell, rot, ShopGoods.container_stack(box_id, id)):
 				return false
-			own[at]["items"] = items
-			MetaState.write_stash(own)
-			return true
+			return StashContainers.write_items(uid, items)
 	return false
 
 

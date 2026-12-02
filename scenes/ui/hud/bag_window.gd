@@ -22,7 +22,9 @@ extends CanvasLayer
 ##     bombs / keys, leave loot worth less than N gold); it glows golden while a filter is on;
 ##   - top left the button Tausch shows Egon's exchange instead of the bag (TradePanel.show_only:
 ##     only to look at, counted is the stash at home + this bag; trading is at Egon's), a second
-##     click (Inventar) brings the bag back (show_trade).
+##     click (Inventar) brings the bag back (show_trade);
+##   - a right or double click on a container of the bag (the key pouch) shows what lies in it
+##     (ContainerWindow.show_read_only, only to look at, beside the bag); again: it closes.
 ## Only shows and forwards; the rules are in Bag and Dungeon. Built in code (no .tscn).
 
 signal closed
@@ -82,6 +84,8 @@ var trade_button: Button
 var trade_panel: TradePanel
 var _bag_page: VBoxContainer
 var _title: Label
+## The opened container of the bag (only to look at), hidden while none is open.
+var container_peek: ContainerWindow
 
 
 func _init() -> void:
@@ -128,6 +132,7 @@ func close() -> void:
 	if dungeon:
 		dungeon.trading = false
 	filter_panel.hide()
+	container_peek.hide()
 	hide()
 	get_tree().paused = false
 	closed.emit()
@@ -233,6 +238,9 @@ func _build() -> void:
 	column.add_theme_constant_override("separation", 4)
 	frame.add_child(column)
 	_bag_page = column
+	container_peek = ContainerWindow.new()
+	container_peek.name = "ContainerPeek"
+	add_child(container_peek)
 	filter_panel = PickupFilterPanel.new()
 	filter_panel.hide()
 	filter_panel.changed.connect(_refresh_filter_button)
@@ -265,6 +273,7 @@ func _build() -> void:
 		board.shift_clicked.connect(shift_move)
 		board.double_clicked.connect(_on_double_click)
 		board.dropped.connect(func() -> void: _show_info(-1))
+		board.dropped.connect(_refresh_peek)
 	column.add_child(main_board)
 
 	var bottom := HBoxContainer.new()
@@ -607,6 +616,8 @@ static func key_help_on() -> bool:
 ## Right click on a piece: in the trade window the merchant buys it; elsewhere loot with a use
 ## (the escape scroll) is used (Dungeon.use_from_bag).
 func _on_right_click(index: int) -> void:
+	if toggle_container(index):
+		return
 	if _in_shop():
 		sell(index)
 	elif dungeon != null:
@@ -617,10 +628,40 @@ func _on_right_click(index: int) -> void:
 ## Double click on a piece: loot with a use (escape scroll, escape rope) is used; the window closes,
 ## so the player sees the rope come down. At the merchant nothing happens (right click sells).
 func _on_double_click(index: int) -> void:
+	if toggle_container(index):
+		return
 	if _in_shop() or dungeon == null:
 		return
 	if dungeon.use_from_bag(index) and visible:
 		close()
+
+
+## Right or double click on bag place `index`: a container (the key pouch) shows what lies in it,
+## only to look at, beside the bag (again: closes). false = no container there.
+func toggle_container(index: int) -> bool:
+	var place: Dictionary = run.bag.get_place(index)
+	if not ShopGoods.is_container(place):
+		return false
+	if container_peek.visible and container_peek.uid == int(place.get("uid", 0)):
+		container_peek.hide()
+	else:
+		container_peek.show_read_only(place)
+		container_peek.reset_size()
+		var at := Vector2(_panel.global_position.x + _panel.size.x + 4.0, _panel.global_position.y)
+		container_peek.position = container_peek.keep_inside(at, get_viewport().get_visible_rect())
+	AudioManager.play_sound("pickup", 0.9)
+	return true
+
+
+## The opened container shows what lies in it now (it may have moved); gone: closed.
+func _refresh_peek() -> void:
+	if not container_peek.visible:
+		return
+	for place: Dictionary in run.bag.places:
+		if ShopGoods.is_container(place) and int(place.get("uid", 0)) == container_peek.uid:
+			container_peek.show_read_only(place)
+			return
+	container_peek.hide()
 
 
 ## Sells place `index` to the merchant (only in the shop room). Returns the gold.
@@ -645,8 +686,13 @@ func _show_info(index: int) -> void:
 		return
 	if Bag.is_piece(place):
 		# Gear, a relic or a potion carried along: the same text as in Egon's shop.
-		var lines: PackedStringArray = ShopSlot.describe(place, false).split("
-", false, 1)
+		var text: String = ShopSlot.describe(place, false)
+		if ShopGoods.is_container(place):
+			# The shop's last line (click, drag in) does not hold here: right click looks inside.
+			var parts: PackedStringArray = text.split("\n")
+			parts[parts.size() - 1] = Language.translate("Rechtsklick: hineinschauen")
+			text = "\n".join(parts)
+		var lines: PackedStringArray = text.split("\n", false, 1)
 		_info_name.text = lines[0]
 		_info_name.modulate = Rarity.color(ShopSlot.rarity_of(place))
 		_info_text.text = lines[1] if lines.size() > 1 else ""

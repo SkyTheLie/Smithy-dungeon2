@@ -3243,6 +3243,9 @@ msgstr "کلیک راست: منو · Ctrl+کلیک راست: فروش · Ctrl+ک
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "کلیک راست: فروش به فروشنده · کشیدن: مرتب کردن · Tab: بستن"
 
+msgid "Rechtsklick: hineinschauen"
+msgstr "کلیک راست: نگاه کردن به داخل"
+
 msgid "Rechtsklick: lesen"
 msgstr "کلیک راست: خواندن"
 
