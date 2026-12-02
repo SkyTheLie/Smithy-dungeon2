@@ -513,6 +513,9 @@ msgstr "Tu n'as pas assez d'or pour ça"
 msgid "Dafür reicht dein Gold nicht, Partner. Leider, leider."
 msgstr "Ton or ne suffit pas pour ça, partenaire. Hélas, hélas."
 
+msgid "Dafür tauscht Egon nichts."
+msgstr "Egon n'échange rien contre ça."
+
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "Mais la marchandise s'améliore à chaque tour. C'est écrit sur la barre, honnêtement !"
 
@@ -798,6 +801,9 @@ msgstr "Cape de dragon"
 msgid "Drachentöter"
 msgstr "Tueur de dragons"
 
+msgid "Drehen"
+msgstr "Tourner"
+
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Terminé trois étages d'affilée sans être touché."
 
@@ -972,11 +978,20 @@ msgstr "Egon n'a pas de mission pour l'instant."
 msgid "Egon hat gesagt, hier unten ist es sicher. Egon hat gelogen. – B."
 msgstr "Egon a dit qu'ici en bas, c'est sûr. Egon a menti. – B."
 
+msgid "Egon kauft das nicht."
+msgstr "Egon n'achète pas ça."
+
 msgid "Egon könnte klauen!"
 msgstr "Egon pourrait voler !"
 
 msgid "Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?"
 msgstr "Egon n'est jamais venu ici, dit-il. Alors à qui sont ces traces de bottes roussies ?"
+
+msgid "Egon zahlt %d Gold"
+msgstr "Egon paie %d or"
+
+msgid "Egon zahlt %d Gold (je Stück %d)"
+msgstr "Egon paie %d or (%d pièce)"
 
 msgid "Egon zahlt: %d Gold"
 msgstr "Egon paie : %d or"
@@ -1334,6 +1349,9 @@ msgstr "Découvre %d objets (%d / %d)"
 
 msgid "Entdeckt: %d / %d"
 msgstr "Découverts : %d / %d"
+
+msgid "Entsperren"
+msgstr "Déverrouiller"
 
 msgid "Episch"
 msgstr "Épique"
@@ -1733,6 +1751,9 @@ msgstr "Verrouillé : ne sera pas vendu (Alt+clic : déverrouiller)"
 
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "Verrouillé : ne sera pas vendu (Ctrl+clic : déverrouiller)"
+
+msgid "Gesperrt: wird nicht verkauft und beim Sortieren nicht bewegt."
+msgstr "Verrouillé : ni vendu ni déplacé au tri."
 
 msgid "Gesprengte Fessel"
 msgstr "Entrave brisée"
@@ -2424,6 +2445,9 @@ msgstr "Achète quelque chose dans le donjon"
 msgid "Kaufen: %d Gold"
 msgstr "Acheter : %d or"
 
+msgid "Kein Gegner lässt es fallen."
+msgstr "Aucun ennemi ne le lâche."
+
 msgid "Kein Platz"
 msgstr "Pas de place"
 
@@ -2633,6 +2657,12 @@ msgstr "Enseigne de boutique"
 
 msgid "Lager"
 msgstr "Réserve"
+
+msgid "Lager: %d Reihen mehr"
+msgstr "Réserve : %d rangées de plus"
+
+msgid "Lager: %d Spalten mehr"
+msgstr "Réserve : %d colonnes de plus"
 
 msgid "Lang und schmal, schwer wie ein Amboss."
 msgstr "Long et étroit, lourd comme une enclume."
@@ -3179,6 +3209,9 @@ msgstr "Clic droit sur un objet de l'inventaire pour le poser ici."
 
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "Clic droit dans l'inventaire (Tab) : tu le lis et tu sors aussitôt avec tout ce que tu portes."
+
+msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
+msgstr "Clic droit : menu · Ctrl+clic droit : vendre · Ctrl+clic : vers la réserve / l'inventaire · R : tourner · T : trier"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Clic droit : vendre au marchand · Glisser : trier · Tab : fermer"
@@ -3852,6 +3885,9 @@ msgstr "Trier : %s"
 msgid "Spardose"
 msgstr "Tirelire"
 
+msgid "Sperren"
+msgstr "Verrouiller"
+
 msgid "Spielstand %s"
 msgstr "Sauvegarde %s"
 
@@ -4149,6 +4185,9 @@ msgstr "Herbe titubante"
 msgid "Tausch"
 msgstr "Troc"
 
+msgid "Tausch bei Egon"
+msgstr "Échange chez Egon"
+
 msgid "Tausch: Beute gegen Besonderes"
 msgstr "Troc : butin contre du spécial"
 
@@ -4323,6 +4362,9 @@ msgstr "En bas, c'est ton sac. Tout ce que tu achètes ou rapportes du donjon va
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Entre nous, partenaire : le boss final des braises garde un rubis de braise. Apporte-le-moi et je te montre le chemin du marais. Promis !"
 
+msgid "Untersuchen"
+msgstr "Examiner"
+
 msgid "Unverwüstlich"
 msgstr "Indestructible"
 
@@ -4479,6 +4521,9 @@ msgstr "Bâton d'eau"
 msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
 msgstr "Ne le réveille pas trop fort, il est grincheux au réveil. C'est ce qu'on dit. Je n'y suis jamais allé."
 
+msgid "Wegwerfen"
+msgstr "Jeter"
+
 msgid "Wegwerfen …"
 msgstr "Jeter …"
 
@@ -4517,6 +4562,9 @@ msgstr "Toi qui lis ceci : n'achète jamais rien à prix d'ami !"
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "Qui achète ici reçoit un glaçon gratuit. Celui de mon nez. Promis !"
+
+msgid "Wer lässt es fallen"
+msgstr "Qui le lâche"
 
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "Un tir qui tue continue avec le reste"
@@ -4577,6 +4625,9 @@ msgstr "Bâton du vent"
 
 msgid "Wirbelwind"
 msgstr "Tourbillon"
+
+msgid "Wirklich wegwerfen?"
+msgstr "Vraiment jeter ?"
 
 msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
 msgstr "Effet : %d %% par tir, plus avec la chance"

@@ -513,6 +513,9 @@ msgstr "На это не хватает золота"
 msgid "Dafür reicht dein Gold nicht, Partner. Leider, leider."
 msgstr "На это золота не хватит, партнёр. Увы, увы."
 
+msgid "Dafür tauscht Egon nichts."
+msgstr "Эгон ничего за это не меняет."
+
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "Зато товар с каждым поворотом лучше. Так на полоске написано, честно!"
 
@@ -798,6 +801,9 @@ msgstr "Драконий плащ"
 msgid "Drachentöter"
 msgstr "Убийца драконов"
 
+msgid "Drehen"
+msgstr "Повернуть"
+
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Пройдено три уровня подряд без единого удара."
 
@@ -972,11 +978,20 @@ msgstr "Сейчас у Эгона нет поручений."
 msgid "Egon hat gesagt, hier unten ist es sicher. Egon hat gelogen. – B."
 msgstr "Эгон сказал, что здесь внизу безопасно. Эгон соврал. – Б."
 
+msgid "Egon kauft das nicht."
+msgstr "Эгон это не покупает."
+
 msgid "Egon könnte klauen!"
 msgstr "Эгон может стащить!"
 
 msgid "Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?"
 msgstr "Эгон говорит, что никогда здесь не был. Чьи же тогда эти подпалённые следы сапог?"
+
+msgid "Egon zahlt %d Gold"
+msgstr "Эгон платит %d золота"
+
+msgid "Egon zahlt %d Gold (je Stück %d)"
+msgstr "Эгон платит %d золота (по %d за штуку)"
 
 msgid "Egon zahlt: %d Gold"
 msgstr "Эгон платит: %d золота"
@@ -1334,6 +1349,9 @@ msgstr "Найди %d предметов (%d / %d)"
 
 msgid "Entdeckt: %d / %d"
 msgstr "Найдено: %d / %d"
+
+msgid "Entsperren"
+msgstr "Открепить"
 
 msgid "Episch"
 msgstr "Эпический"
@@ -1733,6 +1751,9 @@ msgstr "Закреплено: не продаётся (Alt+клик: откре�
 
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "Закреплено: не продаётся (Ctrl+клик: открепить)"
+
+msgid "Gesperrt: wird nicht verkauft und beim Sortieren nicht bewegt."
+msgstr "Закреплено: не продаётся и не двигается при сортировке."
 
 msgid "Gesprengte Fessel"
 msgstr "Разбитые оковы"
@@ -2424,6 +2445,9 @@ msgstr "Купи что-нибудь в подземелье"
 msgid "Kaufen: %d Gold"
 msgstr "Купить: %d золота"
 
+msgid "Kein Gegner lässt es fallen."
+msgstr "Ни один враг его не роняет."
+
 msgid "Kein Platz"
 msgstr "Нет места"
 
@@ -2633,6 +2657,12 @@ msgstr "Вывеска лавки"
 
 msgid "Lager"
 msgstr "Склад"
+
+msgid "Lager: %d Reihen mehr"
+msgstr "Склад: на %d ряда больше"
+
+msgid "Lager: %d Spalten mehr"
+msgstr "Склад: на %d столбца больше"
 
 msgid "Lang und schmal, schwer wie ein Amboss."
 msgstr "Длинный и узкий, тяжёлый как наковальня."
@@ -3179,6 +3209,9 @@ msgstr "ПКМ по предмету в инвентаре кладёт его �
 
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "ПКМ в инвентаре (Tab): прочитай его — и ты сразу снаружи со всем, что несёшь."
+
+msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
+msgstr "ПКМ: меню · Ctrl+ПКМ: продать · Ctrl+клик: на склад / в инвентарь · R: повернуть · T: сортировать"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Правый клик: продать торговцу · Перетащить: сортировать · Tab: закрыть"
@@ -3852,6 +3885,9 @@ msgstr "Сортировка: %s"
 msgid "Spardose"
 msgstr "Копилка"
 
+msgid "Sperren"
+msgstr "Закрепить"
+
 msgid "Spielstand %s"
 msgstr "Сохранение %s"
 
@@ -4149,6 +4185,9 @@ msgstr "Шатун-трава"
 msgid "Tausch"
 msgstr "Обмен"
 
+msgid "Tausch bei Egon"
+msgstr "Обмен у Эгона"
+
 msgid "Tausch: Beute gegen Besonderes"
 msgstr "Обмен: добыча на особые вещи"
 
@@ -4323,6 +4362,9 @@ msgstr "Внизу твоя сумка. Туда попадает всё, что
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Между нами, партнёр: финальный босс углей хранит угольный рубин. Принеси его мне, и я покажу дорогу к болоту. Честно!"
 
+msgid "Untersuchen"
+msgstr "Осмотреть"
+
 msgid "Unverwüstlich"
 msgstr "Несокрушимый"
 
@@ -4479,6 +4521,9 @@ msgstr "Посох воды"
 msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
 msgstr "Не буди его слишком громко, он просыпается злым. Так я слышал. Я там никогда не был."
 
+msgid "Wegwerfen"
+msgstr "Выбросить"
+
 msgid "Wegwerfen …"
 msgstr "Выбрасываю …"
 
@@ -4517,6 +4562,9 @@ msgstr "Кто это читает: никогда не покупай ниче�
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "Кто тут купит — получит сосульку даром. С моего носа. Честно!"
+
+msgid "Wer lässt es fallen"
+msgstr "Кто роняет"
 
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "Убивший выстрел летит дальше с остатком"
@@ -4577,6 +4625,9 @@ msgstr "Посох ветра"
 
 msgid "Wirbelwind"
 msgstr "Вихрь"
+
+msgid "Wirklich wegwerfen?"
+msgstr "Точно выбросить?"
 
 msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
 msgstr "Эффект: %d %% за выстрел, больше с удачей"

@@ -350,7 +350,12 @@ func put_place(place: Dictionary) -> bool:
 	var at := Vector2i(int(place.get("x", -9999)), int(place.get("y", -9999)))
 	var rot: bool = bool(place.get("rot", false))
 	if not is_piece(place):
-		return put_at(at, String(place.get("id", "")), int(place.get("count", 1)), rot)
+		if not put_at(at, String(place.get("id", "")), int(place.get("count", 1)), rot):
+			return false
+		# A locked piece (shop, right click: Sperren) stays locked in the bag.
+		if bool(place.get("locked", false)):
+			places.back()["locked"] = true
+		return true
 	if not is_known(place) or not fits_piece(place, at, rot):
 		return false
 	var copy: Dictionary = place.duplicate()

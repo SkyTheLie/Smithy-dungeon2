@@ -513,6 +513,9 @@ msgstr "طلایت برای این کافی نیست"
 msgid "Dafür reicht dein Gold nicht, Partner. Leider, leider."
 msgstr "طلات برای این کافی نیست، رفیق. حیف، حیف."
 
+msgid "Dafür tauscht Egon nichts."
+msgstr "اگون چیزی با این عوض نمی‌کند."
+
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "در عوض، کالا با هر چرخش بهتر می‌شود. روی نوار نوشته، راست می‌گویم!"
 
@@ -798,6 +801,9 @@ msgstr "ردای اژدها"
 msgid "Drachentöter"
 msgstr "اژدهاکُش"
 
+msgid "Drehen"
+msgstr "چرخاندن"
+
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "سه طبقه پشت سر هم بدون یک ضربه رد کردی."
 
@@ -972,11 +978,20 @@ msgstr "اگون فعلاً کاری برایت ندارد."
 msgid "Egon hat gesagt, hier unten ist es sicher. Egon hat gelogen. – B."
 msgstr "اگون گفت این پایین امن است. اگون دروغ گفت. – ب."
 
+msgid "Egon kauft das nicht."
+msgstr "اگون این را نمی‌خرد."
+
 msgid "Egon könnte klauen!"
 msgstr "اگون ممکن است بدزدد!"
 
 msgid "Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?"
 msgstr "اگون می‌گوید هرگز اینجا نبوده. پس این ردّ چکمه‌های سوخته مال کیست؟"
+
+msgid "Egon zahlt %d Gold"
+msgstr "اگون %d طلا می‌دهد"
+
+msgid "Egon zahlt %d Gold (je Stück %d)"
+msgstr "اگون %d طلا می‌دهد (هر کدام %d)"
 
 msgid "Egon zahlt: %d Gold"
 msgstr "اگون می‌پردازد: %d طلا"
@@ -1334,6 +1349,9 @@ msgstr "%d آیتم کشف کن (%d / %d)"
 
 msgid "Entdeckt: %d / %d"
 msgstr "کشف‌شده: %d / %d"
+
+msgid "Entsperren"
+msgstr "باز کردن قفل"
 
 msgid "Episch"
 msgstr "حماسی"
@@ -1733,6 +1751,9 @@ msgstr "قفل شده: فروخته نمی‌شود (Alt+کلیک: باز کرد
 
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "قفل شده: فروخته نمی‌شود (Ctrl+کلیک: باز کردن قفل)"
+
+msgid "Gesperrt: wird nicht verkauft und beim Sortieren nicht bewegt."
+msgstr "قفل: فروخته نمی‌شود و هنگام مرتب‌سازی جابه‌جا نمی‌شود."
 
 msgid "Gesprengte Fessel"
 msgstr "زنجیر شکسته"
@@ -2424,6 +2445,9 @@ msgstr "در سیاه‌چال چیزی بخر"
 msgid "Kaufen: %d Gold"
 msgstr "خرید: %d طلا"
 
+msgid "Kein Gegner lässt es fallen."
+msgstr "هیچ دشمنی آن را نمی‌اندازد."
+
 msgid "Kein Platz"
 msgstr "جا نیست"
 
@@ -2633,6 +2657,12 @@ msgstr "تابلو مغازه"
 
 msgid "Lager"
 msgstr "انبار"
+
+msgid "Lager: %d Reihen mehr"
+msgstr "انبار: %d ردیف بیشتر"
+
+msgid "Lager: %d Spalten mehr"
+msgstr "انبار: %d ستون بیشتر"
 
 msgid "Lang und schmal, schwer wie ein Amboss."
 msgstr "بلند و باریک، سنگین مثل سندان."
@@ -3179,6 +3209,9 @@ msgstr "روی چیزی در کوله راست‌کلیک کن تا اینجا �
 
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "کلیک راست در کوله (Tab): آن را می‌خوانی و با هرچه همراه داری فوراً بیرون هستی."
+
+msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
+msgstr "کلیک راست: منو · Ctrl+کلیک راست: فروش · Ctrl+کلیک: به انبار / به کوله · R: چرخاندن · T: مرتب‌سازی"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "کلیک راست: فروش به فروشنده · کشیدن: مرتب کردن · Tab: بستن"
@@ -3852,6 +3885,9 @@ msgstr "مرتب‌سازی: %s"
 msgid "Spardose"
 msgstr "قلک"
 
+msgid "Sperren"
+msgstr "قفل کردن"
+
 msgid "Spielstand %s"
 msgstr "ذخیره %s"
 
@@ -4149,6 +4185,9 @@ msgstr "علف تلوتلو"
 msgid "Tausch"
 msgstr "معاوضه"
 
+msgid "Tausch bei Egon"
+msgstr "معامله با اگون"
+
 msgid "Tausch: Beute gegen Besonderes"
 msgstr "معاوضه: غنیمت در برابر چیزی ویژه"
 
@@ -4323,6 +4362,9 @@ msgstr "پایین کیف توئه. هرچی بخری یا از سیاه‌چا�
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "بین خودمان باشد، رفیق: غول آخر اخگر از یک یاقوت اخگر نگهبانی می‌کند. برایم بیاورش تا راه مرداب را نشانت بدهم. راست می‌گویم!"
 
+msgid "Untersuchen"
+msgstr "بررسی"
+
 msgid "Unverwüstlich"
 msgstr "شکست‌ناپذیر"
 
@@ -4479,6 +4521,9 @@ msgstr "عصای آب"
 msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
 msgstr "خیلی بلند بیدارش نکن، موقع بیدار شدن بداخلاق است. این‌طور شنیده‌ام. من هیچ‌وقت آن‌جا نبوده‌ام."
 
+msgid "Wegwerfen"
+msgstr "دور انداختن"
+
 msgid "Wegwerfen …"
 msgstr "دور انداختن …"
 
@@ -4517,6 +4562,9 @@ msgstr "هر کس این را می‌خواند: هرگز چیزی را با ق�
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "هر کی اینجا بخره یه قندیل یخ مجانی می‌گیره. همونی که از دماغم آویزونه. راست می‌گم!"
+
+msgid "Wer lässt es fallen"
+msgstr "چه کسی می‌اندازد"
 
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "تیری که بکشد با باقیمانده ادامه می‌دهد"
@@ -4577,6 +4625,9 @@ msgstr "عصای باد"
 
 msgid "Wirbelwind"
 msgstr "گردباد"
+
+msgid "Wirklich wegwerfen?"
+msgstr "واقعاً دور بیندازی؟"
 
 msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
 msgstr "اثر: %d %% در هر شلیک، با شانس بیشتر"

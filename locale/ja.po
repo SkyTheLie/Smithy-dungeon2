@@ -513,6 +513,9 @@ msgstr "金が足りない"
 msgid "Dafür reicht dein Gold nicht, Partner. Leider, leider."
 msgstr "それには金が足りないな、相棒。残念、残念。"
 
+msgid "Dafür tauscht Egon nichts."
+msgstr "エゴンはこれと何も交換しない。"
+
 msgid "Dafür wird die Ware mit jedem Dreh besser. Steht auf dem Balken, ehrlich!"
 msgstr "その代わり、回すたびに品物が良くなる。バーに書いてあるだろ、正直に！"
 
@@ -798,6 +801,9 @@ msgstr "竜のマント"
 msgid "Drachentöter"
 msgstr "竜殺し"
 
+msgid "Drehen"
+msgstr "回転"
+
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "3階層連続でノーダメージ。"
 
@@ -972,11 +978,20 @@ msgstr "エゴンは今、頼み事がない。"
 msgid "Egon hat gesagt, hier unten ist es sicher. Egon hat gelogen. – B."
 msgstr "エゴンはここは安全だと言った。エゴンは嘘をついた。――B"
 
+msgid "Egon kauft das nicht."
+msgstr "エゴンはこれを買わない。"
+
 msgid "Egon könnte klauen!"
 msgstr "エゴンが盗むかも！"
 
 msgid "Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?"
 msgstr "エゴンはここに来たことがないと言う。じゃあこの焦げた靴跡は誰のだ？"
+
+msgid "Egon zahlt %d Gold"
+msgstr "エゴンは%dゴールド払う"
+
+msgid "Egon zahlt %d Gold (je Stück %d)"
+msgstr "エゴンは%dゴールド払う（1個%d）"
 
 msgid "Egon zahlt: %d Gold"
 msgstr "エゴンの買値：%d ゴールド"
@@ -1334,6 +1349,9 @@ msgstr "アイテムを%d個発見（%d / %d）"
 
 msgid "Entdeckt: %d / %d"
 msgstr "発見済み：%d / %d"
+
+msgid "Entsperren"
+msgstr "ロック解除"
 
 msgid "Episch"
 msgstr "エピック"
@@ -1733,6 +1751,9 @@ msgstr "ロック中：売却されない（Alt+クリックで解除）"
 
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "ロック中：売却されない（Ctrl+クリックで解除）"
+
+msgid "Gesperrt: wird nicht verkauft und beim Sortieren nicht bewegt."
+msgstr "ロック中：売却されず、整理でも動かない。"
 
 msgid "Gesprengte Fessel"
 msgstr "砕けた枷"
@@ -2424,6 +2445,9 @@ msgstr "ダンジョンで何か買う"
 msgid "Kaufen: %d Gold"
 msgstr "購入: %d ゴールド"
 
+msgid "Kein Gegner lässt es fallen."
+msgstr "落とす敵はいない。"
+
 msgid "Kein Platz"
 msgstr "置き場なし"
 
@@ -2633,6 +2657,12 @@ msgstr "店の看板"
 
 msgid "Lager"
 msgstr "倉庫"
+
+msgid "Lager: %d Reihen mehr"
+msgstr "倉庫：%d行追加"
+
+msgid "Lager: %d Spalten mehr"
+msgstr "倉庫：%d列追加"
 
 msgid "Lang und schmal, schwer wie ein Amboss."
 msgstr "細長くて金床のように重い。"
@@ -3179,6 +3209,9 @@ msgstr "インベントリの物を右クリックするとここに置ける。
 
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "インベントリ（Tab）で右クリック：読むと持ち物すべてと一緒にすぐ外へ出られる。"
+
+msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
+msgstr "右クリック：メニュー・Ctrl+右クリック：売る・Ctrl+クリック：倉庫へ／インベントリへ・R：回転・T：整理"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "右クリック：商人に売る · ドラッグ：並べ替え · Tab：閉じる"
@@ -3852,6 +3885,9 @@ msgstr "整理：%s"
 msgid "Spardose"
 msgstr "貯金箱"
 
+msgid "Sperren"
+msgstr "ロック"
+
 msgid "Spielstand %s"
 msgstr "セーブ %s"
 
@@ -4149,6 +4185,9 @@ msgstr "よろめき草"
 msgid "Tausch"
 msgstr "交換"
 
+msgid "Tausch bei Egon"
+msgstr "エゴンとの交換"
+
 msgid "Tausch: Beute gegen Besonderes"
 msgstr "交換：戦利品を特別な品に"
 
@@ -4323,6 +4362,9 @@ msgstr "下がお前のカバンだ。買った物やダンジョンから持ち
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "ここだけの話、相棒：残り火の最後のボスが残り火のルビーを守っている。持ってきたら沼への道を教えるよ。本当さ！"
 
+msgid "Untersuchen"
+msgstr "調べる"
+
 msgid "Unverwüstlich"
 msgstr "不死身"
 
@@ -4479,6 +4521,9 @@ msgstr "水の杖"
 msgid "Weck ihn nicht zu laut, der wird beim Aufwachen grantig. Hab ich gehört. Ich war nie dort."
 msgstr "大声で起こすなよ、寝起きは機嫌が悪い。そう聞いた。俺は行ったことないけど。"
 
+msgid "Wegwerfen"
+msgstr "捨てる"
+
 msgid "Wegwerfen …"
 msgstr "捨てる…"
 
@@ -4517,6 +4562,9 @@ msgstr "これを読んだ者へ：「友情価格」の物は絶対に買うな
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "ここで買えばつららを一本おまけだ。俺の鼻のやつな。本当だぞ！"
+
+msgid "Wer lässt es fallen"
+msgstr "落とす敵"
 
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "倒した弾は残りの威力で飛び続ける"
@@ -4577,6 +4625,9 @@ msgstr "風の杖"
 
 msgid "Wirbelwind"
 msgstr "つむじ風"
+
+msgid "Wirklich wegwerfen?"
+msgstr "本当に捨てる？"
 
 msgid "Wirkung: %d %% je Schuss, mehr mit Glück"
 msgstr "効果: 1発ごとに%d %%、運で上がる"

@@ -126,6 +126,12 @@ var _quests_button: Button
 ## "Erfolge" (bottom right, left of Quests): the achievements page (AchievementsWindow).
 var _achievements_button: Button
 var _achievements: AchievementsWindow
+## Right click menu on a piece (ItemMenu) and the window "Untersuchen" (ItemInfoWindow); the piece
+## the menu is for: _menu_from ("stash" or "bag") and _menu_index.
+var _item_menu: ItemMenu
+var _item_info: ItemInfoWindow
+var _menu_from: String = ""
+var _menu_index: int = -1
 var _cave: TextureRect
 var _location: Label
 var _gold: Label
@@ -368,7 +374,7 @@ func _build() -> void:
 	_achievements_button.name = "AchievementsButton"
 	_achievements_button.pressed.connect(_open_achievements)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
-	_key_help = _label(Language.translate("R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
+	_key_help = _label(Language.translate("Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
 	_key_help.name = "KeyHelp"
 	_key_help.add_theme_constant_override("outline_size", 0)
 	_key_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -399,6 +405,12 @@ func _build() -> void:
 	windows.add_child(_quest_window)
 	_achievements = AchievementsWindow.new()
 	windows.add_child(_achievements)
+	# Right click on a piece: its menu, and the window of "Untersuchen".
+	_item_info = ItemInfoWindow.new()
+	windows.add_child(_item_info)
+	_item_menu = ItemMenu.new()
+	_item_menu.chosen.connect(_on_item_menu)
+	windows.add_child(_item_menu)
 	var fade_layer := CanvasLayer.new()
 	fade_layer.layer = 10
 	add_child(fade_layer)
@@ -448,6 +460,7 @@ func _build_tabs() -> void:
 	_backpack_board.cell_px = _bag_cell()
 	_backpack_board.changed.connect(_refresh)
 	_backpack_board.sell_clicked.connect(quick_sell_from_bag)
+	_backpack_board.menu_clicked.connect(open_item_menu.bind("bag"))
 	_backpack_board.quick_clicked.connect(quick_to_stash)
 	column.add_child(_backpack_board)
 	var safe_title := _label(Language.translate("Sicherer Platz: bleibt, wenn du stirbst"), 8, Color(1.0, 0.78, 0.3))
@@ -463,7 +476,8 @@ func _build_tabs() -> void:
 	_safe_board.dropped.connect(func(data: Dictionary, cell: Vector2i, _rot: bool) -> void:
 		AudioManager.play_sound("pickup" if BackpackBoard.drop_loot(data, cell + Bag.SAFE_ORIGIN) else "denied", 1.2)
 		_refresh())
-	_safe_board.right_clicked.connect(quick_sell_from_bag)
+	_safe_board.right_clicked.connect(open_item_menu.bind("bag"))
+	_safe_board.sell_clicked.connect(quick_sell_from_bag)
 	_safe_board.quick_clicked.connect(quick_to_stash)
 	# Beside the safe place: "Alles einlagern" (the whole inventory into the stash; the safe place
 	# only with the tick, remembered in the settings).
@@ -616,6 +630,8 @@ func _build_stash() -> void:
 	_stash_board.dropped.connect(_on_stash_dropped)
 	_stash_board.lock_clicked.connect(_on_lock_clicked)
 	_stash_board.quick_clicked.connect(quick_to_bag)
+	_stash_board.right_clicked.connect(open_item_menu.bind("stash"))
+	_stash_board.sell_clicked.connect(quick_sell_stash)
 	_stash_board.show_sell_value = true
 	_stash_scroll = ScrollContainer.new()
 	_stash_scroll.name = "StashScroll"
@@ -1133,11 +1149,75 @@ func _on_table_dropped(data: Dictionary, _cell: Vector2i, _rot: bool) -> void:
 	_after_sale(gold)
 
 
-## Right click on a piece in the inventory (or the safe place): Egon buys it straight away.
+## Strg + right click on a piece in the inventory (or the safe place): Egon buys it straight away.
 func quick_sell_from_bag(index: int) -> void:
 	if _locked:
 		return
 	_after_sale(MetaState.sell_from_bag(index))
+
+
+## Strg + right click on a piece of the stash: Egon buys it straight away.
+func quick_sell_stash(index: int) -> void:
+	if _locked:
+		return
+	_after_sale(MetaState.sell(index))
+
+
+## Right click on a piece: its menu at the mouse (Untersuchen, Sperren, Drehen, Wegwerfen at the
+## bottom in red). `from`: "stash" or "bag" (the inventory with its safe place).
+func open_item_menu(index: int, from: String) -> void:
+	if _locked:
+		return
+	var piece: Dictionary = _menu_piece(from, index)
+	if piece.is_empty():
+		return
+	_menu_from = from
+	_menu_index = index
+	var locked: bool = bool(piece.get("locked", false))
+	var span: Vector2i = ShopGoods.piece_size(piece)
+	var options: Array = [
+		["examine", Language.translate("Untersuchen")],
+		["lock", Language.translate("Entsperren") if locked else Language.translate("Sperren")],
+		["turn", Language.translate("Drehen"), false, span.x != span.y],
+		["discard", Language.translate("Wegwerfen"), true, MetaState.can_discard(piece)],
+	]
+	_item_menu.open(options, get_viewport().get_mouse_position())
+	AudioManager.play_sound("ui_click")
+
+
+func get_item_menu() -> ItemMenu:
+	return _item_menu
+
+
+func get_item_info() -> ItemInfoWindow:
+	return _item_info
+
+
+func _menu_piece(from: String, index: int) -> Dictionary:
+	var list: Array[Dictionary] = MetaState.stash() if from == "stash" else MetaState.bag_places()
+	return list[index] if index >= 0 and index < list.size() else {}
+
+
+func _on_item_menu(action: String) -> void:
+	var piece: Dictionary = _menu_piece(_menu_from, _menu_index)
+	if piece.is_empty():
+		return
+	var stash: bool = _menu_from == "stash"
+	match action:
+		"examine":
+			_item_info.show_piece(piece)
+		"lock":
+			var now: bool = StashComfort.toggle_lock(_menu_index) if stash else MetaState.toggle_bag_lock(_menu_index)
+			AudioManager.play_sound("unlock", 1.3 if now else 0.9)
+		"turn":
+			var turned: bool = MetaState.turn_in_stash(_menu_index) if stash else MetaState.turn_in_bag(_menu_index)
+			AudioManager.play_sound("pickup" if turned else "denied", 1.1)
+			if not turned:
+				_bark("no_room")
+		"discard":
+			var gone: bool = MetaState.discard(_menu_index) if stash else MetaState.discard_from_bag(_menu_index)
+			AudioManager.play_sound("chest_break" if gone else "denied")
+	_refresh()
 
 
 func _after_sale(gold: int) -> void:

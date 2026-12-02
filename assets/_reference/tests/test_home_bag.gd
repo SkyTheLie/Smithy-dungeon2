@@ -121,11 +121,13 @@ func _quick_sell(meta: Script, shop: Control, board: Control, area: Rect2i, px: 
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_RIGHT
 	click.pressed = true
+	# Strg + right click sells at once (a plain right click opens the menu).
+	click.ctrl_pressed = true
 	click.position = (Vector2(Vector2i(int(place["x"]), int(place["y"])) - area.position) + Vector2(0.5, 0.5)) * px
 	var box: int = meta.call("box")
 	var count: int = int(place.get("count", 1))
 	board.call("_gui_input", click)
-	check_eq(int(meta.call("box")), box + 3 * count, "a right click sells it")
+	check_eq(int(meta.call("box")), box + 3 * count, "Strg + right click sells it")
 	check(not (meta.call("bag_places") as Array).any(func(p: Dictionary) -> bool: return p.get("id") == "copper_ore" and int(p["x"]) < 1000), "the ore left the bag")
 
 

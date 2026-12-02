@@ -9,7 +9,10 @@ extends Control
 ## drop would work.
 
 signal clicked(index: int)
+## Right click on a piece (the shop opens its menu).
 signal right_clicked(index: int)
+## Strg + right click on a piece (quick sell).
+signal sell_clicked(index: int)
 ## Alt + left click on a piece (lock / unlock it).
 signal lock_clicked(index: int)
 ## Strg + left click on a piece (quick move: stash <-> inventory, the shop decides).
@@ -247,7 +250,10 @@ func _gui_input(event: InputEvent) -> void:
 		var index: int = index_at(button.position)
 		if index >= 0:
 			accept_event()
-			right_clicked.emit(index)
+			if button.ctrl_pressed:
+				sell_clicked.emit(index)
+			else:
+				right_clicked.emit(index)
 
 
 func _notification(what: int) -> void:

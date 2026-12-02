@@ -15,7 +15,10 @@ extends Control
 ## A right click on a piece of loot sends sell_clicked (the shop: Egon buys it).
 
 signal changed
+## Strg + right click on a piece of the bag: quick sell.
 signal sell_clicked(index: int)
+## Right click on a piece of the bag (the shop opens its menu).
+signal menu_clicked(index: int)
 ## Strg + left click on a piece of the bag (index in MetaState.bag_places): quick into the stash.
 signal quick_clicked(index: int)
 
@@ -193,7 +196,10 @@ func _gui_input(event: InputEvent) -> void:
 		var index: int = place_at(cell_at(button.position))
 		if index >= 0:
 			accept_event()
-			sell_clicked.emit(index)
+			if button.ctrl_pressed:
+				sell_clicked.emit(index)
+			else:
+				menu_clicked.emit(index)
 
 
 func _get_drag_data(at: Vector2) -> Variant:
