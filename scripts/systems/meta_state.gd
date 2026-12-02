@@ -370,6 +370,38 @@ static func last_theft() -> int:
 	return int(read_value("last_theft", 0))
 
 
+## Gold out of the box as a stack (Bag.GOLD) into the bag at home, to take it into the dungeon:
+## `amount` exactly on `cell` (onto a gold stack there with room, or free cells; turned `rot`).
+## Only the box pays at Egon's; after the run the gold of the bag goes back into the box.
+## false (nothing changes) if the box has not that much, amount <= 0 or there is no room.
+static func box_to_bag(amount: int, cell: Vector2i, rot: bool = false) -> bool:
+	if amount <= 0 or amount > box():
+		return false
+	var bag: Bag = bag_model()
+	if not bag.stack_onto(cell, Bag.GOLD, amount, rot):
+		return false
+	write_value("box", box() - amount)
+	save_bag(bag)
+	return true
+
+
+## true if `amount` gold from the box would go onto `cell` of the bag at home (box_to_bag).
+static func box_fits_bag(amount: int, cell: Vector2i, rot: bool = false) -> bool:
+	return amount > 0 and amount <= box() and bag_model().stack_onto(cell, Bag.GOLD, amount, rot)
+
+
+## The gold stack on bag place `index` back into the box. false if there is no gold.
+static func bag_to_box(index: int) -> bool:
+	var bag: Bag = bag_model()
+	var place: Dictionary = bag.get_place(index)
+	if place.is_empty() or String(place.get("id", "")) != Bag.GOLD:
+		return false
+	bag.take(index)
+	write_value("box", box() + maxi(0, int(place.get("count", 0))))
+	save_bag(bag)
+	return true
+
+
 ## Safe in the box: data/meta.json money_box.limit, plus the skill Größere Dose (box_limit).
 static func box_limit() -> int:
 	return int(Content.meta("money_box").get("limit", 200)) + int(Skills.bonus("box_limit"))
@@ -1221,8 +1253,8 @@ static func ruby_reward() -> Dictionary:
 ## Death: coins 0 and only the safe places. Returns the gold stolen from the box.
 static func end_run(coins: int, kept: Array[Dictionary], rng: RandomNumberGenerator) -> int:
 	var gold_home: int = maxi(0, coins)
-	# The loot that went into the dungeon (the bag at home), for "Heute verdient".
-	var loot_before: int = _loot_value(read_value("bag", []))
+	# The loot and the gold that went into the dungeon (the bag at home), for "Heute verdient".
+	var loot_before: int = _loot_value(read_value("bag", [])) + _gold_in(read_value("bag", []))
 	var list: Array[Dictionary] = stash()
 	# What comes home stays in the bag (on its cells); only what has no room there goes into the
 	# stash. Egon's errand ruby goes into the stash (he takes it from there).
@@ -1275,6 +1307,16 @@ static func end_run(coins: int, kept: Array[Dictionary], rng: RandomNumberGenera
 	write_value("last_theft", stolen)
 	save_game()
 	return stolen
+
+
+## The gold lying in `places` (bag places {id, count}).
+static func _gold_in(places: Variant) -> int:
+	var total: int = 0
+	if places is Array:
+		for entry: Variant in places:
+			if entry is Dictionary and String((entry as Dictionary).get("id", "")) == Bag.GOLD:
+				total += maxi(0, int((entry as Dictionary).get("count", 0)))
+	return total
 
 
 ## What Egon would pay for the loot in `places` ({id, count}; gold, gear and relics not counted).
@@ -1407,7 +1449,8 @@ static func stash_to_bag_anywhere(index: int) -> bool:
 static func bag_to_stash(index: int, cell: Vector2i = Vector2i(-1, -1), rot: bool = false) -> bool:
 	var bag: Bag = bag_model()
 	var place: Dictionary = bag.get_place(index)
-	if place.is_empty():
+	# Gold never lies in the stash: it goes back onto the money box (bag_to_box).
+	if place.is_empty() or String(place.get("id", "")) == Bag.GOLD:
 		return false
 	var own: Array[Dictionary] = stash()
 	var pieces: Array[Dictionary] = []
@@ -1526,12 +1569,17 @@ static func discard_from_bag(index: int) -> bool:
 
 
 ## Button "Alles einlagern" in the shop: every place of the bag at home goes into the stash
-## (bag_to_stash, anywhere), the safe place only when `with_safe`. Returns [moved, left]: what did
-## not fit stays in the bag.
+## (bag_to_stash, anywhere), gold back into the money box; the safe place only when `with_safe`.
+## Returns [moved, left]: what did not fit stays in the bag.
 static func store_all(with_safe: bool) -> Array[int]:
 	var moved: int = 0
 	var left: int = 0
 	var skip: Array[Vector2i] = []
+	var gold_bag: Bag = bag_model()
+	for i in range(gold_bag.size() - 1, -1, -1):
+		if String(gold_bag.get_place(i).get("id", "")) == Bag.GOLD and (with_safe or not gold_bag.is_safe(i)):
+			bag_to_box(i)
+			moved += 1
 	while true:
 		var bag: Bag = bag_model()
 		var next: int = -1

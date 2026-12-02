@@ -286,7 +286,9 @@ static func make_drag(source: Control, from: String, index: int, piece: Dictiona
 	holder.add_child(preview)
 	source.set_drag_preview(holder)
 	AudioManager.play_sound("pickup", 1.4)
-	return {"from": from, "index": index, "piece": piece, "rot": rot, "grab": grab, "size": ShopGoods.piece_size(piece), "preview": preview}
+	# "split": Shift held at the start = ask how many on the drop (StackSplit).
+	return {"from": from, "index": index, "piece": piece, "rot": rot, "grab": grab, "size": ShopGoods.piece_size(piece), "preview": preview,
+			"split": Input.is_key_pressed(KEY_SHIFT)}
 
 
 func _can_drop_data(at: Vector2, data: Variant) -> bool:

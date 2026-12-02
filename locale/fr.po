@@ -2976,6 +2976,9 @@ msgstr "Morelle"
 msgid "Nachtschattensamen"
 msgstr "Graines de morelle"
 
+msgid "Nehmen"
+msgstr "Prendre"
+
 msgid "Neu freigeschaltet!"
 msgstr "Nouveau débloqué !"
 
@@ -4353,6 +4356,9 @@ msgstr "Et tout cet or qui traînait ? Tu as … non ? Dommage. Je veux dire : t
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "Et voici mon levier. Toute ma fierté. Regarde bien !"
 
+msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Ab damit in deine Dose."
+msgstr "Et voilà, une petite avance : 50 pièces d'or. Hop, dans ta boîte."
+
 msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Dein Gold liegt als Münzsack im Inventar."
 msgstr "Et voilà, une petite avance : 50 or. Ton or est dans l'inventaire, sous forme de bourse."
 
@@ -4611,6 +4617,9 @@ msgstr "Bottes de compétition"
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Comme dans Counter-Strike 2 : le même nombre tourne autant."
 
+msgid "Wie viele?"
+msgstr "Combien ?"
+
 msgid "Wiesenjäger"
 msgstr "Chasseur des prés"
 
@@ -4628,6 +4637,9 @@ msgstr "Sanglier"
 
 msgid "Willkommen in meinem bescheidenen Laden! Oben auf dem Tisch liegt die Ware. Also… gleich."
 msgstr "Bienvenue dans ma modeste boutique ! La marchandise est là-haut sur la table. Enfin… bientôt."
+
+msgid "Willst du Gold mitnehmen, zieh es aus der Dose ins Inventar. Stirbst du, ist es weg, außer im sicheren Platz. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
+msgstr "Tu veux emporter de l'or ? Glisse-le de la boîte dans ton inventaire. Si tu meurs, il est perdu, sauf dans l'emplacement sûr. En bas, mon collègue t'achète ton butin, presque aussi honnête que moi."
 
 msgid "Wind von unten trägt dich: du fliegst, Tempo +1"
 msgstr "Le vent d'en bas te porte : tu voles, vitesse +1"
@@ -4748,6 +4760,9 @@ msgstr "Détruis %d rochers"
 
 msgid "Zerstöre einen Stein"
 msgstr "Détruis un rocher"
+
+msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
+msgstr "Glisse de l'or dans l'inventaire pour l'emporter dans le donjon (Maj : choisir la quantité)."
 
 msgid "Zieh das Rattenfell in den goldenen sicheren Platz. Was dort liegt, behältst du, wenn du stirbst."
 msgstr "Glisse la fourrure de rat dans l'emplacement sûr doré. Ce qui s'y trouve reste à toi si tu meurs."

@@ -48,7 +48,6 @@ extends Control
 const MERCHANT: Texture2D = preload("res://assets/sprites/npcs/black_market_dealer.png")
 const LEVER_UP: Texture2D = preload("res://assets/sprites/fortress/lever_up.png")
 const LEVER_DOWN: Texture2D = preload("res://assets/sprites/fortress/lever_down.png")
-const COIN: Texture2D = preload("res://assets/ui/icon_coin.png")
 const BOX_ICON: String = "res://assets/sprites/props/chest.png"
 const BOX_SAFE := Color(0.45, 0.9, 0.45)
 const BOX_DANGER := Color(1.0, 0.4, 0.35)
@@ -113,7 +112,6 @@ var _lever_price: Label
 var _chance_bar: ChanceBar
 ## Egon's scenes (tour, potion show, ruby) and his talking: EgonScenes.
 var egon: EgonScenes
-var _gold_row: Control
 var _box_panel: Control
 var _quest_panel: Control
 ## The word "Quest" top right (hover = _quest_popup shows) and the popup with the quest place.
@@ -134,7 +132,6 @@ var _menu_from: String = ""
 var _menu_index: int = -1
 var _cave: TextureRect
 var _location: Label
-var _gold: Label
 var _day: Label
 var _dialog: DialogBox
 var _merchant: TextureRect
@@ -265,21 +262,11 @@ func _build() -> void:
 	_day = _label("", 14, Color.WHITE)
 	_day.position = Vector2(10, 6)
 	_frame.add_child(_day)
-	var gold_row := HBoxContainer.new()
-	gold_row.position = Vector2(10, 24)
-	gold_row.add_theme_constant_override("separation", 3)
-	var coin := TextureRect.new()
-	coin.texture = COIN
-	coin.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	gold_row.add_child(coin)
-	_gold = _label("", 14, GOLD_COLOR)
-	_gold.mouse_filter = Control.MOUSE_FILTER_STOP
-	gold_row.add_child(_gold)
-	_frame.add_child(gold_row)
-	_gold_row = gold_row
+	# Under the day: where Egon's shop stands. The gold is shown only on the money box (Dose).
 	_location = _label("", 10, Color(0.8, 0.75, 0.7))
 	_location.name = "Location"
-	gold_row.add_child(_location)
+	_location.position = Vector2(10, 26)
+	_frame.add_child(_location)
 
 	_hero = HeroPanel.new()
 	_hero.position = Vector2(8, 66)
@@ -470,6 +457,8 @@ func _build_tabs() -> void:
 	_safe_board.judge = func(data: Dictionary, cell: Vector2i, _rot: bool) -> int:
 		return 1 if BackpackBoard.loot_allowed(data, cell + Bag.SAFE_ORIGIN) else 0
 	_safe_board.dropped.connect(func(data: Dictionary, cell: Vector2i, _rot: bool) -> void:
+		if BackpackBoard.ask_split(self, data, cell + Bag.SAFE_ORIGIN, _after_split):
+			return
 		AudioManager.play_sound("pickup" if BackpackBoard.drop_loot(data, cell + Bag.SAFE_ORIGIN) else "denied", 1.2)
 		_refresh())
 	_safe_board.right_clicked.connect(open_item_menu.bind("bag"))
@@ -749,6 +738,9 @@ func _stash_judge(data: Dictionary, cell: Vector2i, rot: bool) -> int:
 	if String(data.get("from", "")) in ["hero", "container"]:
 		return 1 if ItemGrid.fits(own, grid, data["piece"], cell, rot) else 0
 	if String(data.get("from", "")) == "bag":
+		# Gold goes back onto the money box, never into the stash.
+		if String((data["piece"] as Dictionary).get("id", "")) == Bag.GOLD:
+			return 0
 		var single: Dictionary = (data["piece"] as Dictionary).duplicate()
 		for key: String in ["x", "y", "rot"]:
 			single.erase(key)
@@ -789,6 +781,9 @@ func _fits_stack(own: Array[Dictionary], piece: Dictionary, cell: Vector2i) -> b
 func _on_stash_dropped(data: Dictionary, cell: Vector2i, rot: bool) -> void:
 	if _locked:
 		return
+	# Shift on a stack (bombs): how many? Then only that many move (StackSplit).
+	if String(data.get("from", "")) in ["bag", "stash"] and StackSplit.ask_home(self, data, func(_amount: int) -> bool: return _stash_move(data, cell, rot), _after_split):
+		return
 	var done: bool = false
 	if data.has("backpack"):
 		done = MetaState.detach_backpack(String(data["backpack"]), cell, rot)
@@ -815,6 +810,22 @@ func _on_stash_dropped(data: Dictionary, cell: Vector2i, rot: bool) -> void:
 		done = MetaState.move_in_stash(int(data["index"]), cell, rot)
 	AudioManager.play_sound("pickup" if done else "denied", 1.2)
 	_refresh()
+
+
+## The move of a stack from the bag or the stash onto `cell` of the stash (for StackSplit).
+func _stash_move(data: Dictionary, cell: Vector2i, rot: bool) -> bool:
+	if String(data.get("from", "")) == "bag":
+		return MetaState.bag_to_stash(int(data["index"]), cell, rot)
+	if _container_under(data, cell) >= 0:
+		return StashContainers.container_put(_container_under(data, cell), int(data["index"]))
+	return MetaState.move_in_stash(int(data["index"]), cell, rot)
+
+
+## After a split move (SplitMenu): the sound and everything new.
+func _after_split(done: bool) -> void:
+	AudioManager.play_sound("pickup" if done else "denied", 1.2)
+	if is_inside_tree():
+		_refresh()
 
 
 ## The uid of the container under the mouse when stash piece `data` is dropped with its top left
@@ -1065,12 +1076,6 @@ func _refresh() -> void:
 	_quests_button.position.x = _skills_button.position.x - 6 - _quests_button.get_combined_minimum_size().x
 	_achievements_button.reset_size()
 	_achievements_button.position.x = _quests_button.position.x - 6 - _achievements_button.get_combined_minimum_size().x
-	# Top left: the box as "49/200" (gold / safe limit), red above the limit.
-	var box_gold: int = MetaState.box()
-	var box_limit: int = MetaState.box_limit()
-	_gold.text = "%d/%d" % [box_gold, box_limit]
-	_gold.add_theme_color_override("font_color", BOX_DANGER if box_gold > box_limit else GOLD_COLOR)
-	_gold.tooltip_text = Language.translate("Dose: %d Gold. Bis %d ist es sicher.") % [box_gold, box_limit]
 	var price: int = MetaState.lever_price()
 	_lever_price.text = Language.translate("Gratis") if price == 0 else Language.translate("%d Gold") % price
 	var laid: Array = ShopGoods.table_layout(MetaState.table())
@@ -1624,6 +1629,8 @@ func _build_money_box() -> void:
 	_box_slot.hint_alpha = 1.0
 	_box_slot.hint_name = Language.translate("Dose: hier liegt dein ganzes Gold")
 	_box_slot.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	# Drag = gold out into the inventory (to take it along), a gold stack onto it = back in.
+	_box_slot.set_drag_forwarding(_box_drag, _box_can_drop, _box_drop)
 	column.add_child(_box_slot)
 	_box_warning = _label(Language.translate("Egon könnte klauen!"), 9, BOX_DANGER)
 	_box_warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1642,11 +1649,42 @@ func _refresh_money_box() -> void:
 	_box_warning.visible = over
 	# Always the can; how much is in it stands above.
 	_box_slot.show_entry({})
-	_box_slot.tooltip_text = Language.translate("Dose: %d Gold. Bis %d ist es sicher.") % [gold, limit]
+	_box_slot.tooltip_text = Language.translate("Dose: %d Gold. Bis %d ist es sicher.") % [gold, limit] 			+ "
+" + Language.translate("Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen).")
 
 
 func get_money_box() -> ShopSlot:
 	return _box_slot
+
+
+## Dragging the money box: a gold stack (as much as one stack holds, Shift = choose on the drop)
+## for the inventory. Nothing while the box is empty.
+func _box_drag(_at: Vector2) -> Variant:
+	if _locked or MetaState.box() <= 0:
+		return null
+	var piece: Dictionary = {"id": Bag.GOLD, "count": mini(MetaState.box(), MetaState.loot_stack(Bag.GOLD))}
+	return ItemBoard.make_drag(_box_slot, "box", -1, piece, false, Vector2i.ZERO, _bag_cell())
+
+
+## A gold stack of the inventory may go back onto the box.
+func _box_can_drop(_at: Vector2, data: Variant) -> bool:
+	if not data is Dictionary:
+		return false
+	var drag: Dictionary = data
+	return String(drag.get("from", "")) == "bag" and String((drag.get("piece", {}) as Dictionary).get("id", "")) == Bag.GOLD
+
+
+func _box_drop(_at: Vector2, data: Variant) -> void:
+	var drag: Dictionary = data
+	if StackSplit.ask_home(self, drag, func(_amount: int) -> bool: return MetaState.bag_to_box(int(drag["index"])), _after_box_drop):
+		return
+	_after_box_drop(MetaState.bag_to_box(int(drag["index"])))
+
+
+func _after_box_drop(done: bool) -> void:
+	AudioManager.play_sound("coin" if done else "denied")
+	if is_inside_tree():
+		_refresh()
 
 
 ## What Egon says about the last death (story.json death_lines: trap, bomb, lava, rock, boss,

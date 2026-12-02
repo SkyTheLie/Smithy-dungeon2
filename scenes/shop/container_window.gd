@@ -152,16 +152,27 @@ func judge(data: Dictionary, cell: Vector2i, rot: bool) -> int:
 	return 0
 
 
-## Dropped on the grid: from the stash = put in there, from inside = move.
+## Dropped on the grid: from the stash = put in there, from inside = move. With Shift on a stack
+## it asks how many first (StackSplit).
 func drop(data: Dictionary, cell: Vector2i, rot: bool) -> void:
+	if StackSplit.ask_home(self, data, func(_amount: int) -> bool: return _move_in(data, cell, rot), _dropped):
+		return
+	_dropped(_move_in(data, cell, rot))
+
+
+func _move_in(data: Dictionary, cell: Vector2i, rot: bool) -> bool:
 	var index: int = int(data.get("index", -1))
-	var done: bool = false
 	if String(data.get("from", "")) == "stash":
-		done = StashContainers.container_put(uid, index, cell, rot)
-	elif String(data.get("from", "")) == "container" and int(data.get("uid", 0)) == uid:
-		done = StashContainers.container_move(uid, index, cell, rot)
+		return StashContainers.container_put(uid, index, cell, rot)
+	if String(data.get("from", "")) == "container" and int(data.get("uid", 0)) == uid:
+		return StashContainers.container_move(uid, index, cell, rot)
+	return false
+
+
+func _dropped(done: bool) -> void:
 	AudioManager.play_sound("pickup" if done else "denied", 1.2)
-	changed.emit()
+	if is_instance_valid(self):
+		changed.emit()
 
 
 ## Strg+click on a piece: one of it back into the stash, wherever there is room.

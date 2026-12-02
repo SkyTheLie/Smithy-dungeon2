@@ -2976,6 +2976,9 @@ msgstr "Паслён"
 msgid "Nachtschattensamen"
 msgstr "Семена паслёна"
 
+msgid "Nehmen"
+msgstr "Взять"
+
 msgid "Neu freigeschaltet!"
 msgstr "Новое открыто!"
 
@@ -4353,6 +4356,9 @@ msgstr "А всё то золото, что там валялось? Ты … н
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "А это мой рычаг. Моя гордость. Смотри!"
 
+msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Ab damit in deine Dose."
+msgstr "А вот небольшой аванс: 50 золотых. Клади в свою банку."
+
 msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Dein Gold liegt als Münzsack im Inventar."
 msgstr "А вот небольшой аванс: 50 золота. Твоё золото лежит в инвентаре мешочком."
 
@@ -4611,6 +4617,9 @@ msgstr "Состязательные сапоги"
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Как в Counter-Strike 2: то же число поворачивает так же."
 
+msgid "Wie viele?"
+msgstr "Сколько?"
+
 msgid "Wiesenjäger"
 msgstr "Охотник луга"
 
@@ -4628,6 +4637,9 @@ msgstr "Кабан"
 
 msgid "Willkommen in meinem bescheidenen Laden! Oben auf dem Tisch liegt die Ware. Also… gleich."
 msgstr "Добро пожаловать в мою скромную лавку! Товар лежит наверху, на столе. Ну… сейчас будет."
+
+msgid "Willst du Gold mitnehmen, zieh es aus der Dose ins Inventar. Stirbst du, ist es weg, außer im sicheren Platz. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
+msgstr "Хочешь взять золото с собой? Перетащи его из банки в инвентарь. Умрёшь — пропадёт, если только не лежит в надёжном месте. Внизу мой коллега скупает добычу, почти такой же честный, как я."
 
 msgid "Wind von unten trägt dich: du fliegst, Tempo +1"
 msgstr "Ветер снизу несёт тебя: ты летаешь, скорость +1"
@@ -4748,6 +4760,9 @@ msgstr "Разрушь %d камней"
 
 msgid "Zerstöre einen Stein"
 msgstr "Разрушь камень"
+
+msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
+msgstr "Перетащи золото в инвентарь, чтобы взять его в подземелье (Shift: выбрать количество)."
 
 msgid "Zieh das Rattenfell in den goldenen sicheren Platz. Was dort liegt, behältst du, wenn du stirbst."
 msgstr "Перетащи крысиную шкурку в золотое надёжное место. Что там лежит, останется при смерти."

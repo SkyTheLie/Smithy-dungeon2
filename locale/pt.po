@@ -2976,6 +2976,9 @@ msgstr "Erva-moura"
 msgid "Nachtschattensamen"
 msgstr "Sementes de erva-moura"
 
+msgid "Nehmen"
+msgstr "Pegar"
+
 msgid "Neu freigeschaltet!"
 msgstr "Novo desbloqueado!"
 
@@ -4353,6 +4356,9 @@ msgstr "E todo aquele ouro jogado por lá? Você … não? Pena. Quer dizer: ót
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "E esta é a minha alavanca. Meu maior orgulho. Olha só!"
 
+msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Ab damit in deine Dose."
+msgstr "E aqui, um pequeno adiantamento: 50 de ouro. Direto para a sua lata."
+
 msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Dein Gold liegt als Münzsack im Inventar."
 msgstr "E aqui, um pequeno adiantamento: 50 de ouro. Seu ouro fica no inventário como saco de moedas."
 
@@ -4611,6 +4617,9 @@ msgstr "Botas de competição"
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Como no Counter-Strike 2: o mesmo número gira a mesma distância."
 
+msgid "Wie viele?"
+msgstr "Quantos?"
+
 msgid "Wiesenjäger"
 msgstr "Caçador do prado"
 
@@ -4628,6 +4637,9 @@ msgstr "Javali"
 
 msgid "Willkommen in meinem bescheidenen Laden! Oben auf dem Tisch liegt die Ware. Also… gleich."
 msgstr "Bem-vindo à minha humilde loja! Lá em cima, na mesa, fica a mercadoria. Quer dizer… já já."
+
+msgid "Willst du Gold mitnehmen, zieh es aus der Dose ins Inventar. Stirbst du, ist es weg, außer im sicheren Platz. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
+msgstr "Quer levar ouro? Arraste-o da lata para o inventário. Se morrer, ele some, exceto no lugar seguro. Lá embaixo meu colega compra seu saque, quase tão honesto quanto eu."
 
 msgid "Wind von unten trägt dich: du fliegst, Tempo +1"
 msgstr "O vento de baixo te carrega: você voa, velocidade +1"
@@ -4748,6 +4760,9 @@ msgstr "Destrua %d pedras"
 
 msgid "Zerstöre einen Stein"
 msgstr "Destrua uma pedra"
+
+msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
+msgstr "Arraste ouro para o inventário para levá-lo à masmorra (Shift: escolher quantidade)."
 
 msgid "Zieh das Rattenfell in den goldenen sicheren Platz. Was dort liegt, behältst du, wenn du stirbst."
 msgstr "Arraste a pele de rato para o lugar seguro dourado. O que estiver lá fica com você se morrer."

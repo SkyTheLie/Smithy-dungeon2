@@ -97,7 +97,7 @@ func run_tutorial() -> void:
 	MetaState.gift_gold(int((Content.shop().get("tutorial", {}) as Dictionary).get("gold", 0)))
 	AudioManager.play_sound("coin")
 	shop._refresh()
-	if not await _explain("tutorial_money", [shop._gold_row]):
+	if not await _explain("tutorial_money", [shop._box_panel]):
 		return
 	if not await _explain("tutorial_box", [shop._box_panel]):
 		return

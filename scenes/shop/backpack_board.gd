@@ -66,14 +66,14 @@ func place_at(cell: Vector2i) -> int:
 	return -1
 
 
-## A drag of something the bag can hold, from the bag or the stash: loot, gear, a relic, a potion
-## (its id; "" = something else, e.g. a backpack).
+## A drag of something the bag can hold, from the bag, the stash or the money box (gold): loot,
+## gear, a relic, a potion (its id; "" = something else, e.g. a backpack).
 static func dragged_loot(data: Variant) -> String:
 	if not data is Dictionary:
 		return ""
 	var drag: Dictionary = data
 	var piece: Dictionary = drag.get("piece", {})
-	if String(drag.get("from", "")) == "bag":
+	if String(drag.get("from", "")) in ["bag", "box"]:
 		return String(piece.get("id", ""))
 	if String(drag.get("from", "")) == "stash" and not ShopGoods.is_backpack(piece):
 		return String(piece.get("id", ""))
@@ -82,13 +82,25 @@ static func dragged_loot(data: Variant) -> String:
 
 ## true if the loot drag would go onto `cell` (bag coordinates).
 static func loot_allowed(drag: Dictionary, cell: Vector2i) -> bool:
+	if String(drag.get("from", "")) == "box":
+		# With Shift only part of it may come: one gold must fit.
+		return MetaState.box_fits_bag(1 if StackSplit.wants(drag) else StackSplit.count_of(drag), cell, bool(drag["rot"]))
 	if String(drag.get("from", "")) == "bag":
 		return MetaState.bag_fits(int(drag["index"]), cell, bool(drag["rot"]))
 	return MetaState.stash_fits_bag(int(drag["index"]), cell, bool(drag["rot"]))
 
 
-## Moves / puts the loot of the drag onto `cell`. false = nothing changed.
-static func drop_loot(drag: Dictionary, cell: Vector2i) -> bool:
+## Shift on a stack: asks how many first (StackSplit), then drop_loot with only that many and
+## `finished(done)`. false = no splitting, the caller drops as usual.
+static func ask_split(host: Node, drag: Dictionary, cell: Vector2i, finished: Callable) -> bool:
+	return StackSplit.ask_home(host, drag, func(amount: int) -> bool: return drop_loot(drag, cell, amount), finished)
+
+
+## Moves / puts the loot of the drag onto `cell`; gold from the money box: `amount` of it (-1 =
+## what the drag carries). false = nothing changed.
+static func drop_loot(drag: Dictionary, cell: Vector2i, amount: int = -1) -> bool:
+	if String(drag.get("from", "")) == "box":
+		return MetaState.box_to_bag(StackSplit.count_of(drag) if amount < 0 else amount, cell, bool(drag["rot"]))
 	if String(drag.get("from", "")) == "bag":
 		return MetaState.move_in_bag(int(drag["index"]), cell, bool(drag["rot"]))
 	return MetaState.stash_to_bag(int(drag["index"]), cell, bool(drag["rot"]))
@@ -274,6 +286,13 @@ func _drop_data(at: Vector2, data: Variant) -> void:
 	var cell: Vector2i = cell_at(at) - (drag["grab"] as Vector2i)
 	_drop_hint = {}
 	var done: bool = false
+	if not dragged_loot(drag).is_empty() and ask_split(self, drag, cell, func(split_done: bool) -> void:
+			AudioManager.play_sound("pickup" if split_done else "denied", 1.2)
+			if is_instance_valid(self):
+				queue_redraw()
+				changed.emit()):
+		queue_redraw()
+		return
 	if not dragged_loot(drag).is_empty():
 		done = drop_loot(drag, cell)
 	elif drag.has("backpack"):

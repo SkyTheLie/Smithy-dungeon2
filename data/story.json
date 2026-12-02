@@ -25,12 +25,12 @@
 		"Steht dir! Fast so gut wie mir.",
 		"Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 	],
-	"tutorial_money": ["Und hier, ein kleiner Vorschuss: 50 Gold. Oben links siehst du, wie viel du hast."],
+	"tutorial_money": ["Und hier, ein kleiner Vorschuss: 50 Gold. Ab damit in deine Dose."],
 	"tutorial_box": [
 		"Dein ganzes Gold liegt rechts in deiner Dose. Bis 200 Gold ist es da sicher.",
 		"Darüber… sagen wir, hier gibt es Ratten. Große Ratten. Mit Händen.",
 		"Also lieber ausgeben, Partner. Am besten bei mir!",
-		"In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
+		"Willst du Gold mitnehmen, zieh es aus der Dose ins Inventar. Stirbst du, ist es weg, außer im sicheren Platz. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 	],
 	"tutorial_sell": ["Beute kaufe ich dir ab: Zieh sie einfach auf meinen Tisch. Faire Preise. Ehrlich!"],
 	"tutorial_skills": ["Wenn du stärker wirst, lernst du hier Skills. Gegen einen kleinen Obolus, versteht sich."],

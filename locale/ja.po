@@ -2976,6 +2976,9 @@ msgstr "ナイトシェード"
 msgid "Nachtschattensamen"
 msgstr "ナイトシェードの種"
 
+msgid "Nehmen"
+msgstr "取る"
+
 msgid "Neu freigeschaltet!"
 msgstr "新たに解放！"
 
@@ -4353,6 +4356,9 @@ msgstr "そこらに転がってた金は？まさか……ない？残念。い
 msgid "Und das ist mein Hebel. Mein ganzer Stolz. Pass auf!"
 msgstr "そしてこれが俺のレバー。自慢の品だ。見てな！"
 
+msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Ab damit in deine Dose."
+msgstr "ほら、ちょっとした前金だ：50ゴールド。缶にしまっときな。"
+
 msgid "Und hier, ein kleiner Vorschuss: 50 Gold. Dein Gold liegt als Münzsack im Inventar."
 msgstr "ほら、ちょっとした前金だ：50ゴールド。金はインベントリにコイン袋として入ってる。"
 
@@ -4611,6 +4617,9 @@ msgstr "競技用ブーツ"
 msgid "Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."
 msgstr "Counter-Strike 2 と同じ：同じ数値なら同じだけ回る。"
 
+msgid "Wie viele?"
+msgstr "いくつ？"
+
 msgid "Wiesenjäger"
 msgstr "草原の狩人"
 
@@ -4628,6 +4637,9 @@ msgstr "イノシシ"
 
 msgid "Willkommen in meinem bescheidenen Laden! Oben auf dem Tisch liegt die Ware. Also… gleich."
 msgstr "俺のささやかな店へようこそ！上のテーブルに品物がある。まあ…もうすぐな。"
+
+msgid "Willst du Gold mitnehmen, zieh es aus der Dose ins Inventar. Stirbst du, ist es weg, außer im sicheren Platz. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
+msgstr "金を持っていきたいなら、缶からインベントリにドラッグしな。死んだら消えるぜ、安全な枠に入れてなきゃな。下じゃ俺の同業者が戦利品を買い取る。俺と同じくらい正直だ、ほぼな。"
 
 msgid "Wind von unten trägt dich: du fliegst, Tempo +1"
 msgstr "下からの風が運ぶ：飛べる、速度+1"
@@ -4748,6 +4760,9 @@ msgstr "岩を%d個壊す"
 
 msgid "Zerstöre einen Stein"
 msgstr "岩を壊す"
+
+msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
+msgstr "金をインベントリにドラッグするとダンジョンに持っていける（Shift：数を選ぶ）。"
 
 msgid "Zieh das Rattenfell in den goldenen sicheren Platz. Was dort liegt, behältst du, wenn du stirbst."
 msgstr "ネズミの毛皮を金色の安全な場所へドラッグしよう。そこにある物は死んでも失わない。"
