@@ -150,6 +150,9 @@ msgstr "Reached every other achievement."
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "Every few kills heal half a heart"
 
+msgid "Alles einlagern"
+msgstr "Store everything"
+
 msgid "Alles erreicht!"
 msgstr "Everything reached!"
 
@@ -1722,6 +1725,9 @@ msgstr "Locked: beat %s first."
 msgid "Gesperrt: erst Egons Quest „%s“ erledigen."
 msgstr "Locked: first finish Egon's quest “%s”."
 
+msgid "Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)"
+msgstr "Locked: will not be sold (Alt+click: unlock)"
+
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "Locked: will not be sold (Ctrl+click: unlock)"
 
@@ -2466,6 +2472,9 @@ msgstr "Click or drag onto the Inventory tab: attach to your inventory"
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "Click: put on this set · Right click: save what you wear as this set"
 
+msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
+msgstr "Click: sort (T) · Right click: change sorting · Alt+click a piece: lock it"
+
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Click: sort (T) · Right click: change sorting · Ctrl+click a piece: lock it"
 
@@ -2675,6 +2684,9 @@ msgstr "Legend Gloves"
 
 msgid "Legendär"
 msgstr "Legendary"
+
+msgid "Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)"
+msgstr "Puts everything from the inventory into the stash (the safe slot only when ticked)"
 
 msgid "Leicht"
 msgstr "Light"
@@ -3125,6 +3137,9 @@ msgstr "R / right click while dragging: rotate"
 
 msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
 msgstr "R: turn · Shift+click: to inventory · Right click in inventory: sell · Ctrl+click: lock · T: sort"
+
+msgid "R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"
+msgstr "R: turn · Ctrl+click: to stash / to inventory · Right click in inventory: sell · Alt+click: lock · T: sort"
 
 msgid "Rahmenlos"
 msgstr "Borderless"
@@ -4326,6 +4341,9 @@ msgstr "Sell: %d gold"
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "To sell: go to the merchant and press %s · Tab: close"
 
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Sells all loot from stash and inventory. Kept: locked pieces (Alt+click), bombs, keys, scrolls, quest stones."
+
 msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
 msgstr "Sells all loot from stash and inventory. Kept: locked pieces (Ctrl+click), bombs, keys, scrolls, quest stones."
 
@@ -4763,6 +4781,9 @@ msgstr "Light %d bombs"
 
 msgid "Zünde eine Bombe"
 msgstr "Light a bomb"
+
+msgid "auch sicherer Platz"
+msgstr "safe slot too"
 
 msgid "dein Inventar ist fast voll"
 msgstr "your inventory is almost full"

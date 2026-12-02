@@ -95,6 +95,9 @@ var _backpack_board: BackpackBoard
 var _backpack_count: Label
 ## The safe place of the bag at home (an ItemBoard in its own coordinates, Bag.SAFE_ORIGIN).
 var _safe_board: ItemBoard
+## "Alles einlagern" and its tick "auch sicherer Platz" (Inventar tab).
+var _store_all_button: Button
+var _store_safe_box: CheckBox
 var _lever: TextureButton
 var _lever_price: Label
 var _chance_bar: ChanceBar
@@ -345,7 +348,7 @@ func _build() -> void:
 	_achievements_button.name = "AchievementsButton"
 	_achievements_button.pressed.connect(_open_achievements)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
-	_key_help = _label(Language.translate("R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
+	_key_help = _label(Language.translate("R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
 	_key_help.name = "KeyHelp"
 	_key_help.add_theme_constant_override("outline_size", 0)
 	_key_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -425,6 +428,7 @@ func _build_tabs() -> void:
 	_backpack_board.cell_px = _bag_cell()
 	_backpack_board.changed.connect(_refresh)
 	_backpack_board.sell_clicked.connect(quick_sell_from_bag)
+	_backpack_board.quick_clicked.connect(quick_to_stash)
 	column.add_child(_backpack_board)
 	var safe_title := _label(Language.translate("Sicherer Platz: bleibt, wenn du stirbst"), 8, Color(1.0, 0.78, 0.3))
 	safe_title.add_theme_constant_override("outline_size", 0)
@@ -440,7 +444,35 @@ func _build_tabs() -> void:
 		AudioManager.play_sound("pickup" if BackpackBoard.drop_loot(data, cell + Bag.SAFE_ORIGIN) else "denied", 1.2)
 		_refresh())
 	_safe_board.right_clicked.connect(quick_sell_from_bag)
-	column.add_child(_safe_board)
+	_safe_board.quick_clicked.connect(quick_to_stash)
+	# Beside the safe place: "Alles einlagern" (the whole inventory into the stash; the safe place
+	# only with the tick, remembered in the settings).
+	var safe_row := HBoxContainer.new()
+	safe_row.add_theme_constant_override("separation", 10)
+	column.add_child(safe_row)
+	safe_row.add_child(_safe_board)
+	var store_row := HBoxContainer.new()
+	store_row.add_theme_constant_override("separation", 4)
+	store_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	safe_row.add_child(store_row)
+	_store_all_button = Button.new()
+	_store_all_button.name = "StoreAllButton"
+	_store_all_button.text = Language.translate("Alles einlagern")
+	_store_all_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_store_all_button.focus_mode = Control.FOCUS_NONE
+	_store_all_button.add_theme_font_size_override("font_size", 9)
+	_store_all_button.tooltip_text = Language.translate("Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)")
+	_store_all_button.pressed.connect(store_all)
+	store_row.add_child(_store_all_button)
+	_store_safe_box = CheckBox.new()
+	_store_safe_box.name = "StoreSafeBox"
+	_store_safe_box.text = Language.translate("auch sicherer Platz")
+	_store_safe_box.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_store_safe_box.focus_mode = Control.FOCUS_NONE
+	_store_safe_box.add_theme_font_size_override("font_size", 9)
+	_store_safe_box.button_pressed = bool(WindowLayout.get_setting("shop", "store_safe", false))
+	_store_safe_box.toggled.connect(func(on: bool) -> void: WindowLayout.set_setting("shop", "store_safe", on))
+	store_row.add_child(_store_safe_box)
 	var hint := _label(Language.translate("Beute aus dem Dungeon bleibt hier. Ins Lager ziehen, auf den Tisch ziehen (verkaufen) oder wieder mitnehmen. Rucksäcke aus dem Lager an den Rand ziehen (R dreht)."), 8, Color(0.75, 0.7, 0.65))
 	hint.add_theme_constant_override("outline_size", 0)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -560,6 +592,7 @@ func _build_stash() -> void:
 	_stash_board.clicked.connect(_on_inventory_clicked)
 	_stash_board.dropped.connect(_on_stash_dropped)
 	_stash_board.lock_clicked.connect(_on_lock_clicked)
+	_stash_board.quick_clicked.connect(quick_to_bag)
 	_stash_board.show_sell_value = true
 	_stash_scroll = ScrollContainer.new()
 	_stash_scroll.name = "StashScroll"
@@ -571,7 +604,7 @@ func _build_stash() -> void:
 	_sort_button.focus_mode = Control.FOCUS_NONE
 	_sort_button.add_theme_font_size_override("font_size", 8)
 	_sort_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_sort_button.tooltip_text = Language.translate("Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren")
+	_sort_button.tooltip_text = Language.translate("Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren")
 	_sort_button.pressed.connect(sort_stash)
 	_sort_button.gui_input.connect(func(event: InputEvent) -> void:
 		var click := event as InputEventMouseButton
@@ -584,7 +617,7 @@ func _build_stash() -> void:
 	_sell_all_button.focus_mode = Control.FOCUS_NONE
 	_sell_all_button.add_theme_font_size_override("font_size", 8)
 	_sell_all_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_sell_all_button.tooltip_text = Language.translate("Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine.")
+	_sell_all_button.tooltip_text = Language.translate("Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine.")
 	_sell_all_button.pressed.connect(sell_all_loot)
 	var side := VBoxContainer.new()
 	side.add_theme_constant_override("separation", 2)
@@ -783,7 +816,7 @@ func save_gear_set(number: int) -> void:
 	_dialog.bark(Language.translate("Set %d gespeichert.") % number)
 
 
-# --- Stash comfort: sort (T), lock (Strg+Klick) ----------------------------------------
+# --- Stash comfort: sort (T), lock (Alt+Klick) ----------------------------------------
 
 const SORT_KEY: Key = KEY_T
 
@@ -835,6 +868,45 @@ func _refresh_sort_button() -> void:
 		"value":
 			mode = Language.translate("Wert")
 	_sort_button.text = Language.translate("Sortieren: %s") % mode
+
+
+## Strg+click (or Shift+click) on a stash piece: into the inventory wherever it fits first.
+func quick_to_bag(index: int) -> void:
+	if _locked:
+		return
+	if MetaState.stash_to_bag_anywhere(index):
+		AudioManager.play_sound("pickup", 1.1)
+	else:
+		AudioManager.play_sound("denied")
+		_bark("no_room")
+	_refresh()
+
+
+## Strg+click on a piece of the inventory (bag or safe place): into the stash wherever it fits.
+func quick_to_stash(index: int) -> void:
+	if _locked:
+		return
+	if MetaState.bag_to_stash(index):
+		AudioManager.play_sound("pickup", 0.9)
+	else:
+		AudioManager.play_sound("denied")
+		_bark("no_room")
+	_refresh()
+
+
+## "Alles einlagern": the inventory into the stash (MetaState.store_all), the safe place only
+## with the tick; what does not fit stays (Egon says so).
+func store_all() -> void:
+	if _locked:
+		return
+	var result: Array[int] = MetaState.store_all(_store_safe_box.button_pressed)
+	if result[0] > 0:
+		AudioManager.play_sound("pickup", 0.9)
+	if result[1] > 0:
+		if result[0] <= 0:
+			AudioManager.play_sound("denied")
+		_bark("no_room")
+	_refresh()
 
 
 func _on_lock_clicked(index: int) -> void:
@@ -1609,14 +1681,9 @@ func _on_inventory_clicked(index: int) -> void:
 	var own: Array[Dictionary] = MetaState.stash()
 	if _locked or index < 0 or index >= own.size():
 		return
-	# Shift+click: straight into the inventory (the bag of the next run), like in the dungeon.
+	# Shift+click: straight into the inventory (the bag of the next run), like Strg+click.
 	if Input.is_key_pressed(KEY_SHIFT):
-		if MetaState.stash_to_bag_anywhere(index):
-			AudioManager.play_sound("pickup", 1.1)
-		else:
-			AudioManager.play_sound("denied")
-			_bark("no_room")
-		_refresh()
+		quick_to_bag(index)
 		return
 	# A container or a backpack: open it (again: close it). Backpacks are attached by dragging
 	# them into the Inventar tab.

@@ -485,6 +485,12 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - **Rucksäcke:** Die Skills geben keine Rucksäcke mehr. Skill **Rucksack-Platz** (`rucksack`, 2 Stufen, 250/1500 Gold, 2. Stufe ab Moor): je ein Rucksack mehr anbaubar, höchstens `meta.json` `bag.backpack_max` 3. Rucksäcke kommen von Egons Tisch und aus dem Tausch.
 - **Freischalt-Fenster** (`scenes/ui/menus/unlock_popup.gd`, `UnlockPopup`): neues Item als Silhouette auf heller Platte mit Name und Text, Erfolg mit farbigem Pokal; mehrere nacheinander („Nächstes“). Im Dungeon nur bei offenem Tab (`Run._show_unlocks_in_bag`), sonst nur Melodie (`achievement`) und das Fenster wartet (`UnlockPopup.pending`, auch bis in den Laden); Tab zu = es wartet wieder. Im Laden sofort (nicht während Egons Touren). Ersetzt die Banner und die Laden-Meldung oben. Test: `test_unlock_popup`.
 
+## Laden: schnell verschieben, Alles einlagern – 2026-12-02 (`ccr-fd52d737-e94rc1`)
+
+- **Strg + Linksklick** verschiebt sofort: im Lager (`ItemBoard.quick_clicked` → `Shop.quick_to_bag`, `MetaState.stash_to_bag_anywhere`) ins Inventar, im Inventar und im sicheren Platz (`BackpackBoard.quick_clicked`, `_safe_board.quick_clicked` → `Shop.quick_to_stash`, `MetaState.bag_to_stash`) ins Lager. Shift+Klick im Lager geht weiter. Kein Platz: Ton „denied“, Egon sagt `no_room`.
+- **Sperren** jetzt mit **Alt + Linksklick** (`ItemBoard.lock_clicked`; vorher Strg), Hinweise und Tooltips angepasst.
+- **Alles einlagern** (Knopf neben dem sicheren Platz im Reiter Inventar, `Shop.store_all` → `MetaState.store_all(with_safe)`): alles aus dem Inventar ins Lager; der sichere Platz nur mit Haken „auch sicherer Platz“ (gemerkt in `settings.cfg` Abschnitt `shop`, `store_safe`). Was nicht passt, bleibt. Test: `test_shop_quick_move`.
+
 ## Händler im Shop-Raum, Gold-Grenze im sicheren Platz – 2026-11-30 (`ccr-fd52d737-e94rc1`)
 
 - `floors.json` `shop.keeper_chance` (0,5): nur in jedem zweiten Shop-Raum steht ein Händler, sonst ist der Stand leer (Meldung beim Betreten). `shop.kinds` (Gewicht, Bild): **Krämer** `items` (ein Item und Vorräte auf Sockeln, wie vorher; nicht ansprechbar), **Reliktehändler** `relics` (`count` = 3 verschiedene Relikte aus schon gefundenen Items, `Dungeon.merchant_relics`; ohne gefundene Items kommt der Ankäufer), **Ankäufer** `buyer` (kauft Beute, Rechtsklick im Handelsfenster). Würfel eigener Zufall je Ebene (`hash(seed, floor, "merchant")`). `Dungeon.open_shop(kind)` stellt einen bestimmten Händler hin (Tests, Admin).

@@ -1442,6 +1442,34 @@ static func bag_to_stash(index: int, cell: Vector2i = Vector2i(-1, -1), rot: boo
 	return true
 
 
+## Button "Alles einlagern" in the shop: every place of the bag at home goes into the stash
+## (bag_to_stash, anywhere), the safe place only when `with_safe`. Returns [moved, left]: what did
+## not fit stays in the bag.
+static func store_all(with_safe: bool) -> Array[int]:
+	var moved: int = 0
+	var left: int = 0
+	var skip: Array[Vector2i] = []
+	while true:
+		var bag: Bag = bag_model()
+		var next: int = -1
+		for i in bag.size():
+			var place: Dictionary = bag.get_place(i)
+			var at := Vector2i(int(place["x"]), int(place["y"]))
+			if skip.has(at) or String(place["id"]) == Bag.GOLD or (bag.is_safe(i) and not with_safe):
+				continue
+			next = i
+			break
+		if next < 0:
+			break
+		var place_now: Dictionary = bag.get_place(next)
+		if bag_to_stash(next):
+			moved += 1
+		else:
+			left += 1
+			skip.append(Vector2i(int(place_now["x"]), int(place_now["y"])))
+	return [moved, left]
+
+
 ## Egon buys bag place `index` (like MetaState.sell). Returns the gold (0 = nothing sold).
 static func sell_from_bag(index: int) -> int:
 	var bag: Bag = bag_model()

@@ -150,6 +150,9 @@ msgstr "همه دستاوردهای دیگر را کسب کردی."
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "هر چند دشمن که شکست دهی نیم قلب شفا می‌گیری"
 
+msgid "Alles einlagern"
+msgstr "همه را انبار کن"
+
 msgid "Alles erreicht!"
 msgstr "همه چیز کسب شد!"
 
@@ -1722,6 +1725,9 @@ msgstr "قفل: اول %s را تمام کن."
 msgid "Gesperrt: erst Egons Quest „%s“ erledigen."
 msgstr "قفل: اول مأموریت اگون «%s» را انجام بده."
 
+msgid "Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)"
+msgstr "قفل شده: فروخته نمی‌شود (Alt+کلیک: باز کردن قفل)"
+
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "قفل شده: فروخته نمی‌شود (Ctrl+کلیک: باز کردن قفل)"
 
@@ -2466,6 +2472,9 @@ msgstr "کلیک یا کشیدن روی زبانهٔ کیف: وصل کردن ب�
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "کلیک: پوشیدن این دست · کلیک راست: ذخیرهٔ آنچه پوشیده‌ای"
 
+msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
+msgstr "کلیک: مرتب‌سازی (T) · کلیک راست: تغییر ترتیب · Alt+کلیک روی یک تکه: قفل"
+
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "کلیک: مرتب‌سازی (T) · کلیک راست: تغییر ترتیب · Ctrl+کلیک روی یک تکه: قفل"
 
@@ -2675,6 +2684,9 @@ msgstr "دستکش افسانه‌ای"
 
 msgid "Legendär"
 msgstr "افسانه‌ای"
+
+msgid "Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)"
+msgstr "همه چیز کوله را به انبار می‌برد (جای امن فقط با تیک)"
 
 msgid "Leicht"
 msgstr "سبک"
@@ -3125,6 +3137,9 @@ msgstr "R / کلیک راست هنگام کشیدن: چرخاندن"
 
 msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
 msgstr "R: چرخاندن · Shift+کلیک: به کوله · کلیک راست در کوله: فروش · Ctrl+کلیک: قفل · T: مرتب‌سازی"
+
+msgid "R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"
+msgstr "R: چرخاندن · Ctrl+کلیک: به انبار / به کوله · کلیک راست در کوله: فروش · Alt+کلیک: قفل · T: مرتب‌سازی"
 
 msgid "Rahmenlos"
 msgstr "بدون حاشیه"
@@ -4326,6 +4341,9 @@ msgstr "فروش: %d طلا"
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "فروش: پیش فروشنده برو و %s را بزن · Tab: بستن"
 
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "همه غنیمت‌های انبار و کوله را می‌فروشد. می‌ماند: موارد قفل‌شده (Alt+کلیک)، بمب‌ها، کلیدها، طومارها، سنگ‌های مأموریت."
+
 msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
 msgstr "همه غنیمت‌های انبار و کوله را می‌فروشد. می‌ماند: موارد قفل‌شده (Ctrl+کلیک)، بمب‌ها، کلیدها، طومارها، سنگ‌های مأموریت."
 
@@ -4763,6 +4781,9 @@ msgstr "%d بمب روشن کن"
 
 msgid "Zünde eine Bombe"
 msgstr "یک بمب روشن کن"
+
+msgid "auch sicherer Platz"
+msgstr "جای امن هم"
 
 msgid "dein Inventar ist fast voll"
 msgstr "کوله‌ات تقریباً پر است"

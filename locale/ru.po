@@ -150,6 +150,9 @@ msgstr "Получены все остальные достижения."
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "Каждые несколько побед лечат полсердца"
 
+msgid "Alles einlagern"
+msgstr "Всё на склад"
+
 msgid "Alles erreicht!"
 msgstr "Всё получено!"
 
@@ -1722,6 +1725,9 @@ msgstr "Закрыто: сначала пройди «%s»."
 msgid "Gesperrt: erst Egons Quest „%s“ erledigen."
 msgstr "Закрыто: сначала выполни задание Эгона «%s»."
 
+msgid "Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)"
+msgstr "Закреплено: не продаётся (Alt+клик: открепить)"
+
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "Закреплено: не продаётся (Ctrl+клик: открепить)"
 
@@ -2466,6 +2472,9 @@ msgstr "Клик или перетащить на вкладку Инвента�
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "Клик: надеть набор · Правый клик: сохранить надетое"
 
+msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
+msgstr "Клик: сортировать (T) · Правый клик: другой порядок · Alt+клик по предмету: закрепить"
+
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Клик: сортировать (T) · Правый клик: другой порядок · Ctrl+клик по предмету: закрепить"
 
@@ -2675,6 +2684,9 @@ msgstr "Перчатки легенды"
 
 msgid "Legendär"
 msgstr "Легендарный"
+
+msgid "Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)"
+msgstr "Кладёт всё из инвентаря на склад (надёжное место — только с галочкой)"
 
 msgid "Leicht"
 msgstr "Лёгкое"
@@ -3125,6 +3137,9 @@ msgstr "R / ПКМ при перетаскивании: повернуть"
 
 msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
 msgstr "R: повернуть · Shift+клик: в инвентарь · ПКМ в инвентаре: продать · Ctrl+клик: закрепить · T: сортировать"
+
+msgid "R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"
+msgstr "R: повернуть · Ctrl+клик: на склад / в инвентарь · ПКМ в инвентаре: продать · Alt+клик: закрепить · T: сортировать"
 
 msgid "Rahmenlos"
 msgstr "Без рамки"
@@ -4326,6 +4341,9 @@ msgstr "Продать: %d золота"
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "Продать: подойди к торговцу и нажми %s · Tab: закрыть"
 
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Продаёт всю добычу из склада и инвентаря. Остаётся: запертое (Alt+клик), бомбы, ключи, свитки, камни заданий."
+
 msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
 msgstr "Продаёт всю добычу из склада и инвентаря. Остаётся: запертое (Ctrl+клик), бомбы, ключи, свитки, камни заданий."
 
@@ -4763,6 +4781,9 @@ msgstr "Подожги %d бомб"
 
 msgid "Zünde eine Bombe"
 msgstr "Подожги бомбу"
+
+msgid "auch sicherer Platz"
+msgstr "и надёжное место"
 
 msgid "dein Inventar ist fast voll"
 msgstr "инвентарь почти полон"

@@ -150,6 +150,9 @@ msgstr "他のすべての実績を達成した。"
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "数体倒すごとにハート半分回復"
 
+msgid "Alles einlagern"
+msgstr "すべて倉庫へ"
+
 msgid "Alles erreicht!"
 msgstr "すべて達成！"
 
@@ -1722,6 +1725,9 @@ msgstr "ロック中：先に%sを攻略しよう。"
 msgid "Gesperrt: erst Egons Quest „%s“ erledigen."
 msgstr "未開放：まずエゴンのクエスト「%s」を達成しよう。"
 
+msgid "Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)"
+msgstr "ロック中：売却されない（Alt+クリックで解除）"
+
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "ロック中：売却されない（Ctrl+クリックで解除）"
 
@@ -2466,6 +2472,9 @@ msgstr "クリックか持ち物タブへドラッグ：持ち物に取り付け
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "クリック：このセットを装備・右クリック：今の装備を保存"
 
+msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
+msgstr "クリック：整理（T）・右クリック：並び順変更・Alt+クリック：ロック"
+
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "クリック：整理（T）・右クリック：並び順変更・Ctrl+クリック：ロック"
 
@@ -2675,6 +2684,9 @@ msgstr "伝説の手袋"
 
 msgid "Legendär"
 msgstr "レジェンダリー"
+
+msgid "Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)"
+msgstr "インベントリの物をすべて倉庫へ（安全な場所はチェック時のみ）"
 
 msgid "Leicht"
 msgstr "軽い"
@@ -3125,6 +3137,9 @@ msgstr "ドラッグ中にR / 右クリック：回転"
 
 msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
 msgstr "R：回転・Shift+クリック：インベントリへ・インベントリで右クリック：売る・Ctrl+クリック：ロック・T：整理"
+
+msgid "R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"
+msgstr "R：回転・Ctrl+クリック：倉庫へ／インベントリへ・インベントリで右クリック：売る・Alt+クリック：ロック・T：整理"
 
 msgid "Rahmenlos"
 msgstr "ボーダーレス"
@@ -4326,6 +4341,9 @@ msgstr "売る：%dゴールド"
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "売る: 商人のところで %s を押す · Tab: 閉じる"
 
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "倉庫と持ち物の戦利品をすべて売る。残るもの: ロックした物 (Alt+クリック)、爆弾、鍵、巻物、クエストの石。"
+
 msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
 msgstr "倉庫と持ち物の戦利品をすべて売る。残るもの: ロックした物 (Ctrl+クリック)、爆弾、鍵、巻物、クエストの石。"
 
@@ -4763,6 +4781,9 @@ msgstr "爆弾を%d個使う"
 
 msgid "Zünde eine Bombe"
 msgstr "爆弾を使う"
+
+msgid "auch sicherer Platz"
+msgstr "安全な場所も"
 
 msgid "dein Inventar ist fast voll"
 msgstr "インベントリがほぼ満杯だ"

@@ -150,6 +150,9 @@ msgstr "Tous les autres succès obtenus."
 msgid "Alle paar Besiegten heilst du ein halbes Herz"
 msgstr "Tous les quelques ennemis vaincus, tu soignes un demi-cœur"
 
+msgid "Alles einlagern"
+msgstr "Tout ranger"
+
 msgid "Alles erreicht!"
 msgstr "Tout est obtenu !"
 
@@ -1722,6 +1725,9 @@ msgstr "Verrouillé : termine d'abord %s."
 msgid "Gesperrt: erst Egons Quest „%s“ erledigen."
 msgstr "Verrouillé : termine d'abord la quête d'Egon « %s »."
 
+msgid "Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)"
+msgstr "Verrouillé : ne sera pas vendu (Alt+clic : déverrouiller)"
+
 msgid "Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)"
 msgstr "Verrouillé : ne sera pas vendu (Ctrl+clic : déverrouiller)"
 
@@ -2466,6 +2472,9 @@ msgstr "Clic ou glisser sur l'onglet Inventaire : attacher à l'inventaire"
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "Clic : porter cette tenue · Clic droit : enregistrer ce que tu portes"
 
+msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
+msgstr "Clic : trier (T) · Clic droit : changer le tri · Alt+clic sur un objet : verrouiller"
+
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Clic : trier (T) · Clic droit : changer le tri · Ctrl+clic sur un objet : verrouiller"
 
@@ -2675,6 +2684,9 @@ msgstr "Gants légendaires"
 
 msgid "Legendär"
 msgstr "Légendaire"
+
+msgid "Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)"
+msgstr "Range tout l'inventaire dans la réserve (l'emplacement sûr seulement si coché)"
 
 msgid "Leicht"
 msgstr "Léger"
@@ -3125,6 +3137,9 @@ msgstr "R / clic droit en glissant : tourner"
 
 msgid "R: drehen · Shift+Klick: ins Inventar · Rechtsklick im Inventar: verkaufen · Strg+Klick: sperren · T: sortieren"
 msgstr "R : tourner · Maj+clic : vers l'inventaire · Clic droit dans l'inventaire : vendre · Ctrl+clic : verrouiller · T : trier"
+
+msgid "R: drehen · Strg+Klick: ins Lager / ins Inventar · Rechtsklick im Inventar: verkaufen · Alt+Klick: sperren · T: sortieren"
+msgstr "R : tourner · Ctrl+clic : vers la réserve / vers l'inventaire · Clic droit dans l'inventaire : vendre · Alt+clic : verrouiller · T : trier"
 
 msgid "Rahmenlos"
 msgstr "Sans bordure"
@@ -4326,6 +4341,9 @@ msgstr "Vendre : %d or"
 msgid "Verkaufen: zum Händler gehen und %s drücken · Tab: schließen"
 msgstr "Vendre : va voir le marchand et appuie sur %s · Tab : fermer"
 
+msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Alt+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
+msgstr "Vend tout le butin de la réserve et de l'inventaire. Reste : ce qui est verrouillé (Alt+clic), bombes, clés, parchemins, pierres de quête."
+
 msgid "Verkauft alle Beute aus Lager und Inventar. Bleibt: Gesperrtes (Strg+Klick), Bomben, Schlüssel, Rollen, Quest-Steine."
 msgstr "Vend tout le butin de la réserve et de l'inventaire. Reste : ce qui est verrouillé (Ctrl+clic), bombes, clés, parchemins, pierres de quête."
 
@@ -4763,6 +4781,9 @@ msgstr "Allume %d bombes"
 
 msgid "Zünde eine Bombe"
 msgstr "Allume une bombe"
+
+msgid "auch sicherer Platz"
+msgstr "emplacement sûr aussi"
 
 msgid "dein Inventar ist fast voll"
 msgstr "ton inventaire est presque plein"

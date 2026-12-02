@@ -10,8 +10,10 @@ extends Control
 
 signal clicked(index: int)
 signal right_clicked(index: int)
-## Strg + left click on a piece (lock / unlock it).
+## Alt + left click on a piece (lock / unlock it).
 signal lock_clicked(index: int)
+## Strg + left click on a piece (quick move: stash <-> inventory, the shop decides).
+signal quick_clicked(index: int)
 signal dropped(data: Dictionary, cell: Vector2i, rot: bool)
 
 const LOCK_COLOR := Color(1.0, 0.85, 0.3)
@@ -172,7 +174,7 @@ func _tooltip(index: int) -> String:
 	if show_sell_value:
 		var piece: Dictionary = pieces[index]
 		if bool(piece.get("locked", false)):
-			text += "\n" + Language.translate("Gesperrt: wird nicht verkauft (Strg+Klick: entsperren)")
+			text += "\n" + Language.translate("Gesperrt: wird nicht verkauft (Alt+Klick: entsperren)")
 		elif not Quests.is_stone(String(piece.get("id", ""))) and ShopGoods.sell_price(piece) > 0:
 			text += "\n" + Language.translate("Egon zahlt: %d Gold") % ShopGoods.sell_price(piece)
 		# Alt held: what Egon would pay for everything here (not the locked pieces, no stones).
@@ -222,11 +224,14 @@ func _gui_input(event: InputEvent) -> void:
 	var button := event as InputEventMouseButton
 	if button == null:
 		return
-	if button.button_index == MOUSE_BUTTON_LEFT and button.pressed and button.ctrl_pressed:
-		var locking: int = index_at(button.position)
-		if locking >= 0:
+	if button.button_index == MOUSE_BUTTON_LEFT and button.pressed and (button.ctrl_pressed or button.alt_pressed):
+		var target: int = index_at(button.position)
+		if target >= 0:
 			accept_event()
-			lock_clicked.emit(locking)
+			if button.ctrl_pressed:
+				quick_clicked.emit(target)
+			else:
+				lock_clicked.emit(target)
 		return
 	if button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:
