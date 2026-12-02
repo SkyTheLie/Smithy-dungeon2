@@ -445,6 +445,7 @@ func _build_tabs() -> void:
 	_backpack_board.sell_clicked.connect(quick_sell_from_bag)
 	_backpack_board.menu_clicked.connect(open_item_menu.bind("bag"))
 	_backpack_board.quick_clicked.connect(quick_to_stash)
+	_backpack_board.clicked.connect(_on_bag_clicked)
 	column.add_child(_backpack_board)
 	var safe_title := _label(Language.translate("Sicherer Platz: bleibt, wenn du stirbst"), 8, Color(1.0, 0.78, 0.3))
 	safe_title.add_theme_constant_override("outline_size", 0)
@@ -464,6 +465,7 @@ func _build_tabs() -> void:
 	_safe_board.right_clicked.connect(open_item_menu.bind("bag"))
 	_safe_board.sell_clicked.connect(quick_sell_from_bag)
 	_safe_board.quick_clicked.connect(quick_to_stash)
+	_safe_board.clicked.connect(_on_bag_clicked)
 	# Beside the safe place: "Alles einlagern" (the whole inventory into the stash; the safe place
 	# only with the tick, remembered in the settings).
 	var safe_row := HBoxContainer.new()
@@ -1873,6 +1875,18 @@ func _on_table_clicked(index: int) -> void:
 	_bark("bought")
 	_refresh()
 	await _fly(icon, from, _stash_rect(MetaState.stash().size() - 1))
+
+
+## Click on a piece of the inventory or the safe place: a container (the key pouch) opens in its
+## window like one of the stash (again: closes); everything else does nothing.
+func _on_bag_clicked(index: int) -> void:
+	if _locked:
+		return
+	var uid: int = StashContainers.bag_box_uid(index)
+	if uid <= 0:
+		return
+	toggle_container(uid)
+	AudioManager.play_sound("pickup", 0.9)
 
 
 func _on_inventory_clicked(index: int) -> void:

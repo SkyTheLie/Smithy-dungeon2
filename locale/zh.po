@@ -3243,6 +3243,9 @@ msgstr "右键：菜单 · Ctrl+右键：出售 · Ctrl+点击：放入仓库 / 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "右键：卖给商人 · 拖动：整理 · Tab：关闭"
 
+msgid "Rechtsklick: hineinschauen"
+msgstr "右键：查看里面"
+
 msgid "Rechtsklick: lesen"
 msgstr "右键：阅读"
 

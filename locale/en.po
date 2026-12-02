@@ -3243,6 +3243,9 @@ msgstr "Right click: menu · Ctrl+right click: sell · Ctrl+click: to stash / to
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Right click: sell to the merchant · Drag: sort · Tab: close"
 
+msgid "Rechtsklick: hineinschauen"
+msgstr "Right-click: look inside"
+
 msgid "Rechtsklick: lesen"
 msgstr "Right-click: read"
 

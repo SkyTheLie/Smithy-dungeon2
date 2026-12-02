@@ -3243,6 +3243,9 @@ msgstr "ПКМ: меню · Ctrl+ПКМ: продать · Ctrl+клик: на �
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Правый клик: продать торговцу · Перетащить: сортировать · Tab: закрыть"
 
+msgid "Rechtsklick: hineinschauen"
+msgstr "ПКМ: заглянуть внутрь"
+
 msgid "Rechtsklick: lesen"
 msgstr "ПКМ: прочитать"
 

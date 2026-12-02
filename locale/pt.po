@@ -3243,6 +3243,9 @@ msgstr "Clique direito: menu · Ctrl+clique direito: vender · Ctrl+clique: pro 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Clique direito: vender ao mercador · Arrastar: organizar · Tab: fechar"
 
+msgid "Rechtsklick: hineinschauen"
+msgstr "Clique direito: olhar dentro"
+
 msgid "Rechtsklick: lesen"
 msgstr "Clique direito: ler"
 

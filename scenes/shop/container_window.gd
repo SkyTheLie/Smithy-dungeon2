@@ -1,14 +1,18 @@
 class_name ContainerWindow
 extends PanelContainer
-## An open container of the stash (data/containers.json, StashContainers): its name, how many
-## cells are used and its grid, built like the stash (ItemBoard): every piece covers its cells.
-## Drag a piece of the stash onto the grid = put it in there (R / right mouse button turns it);
+## An open container (data/containers.json, StashContainers) of the stash or of the inventory /
+## safe place at home (a portable one like the key pouch): its name, how many cells are used and
+## its grid, built like the stash (ItemBoard): every piece covers its cells.
+## Drag a piece of the stash or of the inventory onto the grid = put it in there (R / right mouse
+## button turns it);
 ## drag inside = move it (the same loot stacks); drag it into the stash = take one piece out (the
 ## stash calls StashContainers.container_take) or into the inventory / safe place (BackpackBoard:
 ## container_to_bag, also onto a stack); Strg+click = one piece back into the stash. X
 ## closes it. Each open container has its own window (several at once); drag the title bar to
 ## move it, a click brings it to the front. Built in code, the shop places it and calls show_box /
 ## refresh after every change. Rules live in StashContainers / ShopGoods; this only shows them.
+## In the dungeon (BagWindow) it only shows a container of the run's bag: show_read_only, nothing
+## can be dragged in or out.
 
 ## Something was put in, moved or taken out (the shop shows everything new).
 signal changed
@@ -19,8 +23,10 @@ signal raised
 
 const CELL: float = 20.0
 
-## The container shown (its uid in the stash), 0 = none.
+## The container shown (its uid at home), 0 = none.
 var uid: int = 0
+## Only to look at (the dungeon): no dragging, refresh does not read the save.
+var read_only: bool = false
 
 var _title: Label
 var _board: ItemBoard
@@ -63,7 +69,7 @@ func _init() -> void:
 	_board.cell_px = CELL
 	_board.drag_from = "container"
 	_board.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_board.accepts = func(data: Dictionary) -> bool: return String(data.get("from", "")) in ["stash", "container"]
+	_board.accepts = func(data: Dictionary) -> bool: return not read_only and String(data.get("from", "")) in ["stash", "bag", "container"]
 	_board.judge = judge
 	_board.dropped.connect(drop)
 	_board.quick_clicked.connect(_take_out)
@@ -71,11 +77,22 @@ func _init() -> void:
 	hide()
 
 
-## Opens container `new_uid` (a uid of MetaState.stash).
+## Opens container `new_uid` (its uid at home: in the stash or in the bag).
 func show_box(new_uid: int) -> void:
 	uid = new_uid
+	read_only = false
+	_board.draggable = true
 	show()
 	refresh()
+
+
+## Shows container `box` (a piece of the run's bag in the dungeon) only to look at.
+func show_read_only(box: Dictionary) -> void:
+	uid = int(box.get("uid", 0))
+	read_only = true
+	_board.draggable = false
+	show()
+	_show_contents(box)
 
 
 func close_box() -> void:
@@ -120,14 +137,21 @@ func get_board() -> ItemBoard:
 	return _board
 
 
-## Shows the container new; closes when it is gone (sold, …).
+## Shows the container new; closes when it is gone (sold, …). Only to look at: the caller
+## shows it again (show_read_only).
 func refresh() -> void:
-	var index: int = StashContainers.container_index(uid)
-	if uid <= 0 or index < 0:
+	if read_only:
+		return
+	var box: Dictionary = StashContainers.box_of(uid)
+	if uid <= 0 or box.is_empty():
 		close_box()
 		return
-	var id: String = String(MetaState.stash()[index].get("id", ""))
-	var items: Array[Dictionary] = StashContainers.container_items(uid)
+	_show_contents(box)
+
+
+func _show_contents(box: Dictionary) -> void:
+	var id: String = String(box.get("id", ""))
+	var items: Array[Dictionary] = StashContainers.items_of(box)
 	_title.text = "%s  %d/%d" % [Language.translate(String(ShopGoods.container_data(id).get("name", id))), ShopGoods.cells_used(items), ShopGoods.container_slots(id)]
 	_board.drag_extra = {"uid": uid}
 	_board.show_pieces(items, ShopGoods.container_grid(id))
@@ -136,10 +160,14 @@ func refresh() -> void:
 
 ## A piece over the grid: 1 (green) if it goes there, 0 (red) if not.
 func judge(data: Dictionary, cell: Vector2i, rot: bool) -> int:
+	if read_only:
+		return 0
 	var index: int = int(data.get("index", -1))
 	match String(data.get("from", "")):
 		"stash":
 			return 1 if StashContainers.container_fits(uid, index, cell, rot) else 0
+		"bag":
+			return 1 if StashContainers.container_fits_from_bag(uid, index, cell, rot) else 0
 		"container":
 			if int(data.get("uid", 0)) != uid:
 				return 0
@@ -153,7 +181,7 @@ func judge(data: Dictionary, cell: Vector2i, rot: bool) -> int:
 	return 0
 
 
-## Dropped on the grid: from the stash = put in there, from inside = move. With Shift on a stack
+## Dropped on the grid: from the stash or the inventory = put in there, from inside = move. With Shift on a stack
 ## it asks how many first (StackSplit).
 func drop(data: Dictionary, cell: Vector2i, rot: bool) -> void:
 	if StackSplit.ask_home(self, data, func(_amount: int) -> bool: return _move_in(data, cell, rot), _dropped):
@@ -165,6 +193,8 @@ func _move_in(data: Dictionary, cell: Vector2i, rot: bool) -> bool:
 	var index: int = int(data.get("index", -1))
 	if String(data.get("from", "")) == "stash":
 		return StashContainers.container_put(uid, index, cell, rot)
+	if String(data.get("from", "")) == "bag":
+		return StashContainers.container_put_from_bag(uid, index, cell, rot)
 	if String(data.get("from", "")) == "container" and int(data.get("uid", 0)) == uid:
 		return StashContainers.container_move(uid, index, cell, rot)
 	return false
@@ -178,6 +208,8 @@ func _dropped(done: bool) -> void:
 
 ## Strg+click on a piece: one of it back into the stash, wherever there is room.
 func _take_out(index: int) -> void:
+	if read_only:
+		return
 	var done: bool = StashContainers.container_take(uid, index)
 	AudioManager.play_sound("pickup" if done else "denied", 0.9)
 	changed.emit()
