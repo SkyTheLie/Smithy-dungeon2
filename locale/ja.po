@@ -993,6 +993,9 @@ msgstr "エゴンの店"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "エゴンのランタンは一時間で消えた。保証期間：一時間。"
 
+msgid "Egons Tisch"
+msgstr "エゴンの台"
+
 msgid "Eigene"
 msgstr "カスタム"
 
@@ -2471,6 +2474,9 @@ msgstr "クリックか持ち物タブへドラッグ：持ち物に取り付け
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "クリック：このセットを装備・右クリック：今の装備を保存"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "クリック：買う・倉庫へドラッグ：買う・倉庫からここへドラッグ：売る"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
 msgstr "クリック：整理（T）・右クリック：並び順変更・Alt+クリック：ロック"

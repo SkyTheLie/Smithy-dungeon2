@@ -993,6 +993,9 @@ msgstr "Egon's Shop"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "Egon's lantern went out after an hour. Warranty: one hour."
 
+msgid "Egons Tisch"
+msgstr "Egon's table"
+
 msgid "Eigene"
 msgstr "Custom"
 
@@ -2471,6 +2474,9 @@ msgstr "Click or drag onto the Inventory tab: attach to your inventory"
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "Click: put on this set · Right click: save what you wear as this set"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "Click: buy · drag into the stash: buy · drag here from the stash: sell"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
 msgstr "Click: sort (T) · Right click: change sorting · Alt+click a piece: lock it"

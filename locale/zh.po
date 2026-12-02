@@ -993,6 +993,9 @@ msgstr "埃贡的商店"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "埃贡的灯笼一小时后就灭了。保修期：一小时。"
 
+msgid "Egons Tisch"
+msgstr "埃贡的桌子"
+
 msgid "Eigene"
 msgstr "自定义"
 
@@ -2471,6 +2474,9 @@ msgstr "点击或拖到背包标签：装到背包上"
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "点击：穿上此套装 · 右键：保存当前装备"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "点击：购买 · 拖入仓库：购买 · 从仓库拖到这里：出售"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
 msgstr "点击：整理（T）· 右键：切换排序 · Alt+点击物品：锁定"

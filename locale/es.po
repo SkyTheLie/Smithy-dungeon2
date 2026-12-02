@@ -993,6 +993,9 @@ msgstr "La tienda de Egon"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "La linterna de Egon se apagó al cabo de una hora. Garantía: una hora."
 
+msgid "Egons Tisch"
+msgstr "Mesa de Egon"
+
 msgid "Eigene"
 msgstr "Personalizado"
 
@@ -2471,6 +2474,9 @@ msgstr "Clic o arrastrar a la pestaña Inventario: acoplar al inventario"
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "Clic: ponerse este conjunto · Clic derecho: guardar lo que llevas"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "Clic: comprar · arrastrar al almacén: comprar · arrastrar aquí desde el almacén: vender"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
 msgstr "Clic: ordenar (T) · Clic derecho: cambiar orden · Alt+clic en una pieza: bloquear"

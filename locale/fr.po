@@ -993,6 +993,9 @@ msgstr "La boutique d'Egon"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "La lanterne d'Egon s'est éteinte au bout d'une heure. Garantie : une heure."
 
+msgid "Egons Tisch"
+msgstr "Table d'Egon"
+
 msgid "Eigene"
 msgstr "Personnalisée"
 
@@ -2471,6 +2474,9 @@ msgstr "Clic ou glisser sur l'onglet Inventaire : attacher à l'inventaire"
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "Clic : porter cette tenue · Clic droit : enregistrer ce que tu portes"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "Clic : acheter · glisser dans la réserve : acheter · glisser ici depuis la réserve : vendre"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
 msgstr "Clic : trier (T) · Clic droit : changer le tri · Alt+clic sur un objet : verrouiller"

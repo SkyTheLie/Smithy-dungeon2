@@ -58,13 +58,19 @@ const SCREEN := Vector2(640, 360)
 const TABLE_CELL: float = 20.0
 const STASH_CELL: float = 26.0
 ## Rows of the stash shown at once; more rows (trades.json stash_rows) scroll.
-const STASH_VISIBLE_ROWS: int = 4
+const STASH_VISIBLE_ROWS: int = 6
 ## Room for the bag and its backpacks in the Inventar tab (the cells shrink to fit).
 const BAG_ROOM := Vector2(212, 140)
 ## Where the things right of the wide left column start.
 const MIDDLE_X: float = 244.0
 const BUTTON_Y: float = 334.0
 const MERCHANT_SCALE: float = 3.0
+const LEVER_SCALE: float = 1.6
+## Egon (bottom right, his feet behind the buttons) and the money box above him.
+const MERCHANT_AT := Vector2(500, 190)
+const MONEY_BOX_AT := Vector2(512, 100)
+## Top of the stash panel (under the table; the speech window is a bubble at Egon now).
+const STASH_Y: float = 122.0
 const FADE_TIME: float = 0.5
 const FLY_TIME: float = 0.45
 const FLIP_TIME: float = 0.18
@@ -239,7 +245,7 @@ func _build() -> void:
 	merchant.texture = MERCHANT
 	merchant.size = MERCHANT.get_size()
 	merchant.scale = Vector2.ONE * MERCHANT_SCALE
-	merchant.position = Vector2(500, 84)
+	merchant.position = MERCHANT_AT
 	merchant.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(merchant)
 	_merchant = merchant
@@ -291,7 +297,16 @@ func _build() -> void:
 	_table_board.judge = _table_judge
 	_table_board.dropped.connect(_on_table_dropped)
 	_table_board.clicked.connect(_on_table_clicked)
-	_table_panel.add_child(_table_board)
+	var table_column := VBoxContainer.new()
+	table_column.add_theme_constant_override("separation", 2)
+	_table_panel.add_child(table_column)
+	var table_title := _label(Language.translate("Egons Tisch"), 10, Color(1, 0.86, 0.55))
+	table_title.add_theme_constant_override("outline_size", 0)
+	table_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	table_title.tooltip_text = Language.translate("Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen")
+	table_title.mouse_filter = Control.MOUSE_FILTER_STOP
+	table_column.add_child(table_title)
+	table_column.add_child(_table_board)
 
 	_lever = TextureButton.new()
 	_lever.name = "Lever"
@@ -299,15 +314,15 @@ func _build() -> void:
 	_lever.texture_pressed = LEVER_DOWN
 	_lever.ignore_texture_size = true
 	_lever.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	_lever.size = LEVER_UP.get_size() * 2.0
-	_lever.position = Vector2(436, 30)
+	_lever.size = LEVER_UP.get_size() * LEVER_SCALE
+	_lever.position = Vector2(441, 30)
 	_lever.focus_mode = Control.FOCUS_NONE
 	_lever.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_lever.pressed.connect(_on_lever_pressed)
 	_frame.add_child(_lever)
 	_lever_price = _label("", 12, GOLD_COLOR)
 	_lever_price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_lever_price.position = Vector2(418, 114)
+	_lever_price.position = Vector2(410, 30 + LEVER_UP.get_size().y * LEVER_SCALE)
 	_lever_price.size = Vector2(88, 16)
 	_frame.add_child(_lever_price)
 	_chance_bar = ChanceBar.new()
@@ -320,14 +335,15 @@ func _build() -> void:
 
 	_build_stash()
 
-	_dialog = DialogBox.new()
-	_dialog.position = Vector2(MIDDLE_X, 134)
-	_dialog.custom_minimum_size = Vector2(256, 72)
-	_dialog.size = Vector2(256, 72)
+	# Egon speaks in a bubble beside his head (click or X closes it; SpeechBubble).
+	var bubble := SpeechBubble.new()
+	bubble.anchor = Vector2(_merchant_base.x + 46, BUTTON_Y - 4)
+	bubble.tail_target = _merchant_base + Vector2(62, 50)
+	_dialog = bubble
 	_frame.add_child(_dialog)
 	_dialog.hide()
 	_container_window = ContainerWindow.new()
-	_container_window.position = Vector2(MIDDLE_X, 112)
+	_container_window.position = Vector2(MIDDLE_X, STASH_Y + 136)
 	_container_window.changed.connect(_refresh)
 	_frame.add_child(_container_window)
 
@@ -473,11 +489,9 @@ func _build_tabs() -> void:
 	_store_safe_box.button_pressed = bool(WindowLayout.get_setting("shop", "store_safe", false))
 	_store_safe_box.toggled.connect(func(on: bool) -> void: WindowLayout.set_setting("shop", "store_safe", on))
 	store_row.add_child(_store_safe_box)
-	var hint := _label(Language.translate("Beute aus dem Dungeon bleibt hier. Ins Lager ziehen, auf den Tisch ziehen (verkaufen) oder wieder mitnehmen. Rucksäcke aus dem Lager an den Rand ziehen (R dreht)."), 8, Color(0.75, 0.7, 0.65))
-	hint.add_theme_constant_override("outline_size", 0)
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.custom_minimum_size = Vector2(BAG_ROOM.x, 0)
-	column.add_child(hint)
+	# The long explanation as a tooltip on the title (keeps the tab tidy).
+	title.tooltip_text = Language.translate("Beute aus dem Dungeon bleibt hier. Ins Lager ziehen, auf den Tisch ziehen (verkaufen) oder wieder mitnehmen. Rucksäcke aus dem Lager an den Rand ziehen (R dreht).")
+	title.mouse_filter = Control.MOUSE_FILTER_STOP
 
 
 ## Cell size of the bag in the Inventar tab: the whole board fits into BAG_ROOM.
@@ -571,7 +585,7 @@ func _refresh_bag() -> void:
 
 ## Bottom: the stash grid and beside it what has no room ("Kein Platz").
 func _build_stash() -> void:
-	_stash_panel = _panel(Vector2(MIDDLE_X, 210))
+	_stash_panel = _panel(Vector2(MIDDLE_X, STASH_Y))
 	_stash_panel.name = "StashPanel"
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
@@ -1449,7 +1463,7 @@ static func _location_background() -> Texture2D:
 # --- The money box (Dose) ------------------------------------------------------------
 
 func _build_money_box() -> void:
-	var panel := _panel(Vector2(500, 226))
+	var panel := _panel(MONEY_BOX_AT)
 	_box_panel = panel
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 2)

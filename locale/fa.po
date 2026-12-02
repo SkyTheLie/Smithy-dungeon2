@@ -993,6 +993,9 @@ msgstr "مغازهٔ اگون"
 msgid "Egons Laterne ging nach einer Stunde aus. Garantie: eine Stunde."
 msgstr "فانوس اگون بعد از یک ساعت خاموش شد. ضمانت: یک ساعت."
 
+msgid "Egons Tisch"
+msgstr "میز اگون"
+
 msgid "Eigene"
 msgstr "دلخواه"
 
@@ -2471,6 +2474,9 @@ msgstr "کلیک یا کشیدن روی زبانهٔ کیف: وصل کردن ب�
 
 msgid "Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern"
 msgstr "کلیک: پوشیدن این دست · کلیک راست: ذخیرهٔ آنچه پوشیده‌ای"
+
+msgid "Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen"
+msgstr "کلیک: خرید · کشیدن به انبار: خرید · کشیدن از انبار به اینجا: فروش"
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Alt+Klick auf ein Teil: sperren"
 msgstr "کلیک: مرتب‌سازی (T) · کلیک راست: تغییر ترتیب · Alt+کلیک روی یک تکه: قفل"
