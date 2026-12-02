@@ -24,7 +24,8 @@ extends CanvasLayer
 ##     only to look at, counted is the stash at home + this bag; trading is at Egon's), a second
 ##     click (Inventar) brings the bag back (show_trade);
 ##   - a right or double click on a container of the bag (the key pouch) shows what lies in it
-##     (ContainerWindow.show_read_only, only to look at, beside the bag); again: it closes.
+##     (ContainerWindow.show_in_run, beside the bag); its pieces can be dragged out into the bag
+##     or the safe place (BagBoard, Bag.take_from_box); again: it closes.
 ## Only shows and forwards; the rules are in Bag and Dungeon. Built in code (no .tscn).
 
 signal closed
@@ -84,7 +85,7 @@ var trade_button: Button
 var trade_panel: TradePanel
 var _bag_page: VBoxContainer
 var _title: Label
-## The opened container of the bag (only to look at), hidden while none is open.
+## The opened container of the bag (drag out only), hidden while none is open.
 var container_peek: ContainerWindow
 
 
@@ -637,7 +638,7 @@ func _on_double_click(index: int) -> void:
 
 
 ## Right or double click on bag place `index`: a container (the key pouch) shows what lies in it,
-## only to look at, beside the bag (again: closes). false = no container there.
+## beside the bag, to drag pieces out (again: closes). false = no container there.
 func toggle_container(index: int) -> bool:
 	var place: Dictionary = run.bag.get_place(index)
 	if not ShopGoods.is_container(place):
@@ -645,7 +646,7 @@ func toggle_container(index: int) -> bool:
 	if container_peek.visible and container_peek.uid == int(place.get("uid", 0)):
 		container_peek.hide()
 	else:
-		container_peek.show_read_only(place)
+		container_peek.show_in_run(place)
 		container_peek.reset_size()
 		var at := Vector2(_panel.global_position.x + _panel.size.x + 4.0, _panel.global_position.y)
 		container_peek.position = container_peek.keep_inside(at, get_viewport().get_visible_rect())
@@ -659,7 +660,7 @@ func _refresh_peek() -> void:
 		return
 	for place: Dictionary in run.bag.places:
 		if ShopGoods.is_container(place) and int(place.get("uid", 0)) == container_peek.uid:
-			container_peek.show_read_only(place)
+			container_peek.show_in_run(place)
 			return
 	container_peek.hide()
 

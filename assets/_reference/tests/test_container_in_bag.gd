@@ -2,7 +2,8 @@ extends "res://assets/_reference/_lib/base_test.gd"
 ## A container in the inventory or the safe place opens like one of the stash: in Egon's shop a
 ## click on the key pouch in the Inventar tab opens its window (put in from the stash and from the
 ## inventory, take out into the stash and the inventory, still open after moving it into the safe
-## place); in the dungeon (Tab) a right or double click shows what lies in it, only to look at.
+## place); in the dungeon (Tab) a right or double click shows what lies in it, and its keys can be
+## dragged out into the bag and the safe place (Bag.take_from_box), nothing in.
 
 var meta: Script
 var containers: Script
@@ -125,18 +126,57 @@ func _in_dungeon(uid: int) -> void:
 	check_eq(int(peek.get("uid")), uid, "the right container")
 	var grid: Control = peek.call("get_board")
 	check_eq((grid.get("pieces") as Array).size(), 2, "with its two keys")
-	check(not bool(grid.get("draggable")), "only to look at: nothing can be dragged out")
 	var drag: Dictionary = {"from": "bag", "index": 0, "piece": pouch, "rot": false, "grab": Vector2i.ZERO, "size": Vector2i.ONE}
-	check_eq(int(peek.call("judge", drag, Vector2i.ZERO, false)), 0, "and nothing in")
+	check_eq(int(peek.call("judge", drag, Vector2i.ZERO, false)), 0, "nothing goes in")
 	window.call("_on_right_click", 0)
 	check(not peek.visible, "a second right click closes it")
 	window.call("_on_double_click", 0)
 	check(peek.visible, "a double click shows it too")
 	check_eq(int(bag.call("count_of", "iron_key")), 2, "looking takes nothing out")
+
+	# Drag a key out onto a free cell of the bag (the drag as the pouch's grid makes it).
+	var main: Control = window.get("main_board")
+	var spot: Dictionary = bag.call("free_spot", "iron_key", "main")
+	var free := Vector2i(int(spot["x"]), int(spot["y"]))
+	var out: Dictionary = _out_drag(grid, uid)
+	var at: Vector2 = _pixel_of(main, free)
+	check(main.call("_can_drop_data", at, out), "the bag takes a key out of the pouch")
+	check_eq((main.get("_drop_hint") as Dictionary).get("color"), main.get("FIT_COLOR"), "green on a free cell")
+	main.call("_drop_data", at, out)
+	check_eq((bag.call("box_items", 0) as Array).size(), 1, "one key left in the pouch")
+	check_eq(String((bag.call("get_place", bag.call("place_at_cell", free)) as Dictionary).get("id", "")), "iron_key", "the key lies on the cell")
+	check_eq(int(bag.call("count_of", "iron_key")), 2, "still two keys in all")
+	check_eq((grid.get("pieces") as Array).size(), 1, "the pouch window shows one key now")
+	# Onto the pouch itself: red, nothing moves.
+	out = _out_drag(grid, uid)
+	main.call("_can_drop_data", _pixel_of(main, Vector2i.ZERO), out)
+	check_eq((main.get("_drop_hint") as Dictionary).get("color"), main.get("BAD_COLOR"), "red on the pouch")
+	check(not bag.call("take_from_box", 0, 0, Vector2i.ZERO, false), "not onto the pouch")
+	# The last key into the safe place.
+	var safe: Control = window.get("safe_board")
+	var safe_origin_cell: Vector2i = (script("res://scripts/systems/bag.gd") as GDScript).get_script_constant_map()["SAFE_ORIGIN"]
+	safe.call("_drop_data", _pixel_of(safe, safe_origin_cell), _out_drag(grid, uid))
+	check((bag.call("box_items", 0) as Array).is_empty(), "the pouch is empty")
+	check_eq(String((bag.call("get_place", bag.call("place_at_cell", safe_origin_cell)) as Dictionary).get("id", "")), "iron_key", "the key lies in the safe place")
 	window.call("close")
 	check(not peek.visible, "closing the bag closes it")
 	scene.queue_free()
 	await process_frame
+
+
+## A drag of the first piece of the open pouch, as its grid (ItemBoard) builds it.
+func _out_drag(grid: Control, uid: int) -> Dictionary:
+	var piece: Dictionary = (grid.get("pieces") as Array)[0]
+	var data: Dictionary = {"from": "container", "index": 0, "piece": piece, "rot": false, "grab": Vector2i.ZERO, "size": Vector2i.ONE}
+	data.merge(grid.get("drag_extra"), true)
+	check_eq(int(data.get("uid", 0)), uid, "the drag knows its pouch")
+	return data
+
+
+## The middle of `cell` on `board` (a BagBoard), in its own pixels.
+func _pixel_of(board: Control, cell: Vector2i) -> Vector2:
+	var origin: Vector2i = board.get("_origin")
+	return (Vector2(cell - origin) + Vector2(0.5, 0.5)) * float(board.get("cell_px"))
 
 
 func _stash_index(id: String) -> int:
