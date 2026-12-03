@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scenes/ui/hud/heart_bar.gd" id="2_hearts"]
 [ext_resource type="Script" path="res://scenes/ui/hud/minimap.gd" id="3_minimap"]
 [ext_resource type="Script" path="res://scenes/ui/hud/crosshair.gd" id="4_crosshair"]
-[ext_resource type="Texture2D" path="res://assets/sprites/skills/smoke_bomb.png" id="6_bomb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/bomb.png" id="6_bomb"]
 [ext_resource type="Texture2D" path="res://assets/sprites/items/smithy_key.png" id="7_key"]
 
 [node name="HUD" type="CanvasLayer"]

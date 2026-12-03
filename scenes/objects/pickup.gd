@@ -11,8 +11,8 @@ extends Node3D
 signal bag_full
 
 const KINDS: Dictionary[String, String] = {
-	"heart": "res://assets/sprites/items/arena_heart.png",
-	"bomb": "res://assets/sprites/skills/smoke_bomb.png",
+	"heart": "res://assets/sprites/items/heart.png",
+	"bomb": "res://assets/sprites/items/bomb.png",
 	"key": "res://assets/sprites/items/smithy_key.png",
 }
 const LOOT: String = "loot"

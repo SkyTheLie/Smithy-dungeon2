@@ -115,7 +115,9 @@ func _ready() -> void:
 	elif _has("shuriken"):
 		texture = Fx.star_texture()
 		height = radius * 2.6
-	_sprite = Fx.billboard(texture, height)
+	var plain_fire: bool = not small and not is_bomb and not _has("bread") and not _has("arrow") and not _has("shuriken")
+	# The plain fireball burns (animated sheet), everything else is one picture.
+	_sprite = Fx.fireball(height) if plain_fire else Fx.billboard(texture, height)
 	add_child(_sprite)
 	# Fire and sparks shine: a soft light spot around the ball.
 	if not is_bomb and not _has("bread") and not _has("arrow") and not _has("shuriken"):
