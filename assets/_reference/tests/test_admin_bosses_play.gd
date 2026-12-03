@@ -54,8 +54,9 @@ func run() -> void:
 
 
 func _check_fight(id: String, end_hall: bool) -> void:
-	var old: Node = current_scene
-	await wait_until(func() -> bool: return current_scene != old and current_scene != null and current_scene.is_node_ready(), 3.0)
+	# By id: the old scene is freed while we wait (a lambda must not hold it).
+	var old_id: int = current_scene.get_instance_id() if current_scene else 0
+	await wait_until(func() -> bool: return current_scene != null and current_scene.get_instance_id() != old_id and current_scene.is_node_ready(), 3.0)
 	var dungeon: Node = current_scene.get_node("%Dungeon")
 	var home: Dictionary = script("res://scenes/ui/menus/admin_boss_page.gd").call("home_of", id)
 	check_eq(String(script("res://scripts/core/content.gd").call("dungeon_id")), String(home["dungeon"]), "%s: in its dungeon" % id)

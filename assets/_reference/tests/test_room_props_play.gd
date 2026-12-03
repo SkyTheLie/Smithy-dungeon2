@@ -119,7 +119,8 @@ func _check_breaking() -> void:
 	shot.call("setup", dungeon, player, stats, -inward.normalized(), 0.0, false)
 	(dungeon.get("effects") as Node).add_child(shot)
 	(shot as Node3D).global_position = from
-	await wait_until(func() -> bool: return not is_instance_valid(second), 3.0)
+	var second_id: int = second.get_instance_id()
+	await wait_until(func() -> bool: return not is_instance_id_valid(second_id), 3.0)
 	check(not is_instance_valid(second), "a shot breaks the barrel")
 	scene.queue_free()
 	await process_frame

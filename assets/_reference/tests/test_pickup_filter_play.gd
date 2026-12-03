@@ -66,7 +66,8 @@ func _in_dungeon() -> void:
 	check(is_instance_valid(bomb) and not bomb.is_queued_for_deletion(), "bomb limit reached: it stays on the floor")
 	check_eq(int(run_state.get("bombs")), bombs_before, "no bomb more in the bag")
 	filter.call("set_value", "bombs", -1)
-	check(await wait_until(func() -> bool: return not is_instance_valid(bomb), 2.0), "without the limit it is picked up")
+	var bomb_id: int = bomb.get_instance_id()
+	check(await wait_until(func() -> bool: return not is_instance_id_valid(bomb_id), 2.0), "without the limit it is picked up")
 	check_eq(int(run_state.get("bombs")), bombs_before + 1, "one bomb more")
 	# The bag window: the button opens the small window, + changes the filter.
 	var bag: Node = _find_bag(scene)
