@@ -11,6 +11,9 @@ var cooldown: float = 2.0
 ## the ceiling; works only once (`spent`), and only the player sets it off.
 var hidden: bool = false
 var ambush: bool = false
+## Pictures of the plate seen from above (floors.json arrow_traps.plate / ceiling_traps "textures");
+## one at random. Empty = a plain stone colour.
+var textures: Array = []
 var spent: bool = false
 
 var _wait: float = 0.0
@@ -29,6 +32,13 @@ func _ready() -> void:
 	box.size = Vector3(size, 0.06, size)
 	_stone.mesh = box
 	_stone.material_override = RoomBuilder.color_material(COLOR)
+	if not textures.is_empty():
+		var material := StandardMaterial3D.new()
+		material.albedo_texture = load(String(textures[randi() % textures.size()])) as Texture2D
+		material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		# A box spreads its UVs over 3 x 2 faces: this gives every face the whole picture.
+		material.uv1_scale = Vector3(3, 2, 1)
+		_stone.material_override = material
 	_stone.position.y = UP_Y
 	_stone.visible = not hidden
 	add_child(_stone)

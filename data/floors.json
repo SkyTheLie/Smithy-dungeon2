@@ -2805,7 +2805,7 @@
 			]
 		}
 	],
-	"arrow_traps": {
+	"arrow_traps": { "hole_textures": ["res://assets/sprites/traps/arrow_hole_0.png", "res://assets/sprites/traps/arrow_hole_1.png", "res://assets/sprites/traps/arrow_hole_2.png", "res://assets/sprites/traps/arrow_hole_3.png", "res://assets/sprites/traps/arrow_hole_4.png"],
 		"_info": "Pfeil-Löcher in den Wänden normaler Räume (scenes/objects/arrow_trap.gd, Dungeon._maybe_add_arrow_traps). chance je Raum (eine Ebene kann arrow_trap_chance setzen), ab Ebene from_floor (0 = erste), nicht direkt am Start. warn = Sekunden Vorwarnung (Loch glüht rot, Klicken), damage = Schaden am Spieler in halben Kohlen, enemy_damage = Schaden an Gegnern, speed = m/s. kinds [[Art, Gewicht]]: timed (1–2 Löcher, schießen alle cycle Sekunden), row (Löcher entlang der Nord- oder Südwand an spots, nacheinander mit gap Sekunden, alle cycle Sekunden), plate (Löcher in lanes, Druckplatte in einer Bahn: wer drauftritt, löst aus; Gegner auch; Fliegende nicht).",
 		"chance": 0.15,
 		"from_floor": 1,
@@ -2816,9 +2816,9 @@
 		"kinds": [["timed", 3], ["row", 2], ["plate", 2]],
 		"timed": {"count": [1, 2], "cycle": [2.5, 3.5], "lanes": [-3.5, -2.5, 2.5, 3.5]},
 		"row": {"spots": [-5.5, -3.5, 3.5, 5.5], "gap": 0.35, "cycle": 4.0},
-		"plate": {"lanes": [-3.5, 3.5], "size": 0.9, "cooldown": 2.0}
+		"plate": { "textures": ["res://assets/sprites/traps/plate_0.png", "res://assets/sprites/traps/plate_1.png", "res://assets/sprites/traps/plate_2.png"],"lanes": [-3.5, 3.5], "size": 0.9, "cooldown": 2.0}
 	},
-	"fire_floors": {"_info": "Brennende Räume (scenes/objects/fire_floor.gd, Dungeon._rolls_fire_floor): der ganze Boden brennt, nur tiles Steinplatten (tile_size Meter) sind sicher und wandern mit speed m/s in einer Runde von Tür zu Tür (alle vier Richtungen; ohne Tür biegen sie nahe der Mitte ab) und tragen den Spieler. damage = halbe Herzen im Feuer, Fliegen schützt. Keine Gegner, Steine oder Fallen dort. chance je normalem Raum ab Ebene from_floor (eine Ebene kann fire_floor_chance setzen); 0 = noch nicht im Spiel, nur über das Admin-Menü (Feuer-Raum hier). Flammen-Löcher: hazard_types flame_vent (noch in keinem Thema).", "chance": 0.0, "from_floor": 1, "tiles": 3, "tile_size": 1.8, "speed": 1.4, "damage": 2},
+	"fire_floors": { "texture": "res://assets/sprites/traps/fire_floor.png", "tile_textures": ["res://assets/sprites/traps/fire_slab_0.png", "res://assets/sprites/traps/fire_slab_1.png", "res://assets/sprites/traps/fire_slab_2.png", "res://assets/sprites/traps/fire_slab_3.png"],"_info": "Brennende Räume (scenes/objects/fire_floor.gd, Dungeon._rolls_fire_floor): der ganze Boden brennt, nur tiles Steinplatten (tile_size Meter) sind sicher und wandern mit speed m/s in einer Runde von Tür zu Tür (alle vier Richtungen; ohne Tür biegen sie nahe der Mitte ab) und tragen den Spieler. damage = halbe Herzen im Feuer, Fliegen schützt. Keine Gegner, Steine oder Fallen dort. chance je normalem Raum ab Ebene from_floor (eine Ebene kann fire_floor_chance setzen); 0 = noch nicht im Spiel, nur über das Admin-Menü (Feuer-Raum hier). Flammen-Löcher: hazard_types flame_vent (noch in keinem Thema).", "chance": 0.0, "from_floor": 1, "tiles": 3, "tile_size": 1.8, "speed": 1.4, "damage": 2},
 	"spike_stones": {
 		"_info": "Stachelsteine (scenes/objects/spike_stone.gd): bewegen sich auf festen Bahnen durch normale Räume (nicht in Stein-Kammern, nicht direkt am Start, ab Ebene from_floor). chance je Raum (Ebene: spike_stone_chance), count = [min, max] Steine, paths [[Bahn, Gewicht]]: line_x (hin und her quer), line_z (hin und her längs), square (Rechteck-Runde), circle (Kreis um die Mitte). damage in halben Kohlen, push = Rückstoß, speed in m/s. Fliegende Spieler sind sicher; Schüsse fliegen hindurch.",
 		"chance": 0.12,
@@ -2829,7 +2829,7 @@
 		"push": 4.0,
 		"speed": 2.2
 	},
-	"ceiling_traps": {
+	"ceiling_traps": { "textures": ["res://assets/sprites/traps/plate_0.png", "res://assets/sprites/traps/plate_1.png", "res://assets/sprites/traps/plate_2.png"],
 		"_info": "Monster-Falle: versteckte Platte in normalen Räumen (nicht Stein-Kammer, nicht direkt am Start, ab Ebene from_floor), chance je Raum (Ebene: ceiling_trap_chance). Tritt der Spieler drauf (nicht fliegend): Klick, Platte wird sichtbar, Grollen von oben, Staub rieselt, rote Schatten zeigen für warn Sekunden, wo count [min, max] Gegner der Ebene landen (spread [min, max] Meter um den Spieler), dann fallen sie herunter (Aufprall, Staub, Wackeln) und die Türen gehen zu. Nur einmal.",
 		"chance": 0.1,
 		"from_floor": 1,

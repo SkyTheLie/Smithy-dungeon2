@@ -53,4 +53,37 @@ func _run() -> void:
 	await create_timer(1.0).timeout
 	root.get_texture().get_image().save_png(out + "/traps.png")
 	print("saved ", out + "/traps.png")
+	# Second picture: a burning floor with its stepping stones, an arrow hole in a wall, a plate.
+	for child in world.get_children():
+		if child is Node3D and child != camera and not (child is DirectionalLight3D):
+			child.queue_free()
+	var fire: Node3D = (load("res://scenes/objects/fire_floor.gd") as Script).new()
+	var doors: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT]
+	fire.call("setup", types_of("fire_floors"), doors, 3)
+	world.add_child(fire)
+	var wall := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(4, 2.4, 0.3)
+	wall.mesh = box
+	wall.position = Vector3(-4.0, 1.2, -1.0)
+	world.add_child(wall)
+	var arrows: Node3D = (load("res://scenes/objects/arrow_trap.gd") as Script).new()
+	arrows.set("direction", Vector3(0, 0, 1))
+	arrows.set("settings", types_of("arrow_traps"))
+	arrows.position = Vector3(-4.0, 0, -0.84)
+	world.add_child(arrows)
+	var plate: Node3D = (load("res://scenes/objects/pressure_plate.gd") as Script).new()
+	plate.set("textures", (types_of("arrow_traps")["plate"] as Dictionary).get("textures", []))
+	plate.position = Vector3(-4.0, 0, 1.2)
+	world.add_child(plate)
+	camera.position = Vector3(-1.5, 4.5, 6.0)
+	camera.rotation_degrees = Vector3(-40, 0, 0)
+	await create_timer(1.0).timeout
+	root.get_texture().get_image().save_png(out + "/fire.png")
+	print("saved ", out + "/fire.png")
 	quit()
+
+
+func types_of(key: String) -> Dictionary:
+	var file := FileAccess.open("res://data/floors.json", FileAccess.READ)
+	return (JSON.parse_string(file.get_as_text()) as Dictionary)[key]
