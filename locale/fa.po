@@ -207,6 +207,9 @@ msgstr "با بمب خودت مُردی."
 msgid "Anführer: %s"
 msgstr "سرکرده: %s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "به زنجیر بسته شدی! پایین را نگاه کن و زنجیر را با شلیک بشکن!"
+
 msgid "Angriffstempo"
 msgstr "سرعت حمله"
 
@@ -813,8 +816,8 @@ msgstr "چرخاندن"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "سه طبقه پشت سر هم بدون یک ضربه رد کردی."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "سه جرقه دنبالت می‌آیند و شلیک می‌کنند"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "سه جرقه دورت می‌چرخند، شلیک می‌کنند و تیرها را می‌گیرند"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "سه کلید، تخفیف در مغازه"
@@ -1062,8 +1065,8 @@ msgstr "نفرین: دشمن‌ها دو برابر ضربه می‌زنند!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "نفرین: اینجا هیچ چیز شفا نمی‌دهد!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "جرقه‌ای دنبالت می‌آید و شلیک می‌کند"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "یک جرقه دورت می‌چرخد، شلیک می‌کند و تیرها را می‌گیرد"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "یک جرقه و یک ماه اخگر"
@@ -1208,6 +1211,9 @@ msgstr "یک قلب آبی، بعد از ضربه مدت بیشتری امنی"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "یک قلب آبی، سریع‌تر راه می‌روی"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "یک همراه چاق دورت می‌چرخد و تیرها را با شکمش می‌گیرد"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "یک قلب اژدهای واقعی! رفیق، تو بهترین مشتری‌ای هستی که داشته‌ام."
@@ -2304,6 +2310,9 @@ msgstr "می‌شنوی؟ وزوز می‌کند! پول… اِ، بخت هم �
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "من کلاه‌بر… اِه، فروشنده‌ام. من… …تجهیزات می‌فروشم! آره، دقیقاً. تجهیزات می‌فروشم."
 
+msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
+msgstr "طلایت را دوست دارم، رفیق، واقعاً، خیلی! ولی انبارت پر است: اول جا باز کن، بعد بخر."
+
 msgid "Ich schwitze nicht, ich… glänze geschäftlich."
 msgstr "عرق نمی‌کنم، دارم… کاسبانه می‌درخشم."
 
@@ -2508,8 +2517,8 @@ msgstr "کوچک، بوی گیاه می‌دهد."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "کوچک‌تر، سریع‌تر و گاهی جاخالی"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "روی یک کلید کلیک کن، بعد کلید جدید را بزن. Esc = لغو."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "روی یک کلید کلیک کن، بعد کلید یا دکمه موس جدید را بزن. Esc = لغو."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "روی چیزی در کوله کلیک کن تا بپوشی. روی قهرمانت کلیک کن تا درش بیاوری."
@@ -2853,6 +2862,18 @@ msgstr "ماوس"
 msgid "Maus-Empfindlichkeit"
 msgstr "حساسیت ماوس"
 
+msgid "Mausrad-Klick"
+msgstr "کلیک وسط"
+
+msgid "Maustaste"
+msgstr "دکمه موس"
+
+msgid "Maustaste 4"
+msgstr "موس ۴"
+
+msgid "Maustaste 5"
+msgstr "موس ۵"
+
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "برای شارژ نگه دار: بزرگ‌تر و قوی‌تر"
 
@@ -2936,6 +2957,9 @@ msgstr "جسد مرداب"
 
 msgid "Moormutter"
 msgstr "مادر مرداب"
+
+msgid "Moppel"
+msgstr "تپلی"
 
 msgid "Morscher Zauberstab"
 msgstr "عصای پوسیده"
@@ -3230,6 +3254,9 @@ msgstr "راست"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "سمت راست قوطی توست. کیسه‌ی سکه را رویش بکش؛ تا ۲۰۰ طلا آنجا امن است."
+
+msgid "Rechtsklick"
+msgstr "کلیک راست"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "روی چیزی در کوله راست‌کلیک کن تا اینجا گذاشته شود."
@@ -4836,8 +4863,8 @@ msgstr "بیست سکه"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "بیست بار اهرم را کشیدم. حالا یک قاشق دارم."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "دو جرقه دنبالت می‌آیند و شلیک می‌کنند"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "دو جرقه دورت می‌چرخند، شلیک می‌کنند و تیرها را می‌گیرند"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "دو جرقه و آسیب بالاتر"

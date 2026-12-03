@@ -29,6 +29,16 @@ extends RefCounted
 ##   laser     a beam at the player (warning line first; 3 beams when angry)
 ##   laser_sweep  a beam that starts beside the player and sweeps across (behind the boss is safe)
 ##   cross     shots in a + pattern, a moment later in an x pattern
+##   chain     (Minotaurus, "chain" in enemies.json) rattles its chain, a line shows the throw and
+##             locks (blinks) just before; then the hook flies very fast. Caught = chained to the
+##             boss (Player.tether_to, "length" metres) until the player shoots the chain off at
+##             their ankle (looking down, "hp") or it rusts apart ("max_hold"). BossChain.
+##   slash     (Grimbald, "slash" in enemies.json) raises the sword (scrape), a line on the floor
+##             through the player to the wall locks and blinks, then a vertical stroke: a blade
+##             of light runs along the whole line (any distance). Step aside. BossSlash.
+##   smoke     (Varrik, "smoke" in enemies.json) a bomb with a hissing fuse over his hand, a red
+##             disc where it will land; it pops into a smoke cloud: a player inside is blind
+##             (HUD smoke) and stays so a moment after leaving. More bombs when angry. BossSmoke.
 ##   worm_dive digs under the floor towards the player (dust mound, rumble), a red mark where the
 ##             player stood, then it jumps out in a high arc onto that spot (shock on landing)
 ##   acid_spit comes up, sways, then spits "spit" blobs of acid in arcs at the player and around
@@ -592,6 +602,38 @@ func _start(toward: Vector3) -> void:
 		"cross":
 			_left = 1.1
 			boss.shoot_pattern("cross", {"speed": 0.9})
+		"slash":
+			var rules: Dictionary = boss.data.get("slash", {})
+			var strokes: int = maxi(1, int(rules.get("fan_angry" if angry() else "fan", 1)))
+			var step: float = deg_to_rad(float(rules.get("fan_angle", 25.0)))
+			var strike: float = 0.0
+			for i in strokes:
+				var slash := BossSlash.new()
+				slash.setup(boss, rules, angry(), (float(i) - float(strokes - 1) * 0.5) * step)
+				boss.dungeon.effects.add_child(slash)
+				strike = slash.strike_time()
+			_left = strike + 0.5
+		"smoke":
+			var rules: Dictionary = boss.data.get("smoke", {})
+			var bombs: int = maxi(1, int(rules.get("bombs_angry" if angry() else "bombs", 1)))
+			var spread: float = float(rules.get("spread", 3.0))
+			var throw: float = 0.0
+			for i in bombs:
+				var smoke := BossSmoke.new()
+				smoke.setup(boss, rules, (float(i) - float(bombs - 1) * 0.5) * spread)
+				boss.dungeon.effects.add_child(smoke)
+				throw = smoke.throw_time()
+			_left = throw + 0.4
+		"chain":
+			# One chain at a time: while one is still out it sprays instead.
+			if BossChain.of_boss(boss) != null:
+				_attack = "spray"
+				_start(toward)
+				return
+			var chain := BossChain.new()
+			chain.setup(boss, boss.data.get("chain", {}), angry())
+			boss.dungeon.effects.add_child(chain)
+			_left = chain.throw_time() + 0.35
 		"fire_breath":
 			var fire: float = float(boss.data.get("breath_time", 1.4))
 			_left = BREATH_CHARGE + fire

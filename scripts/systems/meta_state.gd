@@ -714,6 +714,9 @@ static func buy(index: int, free: bool = false, cell: Vector2i = Vector2i(-1, -1
 		if not ItemGrid.fits(own, stash_grid(), owned, cell, rot):
 			return false
 		owned.merge({"x": cell.x, "y": cell.y, "rot": rot}, true)
+	# Bought by a click: a full stash takes nothing (Egon's gift still comes, even without room).
+	elif not free and ItemGrid.free_spot(own, stash_grid(), owned).is_empty():
+		return false
 	list[index] = {}
 	write_value("table", list)
 	own.append(owned)
@@ -726,6 +729,14 @@ static func buy(index: int, free: bool = false, cell: Vector2i = Vector2i(-1, -1
 
 
 ## Progress counters of a paid purchase (egon_buys, rare_buys).
+## true if table piece `piece` has a free spot anywhere in the stash (loot: also on a stack).
+static func stash_has_room_for(piece: Dictionary) -> bool:
+	var own: Array[Dictionary] = stash()
+	if is_loot(piece):
+		return _stash_takes_loot(own, String(piece["id"]), maxi(1, int(piece.get("count", 1))))
+	return not ItemGrid.free_spot(own, stash_grid(), owned_piece(piece)).is_empty()
+
+
 static func _count_buy(piece: Dictionary) -> void:
 	Progress.add_count("egon_buys")
 	var rarity: int = ShopGoods.relic_rarity(String(piece["id"])) if ShopGoods.is_relic(piece) else int(piece.get("rarity", 1))

@@ -1,6 +1,6 @@
 class_name PlacedBomb
 extends Node3D
-## A bomb the player drops (E / right mouse button): blinks for FUSE seconds, then explodes. Hurts
+## A bomb the player drops (E, Controls.BOMB): blinks for FUSE seconds, then explodes. Hurts
 ## enemies, breaks rocks and also hurts the player if they stand too close. Bigger with
 ## "bomb_size"; with "bomb_ring" it shoots fireballs all around. A blinking red light and a red
 ## ring on the floor (the blast radius) show where it is.

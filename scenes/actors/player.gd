@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
 ## The player in first person: W A S D walk (relative to where the camera looks), the mouse turns
-## the camera (Run passes the mouse movement to look()), E / right mouse button drops a bomb,
+## the camera (Run passes the mouse movement to look()), E (Controls.BOMB) drops a bomb,
 ## Q drinks the potion from the potion place (RunState.drink_potion).
 ## Shooting is done by the child Weapon. After a hit the player cannot be hurt for a moment
 ## (longer with "guard_time"). Item flags here: dodge (chance to dodge a hit), still_guard
@@ -40,10 +40,18 @@ var _still_time: float = 0.0
 ## Sticky web of a boss: slower for a while. Screen shake left.
 var _slow_left: float = 0.0
 var _shake_left: float = 0.0
+## Smoke (BossSmoke): blind for this long; the last _blind_clear seconds it thins out (HUD smoke).
+var _blind_left: float = 0.0
+var _blind_clear: float = 1.0
 ## A snare holds the player: no walking and no dash while > 0 (looking and shooting still work).
 var _hold_left: float = 0.0
 ## Wall ghost: pull of this frame (pull_towards).
 var _pull: Vector3 = Vector3.ZERO
+## A boss chain (BossChain) holds the player: never farther than _tether_length from _tether
+## (pulled in when farther, TETHER_PULL m/s at least).
+var _tether: Node3D = null
+var _tether_length: float = 0.0
+const TETHER_PULL: float = 9.0
 ## Dash (Shift with "dash"): direction and time left; cooldown of dash and blink.
 var _dash_left: float = 0.0
 var _dash_dir: Vector3 = Vector3.ZERO
@@ -126,6 +134,7 @@ func flat_speed() -> float:
 
 func _physics_process(delta: float) -> void:
 	invulnerable = maxf(0.0, invulnerable - delta)
+	_blind_left = maxf(0.0, _blind_left - delta)
 	if is_rifle_mode():
 		_rifle_move(delta)
 		return
@@ -162,6 +171,7 @@ func _physics_process(delta: float) -> void:
 	velocity += pulled
 	move_and_slide()
 	velocity -= pulled
+	_apply_tether(delta)
 	global_position.y = 0.0
 	# Head bob while walking.
 	if input.length() > 0.1:
@@ -290,6 +300,54 @@ func is_held() -> bool:
 	return _hold_left > 0.0
 
 
+## A boss chain (BossChain): from now on never farther than `length` metres from `anchor`.
+func tether_to(anchor: Node3D, length: float) -> void:
+	_tether = anchor
+	_tether_length = maxf(0.5, length)
+
+
+func untether() -> void:
+	_tether = null
+
+
+func is_tethered() -> bool:
+	return _tether != null and is_instance_valid(_tether)
+
+
+func is_tethered_to(anchor: Node3D) -> bool:
+	return is_tethered() and _tether == anchor
+
+
+## Chained: farther than the chain's length = pulled back towards the anchor (against walls and
+## rocks like walking), and no speed away from it is kept.
+func _apply_tether(delta: float) -> void:
+	if _tether == null:
+		return
+	if not is_instance_valid(_tether):
+		_tether = null
+		return
+	var offset: Vector3 = (global_position - _tether.global_position) * Vector3(1, 0, 1)
+	var too_far: float = offset.length() - _tether_length
+	if too_far <= 0.0:
+		return
+	var back: Vector3 = -offset.normalized()
+	move_and_collide(back * minf(too_far, maxf(TETHER_PULL, too_far * 8.0) * delta))
+	var outward: float = velocity.dot(-back)
+	if outward > 0.0:
+		velocity += back * outward
+
+
+## Smoke in the eyes (BossSmoke): blind for `time` seconds, the last `clear` of them it thins out.
+func blind(time: float, clear: float) -> void:
+	_blind_left = maxf(_blind_left, time)
+	_blind_clear = maxf(0.05, clear)
+
+
+## How blind the player is now: 1 = full smoke, 0 = clear (the HUD's smoke screen).
+func blindness() -> float:
+	return clampf(_blind_left / _blind_clear, 0.0, 1.0)
+
+
 ## A boss web: slower for `time` seconds.
 func slow_down(time: float) -> void:
 	_slow_left = maxf(_slow_left, time)
@@ -404,6 +462,7 @@ func _rifle_move(delta: float) -> void:
 	var falling: float = velocity.y
 	move_and_slide()
 	velocity -= pulled
+	_apply_tether(delta)
 	# The floor of every room is at height 0; rocks and crates can be stood on.
 	var was_airborne: bool = _airborne
 	if global_position.y <= 0.0:

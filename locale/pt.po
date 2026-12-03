@@ -207,6 +207,9 @@ msgstr "Morreu pela própria bomba."
 msgid "Anführer: %s"
 msgstr "Líder: %s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "Acorrentado! Olhe para baixo e atire na corrente!"
+
 msgid "Angriffstempo"
 msgstr "Velocidade de ataque"
 
@@ -813,8 +816,8 @@ msgstr "Girar"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Passou três andares seguidos sem levar um golpe."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Três faíscas te seguem e atiram"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Três faíscas giram ao seu redor, atiram e bloqueiam tiros"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Três chaves, desconto na loja"
@@ -1062,8 +1065,8 @@ msgstr "Uma maldição: os inimigos acertam em dobro!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "Uma maldição: nada cura aqui!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "Uma faísca te segue e atira"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "Uma faísca gira ao seu redor, atira e bloqueia tiros"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "Uma faísca e uma lua de brasa"
@@ -1208,6 +1211,9 @@ msgstr "Um coração azul, mais tempo seguro após golpes"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "Um coração azul, corre mais rápido"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "Um companheiro gordo gira ao seu redor e segura tiros com a barriga"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "Um coração de dragão de verdade! Parceiro, você é o melhor cliente que já tive."
@@ -2304,6 +2310,9 @@ msgstr "Ouviu? Ele zumbe! O dinheiro… ah, a sorte zumbe junto."
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "Eu sou o vigar… é, o vendedor. Eu vendo… …equipamento! Isso mesmo. Vendo equipamento."
 
+msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
+msgstr "Eu gosto do seu ouro, parceiro, de verdade, muito! Mas seu depósito está cheio: primeiro abra espaço, depois compre."
+
 msgid "Ich schwitze nicht, ich… glänze geschäftlich."
 msgstr "Eu não estou suando, estou… brilhando profissionalmente."
 
@@ -2508,8 +2517,8 @@ msgstr "Pequena, cheira a ervas."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "Menor, mais rápido e às vezes esquiva"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "Clique numa tecla e aperte a nova. Esc = cancelar."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "Clique numa tecla e aperte a nova tecla ou botão do mouse. Esc = cancelar."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "Clique em algo do inventário para vestir. Clique na sua figura para tirar de novo."
@@ -2853,6 +2862,18 @@ msgstr "Mouse"
 msgid "Maus-Empfindlichkeit"
 msgstr "Sensibilidade do mouse"
 
+msgid "Mausrad-Klick"
+msgstr "Clique do meio"
+
+msgid "Maustaste"
+msgstr "Botão do mouse"
+
+msgid "Maustaste 4"
+msgstr "Mouse 4"
+
+msgid "Maustaste 5"
+msgstr "Mouse 5"
+
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "Segure para carregar: maior e mais forte"
 
@@ -2936,6 +2957,9 @@ msgstr "Cadáver do pântano"
 
 msgid "Moormutter"
 msgstr "Mãe do pântano"
+
+msgid "Moppel"
+msgstr "Fofucho"
 
 msgid "Morscher Zauberstab"
 msgstr "Cajado podre"
@@ -3230,6 +3254,9 @@ msgstr "Direita"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "À direita está sua lata. Arraste o saco de moedas para ela; até 200 de ouro fica seguro."
+
+msgid "Rechtsklick"
+msgstr "Clique direito"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Clique com o botão direito em algo do inventário para colocá-lo aqui."
@@ -4836,8 +4863,8 @@ msgstr "Vinte moedas"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "Puxei a alavanca vinte vezes. Agora tenho uma colher."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Duas faíscas te seguem e atiram"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Duas faíscas giram ao seu redor, atiram e bloqueiam tiros"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Duas faíscas e mais dano"

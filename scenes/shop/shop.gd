@@ -792,7 +792,8 @@ func _on_stash_dropped(data: Dictionary, cell: Vector2i, rot: bool) -> void:
 	elif String(data.get("from", "")) == "table":
 		# Bought by dragging it down into the stash.
 		if not MetaState.buy(int(data["index"]), false, cell, rot):
-			_bark("too_poor" if int((data["piece"] as Dictionary).get("price", 0)) > MetaState.box() else "no_room")
+			var refusal: String = _buy_refusal(data["piece"])
+			_bark("no_room" if refusal == "" else refusal)
 			AudioManager.play_sound("denied")
 			_refresh()
 			return
@@ -1751,6 +1752,16 @@ func get_day_earned_label() -> Label:
 	return _earned_label if is_instance_valid(_earned_label) else null
 
 
+## Why Egon refuses to sell table piece `piece`: "too_poor" (not enough gold), "stash_full" (no
+## free spot anywhere in the stash) or "" (it fits somewhere, just not where it was dropped).
+func _buy_refusal(piece: Dictionary) -> String:
+	if int(piece.get("price", 0)) > MetaState.box():
+		return "too_poor"
+	if not MetaState.stash_has_room_for(piece):
+		return "stash_full"
+	return ""
+
+
 func _bark(key: String) -> void:
 	_dialog.bark(String((Content.story("barks") as Dictionary).get(key, "")))
 
@@ -1868,7 +1879,8 @@ func _on_table_clicked(index: int) -> void:
 	var from: Rect2 = _table_board.rect_of(index)
 	var icon: Texture2D = ShopSlot.icon_of_piece(table[index])
 	if not MetaState.buy(index):
-		_bark("too_poor")
+		var refusal: String = _buy_refusal(table[index])
+		_bark("no_room" if refusal == "" else refusal)
 		AudioManager.play_sound("denied")
 		return
 	AudioManager.play_sound("buy")

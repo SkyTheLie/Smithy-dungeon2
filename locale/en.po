@@ -207,6 +207,9 @@ msgstr "Died to your own bomb."
 msgid "Anführer: %s"
 msgstr "Leader: %s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "Chained! Look down and shoot the chain off!"
+
 msgid "Angriffstempo"
 msgstr "Attack speed"
 
@@ -813,8 +816,8 @@ msgstr "Turn"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Cleared three floors in a row without a hit."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Three sparks follow you and shoot"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Three sparks circle you, shoot and stop shots"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Three keys, shop discount"
@@ -1062,8 +1065,8 @@ msgstr "A curse: enemies hit twice as hard!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "A curse: nothing heals here!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "A spark follows you and shoots"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "A spark circles you, shoots and stops shots"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "A spark and an ember moon"
@@ -1208,6 +1211,9 @@ msgstr "A blue heart, safe longer after hits"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "One blue heart, move faster"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "A fat companion circles you and catches shots with his belly"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "A real dragon heart! Partner, you're the best customer I've ever had."
@@ -2304,6 +2310,9 @@ msgstr "Hear that? It hums! The money… er, the luck hums along."
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "I'm the swind… er, the gear-seller. I sell… …equipment! Yes, exactly. I sell equipment."
 
+msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
+msgstr "I like your gold, partner, really, a lot! But your stash is full: make room first, then buy."
+
 msgid "Ich schwitze nicht, ich… glänze geschäftlich."
 msgstr "I'm not sweating, I'm… glowing professionally."
 
@@ -2508,8 +2517,8 @@ msgstr "Small, smells of herbs."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "Smaller, faster and sometimes dodge"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "Click a key, then press the new one. Esc = cancel."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "Click a key, then press the new key or mouse button. Esc = cancel."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "Click something in the inventory to put it on. Click your figure to take it off again."
@@ -2853,6 +2862,18 @@ msgstr "Mouse"
 msgid "Maus-Empfindlichkeit"
 msgstr "Mouse sensitivity"
 
+msgid "Mausrad-Klick"
+msgstr "Middle click"
+
+msgid "Maustaste"
+msgstr "Mouse button"
+
+msgid "Maustaste 4"
+msgstr "Mouse 4"
+
+msgid "Maustaste 5"
+msgstr "Mouse 5"
+
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "Hold the mouse button to charge: bigger and stronger"
 
@@ -2936,6 +2957,9 @@ msgstr "Bog Corpse"
 
 msgid "Moormutter"
 msgstr "Bog Mother"
+
+msgid "Moppel"
+msgstr "Chubby"
 
 msgid "Morscher Zauberstab"
 msgstr "Rotten Staff"
@@ -3230,6 +3254,9 @@ msgstr "Right"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "On the right is your money box. Drag the coin bag onto it; up to 200 gold it is safe there."
+
+msgid "Rechtsklick"
+msgstr "Right click"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Right-click something in the inventory to put it here."
@@ -4836,8 +4863,8 @@ msgstr "Twenty coins"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "Pulled the lever twenty times. Now I own a spoon."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Two sparks follow you and shoot"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Two sparks circle you, shoot and stop shots"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Two sparks and damage up"

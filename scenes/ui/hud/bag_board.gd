@@ -6,7 +6,9 @@ extends Control
 ## dragged over it, where it would land (green = fits, yellow = swaps, red = no).
 ## Drag and drop: take a piece, drop it on a cell (Bag.move_to); turn it while dragging with R or
 ## the right mouse button (rotate_drag, called by the window). A right click without dragging
-## sends right_clicked (the merchant buys it). Only shows and forwards; the rules are in Bag.
+## sends right_clicked (the merchant buys it). It also takes pieces dragged out of an opened
+## container of the bag (the key pouch: ContainerWindow.show_in_run, Bag.take_from_box).
+## Only shows and forwards; the rules are in Bag.
 
 signal hovered(index: int)
 signal right_clicked(index: int)
@@ -259,7 +261,27 @@ func _get_drag_data(at: Vector2) -> Variant:
 			"preview": preview, "size": Bag.size_of(place), "split": Input.is_key_pressed(KEY_SHIFT)}
 
 
+## The place of the container a drag comes out of (drag "in_run", "uid"); -1 = not from one.
+func box_index_of(data: Variant) -> int:
+	if not (data is Dictionary and bool((data as Dictionary).get("in_run", false))):
+		return -1
+	var uid: int = int((data as Dictionary).get("uid", 0))
+	for i in bag.size():
+		if ShopGoods.is_container(bag.get_place(i)) and int(bag.get_place(i).get("uid", 0)) == uid:
+			return i
+	return -1
+
+
 func _can_drop_data(at: Vector2, data: Variant) -> bool:
+	var box: int = box_index_of(data)
+	if box >= 0:
+		fit_preview(data, cell_px)
+		var out: Dictionary = data
+		var at_cell: Vector2i = cell_at(at) - (out["grab"] as Vector2i)
+		var ok: bool = bag.section_of(at_cell) == section and bag.box_fits(box, int(out["index"]), at_cell, bool(out["rot"]))
+		_drop_hint = {"cell": at_cell, "piece": out.get("piece", {}), "rot": bool(out["rot"]), "color": FIT_COLOR if ok else BAD_COLOR}
+		queue_redraw()
+		return true
 	if not (data is Dictionary and (data as Dictionary).has("bag_index")):
 		return false
 	fit_preview(data, cell_px)
@@ -296,6 +318,11 @@ func _drop_data(at: Vector2, data: Variant) -> void:
 	var cell: Vector2i = cell_at(at) - (drag["grab"] as Vector2i)
 	_drop_hint = {}
 	queue_redraw()
+	# Out of the opened key pouch: as much as fits there.
+	var box: int = box_index_of(drag)
+	if box >= 0:
+		_moved(bag.section_of(cell) == section and bag.take_from_box(box, int(drag["index"]), cell, bool(drag["rot"])))
+		return
 	# Shift on a stack (gold, bombs): how many? Only that many move, the rest stays.
 	if StackSplit.wants(drag):
 		var index: int = int(drag["bag_index"])

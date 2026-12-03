@@ -20,6 +20,7 @@ func run() -> void:
 	_relics()
 	_selling()
 	_admin()
+	_full_stash()
 
 
 func _data() -> void:
@@ -311,3 +312,24 @@ func _calm_rng() -> RandomNumberGenerator:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 12345
 	return rng
+
+
+## A full stash: a click buy is refused (gold and table stay), Egon says so (story.json barks
+## stash_full); his gift still comes.
+func _full_stash() -> void:
+	meta.call("start_new")
+	meta.call("write_value", "box", 1000)
+	for i in 40:
+		meta.call("give_piece", {"id": "copper_helmet", "rarity": 1})
+	meta.call("lay_tutorial_table")
+	var table: Array = meta.call("table")
+	var boots: int = table.find_custom(func(place: Dictionary) -> bool: return place.get("id") == "copper_boots")
+	check(not meta.call("stash_has_room_for", table[boots]), "no room for the boots in a full stash")
+	var stash_size: int = (meta.call("stash") as Array).size()
+	check(not meta.call("buy", boots), "a full stash: the boots are not sold")
+	check_eq(meta.call("box"), 1000, "no gold taken")
+	check(not (meta.call("table") as Array)[boots].is_empty(), "the boots stay on the table")
+	check_eq((meta.call("stash") as Array).size(), stash_size, "nothing new in the stash")
+	var barks: Dictionary = script("res://scripts/core/content.gd").call("story", "barks")
+	check(not String(barks.get("stash_full", "")).is_empty(), "Egon has a line for a full stash")
+	check(meta.call("buy", boots, true), "Egon's gift comes even without room")

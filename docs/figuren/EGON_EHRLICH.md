@@ -47,6 +47,8 @@
 11. **Die Strichliste:** Egon zählt heimlich mit, wie oft der Spieler stirbt (Erfolg „Unverwüstlich“: „Fünfzigmal gestorben. Egon führt eine Strichliste.“). Er nennt es „Kundenpflege“.
 12. **Der gierige Blick:** Kommt der Spieler mit viel Beute heim (ab 100 Gold „Heute verdient“), leuchtet Egon golden auf, hüpft und begrüßt ihn überschwänglich, verspricht sich dabei aber („Das schöne Gold… äh, die schöne Mühe.“). Beim Ankauf von allem auf einmal nennt er es einen „Freundschaftspreis“ (`story.json` `barks` `earned`, `sell_all_*`).
 
+13. **Volles Lager:** Ist das Lager voll, verkauft Egon nichts, so schwer es ihm fällt: „Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen.“ (`story.json` `barks.stash_full`, seit 2026-12-03).
+
 ## Was andere über Egon schreiben (Wand-Schriften im Dungeon)
 
 Frühere Abenteurer kratzen Sätze an die Wände (`data/story.json` `walls`, `walls_<dungeon>`). Sie zeigen Egon von außen: Seine Kunden kommen selten gut weg, er selbst nie schlecht genug, um aufzuhören.

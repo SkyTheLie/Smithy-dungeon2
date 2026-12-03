@@ -55,6 +55,10 @@ var _orbit_angle: float = 0.0
 var _orbit_cooldowns: Dictionary = {}
 var _helpers: Array[Sprite3D] = []
 var _helper_wait: float = 0.0
+var _helper_angle: float = 0.0
+## Moppel, the fat companions (stat "guardians"): circle slowly, their bellies catch shots.
+var _guardians: Array[FatCompanion] = []
+var _guardian_angle: float = 0.0
 ## Counts the shots for "alternate".
 var _shot_count: int = 0
 ## The weapon in the hand (melee only).
@@ -136,6 +140,7 @@ func _physics_process(delta: float) -> void:
 			_fire(s, 0.0)
 	_update_orbitals(delta, s)
 	_update_helpers(delta, s)
+	_update_guardians(delta, s)
 	if _blade:
 		_blade.visible = s.mode == ShotStats.MODE_MELEE
 
@@ -146,6 +151,8 @@ func _clear_extras() -> void:
 		_orbitals.pop_back().queue_free()
 	while not _helpers.is_empty():
 		_helpers.pop_back().queue_free()
+	while not _guardians.is_empty():
+		_guardians.pop_back().queue_free()
 
 
 # --- fireballs / bombs ----------------------------------------------------------
@@ -281,6 +288,7 @@ func _beam_end(origin: Vector3, direction: Vector3, length: float) -> Vector3:
 
 func _beam_damage(origin: Vector3, end: Vector3, width: float, amount: float, s: ShotStats) -> void:
 	var direction: Vector3 = (end - origin).normalized()
+	BossChain.hit_segment(get_tree(), origin, end, width, amount)
 	for enemy: Enemy in dungeon.get_enemies():
 		var center: Vector3 = enemy.aim_point()
 		var closest: Vector3 = Geometry3D.get_closest_point_to_segment(center, origin, end)
@@ -374,6 +382,8 @@ func _update_orbitals(delta: float, s: ShotStats) -> void:
 
 
 # --- helpers (Begleiter-Funken) -------------------------------------------------------
+# They circle the player (player.json effects helper_orbit, helper_speed, helper_height) and have a
+# body: enemy shots that touch one (helper_body) burst on it.
 
 func _update_helpers(delta: float, s: ShotStats) -> void:
 	while _helpers.size() < s.helpers:
@@ -386,11 +396,15 @@ func _update_helpers(delta: float, s: ShotStats) -> void:
 	if _helpers.is_empty():
 		return
 	var effects: Dictionary = Content.player().get("effects", {})
-	var back: Vector3 = player.global_basis.z
+	var radius: float = float(effects.get("helper_orbit", 1.8))
+	var height: float = float(effects.get("helper_height", 1.1))
+	var body: float = float(effects.get("helper_body", 0.25))
+	_helper_angle += float(effects.get("helper_speed", 1.6)) * delta
 	for i in _helpers.size():
-		var side: float = (i - (_helpers.size() - 1) / 2.0) * 0.6
-		var want: Vector3 = player.global_position + back * 0.8 + player.global_basis.x * side + Vector3(0, 1.5 + sin(_orbit_angle * 2.0 + i) * 0.1, 0)
+		var angle: float = _helper_angle + TAU * i / float(_helpers.size())
+		var want: Vector3 = player.global_position + Vector3(cos(angle), 0, sin(angle)) * radius + Vector3(0, height + sin(_helper_angle * 3.0 + i) * 0.08, 0)
 		_helpers[i].global_position = _helpers[i].global_position.lerp(want, clampf(8.0 * delta, 0.0, 1.0))
+		_block_shots(_helpers[i].global_position, body)
 	_helper_wait -= delta
 	if _helper_wait > 0.0:
 		return
@@ -401,6 +415,48 @@ func _update_helpers(delta: float, s: ShotStats) -> void:
 			return
 		var direction: Vector3 = (target.aim_point() - helper.global_position).normalized()
 		dungeon.spawn_projectile(helper.global_position, direction, s, 0.0, true, [], float(effects.get("helper_damage", 0.5)) * 2.0)
+
+
+## Enemy shots touching a companion's body at `at` (`body` metres) burst on it.
+func _block_shots(at: Vector3, body: float) -> void:
+	for node: Node in get_tree().get_nodes_in_group(EnemyShot.GROUP):
+		var shot := node as EnemyShot
+		if shot and not shot.is_queued_for_deletion() and shot.global_position.distance_to(at) < body + shot.radius():
+			shot.pop()
+
+
+# --- Moppel (fat companions) ------------------------------------------------------------
+
+func _update_guardians(delta: float, s: ShotStats) -> void:
+	var effects: Dictionary = Content.player().get("effects", {})
+	while _guardians.size() < s.guardians:
+		var guardian := FatCompanion.new()
+		guardian.body_radius = float(effects.get("guardian_body", 0.55))
+		add_child(guardian)
+		guardian.global_position = player.global_position + Vector3(0, FatCompanion.HEIGHT, 0)
+		_guardians.append(guardian)
+	while _guardians.size() > s.guardians:
+		_guardians.pop_back().queue_free()
+	if _guardians.is_empty():
+		return
+	var radius: float = float(effects.get("guardian_orbit", 1.5))
+	# The other way round than the sparks, slowly (he is heavy).
+	_guardian_angle -= float(effects.get("guardian_speed", 0.9)) * delta
+	for i in _guardians.size():
+		var angle: float = _guardian_angle + TAU * i / float(_guardians.size())
+		var want: Vector3 = player.global_position + Vector3(cos(angle), 0, sin(angle)) * radius + Vector3(0, FatCompanion.HEIGHT, 0)
+		_guardians[i].fly_to(want, delta)
+		_guardians[i].catch_shots(dungeon.effects)
+
+
+## The fat companions now (tests).
+func get_guardians() -> Array[FatCompanion]:
+	return _guardians
+
+
+## The spark companions now (tests).
+func get_helpers() -> Array[Sprite3D]:
+	return _helpers
 
 
 # --- melee ------------------------------------------------------------------------------
@@ -425,6 +481,8 @@ func _swing(s: ShotStats, charge: float) -> void:
 		enemy.take_damage(amount, offset.normalized() * s.knockback * 2.0, s.has("bread"))
 		enemy.afflict(s.roll_flags(), amount)
 		hit.append(enemy)
+	# Looking down while chained (BossChain): the swing cuts at the chain.
+	BossChain.strike_down(player, amount)
 	# Feuerhieb (sword + fire staff): a band of fire flies on, as far as reach + fire range.
 	if s.has("fire_slash"):
 		var slash := FireSlash.new()
