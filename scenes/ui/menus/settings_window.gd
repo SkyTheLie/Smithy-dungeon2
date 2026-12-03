@@ -309,7 +309,7 @@ func _build_controls() -> Control:
 	grid.add_child(_label(Language.translate("Maus-Empfindlichkeit")))
 	grid.add_child(_sensitivity_row())
 	page.add_child(_label(Language.translate("Wie in Counter-Strike 2: dieselbe Zahl dreht genauso weit."), COLOR_HINT, 10))
-	page.add_child(_label(Language.translate("Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."), COLOR_HINT, 10))
+	page.add_child(_label(Language.translate("Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."), COLOR_HINT, 10))
 	var keys := GridContainer.new()
 	keys.columns = 4
 	keys.add_theme_constant_override("h_separation", 6)
@@ -353,7 +353,7 @@ func _action_name(action: StringName) -> String:
 func _refresh_keys() -> void:
 	for action: StringName in _key_buttons:
 		(_key_buttons[action] as Button).text = Language.translate("Taste …") if action == _waiting \
-				else Controls.key_name(Controls.get_key(action))
+				else Controls.binding_name(action)
 
 
 func _start_waiting(action: StringName) -> void:
@@ -370,6 +370,14 @@ func _cancel_waiting() -> void:
 ## While a key button waits: the next key becomes the new one (Esc cancels).
 func _input(event: InputEvent) -> void:
 	if _waiting == &"" or not visible:
+		return
+	# The right, middle and side mouse buttons can be bound too (the left one clicks the buttons).
+	var click := event as InputEventMouseButton
+	if click and click.pressed and Controls.MOUSE_BINDABLE.has(click.button_index):
+		get_viewport().set_input_as_handled()
+		Controls.set_mouse(_waiting, click.button_index)
+		_waiting = &""
+		_refresh_keys()
 		return
 	var key := event as InputEventKey
 	if key == null or not key.pressed or key.echo:

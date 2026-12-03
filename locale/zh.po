@@ -2514,8 +2514,8 @@ msgstr "小小的，带着草药味。"
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "更小、更快，有时闪避"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "点击一个按键，再按下新按键。Esc = 取消。"
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "点击一个按键，再按下新的按键或鼠标键。Esc = 取消。"
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "点击背包里的物品就能穿上，点击角色就能脱下。"
@@ -2858,6 +2858,18 @@ msgstr "鼠标"
 
 msgid "Maus-Empfindlichkeit"
 msgstr "鼠标灵敏度"
+
+msgid "Mausrad-Klick"
+msgstr "滚轮点击"
+
+msgid "Maustaste"
+msgstr "鼠标键"
+
+msgid "Maustaste 4"
+msgstr "鼠标键 4"
+
+msgid "Maustaste 5"
+msgstr "鼠标键 5"
 
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "按住蓄力：更大更强"
@@ -3236,6 +3248,9 @@ msgstr "右"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "右边是你的罐子。把钱袋拖上去，200金币以内都很安全。"
+
+msgid "Rechtsklick"
+msgstr "右键"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "右键点击背包中的物品放到这里。"

@@ -40,7 +40,7 @@ Jedes System: Zweck, Dateien, wie es funktioniert. Neue Systeme hier anhängen.
 ## Spieler und Waffe (Player, Weapon, Projectile)
 
 - **Dateien:** `scenes/actors/player.tscn/.gd`, `weapon.gd`, `projectile.gd`
-- Pause nur noch mit Esc (P = Testraum). WASD relativ zur Blickrichtung, Maus dreht (Empfindlichkeit in den Einstellungen), E/Rechtsklick legt eine Bombe (1,6 s Zündschnur). Nach einem Treffer 1 s unverwundbar.
+- Pause nur noch mit Esc (P = Testraum). WASD relativ zur Blickrichtung, Maus dreht (Empfindlichkeit in den Einstellungen), E legt eine Bombe (1,6 s Zündschnur; seit 2026-12-03 nicht mehr Rechtsklick, außer man legt Bombe in den Einstellungen auf Rechtsklick: `Controls.set_mouse`, Maustasten `MOUSE_BINDABLE`, gespeichert negativ in `settings.cfg`). Nach einem Treffer 1 s unverwundbar.
 - Dünner weißer Ring am Boden unter dem Spieler zeigt die Körpergröße (`hit_radius`, wächst/schrumpft mit Items; `Fx.ring`).
 - Linksklick halten = Dauerfeuer. Schüsse zielen genau auf den Punkt unter dem Fadenkreuz.
 - **Feuerball:** fliegt `reach` Meter, fällt dann zu Boden. Flags: `homing` (lenkt zum nächsten Gegner), `pierce`, `bounce` (2×), `boomerang`, `split` (4 Funken beim Treffer), `wave`, `bread` (Brot: Gegner rennen 2,5 s weg), `jitter` (Schrot streut), `explosive`, `burn`/`slow` (Gegner brennen / werden langsamer: `Enemy.afflict`, auch beim Strahl), `grow` (Schaden steigt mit der Flugweite), `shield` (zerstört Gegner-Schüsse). Werte in `player.json` `effects`.

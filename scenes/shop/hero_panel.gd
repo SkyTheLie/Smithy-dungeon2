@@ -172,7 +172,7 @@ func _build_potion_places() -> void:
 		var place := ShopSlot.new()
 		place.name = "Slot_" + slot
 		place.hint = load(potion_hint) as Texture2D if ResourceLoader.exists(potion_hint) else null
-		place.hint_name = Language.translate("Trank-Platz: im Dungeon mit %s trinken") % Controls.key_name(Controls.get_key(Controls.POTION))
+		place.hint_name = Language.translate("Trank-Platz: im Dungeon mit %s trinken") % Controls.binding_name(Controls.POTION)
 		place.clicked.connect(slot_clicked.emit.bind(slot))
 		_wire(place, slot)
 		line.add_child(place)

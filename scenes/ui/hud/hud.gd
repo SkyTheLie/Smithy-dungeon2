@@ -335,14 +335,14 @@ func _refresh_talk_prompt() -> void:
 		text = Language.translate("Kiste öffnen")
 	elif kind == "door":
 		text = Language.translate("Tür aufschließen")
-	talk_prompt.text = "[%s] %s" % [Controls.key_name(Controls.get_key(Controls.TALK)), text]
+	talk_prompt.text = "[%s] %s" % [Controls.binding_name(Controls.TALK), text]
 
 
 func _build_talk_prompt() -> void:
 	talk_prompt = Label.new()
 	talk_prompt.name = "TalkPrompt"
 	talk_prompt.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	talk_prompt.text = "[%s] %s" % [Controls.key_name(Controls.get_key(Controls.TALK)), Language.translate("Mit dem Händler handeln")]
+	talk_prompt.text = "[%s] %s" % [Controls.binding_name(Controls.TALK), Language.translate("Mit dem Händler handeln")]
 	talk_prompt.add_theme_font_size_override("font_size", 12)
 	talk_prompt.add_theme_color_override("font_color", Color(1.0, 0.88, 0.45))
 	talk_prompt.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -368,7 +368,7 @@ func _refresh_potion() -> void:
 	var path: String = String(Content.potion(String(run.potions[0]["id"])).get("icon", ""))
 	_potion_icon.texture = load(path) as Texture2D if ResourceLoader.exists(path) else null
 	var count: String = " ×%d" % run.potions.size() if run.potions.size() > 1 else ""
-	_potion_key.text = "[%s]%s" % [Controls.key_name(Controls.get_key(Controls.POTION)), count]
+	_potion_key.text = "[%s]%s" % [Controls.binding_name(Controls.POTION), count]
 
 
 func _on_potion_tried(drunk: bool) -> void:

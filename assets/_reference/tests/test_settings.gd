@@ -52,10 +52,31 @@ func _keys() -> void:
 	check(_has_key(&"move_forward", KEY_Z) and _has_key(&"move_forward", KEY_UP), "the arrow key stays as second key")
 	controls.call("register")
 	check_eq(controls.call("get_key", &"move_forward"), KEY_Z, "the keys are saved")
-	check(_has_key(&"bomb", KEY_E) and _mouse_count(&"bomb") == 1, "registering again keeps one mouse button")
+	# Bomb: only E at first, right click only when the player binds it.
+	check(_has_key(&"bomb", KEY_E) and _mouse_count(&"bomb") == 0, "the bomb is on E only, not on right click")
+	check_eq(_mouse_count(&"shoot"), 1, "the left mouse button shoots")
+	controls.call("set_mouse", &"bomb", MOUSE_BUTTON_RIGHT)
+	check(_has_mouse(&"bomb", MOUSE_BUTTON_RIGHT) and not _has_key(&"bomb", KEY_E), "bound to right click: right click instead of E")
+	check_eq(controls.call("get_key", &"bomb"), KEY_NONE, "no key then")
+	check_eq(controls.call("binding_name", &"bomb"), "Rechtsklick", "shown as Rechtsklick")
+	controls.call("set_mouse", &"potion", MOUSE_BUTTON_RIGHT)
+	check(_has_mouse(&"potion", MOUSE_BUTTON_RIGHT) and _has_key(&"bomb", KEY_E) and _mouse_count(&"bomb") == 0, "another action takes right click: the bomb gets E back")
+	controls.call("set_mouse", &"bomb", MOUSE_BUTTON_LEFT)
+	check(_has_key(&"bomb", KEY_E) and _mouse_count(&"bomb") == 0, "the left mouse button cannot be bound")
+	controls.call("set_mouse", &"bomb", MOUSE_BUTTON_RIGHT)
+	controls.call("register")
+	check(_has_mouse(&"bomb", MOUSE_BUTTON_RIGHT) and _mouse_count(&"bomb") == 1, "right click is saved, registering again keeps one")
 	controls.call("reset_keys")
+	check(_has_key(&"bomb", KEY_E) and _mouse_count(&"bomb") == 0, "Standard: the bomb on E only again")
 	check_eq(controls.call("get_key", &"move_forward"), KEY_W, "Standard: W again")
 	check_eq(controls.call("get_key", &"map"), KEY_M, "Standard: M again")
+
+
+func _has_mouse(action: StringName, button: MouseButton) -> bool:
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == button:
+			return true
+	return false
 
 
 func _has_key(action: StringName, key: Key) -> bool:
@@ -131,6 +152,18 @@ func _window() -> void:
 	await process_frame
 	check_eq(script("res://scripts/core/controls.gd").call("get_key", &"bag"), KEY_J, "clicking the key, then pressing J changes it")
 	check_eq((buttons[&"bag"] as Button).text, "J", "the button shows J")
+	# The bomb onto right click: click its button, then right click.
+	check_eq((buttons[&"bomb"] as Button).text, "E", "the bomb key is shown")
+	(buttons[&"bomb"] as Button).pressed.emit()
+	var right := InputEventMouseButton.new()
+	right.button_index = MOUSE_BUTTON_RIGHT
+	right.pressed = true
+	right.position = Vector2(2, 2)
+	Input.parse_input_event(right)
+	await process_frame
+	await process_frame
+	check_eq(script("res://scripts/core/controls.gd").call("get_mouse", &"bomb"), MOUSE_BUTTON_RIGHT, "clicking the bomb key, then right click binds it")
+	check_eq((buttons[&"bomb"] as Button).text, "Rechtsklick", "the button shows Rechtsklick")
 	script("res://scripts/core/controls.gd").call("reset_keys")
 	await _sensitivity(pages[2] as Control)
 	await _crosshair(window, tabs[3] as Button)

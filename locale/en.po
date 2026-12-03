@@ -2514,8 +2514,8 @@ msgstr "Small, smells of herbs."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "Smaller, faster and sometimes dodge"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "Click a key, then press the new one. Esc = cancel."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "Click a key, then press the new key or mouse button. Esc = cancel."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "Click something in the inventory to put it on. Click your figure to take it off again."
@@ -2858,6 +2858,18 @@ msgstr "Mouse"
 
 msgid "Maus-Empfindlichkeit"
 msgstr "Mouse sensitivity"
+
+msgid "Mausrad-Klick"
+msgstr "Middle click"
+
+msgid "Maustaste"
+msgstr "Mouse button"
+
+msgid "Maustaste 4"
+msgstr "Mouse 4"
+
+msgid "Maustaste 5"
+msgstr "Mouse 5"
 
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "Hold the mouse button to charge: bigger and stronger"
@@ -3236,6 +3248,9 @@ msgstr "Right"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "On the right is your money box. Drag the coin bag onto it; up to 200 gold it is safe there."
+
+msgid "Rechtsklick"
+msgstr "Right click"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Right-click something in the inventory to put it here."

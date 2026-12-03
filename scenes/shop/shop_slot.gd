@@ -251,7 +251,7 @@ static func _describe_potion(piece: Dictionary, with_price: bool) -> String:
 		lines.append(Language.translate("Heilt %s Herzen") % String.num(heal / 2.0, 1))
 	if int(data.get("shield", 0)) > 0:
 		lines.append(Language.translate("Schild-Herzen +%s") % String.num(int(data.get("shield", 0)) / 2.0, 1))
-	lines.append(Language.translate("Im Dungeon: %s trinkt ihn") % Controls.key_name(Controls.get_key(Controls.POTION)))
+	lines.append(Language.translate("Im Dungeon: %s trinkt ihn") % Controls.binding_name(Controls.POTION))
 	if with_price:
 		lines.append(Language.translate("Preis: %d Gold") % int(piece.get("price", 0)))
 	lines.append(Language.translate(String(data.get("desc", ""))))

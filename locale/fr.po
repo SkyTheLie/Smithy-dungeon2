@@ -2514,8 +2514,8 @@ msgstr "Petite, sent les herbes."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "Plus petit, plus rapide et parfois esquiver"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "Clique sur une touche, puis appuie sur la nouvelle. Échap = annuler."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "Clique sur une touche, puis appuie sur la nouvelle touche ou un bouton de la souris. Échap = annuler."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "Clique sur un objet de l'inventaire pour l'équiper. Clique sur ta silhouette pour l'enlever."
@@ -2858,6 +2858,18 @@ msgstr "Souris"
 
 msgid "Maus-Empfindlichkeit"
 msgstr "Sensibilité de la souris"
+
+msgid "Mausrad-Klick"
+msgstr "Clic molette"
+
+msgid "Maustaste"
+msgstr "Bouton de souris"
+
+msgid "Maustaste 4"
+msgstr "Souris 4"
+
+msgid "Maustaste 5"
+msgstr "Souris 5"
 
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "Maintiens pour charger : plus gros et plus fort"
@@ -3236,6 +3248,9 @@ msgstr "Droite"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "À droite, ta boîte. Glisse la bourse dessus ; jusqu'à 200 or, c'est en sécurité."
+
+msgid "Rechtsklick"
+msgstr "Clic droit"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Clic droit sur un objet de l'inventaire pour le poser ici."

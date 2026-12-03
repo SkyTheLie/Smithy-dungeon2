@@ -2514,8 +2514,8 @@ msgstr "Pequeña, huele a hierbas."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "Más pequeño, más rápido y a veces esquivas"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "Haz clic en una tecla y pulsa la nueva. Esc = cancelar."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "Haz clic en una tecla y pulsa la nueva tecla o botón del ratón. Esc = cancelar."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "Haz clic en algo del inventario para ponértelo. Clic en tu figura para quitártelo."
@@ -2858,6 +2858,18 @@ msgstr "Ratón"
 
 msgid "Maus-Empfindlichkeit"
 msgstr "Sensibilidad del ratón"
+
+msgid "Mausrad-Klick"
+msgstr "Clic central"
+
+msgid "Maustaste"
+msgstr "Botón del ratón"
+
+msgid "Maustaste 4"
+msgstr "Ratón 4"
+
+msgid "Maustaste 5"
+msgstr "Ratón 5"
 
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "Mantén el botón para cargar: más grande y fuerte"
@@ -3236,6 +3248,9 @@ msgstr "Derecha"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "A la derecha está tu lata. Arrastra la bolsa encima; hasta 200 de oro está segura."
+
+msgid "Rechtsklick"
+msgstr "Clic derecho"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Clic derecho en algo del inventario para ponerlo aquí."

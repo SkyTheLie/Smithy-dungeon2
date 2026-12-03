@@ -2514,8 +2514,8 @@ msgstr "کوچک، بوی گیاه می‌دهد."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "کوچک‌تر، سریع‌تر و گاهی جاخالی"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "روی یک کلید کلیک کن، بعد کلید جدید را بزن. Esc = لغو."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "روی یک کلید کلیک کن، بعد کلید یا دکمه موس جدید را بزن. Esc = لغو."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "روی چیزی در کوله کلیک کن تا بپوشی. روی قهرمانت کلیک کن تا درش بیاوری."
@@ -2858,6 +2858,18 @@ msgstr "ماوس"
 
 msgid "Maus-Empfindlichkeit"
 msgstr "حساسیت ماوس"
+
+msgid "Mausrad-Klick"
+msgstr "کلیک وسط"
+
+msgid "Maustaste"
+msgstr "دکمه موس"
+
+msgid "Maustaste 4"
+msgstr "موس ۴"
+
+msgid "Maustaste 5"
+msgstr "موس ۵"
 
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "برای شارژ نگه دار: بزرگ‌تر و قوی‌تر"
@@ -3236,6 +3248,9 @@ msgstr "راست"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "سمت راست قوطی توست. کیسه‌ی سکه را رویش بکش؛ تا ۲۰۰ طلا آنجا امن است."
+
+msgid "Rechtsklick"
+msgstr "کلیک راست"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "روی چیزی در کوله راست‌کلیک کن تا اینجا گذاشته شود."

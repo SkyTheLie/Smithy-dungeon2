@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
 ## The player in first person: W A S D walk (relative to where the camera looks), the mouse turns
-## the camera (Run passes the mouse movement to look()), E / right mouse button drops a bomb,
+## the camera (Run passes the mouse movement to look()), E (Controls.BOMB) drops a bomb,
 ## Q drinks the potion from the potion place (RunState.drink_potion).
 ## Shooting is done by the child Weapon. After a hit the player cannot be hurt for a moment
 ## (longer with "guard_time"). Item flags here: dodge (chance to dodge a hit), still_guard

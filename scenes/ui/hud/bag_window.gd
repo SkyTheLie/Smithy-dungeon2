@@ -421,7 +421,7 @@ func _hint_text() -> String:
 	if dungeon != null and dungeon.trading:
 		return Language.translate("Oben: Relikte kaufen · Tab: schließen") + "\n" + turn
 	if dungeon != null and dungeon.in_shop() and dungeon.merchant_buys():
-		return Language.translate("Verkaufen: zum Händler gehen und %s drücken · Tab: schließen") % Controls.key_name(Controls.get_key(Controls.TALK)) + "\n" + turn
+		return Language.translate("Verkaufen: zum Händler gehen und %s drücken · Tab: schließen") % Controls.binding_name(Controls.TALK) + "\n" + turn
 	return Language.translate("Ziehen: sortieren · Aus dem Fenster ziehen: fallen lassen · Tab: schließen") + "\n" + turn
 
 
