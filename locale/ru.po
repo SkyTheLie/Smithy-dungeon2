@@ -816,8 +816,8 @@ msgstr "Повернуть"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Пройдено три уровня подряд без единого удара."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Три искры следуют за тобой и стреляют"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Три искры кружат вокруг тебя, стреляют и ловят выстрелы"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Три ключа, скидка в лавке"
@@ -1065,8 +1065,8 @@ msgstr "Проклятие: враги бьют вдвое сильнее!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "Проклятие: здесь ничто не лечит!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "Искра следует за тобой и стреляет"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "Искра кружит вокруг тебя, стреляет и ловит выстрелы"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "Искра и луна жара"
@@ -1211,6 +1211,9 @@ msgstr "Синее сердце, дольше защита после удара
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "Одно синее сердце, бег быстрее"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "Толстый спутник кружит вокруг тебя и ловит выстрелы животом"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "Настоящее сердце дракона! Партнёр, ты мой лучший покупатель."
@@ -2954,6 +2957,9 @@ msgstr "Болотный мертвец"
 
 msgid "Moormutter"
 msgstr "Болотная матерь"
+
+msgid "Moppel"
+msgstr "Пухляш"
 
 msgid "Morscher Zauberstab"
 msgstr "Гнилой посох"
@@ -4857,8 +4863,8 @@ msgstr "Двадцать монет"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "Двадцать раз дёрнул рычаг. Теперь у меня есть ложка."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Две искры следуют за тобой и стреляют"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Две искры кружат вокруг тебя, стреляют и ловят выстрелы"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Две искры и урон выше"

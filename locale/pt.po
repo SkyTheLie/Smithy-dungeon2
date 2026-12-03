@@ -816,8 +816,8 @@ msgstr "Girar"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Passou três andares seguidos sem levar um golpe."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Três faíscas te seguem e atiram"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Três faíscas giram ao seu redor, atiram e bloqueiam tiros"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Três chaves, desconto na loja"
@@ -1065,8 +1065,8 @@ msgstr "Uma maldição: os inimigos acertam em dobro!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "Uma maldição: nada cura aqui!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "Uma faísca te segue e atira"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "Uma faísca gira ao seu redor, atira e bloqueia tiros"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "Uma faísca e uma lua de brasa"
@@ -1211,6 +1211,9 @@ msgstr "Um coração azul, mais tempo seguro após golpes"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "Um coração azul, corre mais rápido"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "Um companheiro gordo gira ao seu redor e segura tiros com a barriga"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "Um coração de dragão de verdade! Parceiro, você é o melhor cliente que já tive."
@@ -2954,6 +2957,9 @@ msgstr "Cadáver do pântano"
 
 msgid "Moormutter"
 msgstr "Mãe do pântano"
+
+msgid "Moppel"
+msgstr "Fofucho"
 
 msgid "Morscher Zauberstab"
 msgstr "Cajado podre"
@@ -4857,8 +4863,8 @@ msgstr "Vinte moedas"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "Puxei a alavanca vinte vezes. Agora tenho uma colher."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Duas faíscas te seguem e atiram"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Duas faíscas giram ao seu redor, atiram e bloqueiam tiros"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Duas faíscas e mais dano"

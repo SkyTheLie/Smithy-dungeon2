@@ -45,8 +45,10 @@ var guard_time: float = 0.0
 var body: float = 1.0
 ## Fireballs circling the player (Glutmond).
 var orbitals: int = 0
-## Little sparks following the player that shoot at enemies.
+## Little sparks circling the player that shoot at enemies (their bodies stop enemy shots).
 var helpers: int = 0
+## Moppel: fat companions circling the player; their bellies catch enemy shots (FatCompanion).
+var guardians: int = 0
 var mode: String = MODE_FIRE
 ## The "rifle" rules of the item with mode rifle (data/items.json), empty otherwise.
 var rifle: Dictionary = {}
@@ -144,6 +146,7 @@ static func from_base(base: Dictionary) -> ShotStats:
 	stats.shots = int(base.get("shots", 1))
 	stats.orbitals = int(base.get("orbitals", 0))
 	stats.helpers = int(base.get("helpers", 0))
+	stats.guardians = int(base.get("guardians", 0))
 	return stats
 
 
@@ -159,6 +162,8 @@ func apply_adds(changes: Dictionary) -> void:
 			orbitals += int(value)
 		elif key == "helpers":
 			helpers += int(value)
+		elif key == "guardians":
+			guardians += int(value)
 		elif NUMBERS.has(key):
 			set(key, float(get(key)) + value)
 

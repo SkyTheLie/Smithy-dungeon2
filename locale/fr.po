@@ -816,8 +816,8 @@ msgstr "Tourner"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Terminé trois étages d'affilée sans être touché."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Trois étincelles te suivent et tirent"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Trois étincelles tournent autour de toi, tirent et bloquent les tirs"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Trois clés, réduction au magasin"
@@ -1065,8 +1065,8 @@ msgstr "Une malédiction : les ennemis frappent deux fois plus fort !"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "Une malédiction : rien ne soigne ici !"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "Une étincelle te suit et tire"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "Une étincelle tourne autour de toi, tire et bloque les tirs"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "Une étincelle et une lune de braise"
@@ -1211,6 +1211,9 @@ msgstr "Un cœur bleu, plus longtemps à l'abri après un coup"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "Un cœur bleu, tu cours plus vite"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "Un gros compagnon tourne autour de toi et arrête les tirs avec son ventre"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "Un vrai cœur de dragon ! Partenaire, tu es le meilleur client que j'aie jamais eu."
@@ -2954,6 +2957,9 @@ msgstr "Cadavre des marais"
 
 msgid "Moormutter"
 msgstr "Mère des marais"
+
+msgid "Moppel"
+msgstr "Grassouillet"
 
 msgid "Morscher Zauberstab"
 msgstr "Bâton pourri"
@@ -4857,8 +4863,8 @@ msgstr "Vingt pièces"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "J'ai tiré le levier vingt fois. Maintenant, j'ai une cuillère."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Deux étincelles te suivent et tirent"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Deux étincelles tournent autour de toi, tirent et bloquent les tirs"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Deux étincelles et dégâts en hausse"

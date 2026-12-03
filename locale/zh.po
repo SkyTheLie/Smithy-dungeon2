@@ -816,8 +816,8 @@ msgstr "旋转"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "连续三层未受一次伤害。"
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "三个火花跟随你并射击"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "三颗火花绕着你转，会射击并挡下子弹"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "三把钥匙，商店打折"
@@ -1065,8 +1065,8 @@ msgstr "诅咒：敌人伤害翻倍！"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "诅咒：这里无法治疗！"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "一个火花跟随你并射击"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "一颗火花绕着你转，会射击并挡下子弹"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "一个火花和一颗余烬之月"
@@ -1211,6 +1211,9 @@ msgstr "一颗蓝心，受击后安全时间更长"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "一颗蓝心，移动更快"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "一个胖胖的伙伴绕着你转，用肚子挡下子弹"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "真正的龙心！伙计，你是我遇过最好的客人。"
@@ -2954,6 +2957,9 @@ msgstr "沼泽尸"
 
 msgid "Moormutter"
 msgstr "沼泽之母"
+
+msgid "Moppel"
+msgstr "小胖"
 
 msgid "Morscher Zauberstab"
 msgstr "腐朽法杖"
@@ -4857,8 +4863,8 @@ msgstr "二十枚硬币"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "拉了二十次拉杆。现在我有一把勺子。"
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "两个火花跟随你并射击"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "两颗火花绕着你转，会射击并挡下子弹"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "两个火花，伤害提升"

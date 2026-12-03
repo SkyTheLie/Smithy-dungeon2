@@ -816,8 +816,8 @@ msgstr "چرخاندن"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "سه طبقه پشت سر هم بدون یک ضربه رد کردی."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "سه جرقه دنبالت می‌آیند و شلیک می‌کنند"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "سه جرقه دورت می‌چرخند، شلیک می‌کنند و تیرها را می‌گیرند"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "سه کلید، تخفیف در مغازه"
@@ -1065,8 +1065,8 @@ msgstr "نفرین: دشمن‌ها دو برابر ضربه می‌زنند!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "نفرین: اینجا هیچ چیز شفا نمی‌دهد!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "جرقه‌ای دنبالت می‌آید و شلیک می‌کند"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "یک جرقه دورت می‌چرخد، شلیک می‌کند و تیرها را می‌گیرد"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "یک جرقه و یک ماه اخگر"
@@ -1211,6 +1211,9 @@ msgstr "یک قلب آبی، بعد از ضربه مدت بیشتری امنی"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "یک قلب آبی، سریع‌تر راه می‌روی"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "یک همراه چاق دورت می‌چرخد و تیرها را با شکمش می‌گیرد"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "یک قلب اژدهای واقعی! رفیق، تو بهترین مشتری‌ای هستی که داشته‌ام."
@@ -2954,6 +2957,9 @@ msgstr "جسد مرداب"
 
 msgid "Moormutter"
 msgstr "مادر مرداب"
+
+msgid "Moppel"
+msgstr "تپلی"
 
 msgid "Morscher Zauberstab"
 msgstr "عصای پوسیده"
@@ -4857,8 +4863,8 @@ msgstr "بیست سکه"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "بیست بار اهرم را کشیدم. حالا یک قاشق دارم."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "دو جرقه دنبالت می‌آیند و شلیک می‌کنند"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "دو جرقه دورت می‌چرخند، شلیک می‌کنند و تیرها را می‌گیرند"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "دو جرقه و آسیب بالاتر"

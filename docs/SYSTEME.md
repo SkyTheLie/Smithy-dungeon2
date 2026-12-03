@@ -107,7 +107,8 @@ Jedes System: Zweck, Dateien, wie es funktioniert. Neue Systeme hier anhängen.
 - **Schuss:** spectral, back, cross, shrink, burst, overkill, alternate. **Bomben:** `bomb_size`, bomb_ring, blast_heal.
 - **Verteidigung:** damage_cap, dodge (Chance), `guard_time`, thorns, still_guard, regen, kill_heal, double_heal, desperate, fury, small, stomp, extra_life, blue_burst.
 - **Geld:** discount, magnet, choice (zwei Boss-Items), `spawn` (Pickups beim Aufheben).
-- **Begleiter-Funken** (`helpers`): folgen dem Spieler und schießen auf den nächsten Gegner (`Weapon._update_helpers`).
+- **Begleiter-Funken** (`helpers`): kreisen um den Spieler (seit 2026-12-03, vorher folgten sie; `player.json` `helper_orbit`, `helper_speed`, `helper_height`) und schießen auf den nächsten Gegner (`Weapon._update_helpers`). Ihr Körper (`helper_body`) lässt Gegner-Schüsse zerplatzen (`Weapon._block_shots`).
+- **Moppel** (`guardians`, Item `moppel`, 2026-12-03): dicker Begleiter (`scenes/actors/fat_companion.gd`, `FatCompanion`, Bild im Code gezeichnet, Icon `items/moppel.png`), kreist langsam andersherum (`guardian_orbit`, `guardian_speed`) auf Brusthöhe; jeder Gegner-Schuss, der seinen Bauch (`guardian_body`) berührt, zerplatzt (Plopp, er quetscht sich). Er nimmt keinen Schaden.
 - Obergrenzen: Laufen `move_speed_min/max`, Schussrate `fire_delay_min` (`player.json limits`).
 - HUD links: Tempo, Schaden, Schüsse/s, Reichweite, Schusstempo, Glück, Sonderraum-Chance.
 - Neue Freischalt-Arten: `best` (hearts, coins, blue, clean_floors, pacts, floor) und `fast_win` (Minuten).

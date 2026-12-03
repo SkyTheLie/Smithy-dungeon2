@@ -8,13 +8,13 @@ const KNOWN_FLAGS: Array[String] = ["homing", "pierce", "bounce", "boomerang", "
 		"desperate", "fury", "small", "stomp", "extra_life", "blue_burst", "discount", "magnet", "choice",
 		"bleed", "shuriken", "arrow", "dash", "blink", "fire_slash", "fly", "ghost"]
 const KNOWN_STATS: Array[String] = ["damage", "fire_delay", "reach", "shot_speed", "size", "spread", "move_speed", "knockback", "shots", "orbitals", "hearts", "blue_hearts",
-		"bomb_size", "luck", "guard_time", "helpers", "body"]
+		"bomb_size", "luck", "guard_time", "helpers", "body", "guardians"]
 
 
 func run() -> void:
 	var content: Script = script("res://scripts/core/content.gd")
 	var items: Dictionary = content.call("items")
-	check_eq(items.size(), 214, "214 items (210 + the three start weapons + the admin-only AK-47)")
+	check_eq(items.size(), 215, "215 items (211 + the three start weapons + the admin-only AK-47)")
 	var enemies_data: Dictionary = content.call("enemies")
 	for id: String in items:
 		var item: Dictionary = items[id]

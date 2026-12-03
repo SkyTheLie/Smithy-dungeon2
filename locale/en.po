@@ -816,8 +816,8 @@ msgstr "Turn"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Cleared three floors in a row without a hit."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Three sparks follow you and shoot"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Three sparks circle you, shoot and stop shots"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Three keys, shop discount"
@@ -1065,8 +1065,8 @@ msgstr "A curse: enemies hit twice as hard!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "A curse: nothing heals here!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "A spark follows you and shoots"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "A spark circles you, shoots and stops shots"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "A spark and an ember moon"
@@ -1211,6 +1211,9 @@ msgstr "A blue heart, safe longer after hits"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "One blue heart, move faster"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "A fat companion circles you and catches shots with his belly"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "A real dragon heart! Partner, you're the best customer I've ever had."
@@ -2954,6 +2957,9 @@ msgstr "Bog Corpse"
 
 msgid "Moormutter"
 msgstr "Bog Mother"
+
+msgid "Moppel"
+msgstr "Chubby"
 
 msgid "Morscher Zauberstab"
 msgstr "Rotten Staff"
@@ -4857,8 +4863,8 @@ msgstr "Twenty coins"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "Pulled the lever twenty times. Now I own a spoon."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Two sparks follow you and shoot"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Two sparks circle you, shoot and stop shots"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Two sparks and damage up"

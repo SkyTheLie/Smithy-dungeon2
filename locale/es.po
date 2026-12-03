@@ -816,8 +816,8 @@ msgstr "Girar"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Superaste tres pisos seguidos sin recibir un golpe."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Tres chispas te siguen y disparan"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Tres chispas giran a tu alrededor, disparan y frenan disparos"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Tres llaves, descuento en la tienda"
@@ -1065,8 +1065,8 @@ msgstr "Una maldición: ¡los enemigos golpean el doble!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "Una maldición: ¡aquí nada cura!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "Una chispa te sigue y dispara"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "Una chispa gira a tu alrededor, dispara y frena disparos"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "Una chispa y una luna de brasa"
@@ -1211,6 +1211,9 @@ msgstr "Un corazón azul, más tiempo a salvo tras un golpe"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "Un corazón azul, corres más rápido"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "Un compañero gordo gira a tu alrededor y atrapa disparos con la barriga"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "¡Un corazón de dragón de verdad! Socio, eres el mejor cliente que he tenido."
@@ -2954,6 +2957,9 @@ msgstr "Cadáver del pantano"
 
 msgid "Moormutter"
 msgstr "Madre del pantano"
+
+msgid "Moppel"
+msgstr "Gordito"
 
 msgid "Morscher Zauberstab"
 msgstr "Bastón podrido"
@@ -4857,8 +4863,8 @@ msgstr "Veinte monedas"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "Tiré de la palanca veinte veces. Ahora tengo una cuchara."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Dos chispas te siguen y disparan"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Dos chispas giran a tu alrededor, disparan y frenan disparos"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Dos chispas y más daño"

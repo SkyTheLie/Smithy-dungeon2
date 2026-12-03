@@ -816,8 +816,8 @@ msgstr "回転"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "3階層連続でノーダメージ。"
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "火花3つがついてきて撃つ"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "3つの火花があなたの周りを回り、撃って弾を防ぐ"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "鍵3本、店で割引"
@@ -1065,8 +1065,8 @@ msgstr "呪い：敵の攻撃が2倍！"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "呪い：ここでは回復できない！"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "火花がついてきて撃つ"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "火花があなたの周りを回り、撃って弾を防ぐ"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "火花と残り火の月"
@@ -1211,6 +1211,9 @@ msgstr "青いハート1つ、被弾後の無敵が長い"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "青いハート1つ、移動が速くなる"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "太った相棒があなたの周りを回り、お腹で弾を受け止める"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "本物の竜の心臓！相棒、君は今までで最高の客だよ。"
@@ -2954,6 +2957,9 @@ msgstr "沼の死体"
 
 msgid "Moormutter"
 msgstr "沼の母"
+
+msgid "Moppel"
+msgstr "ぽっちゃり"
 
 msgid "Morscher Zauberstab"
 msgstr "朽ちた杖"
@@ -4857,8 +4863,8 @@ msgstr "コイン20枚"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "レバーを二十回引いた。手に入ったのはスプーン一本。"
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "火花2つがついてきて撃つ"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "2つの火花があなたの周りを回り、撃って弾を防ぐ"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "火花2つとダメージ上昇"
