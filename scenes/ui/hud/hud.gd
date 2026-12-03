@@ -265,7 +265,8 @@ func _build_low_life() -> void:
 	_low_life.modulate.a = 0.0
 	_low_life.hide()
 	screen.add_child(_low_life)
-	move_child(_low_life, 0)
+	# Behind everything else of the HUD (it is a child of `screen`, not of the HUD itself).
+	screen.move_child(_low_life, 0)
 
 
 func _build_ammo() -> void:

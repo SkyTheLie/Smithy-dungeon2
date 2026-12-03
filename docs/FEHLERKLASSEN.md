@@ -32,6 +32,7 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-12-03 · fix/hud-low-life · `HUD._build_low_life` hängte den roten Rand an `screen`, verschob ihn aber mit `move_child` am HUD selbst: Fehler „Child is not a child of this node“ bei jedem Start, der Rand lag nicht ganz hinten · neu: `move_child` immer am selben Knoten aufrufen, an dem `add_child` stand (`screen.add_child` → `screen.move_child`)
 - 2026-12-03 · fix/rueckkauf-beute · `StashComfort.buy_back` baute jedes Teil über `owned_piece` (für Ausrüstung): zurückgekaufter Bernstein bekam `rarity`, zählte nicht mehr als Beute, der Tausch „Lager vergrößern“ ging nicht · gleiche Klasse wie `container_put` 2026-11-29: vor `owned_piece` immer `is_loot` prüfen
 
 - 2026-12-02 · feature/lexikon-leben · Lexikon zeigte `hp` aus `enemies.json`, das Spiel rechnet × Ebene × Dungeon: Spieler hielt den Schaden für falsch · neu: Anzeigen von Spielwerten rechnen wie das Spiel (gleiche Faktoren) oder sagen „Grund-“
