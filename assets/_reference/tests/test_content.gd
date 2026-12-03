@@ -104,7 +104,7 @@ func run() -> void:
 	# Every boss is different: known attacks, no two with the same list.
 	var known_attacks: Array[String] = ["dash", "charge", "summon", "rat_wave", "ring", "spray", "spiral", "burrow", "leap", "teleport", "phase", "mirror", "web", "axes", "boulder", "skulls", "march",
 			"aimed_shot", "snares", "volley", "laser", "laser_sweep", "cross", "worm_dive", "acid_spit", "sky_meteors", "dive", "gust",
-			"fire_breath", "dragon_flight", "lava_fissure", "fire_rain", "return_orb", "wall_toss", "chain", "smoke"]
+			"fire_breath", "dragon_flight", "lava_fissure", "fire_rain", "return_orb", "wall_toss", "chain", "smoke", "slash"]
 	var attack_lists: Array = []
 	for id: String in enemies:
 		if enemies[id].get("ai", "") != "boss":
