@@ -11,10 +11,11 @@ extends SubViewport
 ## `shoot(index)`: an arrow flies from below (the player) to that target and sticks in it: thunk,
 ## the target wobbles, Egon nods, then `hit`.
 ## Every movement is a tween, particles or _process, so it runs at the full frame rate.
-## Pictures: PixelLab, assets/ui/title_cave/. Egon is exactly his shop picture
-## (npcs/black_market_dealer.png, 3 times as big), standing in front of his counter; now and then
-## he flips a coin up out of his hand and catches it, flies circle his head like in the moor shop
-## (gimmick "mosquitoes"), and he slaps at them.
+## Pictures: PixelLab, assets/ui/title_cave/. Egon (egon_sitting.png: his shop picture
+## npcs/black_market_dealer.png redrawn by PixelLab sitting, same look and size, 3 times as big)
+## sits on the floor with his back against his counter; now and then he flips a coin up from his
+## thumb and catches it, flies circle his head like in the moor shop (gimmick "mosquitoes"), and he
+## slaps at them.
 
 ## Emitted when the arrow of `shoot()` sticks in its target.
 signal hit
@@ -25,14 +26,15 @@ enum Stage { CAVE, WALKING, INSIDE }
 
 const OUTSIDE: Texture2D = preload("res://assets/ui/title_cave/outside.png")
 const INSIDE: Texture2D = preload("res://assets/ui/title_cave/inside.png")
-## Egon as he stands in his shop (same picture, same size: 3 times).
-const EGON: Texture2D = preload("res://assets/sprites/npcs/black_market_dealer.png")
+## Egon sitting against his counter, drawn 3 times as big like in his shop.
+const EGON: Texture2D = preload("res://assets/ui/title_cave/egon_sitting.png")
 const EGON_SCALE: float = 3.0
 ## The middle of Egon's head, in his own pixels.
-const EGON_HEAD := Vector2(23, 14)
+const EGON_HEAD := Vector2(28, 19)
 ## The coin: how high it flies (Egon's pixels), how long, how often it turns, the pause between flips.
-## Where the coin starts and lands: his right hand (Egon's own pixels). It only shows while it flies.
-const COIN_REST := Vector2(29, 28)
+## Where the coin starts and lands: just above his raised thumb (Egon's own pixels). It only shows
+## while it flies.
+const COIN_REST := Vector2(16, 19)
 const COIN_HEIGHT: float = 14.0
 const COIN_TIME: float = 0.75
 const COIN_TURNS: float = 5.0
@@ -67,8 +69,8 @@ const BAT_PAUSE_MIN: float = 4.0
 const BAT_PAUSE_MAX: float = 9.0
 
 ## --- inside ---
-## Egon's picture (top left): in front of his counter, his feet on the floor at y 318.
-const EGON_AT := Vector2(336, 195)
+## Egon's picture (top left): sitting on the floor (y 312) with his back against the counter front.
+const EGON_AT := Vector2(347, 183)
 const LANTERNS: Array[Vector2] = [Vector2(98, 112), Vector2(377, 84), Vector2(292, 144)]
 const CAMPFIRE := Vector2(328, 296)
 ## Back of the tunnel: the camera comes from there into the hall.
