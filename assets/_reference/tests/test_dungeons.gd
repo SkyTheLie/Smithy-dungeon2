@@ -41,7 +41,8 @@ func _floors() -> void:
 			var name: String = "%s floor %d" % [id, index + 1]
 			check(not String(data.get("name", "")).is_empty(), "%s has an area" % name)
 			check(ResourceLoader.exists(String(data.get("floor_texture", ""))) and ResourceLoader.exists(String(data.get("wall_texture", ""))), "%s textures" % name)
-			check(not String(script("res://scripts/core/content.gd").call("get_file", "audio").get("music", {}).get(String(data.get("music", "")), "")).is_empty(), "%s has music" % name)
+			# a music entry is a file or a list of files (one picked at random)
+			check(not str(script("res://scripts/core/content.gd").call("get_file", "audio").get("music", {}).get(String(data.get("music", "")), "")).is_empty(), "%s has music" % name)
 			for entry: Array in data.get("enemies", []):
 				check(enemies.has(String(entry[0])) and enemies[String(entry[0])].get("ai", "") != "boss", "%s: enemy %s exists" % [name, entry[0]])
 			for boss: Variant in data.get("bosses", []):
