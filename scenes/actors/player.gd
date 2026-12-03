@@ -44,6 +44,11 @@ var _shake_left: float = 0.0
 var _hold_left: float = 0.0
 ## Wall ghost: pull of this frame (pull_towards).
 var _pull: Vector3 = Vector3.ZERO
+## A boss chain (BossChain) holds the player: never farther than _tether_length from _tether
+## (pulled in when farther, TETHER_PULL m/s at least).
+var _tether: Node3D = null
+var _tether_length: float = 0.0
+const TETHER_PULL: float = 9.0
 ## Dash (Shift with "dash"): direction and time left; cooldown of dash and blink.
 var _dash_left: float = 0.0
 var _dash_dir: Vector3 = Vector3.ZERO
@@ -162,6 +167,7 @@ func _physics_process(delta: float) -> void:
 	velocity += pulled
 	move_and_slide()
 	velocity -= pulled
+	_apply_tether(delta)
 	global_position.y = 0.0
 	# Head bob while walking.
 	if input.length() > 0.1:
@@ -290,6 +296,43 @@ func is_held() -> bool:
 	return _hold_left > 0.0
 
 
+## A boss chain (BossChain): from now on never farther than `length` metres from `anchor`.
+func tether_to(anchor: Node3D, length: float) -> void:
+	_tether = anchor
+	_tether_length = maxf(0.5, length)
+
+
+func untether() -> void:
+	_tether = null
+
+
+func is_tethered() -> bool:
+	return _tether != null and is_instance_valid(_tether)
+
+
+func is_tethered_to(anchor: Node3D) -> bool:
+	return is_tethered() and _tether == anchor
+
+
+## Chained: farther than the chain's length = pulled back towards the anchor (against walls and
+## rocks like walking), and no speed away from it is kept.
+func _apply_tether(delta: float) -> void:
+	if _tether == null:
+		return
+	if not is_instance_valid(_tether):
+		_tether = null
+		return
+	var offset: Vector3 = (global_position - _tether.global_position) * Vector3(1, 0, 1)
+	var too_far: float = offset.length() - _tether_length
+	if too_far <= 0.0:
+		return
+	var back: Vector3 = -offset.normalized()
+	move_and_collide(back * minf(too_far, maxf(TETHER_PULL, too_far * 8.0) * delta))
+	var outward: float = velocity.dot(-back)
+	if outward > 0.0:
+		velocity += back * outward
+
+
 ## A boss web: slower for `time` seconds.
 func slow_down(time: float) -> void:
 	_slow_left = maxf(_slow_left, time)
@@ -404,6 +447,7 @@ func _rifle_move(delta: float) -> void:
 	var falling: float = velocity.y
 	move_and_slide()
 	velocity -= pulled
+	_apply_tether(delta)
 	# The floor of every room is at height 0; rocks and crates can be stood on.
 	var was_airborne: bool = _airborne
 	if global_position.y <= 0.0:

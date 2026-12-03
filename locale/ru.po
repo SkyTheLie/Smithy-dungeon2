@@ -207,6 +207,9 @@ msgstr "Погиб от своей же бомбы."
 msgid "Anführer: %s"
 msgstr "Вожак: %s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "Ты на цепи! Посмотри вниз и отстрели цепь!"
+
 msgid "Angriffstempo"
 msgstr "Скорость атаки"
 

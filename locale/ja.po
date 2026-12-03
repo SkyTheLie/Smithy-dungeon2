@@ -207,6 +207,9 @@ msgstr "自分の爆弾で死んだ。"
 msgid "Anführer: %s"
 msgstr "リーダー：%s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "鎖につながれた！下を見て鎖を撃ち落とせ！"
+
 msgid "Angriffstempo"
 msgstr "攻撃速度"
 

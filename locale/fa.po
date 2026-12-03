@@ -207,6 +207,9 @@ msgstr "با بمب خودت مُردی."
 msgid "Anführer: %s"
 msgstr "سرکرده: %s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "به زنجیر بسته شدی! پایین را نگاه کن و زنجیر را با شلیک بشکن!"
+
 msgid "Angriffstempo"
 msgstr "سرعت حمله"
 

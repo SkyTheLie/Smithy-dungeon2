@@ -29,6 +29,10 @@ extends RefCounted
 ##   laser     a beam at the player (warning line first; 3 beams when angry)
 ##   laser_sweep  a beam that starts beside the player and sweeps across (behind the boss is safe)
 ##   cross     shots in a + pattern, a moment later in an x pattern
+##   chain     (Minotaurus, "chain" in enemies.json) rattles its chain, a line shows the throw and
+##             locks (blinks) just before; then the hook flies very fast. Caught = chained to the
+##             boss (Player.tether_to, "length" metres) until the player shoots the chain off at
+##             their ankle (looking down, "hp") or it rusts apart ("max_hold"). BossChain.
 ##   worm_dive digs under the floor towards the player (dust mound, rumble), a red mark where the
 ##             player stood, then it jumps out in a high arc onto that spot (shock on landing)
 ##   acid_spit comes up, sways, then spits "spit" blobs of acid in arcs at the player and around
@@ -592,6 +596,16 @@ func _start(toward: Vector3) -> void:
 		"cross":
 			_left = 1.1
 			boss.shoot_pattern("cross", {"speed": 0.9})
+		"chain":
+			# One chain at a time: while one is still out it sprays instead.
+			if BossChain.of_boss(boss) != null:
+				_attack = "spray"
+				_start(toward)
+				return
+			var chain := BossChain.new()
+			chain.setup(boss, boss.data.get("chain", {}), angry())
+			boss.dungeon.effects.add_child(chain)
+			_left = chain.throw_time() + 0.35
 		"fire_breath":
 			var fire: float = float(boss.data.get("breath_time", 1.4))
 			_left = BREATH_CHARGE + fire

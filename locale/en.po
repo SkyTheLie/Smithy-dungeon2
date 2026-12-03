@@ -207,6 +207,9 @@ msgstr "Died to your own bomb."
 msgid "Anführer: %s"
 msgstr "Leader: %s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "Chained! Look down and shoot the chain off!"
+
 msgid "Angriffstempo"
 msgstr "Attack speed"
 

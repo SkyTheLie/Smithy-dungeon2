@@ -142,6 +142,10 @@ func _physics_process(delta: float) -> void:
 		var shift: float = sin(_age * WAVE_FREQ) * WAVE_AMP
 		motion += _side * (shift - _wave_shift)
 		_wave_shift = shift
+	# A boss chain holding the player (BossChain): only shots aimed down at the ankle reach it.
+	if not is_bomb and BossChain.hit_segment(get_tree(), global_position, global_position + motion, radius, hit_damage()):
+		_end(false)
+		return
 	if _move(motion):
 		return
 	_traveled += motion.length()
