@@ -3,10 +3,9 @@ extends Control
 ## The hearts at the top left: full, half and empty (dark) red hearts of RunState, then the blue
 ## hearts, then the white shield hearts from the equipment (full or half).
 
-const HEART: Texture2D = preload("res://assets/sprites/items/heart.png")
-## The heart picture is 12 px: 24 shows it exactly twice as big (sharp pixels, clean halves).
-const SIZE: float = 24.0
-const STEP: float = 26.0
+const HEART: Texture2D = preload("res://assets/sprites/items/arena_heart.png")
+const SIZE: float = 28.0
+const STEP: float = 27.0
 const BLUE := Color(0.45, 0.7, 1.0)
 const EMPTY := Color(0.18, 0.12, 0.14, 0.9)
 
