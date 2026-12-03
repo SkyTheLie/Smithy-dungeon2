@@ -3,7 +3,7 @@
 	"music_volume_db": -4,
 	"spatial": {"unit_size": 4.0, "max_distance": 40.0, "panning_strength": 1.0, "voices": 16},
 	"music": {
-		"title": "res://assets/audio/music/title_01.ogg",
+		"title": ["res://assets/audio/music/d2/d2_title_01.mp3", "res://assets/audio/music/d2/d2_title_02.mp3"],
 		"cellar": ["res://assets/audio/music/mine_02.wav", "res://assets/audio/music/d2/d2_cellar_01.mp3", "res://assets/audio/music/d2/d2_cellar_02.mp3"],
 		"deep": ["res://assets/audio/music/underworld_01.ogg", "res://assets/audio/music/d2/d2_deep_01.mp3", "res://assets/audio/music/d2/d2_deep_02.mp3"],
 		"crypt": ["res://assets/audio/music/finster_01.ogg", "res://assets/audio/music/d2/d2_crypt_01.mp3", "res://assets/audio/music/d2/d2_crypt_02.mp3"],
@@ -59,6 +59,7 @@
 			"res://assets/audio/sfx/anvil_good.wav",
 			"res://assets/audio/sfx/anvil_perfect.wav"
 		],
+		"title_step": ["res://assets/audio/sfx/kenney/footstep00.ogg", "res://assets/audio/sfx/kenney/footstep01.ogg", "res://assets/audio/sfx/kenney/footstep02.ogg", "res://assets/audio/sfx/kenney/footstep03.ogg", "res://assets/audio/sfx/kenney/footstep04.ogg"],
 		"title_door": [
 			"res://assets/audio/sfx/kenney/doorOpen_1.ogg",
 			"res://assets/audio/sfx/kenney/doorOpen_2.ogg"

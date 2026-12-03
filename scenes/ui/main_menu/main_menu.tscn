@@ -1,9 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/main_menu/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menus/settings_window.tscn" id="2_settings"]
 [ext_resource type="Texture2D" path="res://assets/ui/title_background.png" id="4_background"]
-[ext_resource type="Texture2D" path="res://assets/ui/title_emblem.png" id="5_emblem"]
 [ext_resource type="Script" path="res://scenes/ui/main_menu/title_backdrop.gd" id="6_backdrop"]
 [ext_resource type="PackedScene" path="res://scenes/ui/main_menu/language_select.tscn" id="7_language"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menus/lexicon_window.tscn" id="8_lexicon"]
@@ -59,18 +58,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="TitlePlaque" type="PanelContainer" parent="TitlePage/PlaqueMargin"]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
-theme_type_variation = &"HudPanel"
 
 [node name="Box" type="VBoxContainer" parent="TitlePage/PlaqueMargin/TitlePlaque"]
 layout_mode = 2
-theme_override_constants/separation = 0
-
-[node name="Emblem" type="TextureRect" parent="TitlePage/PlaqueMargin/TitlePlaque/Box"]
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("5_emblem")
-stretch_mode = 3
+theme_override_constants/separation = -28
 
 [node name="Title" type="Label" parent="TitlePage/PlaqueMargin/TitlePlaque/Box"]
 custom_minimum_size = Vector2(180, 0)
@@ -115,86 +108,56 @@ theme_override_font_sizes/font_size = 16
 text = "oder Leertaste"
 horizontal_alignment = 1
 
-[node name="MenuPage" type="PanelContainer" parent="."]
+[node name="MenuPage" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 24.0
-offset_top = -122.0
-offset_right = 184.0
-offset_bottom = 122.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 2
-theme_type_variation = &"HudPanel"
-
-[node name="MenuBox" type="VBoxContainer" parent="MenuPage"]
-layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 3
-
-[node name="Emblem" type="TextureRect" parent="MenuPage/MenuBox"]
-layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("5_emblem")
-stretch_mode = 3
 
-[node name="Title" type="Label" parent="MenuPage/MenuBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.55, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 32
-text = "Smithy"
-horizontal_alignment = 1
-
-[node name="Subtitle" type="Label" parent="MenuPage/MenuBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.55, 0.3, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 16
-text = "Dungeon der Glut"
-horizontal_alignment = 1
-
-[node name="ContinueButton" type="Button" parent="MenuPage/MenuBox"]
+[node name="ContinueButton" type="Button" parent="MenuPage"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
 focus_mode = 0
-theme_override_font_sizes/font_size = 16
+flat = true
 text = "Weiter"
 
-[node name="NewGameButton" type="Button" parent="MenuPage/MenuBox"]
+[node name="NewGameButton" type="Button" parent="MenuPage"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
 focus_mode = 0
-theme_override_font_sizes/font_size = 16
+flat = true
 text = "Neues Spiel"
 
-[node name="LexiconButton" type="Button" parent="MenuPage/MenuBox"]
+[node name="LexiconButton" type="Button" parent="MenuPage"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
 focus_mode = 0
-theme_override_font_sizes/font_size = 16
+flat = true
 text = "Lexikon"
 
-[node name="AchievementsButton" type="Button" parent="MenuPage/MenuBox"]
+[node name="AchievementsButton" type="Button" parent="MenuPage"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
 focus_mode = 0
-theme_override_font_sizes/font_size = 16
+flat = true
 text = "Erfolge"
 
-[node name="SettingsButton" type="Button" parent="MenuPage/MenuBox"]
+[node name="SettingsButton" type="Button" parent="MenuPage"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
 focus_mode = 0
-theme_override_font_sizes/font_size = 16
+flat = true
 text = "Einstellungen"
 
-[node name="ExitButton" type="Button" parent="MenuPage/MenuBox"]
+[node name="ExitButton" type="Button" parent="MenuPage"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
 focus_mode = 0
-theme_override_font_sizes/font_size = 16
+flat = true
 text = "Beenden"
 
 [node name="LanguageSelect" parent="." instance=ExtResource("7_language")]

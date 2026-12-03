@@ -1,111 +1,114 @@
 class_name TitleBackdrop
 extends SubViewport
 ## Moving picture behind the title screen and main menu, drawn at the game's base resolution
-## (640x360) so smoke and sparks stay sharp pixels; the menu shows it through a TextureRect.
+## (640x360) so sparks and bats stay sharp pixels; the menu shows it through a TextureRect.
 ##
-## Outside: the smithy at dusk with its door shut. Smoke rises from the chimney, light leaks
-## through the door, and now and then somebody inside hammers on the anvil (sound "title_hammer",
-## Ambience bus; each stroke lights the door up and throws sparks out of the chimney).
-## `enter()`: the double door swings open (fire inside, PixelLab frames title_fire.png), the camera
-## is pulled into the door, a flash of fire light, and we are inside: the forge burns
-## (title_inside_fire.png), the camera closes in on the anvil where the menu waits.
-## `strike()`: a sledgehammer comes down on the anvil (sparks, flash, shake, "title_strike").
-## Every movement is a tween or particles, so it runs at the full frame rate.
-## Pictures: assets/_reference/title_anim/make_title_door.py.
+## Outside: a cave entrance in the mountains at night. Two torches flicker, the stars twinkle, a
+## warm glow breathes deep in the cave and now and then a few bats flutter out of it.
+## `enter()`: we walk into the cave (footsteps, the camera bobs and is pulled into the dark), it goes
+## black, and we are in the cave hall: Egon grins behind his stall, a campfire crackles, and on the
+## left stand six archery targets, one for each menu entry (MainMenu puts its buttons on them).
+## `shoot(index)`: an arrow flies from below (the player) to that target and sticks in it: thunk,
+## the target wobbles, Egon nods, then `hit`.
+## Every movement is a tween, particles or _process, so it runs at the full frame rate.
+## Pictures: PixelLab, assets/ui/title_cave/ (counter.png = the front of the counter and the goods
+## on it, cut out of inside.png so Egon can stand behind it).
 
-## Emitted when the hammer of `strike()` hits the anvil.
-signal struck
-## Emitted when `enter()` has arrived at the anvil (or `skip()` jumped there).
+## Emitted when the arrow of `shoot()` sticks in its target.
+signal hit
+## Emitted when `enter()` has arrived in the cave hall (or `skip()` jumped there).
 signal entered
 
-enum Stage { DOOR, OPENING, INSIDE }
+enum Stage { CAVE, WALKING, INSIDE }
 
-const OUTSIDE: Texture2D = preload("res://assets/ui/title_outside.png")
-const INSIDE: Texture2D = preload("res://assets/ui/title_inside.png")
-const DOOR_LEFT: Texture2D = preload("res://assets/ui/title_door_left.png")
-const DOOR_RIGHT: Texture2D = preload("res://assets/ui/title_door_right.png")
-const HAMMER: Texture2D = preload("res://assets/ui/title_hammer.png")
-const FIRE_SHEET: Texture2D = preload("res://assets/ui/title_fire.png")
-const INSIDE_FIRE_SHEET: Texture2D = preload("res://assets/ui/title_inside_fire.png")
-const FIRE_SIZE: int = 64
-const FIRE_FPS: float = 12.0
+const OUTSIDE: Texture2D = preload("res://assets/ui/title_cave/outside.png")
+const INSIDE: Texture2D = preload("res://assets/ui/title_cave/inside.png")
+const EGON: Texture2D = preload("res://assets/ui/title_cave/egon.png")
+const COUNTER: Texture2D = preload("res://assets/ui/title_cave/counter.png")
+const ARROW: Texture2D = preload("res://assets/ui/title_cave/arrow.png")
+const TARGETS: Array[Texture2D] = [
+	preload("res://assets/ui/title_cave/target_0.png"),
+	preload("res://assets/ui/title_cave/target_1.png"),
+	preload("res://assets/ui/title_cave/target_2.png"),
+	preload("res://assets/ui/title_cave/target_3.png"),
+	preload("res://assets/ui/title_cave/target_4.png"),
+	preload("res://assets/ui/title_cave/target_5.png"),
+]
 
-## --- outside (title picture coordinates) ---
-const FIRE_AT := Vector2(288, 226)
-## Hinges of the two door leaves (top end): left leaf turns about its left edge, right about its right.
-const DOOR_LEFT_HINGE := Vector2(290, 221)
-const DOOR_RIGHT_HINGE := Vector2(349, 221)
-## Middle of the door: the camera is pulled in here, the hint sits on it.
-const DOOR_CENTER := Vector2(319, 272)
-const CHIMNEY := Vector2(402, 59)
-const DOOR_LIGHT := Vector2(321, 286)
-const OUTSIDE_RECT := Rect2(0, 0, 640, 360)
-## Colours of the painted smoke the moving one replaces.
-const SMOKE_COLORS: Array[Color] = [Color8(90, 63, 99), Color8(76, 82, 98), Color8(104, 96, 120)]
+## Both pictures are 688x384; the view (640x360) is moved around inside them.
+const PICTURE := Rect2(0, 0, 688, 384)
+
+## --- outside (picture coordinates) ---
+## Middle of the cave mouth: the camera walks in here, the hint "Hier klicken" sits on it.
+const CAVE_CENTER := Vector2(345, 278)
+const CAVE_GLOW := Vector2(345, 290)
+const TORCHES: Array[Vector2] = [Vector2(250, 262), Vector2(437, 264)]
+## Stars that twinkle (the rest of the night sky is painted).
+const STAR_COUNT: int = 16
+const SKY_BOTTOM: float = 70.0
+const BAT_COLOR := Color(0.07, 0.05, 0.09)
+const BAT_PAUSE_MIN: float = 4.0
+const BAT_PAUSE_MAX: float = 9.0
+
+## --- inside ---
+## Egon's picture (top left) behind the counter, and where the counter picture goes over him.
+const EGON_AT := Vector2(414, 150)
+const COUNTER_AT := Vector2(384, 196)
+const LANTERNS: Array[Vector2] = [Vector2(98, 112), Vector2(377, 84), Vector2(292, 144)]
+const CAMPFIRE := Vector2(328, 296)
+## Back of the tunnel: the camera comes from there into the hall.
+const TUNNEL := Vector2(255, 150)
+const ARRIVE_ZOOM: float = 1.5
+## Feet of the six targets: Weiter, Neues Spiel, Lexikon, Erfolge, Einstellungen, Beenden.
+const TARGET_FEET: Array[Vector2] = [
+	Vector2(122, 236), Vector2(190, 239), Vector2(258, 242),
+	Vector2(138, 300), Vector2(206, 306), Vector2(270, 312),
+]
+## The part of the 640x360 view that must stay on screen when the window is narrower than 16:9
+## (targets, Egon, the cave mouth): MainMenu cuts the picture around it, not just in the middle.
+const KEEP_VIEW_LEFT: float = 76.0
+const KEEP_VIEW_RIGHT: float = 500.0
+## The bullseye, from the top of a target picture.
+const BULLSEYE_Y: float = 13.0
+## Where the arrows come from: the player, below the screen.
+const BOW := Vector2(344, 430)
+## Seconds an arrow flies, how high its arc goes (pixels) and how much bigger it starts (near us).
+const FLIGHT_TIME: float = 0.3
+const ARC_HEIGHT: float = 22.0
+const ARROW_NEAR_SCALE: float = 2.4
+## Seconds a stuck arrow stays before it fades.
+const STUCK_TIME: float = 1.6
 const SPARK_COLOR := Color(1.0, 0.72, 0.32)
-## Door light while shut (only the gaps glow) and wide open.
-const GLOW_SHUT: float = 0.05
-const GLOW_OPEN: float = 0.3
 
-## --- inside (the inside picture is drawn at INSIDE_AT, so its middle is the screen's) ---
-const INSIDE_AT := Vector2(-24, -12)
-const INSIDE_RECT := Rect2(-24, -12, 688, 384)
-const INSIDE_FIRE_AT := Vector2(288, 156)
-const FORGE_LIGHT := Vector2(321, 196)
-const CANDLES: Array[Vector2] = [Vector2(11, 164), Vector2(627, 166)]
-## Middle of the anvil's face, where the hammer lands.
-const ANVIL_TOP := Vector2(318, 251)
-## Camera at the end: the anvil right of the middle, the menu on the left beside it.
-const MENU_VIEW := Vector2(276, 278)
-const MENU_ZOOM: float = 2.0
-## The hammer picture: end of the handle (pivot) and the middle of the striking face.
-const HAMMER_GRIP := Vector2(118, 26)
-const HAMMER_FACE := Vector2(12, 54)
-## Hammer swing: raised (out of the picture), drawn back, and the bounce after the hit (degrees).
-const HAMMER_RAISED: float = 80.0
-const HAMMER_BACK: float = 88.0
-const HAMMER_BOUNCE: float = 9.0
+## Timing of `enter()` (seconds), how far the camera is pulled into the cave and how many steps.
+const WALK_TIME: float = 1.7
+const WALK_ZOOM: float = 6.0
+const STEPS: int = 4
+const DARK_TIME: float = 0.35
+const ARRIVE_TIME: float = 1.3
 
-## Hammering outside: strokes per round, seconds between strokes and between rounds.
-const STROKES_MIN: int = 2
-const STROKES_MAX: int = 5
-const STROKE_GAP: float = 0.55
-const PAUSE_MIN: float = 3.5
-const PAUSE_MAX: float = 8.0
-
-## Timing of `enter()` (seconds).
-const DOOR_TIME: float = 0.75
-const PULL_DELAY: float = 0.35
-const PULL_TIME: float = 0.95
-const PULL_ZOOM: float = 7.0
-const FLASH_TIME: float = 0.3
-const CLOSE_IN_TIME: float = 1.1
-
-var stage: Stage = Stage.DOOR
+var stage: Stage = Stage.CAVE
 
 var _camera: Camera2D
 var _outside: Node2D
 var _inside: Node2D
-var _fire: Sprite2D
-var _inside_fire: Sprite2D
-var _fire_time: float = 0.0
-var _door_left: Sprite2D
-var _door_right: Sprite2D
-var _glow: Sprite2D
-var _glow_base: float = GLOW_SHUT
-var _forge_glow: Sprite2D
-var _candles: Array[Sprite2D] = []
-var _sparks: CPUParticles2D
-var _hammer: Node2D
-var _strike_sparks: CPUParticles2D
-## Full-screen colour over the picture (fire light when stepping in, white on a hit).
+var _torch_glows: Array[Sprite2D] = []
+var _cave_glow: Sprite2D
+var _stars: Array[Sprite2D] = []
+var _bats: Array[Sprite2D] = []
+var _bat_texture: Texture2D
+var _lantern_glows: Array[Sprite2D] = []
+var _fire_glow: Sprite2D
+var _egon: Sprite2D
+var _targets: Array[Sprite2D] = []
+## Full-screen colour over the picture (black when walking in).
 var _veil: ColorRect
-## Extra light of a hammer stroke, fades out quickly.
-var _flash: float = 0.0
 var _shake: float = 0.0
+## Extra camera move of the walk (footstep bob), added to the camera offset.
+var _bob: Vector2 = Vector2.ZERO
 var _playing: bool = true
 var _tweens: Array[Tween] = []
-var _striking: bool = false
+var _shooting: bool = false
 
 
 func _init() -> void:
@@ -117,6 +120,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	_bat_texture = _make_bat_texture()
 	_outside = Node2D.new()
 	add_child(_outside)
 	_build_outside()
@@ -127,15 +131,15 @@ func _ready() -> void:
 	_camera = Camera2D.new()
 	add_child(_camera)
 	_camera.make_current()
-	_set_camera(OUTSIDE_RECT.get_center(), 1.0, OUTSIDE_RECT)
+	_set_camera(PICTURE.get_center(), 1.0)
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	_veil = ColorRect.new()
 	_veil.size = Vector2(size)
-	_veil.color = Color(1.0, 0.6, 0.25, 0.0)
+	_veil.color = Color(0.0, 0.0, 0.0, 0.0)
 	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_veil)
-	_hammer_loop()
+	_bat_loop()
 
 
 func _exit_tree() -> void:
@@ -143,115 +147,119 @@ func _exit_tree() -> void:
 
 
 func _process(delta: float) -> void:
-	_fire_time += delta
-	var frame: int = int(_fire_time * FIRE_FPS)
-	_fire.frame = frame % _fire.hframes
-	_inside_fire.frame = frame % _inside_fire.hframes
-	# Lights breathe slowly, flicker a little and jump up with each stroke.
-	_flash = maxf(0.0, _flash - delta * 2.5)
 	var t: float = Time.get_ticks_msec() / 1000.0
-	var flicker: float = 0.03 * sin(t * 2.1) + 0.02 * sin(t * 7.3) + randf_range(-0.01, 0.01)
-	var stroke: float = _flash * (0.25 if stage != Stage.DOOR else 0.1)
-	_glow.modulate.a = clampf(_glow_base + flicker + stroke, 0.0, 1.0)
-	_forge_glow.modulate.a = clampf(0.2 + flicker * 1.5 + _flash * 0.3, 0.0, 1.0)
-	for i in _candles.size():
-		_candles[i].modulate.a = 0.32 + 0.05 * sin(t * (5.0 + i * 1.7)) + randf_range(-0.03, 0.03)
+	# Fire light breathes slowly and flickers a little.
+	for i in _torch_glows.size():
+		_torch_glows[i].modulate.a = 0.42 + 0.06 * sin(t * (6.0 + i * 1.3)) + randf_range(-0.04, 0.04)
+	_cave_glow.modulate.a = 0.22 + 0.06 * sin(t * 1.4)
+	for i in _stars.size():
+		_stars[i].modulate.a = clampf(0.55 + 0.45 * sin(t * (1.1 + i * 0.37) + i * 2.0), 0.0, 1.0)
+	for i in _lantern_glows.size():
+		_lantern_glows[i].modulate.a = 0.3 + 0.04 * sin(t * (4.0 + i * 1.9)) + randf_range(-0.02, 0.02)
+	_fire_glow.modulate.a = 0.38 + 0.05 * sin(t * 2.3) + 0.04 * sin(t * 9.1) + randf_range(-0.03, 0.03)
+	# Bats flap: their wings go up and down.
+	for bat in _bats:
+		if is_instance_valid(bat):
+			bat.scale.y = 1.0 if int(t * 12.0 + bat.position.x) % 2 == 0 else -0.6
 	_shake = maxf(0.0, _shake - delta * 14.0)
-	_camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake if _shake > 0.0 else Vector2.ZERO
+	var jitter: Vector2 = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake if _shake > 0.0 else Vector2.ZERO
+	_camera.offset = jitter + _bob
 
 
 # --- outside ------------------------------------------------------------------------------------
 
 func _build_outside() -> void:
 	_outside.add_child(_sprite(OUTSIDE, Vector2.ZERO))
-	_fire = _sheet_sprite(FIRE_SHEET, FIRE_AT)
-	_outside.add_child(_fire)
-	_door_left = _sprite(DOOR_LEFT, DOOR_LEFT_HINGE)
-	_outside.add_child(_door_left)
-	_door_right = _sprite(DOOR_RIGHT, DOOR_RIGHT_HINGE)
-	_door_right.offset = Vector2(-DOOR_RIGHT.get_width(), 0)
-	_outside.add_child(_door_right)
-	_glow = _light(DOOR_LIGHT, Vector2i(120, 90), Color(1.0, 0.62, 0.3))
-	_outside.add_child(_glow)
-	_outside.add_child(_make_smoke())
-	_sparks = _make_chimney_sparks()
-	_outside.add_child(_sparks)
+	_cave_glow = _light(CAVE_GLOW, Vector2i(150, 110), Color(1.0, 0.45, 0.2))
+	_outside.add_child(_cave_glow)
+	for at in TORCHES:
+		var glow := _light(at, Vector2i(110, 110), Color(1.0, 0.65, 0.3))
+		_torch_glows.append(glow)
+		_outside.add_child(glow)
+		_outside.add_child(_make_flame_sparks(at + Vector2(0, -6), 4))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var dot := _pixel_texture()
+	for i in STAR_COUNT:
+		var star := Sprite2D.new()
+		star.texture = dot
+		star.position = Vector2(rng.randf_range(10, 678), rng.randf_range(4, SKY_BOTTOM))
+		star.modulate = Color(1, 1, 0.9)
+		_stars.append(star)
+		_outside.add_child(star)
 
 
-## 0 = shut, 1 = wide open: the leaves turn inwards about their hinges, so seen from the front
-## they get narrower and darker.
-func _set_door_open(amount: float) -> void:
-	var width: float = cos(amount * PI / 2.0)
-	for leaf in [_door_left, _door_right]:
-		leaf.scale.x = width
-		leaf.visible = width > 0.04
-		var shade: float = lerpf(1.0, 0.45, amount)
-		leaf.modulate = Color(shade, shade, shade)
-	_glow_base = lerpf(GLOW_SHUT, GLOW_OPEN, amount)
+## Now and then 2 to 4 bats flutter out of the cave, while we are still outside.
+func _bat_loop() -> void:
+	await get_tree().create_timer(randf_range(1.5, 3.0), false).timeout
+	while _playing and is_inside_tree() and stage == Stage.CAVE:
+		for i in randi_range(2, 4):
+			_fly_bat()
+			await get_tree().create_timer(randf_range(0.1, 0.3), false).timeout
+			if not is_inside_tree():
+				return
+		await get_tree().create_timer(randf_range(BAT_PAUSE_MIN, BAT_PAUSE_MAX), false).timeout
 
 
-## Soft round puff of pixels, the smoke particles grow from it.
-static func _puff_texture() -> Texture2D:
-	var image := Image.create(7, 7, false, Image.FORMAT_RGBA8)
-	for y in 7:
-		for x in 7:
-			var d: float = Vector2(x - 3, y - 3).length()
-			if d <= 3.2:
-				image.set_pixel(x, y, Color(1, 1, 1, 1.0 if d <= 2.2 else 0.55))
+func _fly_bat() -> void:
+	if not is_inside_tree() or stage != Stage.CAVE:
+		return
+	var bat := Sprite2D.new()
+	bat.texture = _bat_texture
+	bat.modulate = BAT_COLOR
+	bat.position = CAVE_CENTER + Vector2(randf_range(-20, 20), randf_range(-6, 6))
+	_outside.add_child(bat)
+	_bats.append(bat)
+	var side: float = -1.0 if randf() < 0.5 else 1.0
+	var goal := Vector2(CAVE_CENTER.x + side * randf_range(260, 420), randf_range(-30, 60))
+	var middle := Vector2(lerpf(bat.position.x, goal.x, 0.4) + randf_range(-40, 40), randf_range(170, 230))
+	var time: float = randf_range(1.6, 2.6)
+	var tween := bat.create_tween()
+	tween.tween_property(bat, "position", middle, time * 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(bat, "position", goal, time * 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	tween.parallel().tween_property(bat, "scale:x", 0.6, time * 0.55)
+	tween.tween_callback(func() -> void:
+			_bats.erase(bat)
+			bat.queue_free())
+
+
+## A tiny bat seen from the front (wings, body), drawn in white and tinted.
+static func _make_bat_texture() -> Texture2D:
+	var rows: Array[String] = [
+		"#.......#",
+		"##..#..##",
+		"###.#.###",
+		".#######.",
+		"..#.#.#..",
+	]
+	var image := Image.create(9, rows.size(), false, Image.FORMAT_RGBA8)
+	for y in rows.size():
+		for x in rows[y].length():
+			if rows[y][x] == "#":
+				image.set_pixel(x, y, Color.WHITE)
 	return ImageTexture.create_from_image(image)
 
 
-func _make_smoke() -> CPUParticles2D:
-	var smoke := CPUParticles2D.new()
-	smoke.texture = _puff_texture()
-	smoke.position = CHIMNEY
-	smoke.amount = 70
-	smoke.lifetime = 9.0
-	smoke.preprocess = 9.0
-	smoke.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	smoke.emission_rect_extents = Vector2(4, 1)
-	smoke.direction = Vector2.UP
-	smoke.spread = 6.0
-	smoke.initial_velocity_min = 5.0
-	smoke.initial_velocity_max = 7.0
-	# The wind takes it to the right the higher it gets (like the painted smoke did).
-	smoke.gravity = Vector2(1.6, -0.2)
-	smoke.damping_min = 0.2
-	smoke.damping_max = 0.4
-	smoke.scale_amount_min = 0.9
-	smoke.scale_amount_max = 1.2
-	var grow := Curve.new()
-	grow.add_point(Vector2(0.0, 0.8))
-	grow.add_point(Vector2(1.0, 2.4))
-	smoke.scale_amount_curve = grow
-	var tint := Gradient.new()
-	tint.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
-	tint.colors = PackedColorArray(SMOKE_COLORS)
-	smoke.color_initial_ramp = tint
-	var fade := Gradient.new()
-	fade.offsets = PackedFloat32Array([0.0, 0.04, 0.55, 1.0])
-	fade.colors = PackedColorArray([Color(1, 1, 1, 0.5), Color(1, 1, 1, 1.0), Color(1, 1, 1, 0.8),
-			Color(1, 1, 1, 0.0)])
-	smoke.color_ramp = fade
-	return smoke
+static func _pixel_texture() -> Texture2D:
+	var image := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+	image.set_pixel(0, 0, Color.WHITE)
+	return ImageTexture.create_from_image(image)
 
 
-## A few glowing sparks out of the chimney with each hammer stroke.
-func _make_chimney_sparks() -> CPUParticles2D:
+## A few glowing sparks rising from a flame.
+func _make_flame_sparks(at: Vector2, amount: int) -> CPUParticles2D:
 	var sparks := CPUParticles2D.new()
-	sparks.position = CHIMNEY
-	sparks.emitting = false
-	sparks.one_shot = true
-	sparks.amount = 5
-	sparks.lifetime = 1.6
-	sparks.explosiveness = 0.8
+	sparks.position = at
+	sparks.amount = amount
+	sparks.lifetime = 1.1
+	sparks.preprocess = 1.1
 	sparks.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	sparks.emission_rect_extents = Vector2(4, 1)
+	sparks.emission_rect_extents = Vector2(3, 1)
 	sparks.direction = Vector2.UP
-	sparks.spread = 25.0
-	sparks.initial_velocity_min = 12.0
-	sparks.initial_velocity_max = 24.0
-	sparks.gravity = Vector2(3, -2)
+	sparks.spread = 20.0
+	sparks.initial_velocity_min = 10.0
+	sparks.initial_velocity_max = 22.0
+	sparks.gravity = Vector2(0, -6)
 	sparks.color = SPARK_COLOR
 	var fade := Gradient.new()
 	fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 0.4, 0.2, 0)])
@@ -259,105 +267,85 @@ func _make_chimney_sparks() -> CPUParticles2D:
 	return sparks
 
 
-## Somebody in the smithy: a round of strokes, a pause, the next round. Stops once we are inside
-## (then we are the smith).
-func _hammer_loop() -> void:
-	await get_tree().create_timer(randf_range(1.0, 2.5)).timeout
-	while _playing and is_inside_tree() and stage != Stage.INSIDE:
-		for i in randi_range(STROKES_MIN, STROKES_MAX):
-			if not _playing or not is_inside_tree() or stage == Stage.INSIDE:
-				return
-			_stroke()
-			await get_tree().create_timer(STROKE_GAP + randf_range(-0.05, 0.05)).timeout
-		if not is_inside_tree():
-			return
-		await get_tree().create_timer(randf_range(PAUSE_MIN, PAUSE_MAX)).timeout
+# --- walking in ---------------------------------------------------------------------------------
 
-
-func _stroke() -> void:
-	AudioManager.play_sound("title_hammer", randf_range(0.92, 1.04))
-	_flash = 1.0
-	if randf() < 0.6:
-		_sparks.restart()
-
-
-# --- stepping in --------------------------------------------------------------------------------
-
-## The door opens, the camera is pulled in, inside it closes in on the anvil, then `entered`.
+## We walk into the cave, it goes dark, the hall appears, then `entered`.
 func enter() -> void:
-	if stage != Stage.DOOR:
+	if stage != Stage.CAVE:
 		return
-	stage = Stage.OPENING
-	AudioManager.play_sound("title_door")
-	var door := _tween()
-	# A short jolt (the heavy door gives), then it swings open.
-	door.tween_method(_set_door_open, 0.0, 0.06, 0.12).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	door.tween_method(_set_door_open, 0.06, 1.0, DOOR_TIME).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
-	var pull := _tween()
-	pull.tween_interval(PULL_DELAY)
-	# Faster and faster into the door: the zoom goes up evenly in steps of "times as big".
-	pull.tween_method(_pull_into_door, 0.0, 1.0, PULL_TIME).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
-	pull.parallel().tween_property(_veil, "color:a", 1.0, FLASH_TIME) \
-			.set_delay(PULL_TIME - FLASH_TIME).set_ease(Tween.EASE_IN)
-	await pull.finished
-	if stage != Stage.OPENING:
+	stage = Stage.WALKING
+	var walk := _tween()
+	walk.tween_method(_walk_into_cave, 0.0, 1.0, WALK_TIME).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	walk.parallel().tween_property(_veil, "color:a", 1.0, DARK_TIME).set_delay(WALK_TIME - DARK_TIME)
+	for i in STEPS:
+		walk.parallel().tween_callback(_step_sound).set_delay(WALK_TIME * (0.08 + 0.85 * i / float(STEPS)))
+	await walk.finished
+	if stage != Stage.WALKING:
 		return
 	_go_inside()
-	_set_camera(INSIDE_RECT.get_center(), 1.0, INSIDE_RECT)
-	var close_in := _tween()
-	close_in.tween_property(_veil, "color:a", 0.0, FLASH_TIME).set_ease(Tween.EASE_OUT)
-	close_in.parallel().tween_method(_close_in_on_anvil, 0.0, 1.0, CLOSE_IN_TIME) \
-			.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
-	await close_in.finished
-	if stage == Stage.OPENING:
+	var arrive := _tween()
+	arrive.tween_property(_veil, "color:a", 0.0, DARK_TIME).set_ease(Tween.EASE_OUT)
+	arrive.parallel().tween_method(_arrive_in_hall, 0.0, 1.0, ARRIVE_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	await arrive.finished
+	if stage == Stage.WALKING:
 		stage = Stage.INSIDE
 		entered.emit()
 
 
-## Cuts `enter()` short (or starts right at the anvil, e.g. back from the character creator).
+func _step_sound() -> void:
+	AudioManager.play_sound("title_step", randf_range(0.9, 1.05))
+
+
+## Cuts `enter()` short (or starts right in the hall, e.g. back from a run).
 func skip() -> void:
 	for tween in _tweens:
 		if tween.is_valid():
 			tween.kill()
 	_tweens.clear()
-	_set_door_open(1.0)
 	_go_inside()
 	_veil.color.a = 0.0
-	_close_in_on_anvil(1.0)
+	_bob = Vector2.ZERO
+	_arrive_in_hall(1.0)
 	var was_inside: bool = stage == Stage.INSIDE
 	stage = Stage.INSIDE
 	if not was_inside:
 		entered.emit()
 
 
-func _pull_into_door(amount: float) -> void:
-	var zoom: float = pow(PULL_ZOOM, amount)
-	_set_camera(OUTSIDE_RECT.get_center().lerp(DOOR_CENTER, minf(1.0, amount * 1.6)), zoom, OUTSIDE_RECT)
+## 0 = in front of the cave, 1 = deep in its mouth. The zoom grows evenly in "times as big", and
+## every step bobs the view a little (down, up).
+func _walk_into_cave(amount: float) -> void:
+	var zoom: float = pow(WALK_ZOOM, amount)
+	_set_camera(PICTURE.get_center().lerp(CAVE_CENTER, minf(1.0, amount * 1.5)), zoom)
+	_bob = Vector2(0, absf(sin(amount * PI * STEPS)) * 3.0 / zoom)
 
 
-func _close_in_on_anvil(amount: float) -> void:
-	var start: Vector2 = INSIDE_RECT.get_center()
-	_set_camera(start.lerp(MENU_VIEW, amount), lerpf(1.0, MENU_ZOOM, amount), INSIDE_RECT)
+## 0 = just through the tunnel (closer, at its back), 1 = the whole hall.
+func _arrive_in_hall(amount: float) -> void:
+	_set_camera(TUNNEL.lerp(PICTURE.get_center(), amount), lerpf(ARRIVE_ZOOM, 1.0, amount))
 
 
 func _go_inside() -> void:
 	_outside.visible = false
 	_inside.visible = true
-	_glow_base = GLOW_OPEN
+	for bat in _bats:
+		if is_instance_valid(bat):
+			bat.queue_free()
+	_bats.clear()
 
 
-## Camera on `center` at `zoom`, kept inside `bounds` so nothing outside the picture shows.
-func _set_camera(center: Vector2, zoom: float, bounds: Rect2) -> void:
+## Camera on `center` at `zoom`, kept inside the picture so nothing outside it shows.
+func _set_camera(center: Vector2, zoom: float) -> void:
 	var half: Vector2 = Vector2(size) / zoom / 2.0
-	center.x = clampf(center.x, bounds.position.x + half.x, bounds.end.x - half.x)
-	center.y = clampf(center.y, bounds.position.y + half.y, bounds.end.y - half.y)
+	center.x = clampf(center.x, PICTURE.position.x + half.x, PICTURE.end.x - half.x)
+	center.y = clampf(center.y, PICTURE.position.y + half.y, PICTURE.end.y - half.y)
 	_camera.zoom = Vector2(zoom, zoom)
 	_camera.position = center
 
 
-## Where the middle of the anvil's face is on the 640x360 picture (for the menu's glowing word).
-func get_anvil_point() -> Vector2:
-	return (ANVIL_TOP - _camera.position) * _camera.zoom + Vector2(size) / 2.0
+## A point of the picture on the 640x360 view (where the camera shows it now).
+func to_view(point: Vector2) -> Vector2:
+	return (point - _camera.position) * _camera.zoom + Vector2(size) / 2.0
 
 
 func _tween() -> Tween:
@@ -369,112 +357,108 @@ func _tween() -> Tween:
 # --- inside -------------------------------------------------------------------------------------
 
 func _build_inside() -> void:
-	_inside.add_child(_sprite(INSIDE, INSIDE_AT))
-	_inside_fire = _sheet_sprite(INSIDE_FIRE_SHEET, INSIDE_FIRE_AT)
-	_inside.add_child(_inside_fire)
-	_forge_glow = _light(FORGE_LIGHT, Vector2i(220, 160), Color(1.0, 0.55, 0.25))
-	_inside.add_child(_forge_glow)
-	for at in CANDLES:
-		var candle := _light(at, Vector2i(44, 44), Color(1.0, 0.75, 0.4))
-		_candles.append(candle)
-		_inside.add_child(candle)
-	_inside.add_child(_make_embers())
-	_hammer = Node2D.new()
-	_hammer.position = ANVIL_TOP + (HAMMER_GRIP - HAMMER_FACE)
-	_hammer.rotation_degrees = HAMMER_RAISED
-	_hammer.visible = false
-	var head := _sprite(HAMMER, Vector2.ZERO)
-	head.offset = -HAMMER_GRIP
-	_hammer.add_child(head)
-	_inside.add_child(_hammer)
-	_strike_sparks = _make_strike_sparks()
-	_inside.add_child(_strike_sparks)
+	_inside.add_child(_sprite(INSIDE, Vector2.ZERO))
+	for at in LANTERNS:
+		var glow := _light(at, Vector2i(70, 70), Color(1.0, 0.75, 0.4))
+		_lantern_glows.append(glow)
+		_inside.add_child(glow)
+	_fire_glow = _light(CAMPFIRE + Vector2(0, -8), Vector2i(180, 130), Color(1.0, 0.55, 0.25))
+	_inside.add_child(_fire_glow)
+	_inside.add_child(_make_flame_sparks(CAMPFIRE + Vector2(0, -10), 8))
+	_egon = _sprite(EGON, EGON_AT)
+	_inside.add_child(_egon)
+	# Egon breathes: up a pixel, down again.
+	var breathe := _egon.create_tween().set_loops()
+	breathe.tween_property(_egon, "position:y", EGON_AT.y - 1.0, 0.9).set_trans(Tween.TRANS_SINE)
+	breathe.tween_property(_egon, "position:y", EGON_AT.y, 0.9).set_trans(Tween.TRANS_SINE)
+	_inside.add_child(_sprite(COUNTER, COUNTER_AT))
+	for i in TARGET_FEET.size():
+		var texture: Texture2D = TARGETS[i % TARGETS.size()]
+		var target := Sprite2D.new()
+		target.texture = texture
+		target.centered = false
+		# Drawn with its feet on TARGET_FEET, so it wobbles about its feet.
+		target.offset = Vector2(-floorf(texture.get_width() / 2.0), -texture.get_height())
+		target.position = TARGET_FEET[i]
+		_targets.append(target)
+		_inside.add_child(target)
 
 
-## Embers rising from the forge.
-func _make_embers() -> CPUParticles2D:
-	var embers := CPUParticles2D.new()
-	embers.position = INSIDE_FIRE_AT + Vector2(32, 40)
-	embers.amount = 10
-	embers.lifetime = 2.2
-	embers.preprocess = 2.2
-	embers.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	embers.emission_rect_extents = Vector2(20, 2)
-	embers.direction = Vector2.UP
-	embers.spread = 15.0
-	embers.initial_velocity_min = 14.0
-	embers.initial_velocity_max = 26.0
-	embers.gravity = Vector2(0, -4)
-	embers.color = SPARK_COLOR
-	var fade := Gradient.new()
-	fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 0.4, 0.2, 0)])
-	embers.color_ramp = fade
-	return embers
+## Shows or hides a target (e.g. "Weiter" when there is no game to go on with).
+func set_target_visible(index: int, shown: bool) -> void:
+	if index >= 0 and index < _targets.size():
+		_targets[index].visible = shown
 
 
-func _make_strike_sparks() -> CPUParticles2D:
-	var sparks := CPUParticles2D.new()
-	sparks.position = ANVIL_TOP + Vector2(0, -2)
-	sparks.emitting = false
-	sparks.one_shot = true
-	sparks.amount = 28
-	sparks.lifetime = 0.7
-	sparks.explosiveness = 1.0
-	sparks.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	sparks.emission_rect_extents = Vector2(8, 1)
-	sparks.direction = Vector2.UP
-	sparks.spread = 85.0
-	sparks.initial_velocity_min = 50.0
-	sparks.initial_velocity_max = 120.0
-	sparks.gravity = Vector2(0, 260)
-	var tint := Gradient.new()
-	tint.colors = PackedColorArray([Color(1, 0.95, 0.6), Color(1, 0.6, 0.2)])
-	sparks.color_initial_ramp = tint
-	var fade := Gradient.new()
-	fade.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
-	fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 0.7, 0.4, 0.9), Color(1, 0.3, 0.1, 0)])
-	sparks.color_ramp = fade
-	return sparks
+## The mouse is over a target's button: it lights up a little.
+func highlight_target(index: int, on: bool) -> void:
+	if index >= 0 and index < _targets.size():
+		_targets[index].modulate = Color(1.35, 1.25, 1.1) if on else Color.WHITE
 
 
-## The sledgehammer comes down on the anvil. Returns shortly after the hit (`struck`); the hammer
-## goes back up on its own.
-func strike() -> void:
-	if _striking:
+## Top-left and size of a target picture in picture coordinates.
+func target_rect(index: int) -> Rect2:
+	var texture: Texture2D = _targets[index].texture
+	return Rect2(TARGET_FEET[index] + _targets[index].offset, texture.get_size())
+
+
+## An arrow flies from the player into target `index` and sticks; returns shortly after the hit
+## (`hit`). The arrow fades away on its own a little later.
+func shoot(index: int) -> void:
+	if _shooting or index < 0 or index >= _targets.size():
 		return
-	_striking = true
+	_shooting = true
 	if stage != Stage.INSIDE:
 		skip()
-	_hammer.visible = true
-	_hammer.rotation_degrees = HAMMER_RAISED
-	var swing := _tween()
-	swing.tween_property(_hammer, "rotation_degrees", HAMMER_BACK, 0.14) \
-			.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
-	swing.tween_property(_hammer, "rotation_degrees", 0.0, 0.13) \
-			.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	await swing.finished
-	_hit()
-	var after := _tween()
-	after.tween_property(_hammer, "rotation_degrees", HAMMER_BOUNCE, 0.09) \
-			.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	after.tween_property(_hammer, "rotation_degrees", 0.0, 0.1).set_ease(Tween.EASE_IN)
-	after.tween_interval(0.12)
-	after.tween_property(_hammer, "rotation_degrees", HAMMER_RAISED, 0.3) \
-			.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
-	after.tween_callback(_hammer.hide)
-	after.tween_callback(func() -> void: _striking = false)
-	await get_tree().create_timer(0.3).timeout
+	var target: Sprite2D = _targets[index]
+	var aim: Vector2 = target_rect(index).position + Vector2(target.texture.get_width() / 2.0, BULLSEYE_Y) \
+			+ Vector2(randf_range(-2.0, 2.0), randf_range(-2.0, 2.0))
+	var arrow := Sprite2D.new()
+	arrow.texture = ARROW
+	arrow.centered = false
+	# The tip (right end) is the arrow's point.
+	arrow.offset = Vector2(-ARROW.get_width() + 2.0, -floorf(ARROW.get_height() / 2.0))
+	_inside.add_child(arrow)
+	AudioManager.play_sound("swing", 1.35)
+	var flight := _tween()
+	flight.tween_method(_fly_arrow.bind(arrow, BOW, aim), 0.0, 1.0, FLIGHT_TIME).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	await flight.finished
+	if not is_instance_valid(arrow):
+		_shooting = false
+		return
+	_stick(target, arrow)
+	await get_tree().create_timer(0.25).timeout
+	_shooting = false
 
 
-func _hit() -> void:
-	AudioManager.play_sound("title_strike", randf_range(0.97, 1.03))
-	_strike_sparks.restart()
-	_flash = 1.0
-	_shake = 3.0
-	_veil.color = Color(1.0, 0.92, 0.75, 0.3)
-	var fade := _tween()
-	fade.tween_property(_veil, "color:a", 0.0, 0.25).set_ease(Tween.EASE_OUT)
-	struck.emit()
+## Where the arrow is at `amount` of its flight: on a low arc, getting smaller (further away), its
+## tip pointing along the way.
+func _fly_arrow(amount: float, arrow: Sprite2D, from: Vector2, to: Vector2) -> void:
+	var lift: float = sin(amount * PI) * ARC_HEIGHT
+	arrow.position = from.lerp(to, amount) - Vector2(0, lift)
+	var direction: Vector2 = (to - from) - Vector2(0, cos(amount * PI) * PI * ARC_HEIGHT)
+	arrow.rotation = direction.angle()
+	arrow.scale = Vector2.ONE * lerpf(ARROW_NEAR_SCALE, 1.0, amount)
+
+
+## The arrow sticks: thunk, the target (with the arrow in it) wobbles, Egon nods.
+func _stick(target: Sprite2D, arrow: Sprite2D) -> void:
+	AudioManager.play_sound("prop_wood", randf_range(1.1, 1.25))
+	arrow.reparent(target)
+	_shake = 1.5
+	var wobble := _tween()
+	wobble.tween_property(target, "rotation_degrees", -7.0, 0.06).set_ease(Tween.EASE_OUT)
+	wobble.tween_property(target, "rotation_degrees", 4.0, 0.1).set_trans(Tween.TRANS_SINE)
+	wobble.tween_property(target, "rotation_degrees", -2.0, 0.1).set_trans(Tween.TRANS_SINE)
+	wobble.tween_property(target, "rotation_degrees", 0.0, 0.1).set_trans(Tween.TRANS_SINE)
+	var nod := _egon.create_tween()
+	nod.tween_property(_egon, "position:x", EGON_AT.x + 2.0, 0.08)
+	nod.tween_property(_egon, "position:x", EGON_AT.x, 0.12)
+	var fade := arrow.create_tween()
+	fade.tween_interval(STUCK_TIME)
+	fade.tween_property(arrow, "modulate:a", 0.0, 0.4)
+	fade.tween_callback(arrow.queue_free)
+	hit.emit()
 
 
 # --- helpers ------------------------------------------------------------------------------------
@@ -484,13 +468,6 @@ func _sprite(texture: Texture2D, at: Vector2) -> Sprite2D:
 	sprite.texture = texture
 	sprite.centered = false
 	sprite.position = at
-	return sprite
-
-
-## Frames side by side (FIRE_SIZE each), drawn over the picture at `at`.
-func _sheet_sprite(sheet: Texture2D, at: Vector2) -> Sprite2D:
-	var sprite := _sprite(sheet, at)
-	sprite.hframes = maxi(1, floori(float(sheet.get_width()) / FIRE_SIZE))
 	return sprite
 
 
