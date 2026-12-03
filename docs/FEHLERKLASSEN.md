@@ -32,6 +32,9 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-12-03 · fix/test-fehler · `wait_until`-Lambdas hielten Objekte fest, die beim Warten freigegeben wurden (alte Szene, Irrlicht, Bombe, Fass): „Lambda capture … was freed“ in 4 Tests · neu: Lambdas, die auf das Verschwinden eines Objekts warten, halten nur dessen `get_instance_id()` und prüfen `is_instance_id_valid`
+- 2026-12-03 · fix/test-fehler · Tests riefen `_get_drag_data` direkt auf, `set_drag_preview` geht aber nur während Godot wirklich zieht: Fehler in 3 Tests · neu: Drag-Bilder nur über `BagBoard.show_drag_preview` setzen (prüft `gui_is_dragging`)
+- 2026-12-03 · fix/test-fehler · Prüftext „10 % shared … (%s)“ mit `%`-Formatierung: „% s“ galt als Formatzeichen · 1 (in Texten mit `%`-Einsetzung ein echtes Prozentzeichen als `%%` schreiben)
 - 2026-12-03 · fix/hud-low-life · `HUD._build_low_life` hängte den roten Rand an `screen`, verschob ihn aber mit `move_child` am HUD selbst: Fehler „Child is not a child of this node“ bei jedem Start, der Rand lag nicht ganz hinten · neu: `move_child` immer am selben Knoten aufrufen, an dem `add_child` stand (`screen.add_child` → `screen.move_child`)
 - 2026-12-03 · fix/rueckkauf-beute · `StashComfort.buy_back` baute jedes Teil über `owned_piece` (für Ausrüstung): zurückgekaufter Bernstein bekam `rarity`, zählte nicht mehr als Beute, der Tausch „Lager vergrößern“ ging nicht · gleiche Klasse wie `container_put` 2026-11-29: vor `owned_piece` immer `is_loot` prüfen
 

@@ -60,10 +60,13 @@ func _follow(treasure: bool) -> void:
 		check(lure.global_position.distance_to(start) < 0.01, "waits while the room is not beaten")
 		room.set("cleared", true)
 		var loot_before: int = (room.get("loot") as Array).size()
+		# By id: the lure is freed at its last spot (a lambda must not hold it).
+		var lure_id: int = lure.get_instance_id()
 		var reached: bool = await wait_until(func() -> bool:
-			if not is_instance_valid(lure):
+			if not is_instance_id_valid(lure_id):
 				return true
-			player.global_position = Vector3(lure.global_position.x + 0.5, 0, lure.global_position.z)
+			var at: Vector3 = (instance_from_id(lure_id) as Node3D).global_position
+			player.global_position = Vector3(at.x + 0.5, 0, at.z)
 			return false, 20.0)
 		check(reached, "following it, it reaches its last spot")
 		await physics_frame

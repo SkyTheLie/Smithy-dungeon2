@@ -203,7 +203,7 @@ func make_drag(source: Control, key: String, id: String, rot: bool, grab: Vector
 	preview.setup_box(icon_of(id), BagLayout.backpack_size(id), rot, grab, cell_px, color_of(id))
 	var holder := Control.new()
 	holder.add_child(preview)
-	source.set_drag_preview(holder)
+	BagBoard.show_drag_preview(source, holder)
 	AudioManager.play_sound("pickup", 1.2)
 	return {"backpack": key, "backpack_id": id, "rot": rot, "grab": grab, "size": BagLayout.backpack_size(id), "preview": preview}
 
