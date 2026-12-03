@@ -207,6 +207,9 @@ msgstr "Погиб от своей же бомбы."
 msgid "Anführer: %s"
 msgstr "Вожак: %s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "Ты на цепи! Посмотри вниз и отстрели цепь!"
+
 msgid "Angriffstempo"
 msgstr "Скорость атаки"
 
@@ -813,8 +816,8 @@ msgstr "Повернуть"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Пройдено три уровня подряд без единого удара."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Три искры следуют за тобой и стреляют"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Три искры кружат вокруг тебя, стреляют и ловят выстрелы"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Три ключа, скидка в лавке"
@@ -1062,8 +1065,8 @@ msgstr "Проклятие: враги бьют вдвое сильнее!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "Проклятие: здесь ничто не лечит!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "Искра следует за тобой и стреляет"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "Искра кружит вокруг тебя, стреляет и ловит выстрелы"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "Искра и луна жара"
@@ -1208,6 +1211,9 @@ msgstr "Синее сердце, дольше защита после удара
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "Одно синее сердце, бег быстрее"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "Толстый спутник кружит вокруг тебя и ловит выстрелы животом"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "Настоящее сердце дракона! Партнёр, ты мой лучший покупатель."
@@ -2304,6 +2310,9 @@ msgstr "Слышишь? Гудит! Деньги… э, удача гудит в
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "Я жул… э-э, продавец. Я продаю… …снаряжение! Да, точно. Снаряжение продаю."
 
+msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
+msgstr "Я люблю твоё золото, партнёр, правда, очень! Но твой склад полон: сначала освободи место, потом покупай."
+
 msgid "Ich schwitze nicht, ich… glänze geschäftlich."
 msgstr "Я не потею, я… сияю по-деловому."
 
@@ -2508,8 +2517,8 @@ msgstr "Маленькая, пахнет травами."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "Меньше, быстрее и иногда уклонение"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "Нажми на клавишу, затем на новую. Esc = отмена."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "Нажми на клавишу, затем на новую клавишу или кнопку мыши. Esc = отмена."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "Кликни по вещи в инвентаре — наденешь. Кликни по фигуре — снимешь."
@@ -2853,6 +2862,18 @@ msgstr "Мышь"
 msgid "Maus-Empfindlichkeit"
 msgstr "Чувствительность мыши"
 
+msgid "Mausrad-Klick"
+msgstr "Средняя кнопка"
+
+msgid "Maustaste"
+msgstr "Кнопка мыши"
+
+msgid "Maustaste 4"
+msgstr "Мышь 4"
+
+msgid "Maustaste 5"
+msgstr "Мышь 5"
+
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "Держи кнопку для заряда: больше и сильнее"
 
@@ -2936,6 +2957,9 @@ msgstr "Болотный мертвец"
 
 msgid "Moormutter"
 msgstr "Болотная матерь"
+
+msgid "Moppel"
+msgstr "Пухляш"
 
 msgid "Morscher Zauberstab"
 msgstr "Гнилой посох"
@@ -3230,6 +3254,9 @@ msgstr "Вправо"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "Справа твоя банка. Перетащи на неё мешочек: до 200 золота там безопасно."
+
+msgid "Rechtsklick"
+msgstr "Правый клик"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "ПКМ по предмету в инвентаре кладёт его сюда."
@@ -4836,8 +4863,8 @@ msgstr "Двадцать монет"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "Двадцать раз дёрнул рычаг. Теперь у меня есть ложка."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Две искры следуют за тобой и стреляют"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Две искры кружат вокруг тебя, стреляют и ловят выстрелы"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Две искры и урон выше"

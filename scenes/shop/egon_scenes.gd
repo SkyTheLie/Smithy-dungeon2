@@ -164,7 +164,7 @@ func run_potion_tour() -> void:
 		if not is_inside_tree():
 			return
 	_spotlight([shop._hero.get_potion_row()])
-	if not await say("potion_drink", Controls.key_name(Controls.get_key(Controls.POTION))):
+	if not await say("potion_drink", Controls.binding_name(Controls.POTION)):
 		return
 	_spotlight([])
 	_finish()

@@ -207,6 +207,9 @@ msgstr "自分の爆弾で死んだ。"
 msgid "Anführer: %s"
 msgstr "リーダー：%s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "鎖につながれた！下を見て鎖を撃ち落とせ！"
+
 msgid "Angriffstempo"
 msgstr "攻撃速度"
 
@@ -813,8 +816,8 @@ msgstr "回転"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "3階層連続でノーダメージ。"
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "火花3つがついてきて撃つ"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "3つの火花があなたの周りを回り、撃って弾を防ぐ"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "鍵3本、店で割引"
@@ -1062,8 +1065,8 @@ msgstr "呪い：敵の攻撃が2倍！"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "呪い：ここでは回復できない！"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "火花がついてきて撃つ"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "火花があなたの周りを回り、撃って弾を防ぐ"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "火花と残り火の月"
@@ -1208,6 +1211,9 @@ msgstr "青いハート1つ、被弾後の無敵が長い"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "青いハート1つ、移動が速くなる"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "太った相棒があなたの周りを回り、お腹で弾を受け止める"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "本物の竜の心臓！相棒、君は今までで最高の客だよ。"
@@ -2304,6 +2310,9 @@ msgstr "聞こえる？うなってる！金が…いや、運がうなってる
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "俺は詐欺… いや、商人だ。売ってるのは… …装備だ！そう、装備を売ってる。"
 
+msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
+msgstr "君の金貨は好きだよ、相棒、本当に、すごく！でも倉庫がいっぱいだ。まず場所を空けて、それから買ってくれ。"
+
 msgid "Ich schwitze nicht, ich… glänze geschäftlich."
 msgstr "汗じゃない、これは…商売の輝きだ。"
 
@@ -2508,8 +2517,8 @@ msgstr "小さくて薬草の香り。"
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "小さく速くなり、時々回避"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "キーをクリックして新しいキーを押す。Esc＝キャンセル。"
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "キーをクリックして、新しいキーかマウスボタンを押す。Esc＝キャンセル。"
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "インベントリの物をクリックで装備。キャラをクリックで外す。"
@@ -2853,6 +2862,18 @@ msgstr "マウス"
 msgid "Maus-Empfindlichkeit"
 msgstr "マウス感度"
 
+msgid "Mausrad-Klick"
+msgstr "ホイールクリック"
+
+msgid "Maustaste"
+msgstr "マウスボタン"
+
+msgid "Maustaste 4"
+msgstr "マウス4"
+
+msgid "Maustaste 5"
+msgstr "マウス5"
+
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "長押しでチャージ: 大きく強くなる"
 
@@ -2936,6 +2957,9 @@ msgstr "沼の死体"
 
 msgid "Moormutter"
 msgstr "沼の母"
+
+msgid "Moppel"
+msgstr "ぽっちゃり"
 
 msgid "Morscher Zauberstab"
 msgstr "朽ちた杖"
@@ -3230,6 +3254,9 @@ msgstr "右"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "右にあるのが君のカンだ。コイン袋をドラッグしな。200ゴールドまでは安全だ。"
+
+msgid "Rechtsklick"
+msgstr "右クリック"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "インベントリの物を右クリックするとここに置ける。"
@@ -4836,8 +4863,8 @@ msgstr "コイン20枚"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "レバーを二十回引いた。手に入ったのはスプーン一本。"
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "火花2つがついてきて撃つ"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "2つの火花があなたの周りを回り、撃って弾を防ぐ"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "火花2つとダメージ上昇"

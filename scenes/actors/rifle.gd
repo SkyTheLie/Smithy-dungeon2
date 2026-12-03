@@ -260,6 +260,11 @@ func _trace(from: Vector3, direction: Vector3) -> Dictionary:
 		if not hit.is_empty() and (best == null or float(hit["distance"]) < float(best_hit["distance"])):
 			best = enemy
 			best_hit = hit
+	# A boss chain holding the player (BossChain), nearer than any enemy: the bullet hits it.
+	var chain_distance: float = BossChain.ray_distance(player.get_tree(), from, direction, wall_distance)
+	if chain_distance >= 0.0 and (best == null or chain_distance < float(best_hit["distance"])):
+		BossChain.hit_segment(player.get_tree(), from, from + direction * (chain_distance + 0.3), 0.05, float(_rules.get("damage", 1.0)))
+		return {"point": from + direction * chain_distance}
 	if best != null:
 		return _hit_enemy(best, best_hit, direction)
 	var end: Vector3 = from + direction * wall_distance

@@ -207,6 +207,9 @@ msgstr "Mort à cause de ta propre bombe."
 msgid "Anführer: %s"
 msgstr "Chef : %s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "Enchaîné ! Regarde vers le bas et tire sur la chaîne !"
+
 msgid "Angriffstempo"
 msgstr "Vitesse d'attaque"
 
@@ -813,8 +816,8 @@ msgstr "Tourner"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Terminé trois étages d'affilée sans être touché."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Trois étincelles te suivent et tirent"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Trois étincelles tournent autour de toi, tirent et bloquent les tirs"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Trois clés, réduction au magasin"
@@ -1062,8 +1065,8 @@ msgstr "Une malédiction : les ennemis frappent deux fois plus fort !"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "Une malédiction : rien ne soigne ici !"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "Une étincelle te suit et tire"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "Une étincelle tourne autour de toi, tire et bloque les tirs"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "Une étincelle et une lune de braise"
@@ -1208,6 +1211,9 @@ msgstr "Un cœur bleu, plus longtemps à l'abri après un coup"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "Un cœur bleu, tu cours plus vite"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "Un gros compagnon tourne autour de toi et arrête les tirs avec son ventre"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "Un vrai cœur de dragon ! Partenaire, tu es le meilleur client que j'aie jamais eu."
@@ -2304,6 +2310,9 @@ msgstr "Tu entends ? Il bourdonne ! L'argent… euh, la chance bourdonne aussi."
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "Je suis l'escr… euh, le marchand. Je vends… …de l'équipement ! Oui, voilà. Je vends de l'équipement."
 
+msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
+msgstr "J'aime ton or, partenaire, vraiment, beaucoup ! Mais ta réserve est pleine : fais de la place d'abord, achète ensuite."
+
 msgid "Ich schwitze nicht, ich… glänze geschäftlich."
 msgstr "Je ne transpire pas, je… brille professionnellement."
 
@@ -2508,8 +2517,8 @@ msgstr "Petite, sent les herbes."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "Plus petit, plus rapide et parfois esquiver"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "Clique sur une touche, puis appuie sur la nouvelle. Échap = annuler."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "Clique sur une touche, puis appuie sur la nouvelle touche ou un bouton de la souris. Échap = annuler."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "Clique sur un objet de l'inventaire pour l'équiper. Clique sur ta silhouette pour l'enlever."
@@ -2853,6 +2862,18 @@ msgstr "Souris"
 msgid "Maus-Empfindlichkeit"
 msgstr "Sensibilité de la souris"
 
+msgid "Mausrad-Klick"
+msgstr "Clic molette"
+
+msgid "Maustaste"
+msgstr "Bouton de souris"
+
+msgid "Maustaste 4"
+msgstr "Souris 4"
+
+msgid "Maustaste 5"
+msgstr "Souris 5"
+
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "Maintiens pour charger : plus gros et plus fort"
 
@@ -2936,6 +2957,9 @@ msgstr "Cadavre des marais"
 
 msgid "Moormutter"
 msgstr "Mère des marais"
+
+msgid "Moppel"
+msgstr "Grassouillet"
 
 msgid "Morscher Zauberstab"
 msgstr "Bâton pourri"
@@ -3230,6 +3254,9 @@ msgstr "Droite"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "À droite, ta boîte. Glisse la bourse dessus ; jusqu'à 200 or, c'est en sécurité."
+
+msgid "Rechtsklick"
+msgstr "Clic droit"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Clic droit sur un objet de l'inventaire pour le poser ici."
@@ -4836,8 +4863,8 @@ msgstr "Vingt pièces"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "J'ai tiré le levier vingt fois. Maintenant, j'ai une cuillère."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Deux étincelles te suivent et tirent"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Deux étincelles tournent autour de toi, tirent et bloquent les tirs"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Deux étincelles et dégâts en hausse"

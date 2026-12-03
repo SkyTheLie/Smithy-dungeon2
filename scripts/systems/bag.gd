@@ -547,6 +547,58 @@ func put_back(place: Dictionary, count: int) -> bool:
 	return add(id, count) == 0
 
 
+## What lies in the container on place `box_index` (the key pouch), placed in its grid; [] = no
+## container there.
+func box_items(box_index: int) -> Array[Dictionary]:
+	var box: Dictionary = get_place(box_index)
+	if not ShopGoods.is_container(box):
+		return []
+	return StashContainers.items_of(box)
+
+
+## true if item `slot` of the container on place `box_index` may go with its top left onto `cell`
+## (turned `rot`): loot onto free cells or onto a stack of the same loot with room (at least one
+## of it), a piece onto free cells.
+func box_fits(box_index: int, slot: int, cell: Vector2i, rot: bool) -> bool:
+	var items: Array[Dictionary] = box_items(box_index)
+	if slot < 0 or slot >= items.size():
+		return false
+	var item: Dictionary = items[slot]
+	if is_piece(item):
+		return is_known(item) and fits_piece(item, cell, rot)
+	var id: String = String(item.get("id", ""))
+	if fit_on(cell, id, int(item.get("count", 1))) <= 0:
+		return false
+	return place_at_cell(cell) >= 0 or fits(id, cell, rot)
+
+
+## Item `slot` of the container on place `box_index` (the key pouch) out onto `cell` of the bag
+## (box_fits): loot as much as fits there, the rest stays in the container. false = nothing moved.
+func take_from_box(box_index: int, slot: int, cell: Vector2i, rot: bool) -> bool:
+	if not box_fits(box_index, slot, cell, rot):
+		return false
+	var box: Dictionary = places[box_index]
+	var items: Array[Dictionary] = box_items(box_index)
+	var item: Dictionary = items[slot]
+	var amount: int = 1
+	if is_piece(item):
+		var placed: Dictionary = item.duplicate()
+		placed.merge({"x": cell.x, "y": cell.y, "rot": rot}, true)
+		if not put_place(placed):
+			return false
+	else:
+		amount = fit_on(cell, String(item.get("id", "")), int(item.get("count", 1)))
+		if not stack_onto(cell, String(item.get("id", "")), amount, rot):
+			return false
+	if not is_piece(item) and int(item.get("count", 1)) > amount:
+		item["count"] = int(item.get("count", 1)) - amount
+	else:
+		items.remove_at(slot)
+	box["items"] = items
+	changed.emit()
+	return true
+
+
 ## Takes the whole place out (to drop it on the floor or sell it). Returns what was there.
 func take(index: int) -> Dictionary:
 	if index < 0 or index >= places.size():

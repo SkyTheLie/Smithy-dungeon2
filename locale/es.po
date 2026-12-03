@@ -207,6 +207,9 @@ msgstr "Moriste por tu propia bomba."
 msgid "Anführer: %s"
 msgstr "Cabecilla: %s"
 
+msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
+msgstr "¡Encadenado! ¡Mira hacia abajo y rompe la cadena a disparos!"
+
 msgid "Angriffstempo"
 msgstr "Velocidad de ataque"
 
@@ -813,8 +816,8 @@ msgstr "Girar"
 msgid "Drei Ebenen nacheinander ohne einen Treffer geschafft."
 msgstr "Superaste tres pisos seguidos sin recibir un golpe."
 
-msgid "Drei Funken folgen dir und schießen"
-msgstr "Tres chispas te siguen y disparan"
+msgid "Drei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Tres chispas giran a tu alrededor, disparan y frenan disparos"
 
 msgid "Drei Schlüssel, Rabatt im Laden"
 msgstr "Tres llaves, descuento en la tienda"
@@ -1062,8 +1065,8 @@ msgstr "Una maldición: ¡los enemigos golpean el doble!"
 msgid "Ein Fluch: Hier heilt nichts!"
 msgstr "Una maldición: ¡aquí nada cura!"
 
-msgid "Ein Funke folgt dir und schießt"
-msgstr "Una chispa te sigue y dispara"
+msgid "Ein Funke kreist um dich, schießt und fängt Schüsse ab"
+msgstr "Una chispa gira a tu alrededor, dispara y frena disparos"
 
 msgid "Ein Funke und ein Glutmond"
 msgstr "Una chispa y una luna de brasa"
@@ -1208,6 +1211,9 @@ msgstr "Un corazón azul, más tiempo a salvo tras un golpe"
 
 msgid "Ein blaues Herz, schneller laufen"
 msgstr "Un corazón azul, corres más rápido"
+
+msgid "Ein dicker Begleiter kreist um dich und fängt Schüsse mit seinem Bauch ab"
+msgstr "Un compañero gordo gira a tu alrededor y atrapa disparos con la barriga"
 
 msgid "Ein echtes Drachenherz! Partner, du bist der beste Kunde, den ich je hatte."
 msgstr "¡Un corazón de dragón de verdad! Socio, eres el mejor cliente que he tenido."
@@ -2304,6 +2310,9 @@ msgstr "¿Lo oyes? ¡Zumba! El dinero… eh, la suerte zumba también."
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "Soy el estaf… eh, el vendedor. Vendo… …¡equipo! Sí, eso. Vendo equipo."
 
+msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
+msgstr "¡Me gusta tu oro, socio, de verdad, mucho! Pero tu almacén está lleno: primero haz sitio, luego compra."
+
 msgid "Ich schwitze nicht, ich… glänze geschäftlich."
 msgstr "No estoy sudando, estoy… brillando por negocios."
 
@@ -2508,8 +2517,8 @@ msgstr "Pequeña, huele a hierbas."
 msgid "Kleiner, schneller und manchmal ausweichen"
 msgstr "Más pequeño, más rápido y a veces esquivas"
 
-msgid "Klick auf eine Taste, dann die neue drücken. Esc = abbrechen."
-msgstr "Haz clic en una tecla y pulsa la nueva. Esc = cancelar."
+msgid "Klick auf eine Taste, dann die neue Taste oder Maustaste drücken. Esc = abbrechen."
+msgstr "Haz clic en una tecla y pulsa la nueva tecla o botón del ratón. Esc = cancelar."
 
 msgid "Klick auf etwas im Inventar, dann ziehst du es an. Klick auf deine Figur, dann ziehst du es wieder aus."
 msgstr "Haz clic en algo del inventario para ponértelo. Clic en tu figura para quitártelo."
@@ -2853,6 +2862,18 @@ msgstr "Ratón"
 msgid "Maus-Empfindlichkeit"
 msgstr "Sensibilidad del ratón"
 
+msgid "Mausrad-Klick"
+msgstr "Clic central"
+
+msgid "Maustaste"
+msgstr "Botón del ratón"
+
+msgid "Maustaste 4"
+msgstr "Ratón 4"
+
+msgid "Maustaste 5"
+msgstr "Ratón 5"
+
 msgid "Maustaste halten zum Aufladen: größer und stärker"
 msgstr "Mantén el botón para cargar: más grande y fuerte"
 
@@ -2936,6 +2957,9 @@ msgstr "Cadáver del pantano"
 
 msgid "Moormutter"
 msgstr "Madre del pantano"
+
+msgid "Moppel"
+msgstr "Gordito"
 
 msgid "Morscher Zauberstab"
 msgstr "Bastón podrido"
@@ -3230,6 +3254,9 @@ msgstr "Derecha"
 
 msgid "Rechts steht deine Dose. Zieh den Münzsack drauf, bis 200 Gold ist es da sicher."
 msgstr "A la derecha está tu lata. Arrastra la bolsa encima; hasta 200 de oro está segura."
+
+msgid "Rechtsklick"
+msgstr "Clic derecho"
 
 msgid "Rechtsklick auf etwas im Inventar legt es hierher."
 msgstr "Clic derecho en algo del inventario para ponerlo aquí."
@@ -4836,8 +4863,8 @@ msgstr "Veinte monedas"
 msgid "Zwanzigmal am Hebel gezogen. Jetzt hab ich einen Löffel."
 msgstr "Tiré de la palanca veinte veces. Ahora tengo una cuchara."
 
-msgid "Zwei Funken folgen dir und schießen"
-msgstr "Dos chispas te siguen y disparan"
+msgid "Zwei Funken kreisen um dich, schießen und fangen Schüsse ab"
+msgstr "Dos chispas giran a tu alrededor, disparan y frenan disparos"
 
 msgid "Zwei Funken und Schaden hoch"
 msgstr "Dos chispas y más daño"
