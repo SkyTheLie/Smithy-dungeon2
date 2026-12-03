@@ -36,7 +36,7 @@ const COLOR_ROOM_SEEN := Color(0.55, 0.5, 0.48)
 const COLOR_ROOM_NEW := Color(0.2, 0.18, 0.2)
 const COLOR_ROOM_NOW := Color(0.95, 0.92, 0.85)
 
-const ICON_ITEM: Texture2D = preload("res://assets/sprites/props/chest.png")
+const ICON_ITEM: Texture2D = preload("res://assets/sprites/ui/map_item_room.png")
 const ICON_SHOP: Texture2D = preload("res://assets/sprites/ui/slot/coin.png")
 
 var dungeon: Dungeon

@@ -1,10 +1,23 @@
 class_name Fx
 extends RefCounted
-## Small pictures and effects made in code: the round pixel fireball, the enemy orb, a flash of
-## light, the explosion and the "puff" when something appears. Textures are made once and kept
+## Small pictures and effects: the player's fireball and the explosion (sheets from
+## assets/sprites/effects), balls made in code (enemy orbs, sparks, puffs), a flash of light. Textures are made once and kept
 ## (read-only cache, not game state).
 
 const FIRE_SIZE: int = 12
+## The player's fireball: 8 pictures of 32 px in a 3 × 3 sheet; the ball fills about this part of
+## a picture (the rest are sparks), so it looks as big as the old round ball.
+const FIREBALL_SHEET: Texture2D = preload("res://assets/sprites/effects/fireball.png")
+const FIREBALL_GRID: Vector2i = Vector2i(3, 3)
+const FIREBALL_FRAMES: int = 8
+const FIREBALL_FILL: float = 0.62
+## One turn of the fireball animation in seconds.
+const FIREBALL_LOOP: float = 0.55
+## The explosion: 10 pictures of 96 px in a 4 × 3 sheet, played once.
+const EXPLOSION_SHEET: Texture2D = preload("res://assets/sprites/effects/fireball_explosion.png")
+const EXPLOSION_GRID: Vector2i = Vector2i(4, 3)
+const EXPLOSION_FRAMES: int = 10
+const EXPLOSION_TIME: float = 0.55
 ## Width of the body rings on the floor (Fx.ring), in metres.
 const RING_WIDTH: float = 0.04
 
@@ -102,6 +115,24 @@ static func billboard(texture: Texture2D, world_height: float) -> Sprite3D:
 	return sprite
 
 
+## A billboard that shows one picture of a sheet (`grid` columns × rows) at a time.
+## `world_height`: the height of one picture in metres.
+static func sheet_billboard(texture: Texture2D, grid: Vector2i, world_height: float) -> Sprite3D:
+	var sprite := billboard(texture, world_height * grid.y)
+	sprite.hframes = grid.x
+	sprite.vframes = grid.y
+	return sprite
+
+
+## The player's burning fireball (animated, loops). `ball_height`: how big the ball looks.
+static func fireball(ball_height: float) -> Sprite3D:
+	var sprite := sheet_billboard(FIREBALL_SHEET, FIREBALL_GRID, ball_height / FIREBALL_FILL)
+	sprite.frame = randi() % FIREBALL_FRAMES
+	var tween := sprite.create_tween().set_loops()
+	tween.tween_method(func(f: float) -> void: sprite.frame = int(f) % FIREBALL_FRAMES, 0.0, float(FIREBALL_FRAMES) - 0.01, FIREBALL_LOOP)
+	return sprite
+
+
 ## Soft glow around something bright (fireball, torch flame): a camera-facing square with a round,
 ## stepped (pixel-look) light spot, added on top of what is behind it. `size` in metres.
 ## (Real glow of the WorldEnvironment is almost invisible in GL Compatibility for unshaded sprites.)
@@ -170,17 +201,14 @@ static func flash(parent: Node3D, at: Vector3, color: Color, energy: float, ligh
 	tween.tween_callback(light.queue_free)
 
 
-## Fireball explosion: a growing, fading ball and a flash.
+## Explosion: the explosion sheet played once (fire ring, then smoke) and a flash. At its widest
+## it is about 2.4 × `radius` across, like the old growing ball.
 static func explosion(parent: Node3D, at: Vector3, radius: float) -> void:
-	var sprite := billboard(ball_texture("fire"), radius * 0.6)
-	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sprite.transparent = true
-	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	var sprite := sheet_billboard(EXPLOSION_SHEET, EXPLOSION_GRID, radius * 3.2)
 	parent.add_child(sprite)
-	sprite.global_position = at + Vector3(0, radius * 0.4, 0)
+	sprite.global_position = at + Vector3(0, radius * 1.1, 0)
 	var tween := sprite.create_tween()
-	tween.tween_property(sprite, "scale", Vector3.ONE * 4.0, 0.3).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(sprite, "modulate:a", 0.0, 0.35)
+	tween.tween_method(func(f: float) -> void: sprite.frame = mini(int(f), EXPLOSION_FRAMES - 1), 0.0, float(EXPLOSION_FRAMES), EXPLOSION_TIME)
 	tween.tween_callback(sprite.queue_free)
 	flash(parent, at + Vector3(0, 0.8, 0), Color(1, 0.6, 0.25), 5.0, radius * 3.0, 0.4)
 
