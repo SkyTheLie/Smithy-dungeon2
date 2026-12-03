@@ -21,6 +21,9 @@ func run() -> void:
 	check(script("res://scripts/systems/stash_comfort.gd").call("buy_back", 0), "buy back the newest sale")
 	check_eq(int(meta.call("box")), before - price, "for the same price")
 	check((meta.call("stash") as Array).any(func(p: Dictionary) -> bool: return p.get("id") == "rat_fur"), "the fur is back in the stash")
+	for piece: Dictionary in meta.call("stash"):
+		check(meta.call("is_loot", piece), "the bought-back fur is loot again, not gear")
+	_amber_back_for_trade(meta)
 	check_eq((script("res://scripts/systems/stash_comfort.gd").call("sold_today") as Array).size(), int(script("res://scripts/systems/stash_comfort.gd").get("BUY_BACK_PLACES")) - 1, "that sale is gone from the list")
 	meta.call("write_value", "box", 0)
 	check(not script("res://scripts/systems/stash_comfort.gd").call("buy_back", 0), "no gold: no buying back")
@@ -35,3 +38,34 @@ func run() -> void:
 	await process_frame
 	meta.call("admin_next_day")
 	check((script("res://scripts/systems/stash_comfort.gd").call("sold_today") as Array).is_empty(), "a new day forgets the sales")
+
+
+## Sold amber by mistake and bought it back: the bigger stash (ruby + amber) still works; an old
+## save with the amber stored as gear is repaired when it is read.
+func _amber_back_for_trade(meta: Script) -> void:
+	var comfort: Script = script("res://scripts/systems/stash_comfort.gd")
+	var trades: Script = script("res://scripts/systems/trades.gd")
+	var box: int = meta.call("box")
+	meta.call("write_value", "box", 1000)
+	meta.call("admin_give_loot", "ruby")
+	meta.call("admin_give_loot", "amber")
+	var at: int = -1
+	var own: Array = meta.call("stash")
+	for i in own.size():
+		if (own[i] as Dictionary).get("id") == "amber":
+			at = i
+	meta.call("sell", at)
+	check(not trades.call("can_trade", "lager_gross"), "amber sold: no bigger stash")
+	check(comfort.call("buy_back", 0), "amber bought back")
+	check(trades.call("can_trade", "lager_gross"), "bought-back amber counts for the trade")
+	# An old save: the amber lies there as gear.
+	own = meta.call("stash")
+	for piece: Dictionary in own:
+		if piece.get("id") == "amber":
+			piece["rarity"] = 1
+	meta.call("write_value", "stash", own)
+	meta.call("save_game")
+	check(not trades.call("can_trade", "lager_gross"), "amber stored as gear does not count")
+	meta.call("reload")
+	check(trades.call("can_trade", "lager_gross"), "reading the save repairs it")
+	meta.call("write_value", "box", box)

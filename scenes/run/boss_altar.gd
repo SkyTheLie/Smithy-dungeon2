@@ -572,7 +572,7 @@ func _land() -> void:
 	AudioManager.play_sound("boss_land", 0.8)
 	player.shake(0.8)
 	Fx.explosion(dungeon.effects, spot, 2.5)
-	AudioManager.play_music(String(settings.get("music_fight", "boss")))
+	AudioManager.play_music(AudioManager.boss_music(dungeon.end_boss_id, String(settings.get("music_fight", "boss"))))
 	var boss: Enemy = dungeon.start_boss_fight(spot)
 	if boss:
 		boss.set_physics_process(false)

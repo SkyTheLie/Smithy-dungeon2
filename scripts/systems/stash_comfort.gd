@@ -94,7 +94,10 @@ static func buy_back(index: int) -> bool:
 		return false
 	MetaState.write_value("box", MetaState.box() - gold)
 	var own: Array[Dictionary] = MetaState.stash()
-	own.append(MetaState.owned_piece(list[index]["piece"]))
+	# Loot comes back as loot (with its count); owned_piece is for gear and would make it a piece
+	# with a rarity that no trade or sale counts as loot any more.
+	var piece: Dictionary = list[index]["piece"]
+	own.append(piece.duplicate(true) if MetaState.is_loot(piece) else MetaState.owned_piece(piece))
 	MetaState.write_stash(own)
 	list.remove_at(index)
 	MetaState.write_value("sold_today", list)

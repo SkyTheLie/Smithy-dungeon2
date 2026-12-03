@@ -958,7 +958,7 @@ func _enter_room(cell: Vector2i) -> void:
 			var toward_player: Vector3 = (player.global_position - room.position) * Vector3(1, 0, 1)
 			boss = spawn_enemy(boss_id, room.position - toward_player.normalized() * 3.5)
 			boss_appeared.emit(boss)
-			AudioManager.play_music("boss")
+			AudioManager.play_music(AudioManager.boss_music(boss_id, "boss"))
 		_:
 			room.cleared = true
 

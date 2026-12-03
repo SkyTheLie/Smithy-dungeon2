@@ -32,6 +32,8 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-12-03 · fix/rueckkauf-beute · `StashComfort.buy_back` baute jedes Teil über `owned_piece` (für Ausrüstung): zurückgekaufter Bernstein bekam `rarity`, zählte nicht mehr als Beute, der Tausch „Lager vergrößern“ ging nicht · gleiche Klasse wie `container_put` 2026-11-29: vor `owned_piece` immer `is_loot` prüfen
+
 - 2026-12-02 · feature/lexikon-leben · Lexikon zeigte `hp` aus `enemies.json`, das Spiel rechnet × Ebene × Dungeon: Spieler hielt den Schaden für falsch · neu: Anzeigen von Spielwerten rechnen wie das Spiel (gleiche Faktoren) oder sagen „Grund-“
 - 2026-12-02 · feature/seitenverhaeltnis-dpi · `sed -i` in Git Bash schrieb eine CRLF-Datei mit LF zurück, die ganze Datei stand im Diff · neu: CRLF-Dateien nicht mit `sed -i` ändern, sondern mit dem Edit-Werkzeug (danach `file <datei>` prüfen)
 - 2026-12-02 · feature/seitenverhaeltnis-dpi · Einstellungen, Reiter Steuerung war 435 px hoch (Bildschirm 360), unbemerkt, weil nur das Hauptmenü auf Höhe geprüft wurde · neu: Seiten mit wachsenden Listen scrollen in fester Höhe; Test prüft jeden Reiter gegen die Projekt-Höhe
