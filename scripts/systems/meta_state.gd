@@ -1751,12 +1751,31 @@ static func _grow_old_stash_rows() -> void:
 		_config.set_value(SECTION, "stash_extra_rows", rows)
 
 
+## Older saves: loot bought back from Egon came back as gear (a "rarity", count 1) and no longer
+## counted as loot (trades, selling). Such pieces (a loot id that is no gear) become loot again.
+static func _repair_bought_back_loot() -> void:
+	var own: Array = _config.get_value(SECTION, "stash", [])
+	var changed: bool = false
+	for entry: Variant in own:
+		if not entry is Dictionary:
+			continue
+		var piece: Dictionary = entry
+		var id: String = String(piece.get("id", ""))
+		if piece.has("rarity") and not Content.material(id).is_empty() and Content.gear_item(id).is_empty():
+			piece.erase("rarity")
+			piece.erase("type")
+			changed = true
+	if changed:
+		_config.set_value(SECTION, "stash", own)
+
+
 static func _load() -> ConfigFile:
 	if _config == null:
 		_config = ConfigFile.new()
 		_config.load(path_of(slot()))
 		_move_old_gold()
 		_grow_old_stash_rows()
+		_repair_bought_back_loot()
 	return _config
 
 

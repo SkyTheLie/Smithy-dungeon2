@@ -186,17 +186,33 @@ func spatial_count() -> int:
 
 
 ## Starts a piece from "music" (the same piece keeps running). "" = silence.
+## An entry can be a list of files: one is picked at random each time the piece starts.
 func play_music(id: String) -> void:
 	if id == _music_id and _music_player.playing:
 		return
 	_music_id = id
 	_music_player.stop()
 	set_music_intensity(1.0)
-	var stream: AudioStream = _get_stream(String((_config.get("music", {}) as Dictionary).get(id, "")), id)
+	var entry: Variant = (_config.get("music", {}) as Dictionary).get(id, "")
+	var path: String = ""
+	if entry is Array:
+		var files: Array = entry
+		if not files.is_empty():
+			path = String(files[randi() % files.size()])
+	else:
+		path = String(entry)
+	var stream: AudioStream = _get_stream(path, id)
 	if stream == null:
 		return
 	_music_player.stream = _with_loop(stream)
 	_music_player.play()
+
+
+## The music id for a boss fight: its own piece "boss_<boss id>" if audio.json has one,
+## otherwise `fallback` (e.g. "boss").
+func boss_music(boss_id: String, fallback: String) -> String:
+	var own: String = "boss_" + boss_id
+	return own if (_config.get("music", {}) as Dictionary).has(own) else fallback
 
 
 ## Boss phases: the music plays a little faster and higher (1.0 = normal). Reset by every new
