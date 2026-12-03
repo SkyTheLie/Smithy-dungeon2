@@ -31,7 +31,7 @@ func _rerolls() -> void:
 	meta.call("write_value", "level", 10)
 	var shared: Array = goods.call("rarity_weights", 2)
 	check(_near(shared, [[1, 55.0], [2, 25.0 + 10.0 * 25.0 / 35.0], [3, 10.0 + 10.0 * 10.0 / 35.0]]),
-			"level 10, third pull: 10 % shared out like the chances of R2 and R3 (%s)" % [shared])
+			"level 10, third pull: 10 %% shared out like the chances of R2 and R3 (%s)" % [shared])
 	check(is_equal_approx(_sum(shared), 100.0), "together 100 %")
 	meta.call("write_value", "level", 30)
 	var lowest: Array = goods.call("rarity_weights", 20)

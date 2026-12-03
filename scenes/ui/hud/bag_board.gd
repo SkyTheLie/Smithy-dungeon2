@@ -254,7 +254,7 @@ func _get_drag_data(at: Vector2) -> Variant:
 	# Godot moves the preview's root with the mouse; the picture is its child, shifted by grab.
 	var holder := Control.new()
 	holder.add_child(preview)
-	set_drag_preview(holder)
+	BagBoard.show_drag_preview(self, holder)
 	AudioManager.play_sound("pickup", 1.4)
 	# "split": Shift held at the start = ask how many on the drop (SplitMenu).
 	return {"bag_index": index, "id": String(place["id"]), "piece": place.duplicate(), "rot": bool(place["rot"]), "grab": grab,
@@ -366,6 +366,16 @@ static func rotate_drag(viewport: Viewport) -> bool:
 		(preview as DragPreview).turn(bool(drag["rot"]), drag["grab"])
 	AudioManager.play_sound("pickup", 1.6)
 	return true
+
+
+## Sets `holder` as the drag picture of `source`, but only while Godot really drags (it does
+## during _get_drag_data); otherwise (a test calling _get_drag_data) it is thrown away.
+static func show_drag_preview(source: Control, holder: Control) -> void:
+	var viewport: Viewport = source.get_viewport()
+	if viewport and viewport.gui_is_dragging():
+		source.set_drag_preview(holder)
+	else:
+		holder.queue_free()
 
 
 ## The picture of a drag (data "preview") takes cell size `cell` (the grid under the mouse).

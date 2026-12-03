@@ -284,7 +284,7 @@ static func make_drag(source: Control, from: String, index: int, piece: Dictiona
 	preview.setup_box(ShopSlot.icon_of_piece(piece), ShopGoods.piece_size(piece), rot, grab, px, Rarity.color(ShopSlot.rarity_of(piece)))
 	var holder := Control.new()
 	holder.add_child(preview)
-	source.set_drag_preview(holder)
+	BagBoard.show_drag_preview(source, holder)
 	AudioManager.play_sound("pickup", 1.4)
 	# "split": Shift held at the start = ask how many on the drop (StackSplit).
 	return {"from": from, "index": index, "piece": piece, "rot": rot, "grab": grab, "size": ShopGoods.piece_size(piece), "preview": preview,
