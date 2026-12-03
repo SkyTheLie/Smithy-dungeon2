@@ -24,6 +24,10 @@ extends Node3D
 ## "look": "vent" = a small hole in the floor (Flammen-Loch): with a "cycle" [off, on] it smokes
 ## and hisses just before, then a column of fire shoots up for the "on" seconds (roar, light) and
 ## goes out again. Hurts only while the flame burns.
+## "textures" [paths]: pictures of the trap seen from above (PixelLab, assets/sprites/traps/); each
+## trap picks one at random and lies turned by 0/90/180/270 degrees, so traps of one kind differ.
+## Glowing traps glow out of their picture. A vent uses it as its grate, a snare as its open
+## picture and "texture_shut" once it snapped. Without "textures" the trap is a plain coloured patch.
 ## Built in code, no scene. Timers run with _process, so they stop while the game is paused.
 
 const SPIKE_ROWS: int = 3
@@ -49,6 +53,16 @@ var life: float = 0.0
 var _sprung: bool = false
 var _spent: bool = false
 var _teeth: Node3D
+## The picture this trap shows (one of data "textures"), null = plain colour.
+var _picture: Texture2D
+## How strongly data "glow" is used: a picture glows out of itself and needs much less than a
+## plain colour patch (else it turns white).
+var _glow_scale: float = 1.0
+## Glow of a picture trap compared with a plain patch.
+const PICTURE_GLOW: float = 0.18
+## Snare with pictures: the flat picture on the floor (open, then shut).
+var _snare_mat: StandardMaterial3D
+var _snare_plane: MeshInstance3D
 ## The player's own trap: hurts enemies, never the player.
 var from_player: bool = false
 ## Damage of the player's shot that laid it (touch_enemy multiplies it).
@@ -90,6 +104,7 @@ func _ready() -> void:
 	var color := Color(float(color_values[0]), float(color_values[1]), float(color_values[2]))
 	if data.has("decor") and not is_hidden():
 		_build_decor(data["decor"])
+	_picture = _pick_picture()
 	if holds():
 		_build_snare(color)
 		return
@@ -102,7 +117,13 @@ func _ready() -> void:
 	patch.mesh = plane
 	_floor_mat = StandardMaterial3D.new()
 	_floor_mat.albedo_color = color.darkened(0.45) if has_cycle() else color
-	if is_crack():
+	if _picture:
+		_floor_mat.albedo_texture = _picture
+		_floor_mat.albedo_color = Color.WHITE
+		_floor_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		_floor_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		patch.rotation.y = PI / 2.0 * randi_range(0, 3)
+	elif is_crack():
 		_floor_mat.albedo_texture = crack_texture()
 		_floor_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 		_floor_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
@@ -116,6 +137,12 @@ func _ready() -> void:
 		_floor_mat.emission_enabled = true
 		_floor_mat.emission = color
 		_floor_mat.emission_energy_multiplier = glow
+		if _picture:
+			# The picture itself glows (its bright parts most), not a flat colour.
+			_floor_mat.emission = Color.WHITE
+			_floor_mat.emission_texture = _picture
+			_glow_scale = PICTURE_GLOW
+			_floor_mat.emission_energy_multiplier = glow * _glow_scale
 	if slides():
 		_floor_mat.roughness = 0.05
 		_floor_mat.metallic = 0.35
@@ -127,6 +154,33 @@ func _ready() -> void:
 		_build_spikes(color)
 	elif is_crack():
 		_glow_crack()
+
+
+## One of data "textures" at random (null if there are none or it cannot be loaded).
+func _pick_picture() -> Texture2D:
+	var paths: Array = data.get("textures", [])
+	if paths.is_empty():
+		return null
+	return load(String(paths[randi() % paths.size()])) as Texture2D
+
+
+## A flat picture lying on the floor, `side` metres wide, turned by 0/90/180/270 degrees.
+func _floor_picture(texture: Texture2D, side: float) -> StandardMaterial3D:
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(side, side)
+	var mesh := MeshInstance3D.new()
+	mesh.mesh = plane
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = texture
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	mesh.material_override = material
+	mesh.position.y = 0.02
+	mesh.rotation.y = PI / 2.0 * randi_range(0, 3)
+	add_child(mesh)
+	if _snare_plane == null and holds():
+		_snare_plane = mesh
+	return material
 
 
 func has_cycle() -> bool:
@@ -204,6 +258,7 @@ func touch_enemy(enemy: Enemy) -> bool:
 		AudioManager.play_sound("blocked", 0.6)
 		if _teeth:
 			create_tween().tween_property(_teeth, "scale", Vector3(0.35, 1.3, 0.35), 0.08)
+		_show_shut()
 		var fade := create_tween()
 		fade.tween_interval(float(data.get("hold", 1.0)) + 0.4)
 		fade.tween_property(self, "scale", Vector3(0.01, 0.01, 0.01), FADE_TIME)
@@ -246,6 +301,7 @@ func spring(player: Player) -> void:
 	if _teeth:
 		var snap := create_tween()
 		snap.tween_property(_teeth, "scale", Vector3(0.35, 1.3, 0.35), 0.08)
+	_show_shut()
 	var fade := create_tween()
 	fade.tween_interval(float(data.get("hold", 1.0)) + 0.4)
 	fade.tween_property(self, "scale", Vector3(0.01, 0.01, 0.01), FADE_TIME)
@@ -274,11 +330,20 @@ func _process(delta: float) -> void:
 	elif has_cycle():
 		_move_spikes()
 	elif _floor_mat.emission_enabled:
-		_floor_mat.emission_energy_multiplier = float(data.get("glow", 0.0)) * (0.8 + 0.2 * sin(_time * 2.5))
+		_floor_mat.emission_energy_multiplier = float(data.get("glow", 0.0)) * _glow_scale * (0.8 + 0.2 * sin(_time * 2.5))
 
 
 ## A dark round hole with a glowing rim, and the (hidden) flame column above it.
 func _build_vent(color: Color) -> void:
+	if _picture:
+		# The grate picture; it glows from below (emission of its picture).
+		_floor_mat = _floor_picture(_picture, size * 1.1)
+		_floor_mat.emission_enabled = true
+		_floor_mat.emission = color
+		_floor_mat.emission_texture = _picture
+		_floor_mat.emission_energy_multiplier = 0.1
+		_build_flame(color)
+		return
 	var hole := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
 	disc.top_radius = size * 0.32
@@ -305,6 +370,11 @@ func _build_vent(color: Color) -> void:
 	rim.scale = Vector3(1.0, 0.25, 1.0)
 	rim.position.y = 0.02
 	add_child(rim)
+	_build_flame(color)
+
+
+## The flame column above the vent (hidden until it burns).
+func _build_flame(color: Color) -> void:
 	_flame = Node3D.new()
 	add_child(_flame)
 	var parts: Array[float] = [0.55, 0.45, 0.32]
@@ -362,6 +432,20 @@ func _vent_sound(voice: Dictionary, volume_db: float) -> void:
 	if camera == null or camera.global_position.distance_to(global_position) > 14.0:
 		return
 	AudioManager.play_stream_at(SoundSynth.make(voice, "vent"), global_position + Vector3(0, 0.5, 0), self, randf_range(0.9, 1.1), volume_db)
+
+
+## A snare with pictures snapped: its shut picture (data "texture_shut"), with a little jolt.
+func _show_shut() -> void:
+	if _snare_mat == null:
+		return
+	var shut := load(String(data.get("texture_shut", ""))) as Texture2D
+	if shut:
+		_snare_mat.albedo_texture = shut
+		_snare_mat.albedo_color = Color.WHITE
+	if _snare_plane:
+		var jolt := create_tween()
+		jolt.tween_property(_snare_plane, "position:y", 0.12, 0.05)
+		jolt.tween_property(_snare_plane, "position:y", 0.02, 0.08)
 
 
 ## Used up: harmless and hidden.
@@ -425,6 +509,12 @@ func _land_decor() -> void:
 
 ## A snare: a flat dark ring on the floor with a circle of teeth standing up (they snap together).
 func _build_snare(color: Color) -> void:
+	if _picture:
+		_snare_mat = _floor_picture(_picture, size * 1.15)
+		if is_hidden():
+			_snare_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			_snare_mat.albedo_color = Color(0.75, 0.75, 0.75, 0.55)
+		return
 	var plate := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
 	disc.top_radius = size * 0.45
@@ -459,9 +549,10 @@ func _build_snare(color: Color) -> void:
 
 ## Cracks: closed = dark, a flicker just before they open, open = bright glow.
 func _glow_crack() -> void:
-	var glow: float = float(data.get("glow", 1.0))
+	var glow: float = float(data.get("glow", 1.0)) * _glow_scale
 	_floor_mat.emission_enabled = true
-	_floor_mat.emission = _floor_mat.albedo_color
+	if _picture == null:
+		_floor_mat.emission = _floor_mat.albedo_color
 	if not has_cycle() or is_dangerous():
 		_floor_mat.emission_energy_multiplier = glow * (0.85 + 0.15 * sin(_time * 9.0))
 		_floor_mat.albedo_color.v = 1.0
