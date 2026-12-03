@@ -4,9 +4,8 @@
 - Gegner laufen geradeaus auf den Spieler zu, ohne Wegfindung; hinter Steinen können sie hängen bleiben.
 - Gegner-Bilder sind Seitenansichten aus Smithy (kein Bild von vorne/hinten).
 - Die Grafik wurde noch nicht im Spiel angesehen, nur headless getestet. Beim ersten Start auf Größen achten (Gegner, Fackeln, Sockel, Texte auf dem Boden).
-- Platzhalter: Feuerball, Gegner-Kugel und Explosion sind im Code gezeichnete Kreise (`Fx`). Bombe = Smithy-Icon „Rauchbombe“, Herz = Arena-Herz, Item-Raum-Symbol = Truhe.
+- Gegner-Kugeln, Funken und Puffs sind im Code gezeichnete Kreise (`Fx`), mit Absicht: Farbe/Form zeigen die Angriffsart.
 - Kein Gamepad.
-- Beute: „Flughaut“ (Fledermaus) nutzt das Leder-Bild aus Smithy, es gibt kein Bild eines Fledermausflügels.
 - Wer einen Run über Pause → Hauptmenü verlässt, verliert das Gold aus dem Dungeon-Shop (wie beim Tod); das Gold zu Hause bleibt in der Dose.
 - Das Repository hat gemischte Zeilenenden (LF/CRLF, von Dungeon Smithy geerbt). Geänderte Dateien behalten ihre Zeilenenden; eine `.gitattributes` zum Vereinheitlichen wäre ein eigener Schritt.
 - Waffen: Feuerlanze (Strahl) und Pulverhandschuh (Bomben) verdrängen noch die Hauptwaffe (z. B. das Schwert des Kriegers), weil der Modus Strahl > Bombe > Nahkampf > Feuer gilt. Abhilfe: weitere Waffen-Kreuzungen wie der Feuerhieb, Vorschläge in `docs/SYNERGIEN.md`. Die Kriegsaxt hat in der Hand nur das Bild des Axtkopfs.
