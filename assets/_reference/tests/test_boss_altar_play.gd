@@ -50,7 +50,7 @@ func _scene() -> void:
 	var end_boss: String = String(script("res://scripts/core/content.gd").call("end_boss", ""))
 	check(not end_boss.is_empty(), "the first dungeon has an end boss")
 	check_eq(String(boss.get("id")), end_boss, "the end boss of the dungeon lands")
-	check_eq(audio.call("get_music_id"), "boss_rock", "the fight music starts at the landing")
+	check_eq(audio.call("get_music_id"), "boss_" + end_boss, "the end boss's own fight music starts at the landing")
 	check(hud.visible, "the HUD is back")
 	check(not boss.is_physics_processing(), "the boss waits while its life bar fills")
 	check(await wait_until(func() -> bool: return player.get("controls_enabled"), 2.0), "then the player may move")
