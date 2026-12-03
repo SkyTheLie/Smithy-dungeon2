@@ -19,7 +19,13 @@ const BLINK_TIME: float = 0.6
 ## Colour of the words below the targets, normal and under the mouse.
 const WORD_COLOR := Color(1.0, 0.86, 0.55)
 const WORD_HOVER := Color(1.0, 1.0, 0.92)
-const WORD_SIZE: int = 14
+const WORD_SIZE: int = 13
+## The small wooden plaque under each target: wood, its brass rim (brighter under the mouse) and the
+## gap to the target's feet.
+const SIGN_WOOD := Color(0.2, 0.13, 0.08, 0.92)
+const SIGN_RIM := Color(0.62, 0.45, 0.22)
+const SIGN_RIM_HOVER := Color(1.0, 0.82, 0.45)
+const SIGN_GAP: float = 1.0
 
 ## true = start in the cave hall (back from a run or after a language change). A menu flag of this
 ## program start, not game state.
@@ -45,9 +51,9 @@ var _black: ColorRect
 @onready var _language_select: LanguageSelect = %LanguageSelect
 ## The achievements page (button Erfolge), built in code next to the Lexikon.
 var _achievements_window: AchievementsWindow
-## The menu buttons in the order of the targets (TitleBackdrop.TARGET_FEET), and their words.
+## The menu buttons in the order of the targets (TitleBackdrop.TARGET_FEET), and their signs.
 var _buttons: Array[Button] = []
-var _words: Array[Label] = []
+var _signs: Array[PanelContainer] = []
 
 
 func _ready() -> void:
@@ -104,7 +110,7 @@ func _process(_delta: float) -> void:
 		_place_buttons()
 
 
-## Each button covers its target and the word below it (wherever the camera shows the target).
+## Each button covers its target and the plaque below it (wherever the camera shows the target).
 func _place_buttons() -> void:
 	for i in _buttons.size():
 		var button: Button = _buttons[i]
@@ -112,33 +118,52 @@ func _place_buttons() -> void:
 		var rect: Rect2 = _backdrop.target_rect(i)
 		var top_left: Vector2 = _to_screen(_backdrop.to_view(rect.position))
 		var bottom_right: Vector2 = _to_screen(_backdrop.to_view(rect.end))
-		var word: Label = _words[i]
-		word.reset_size()
-		var width: float = maxf(bottom_right.x - top_left.x, word.size.x)
+		var plaque: PanelContainer = _signs[i]
+		plaque.reset_size()
+		var width: float = maxf(bottom_right.x - top_left.x, plaque.size.x)
 		var middle: float = (top_left.x + bottom_right.x) / 2.0
 		button.position = Vector2(middle - width / 2.0, top_left.y)
-		button.size = Vector2(width, bottom_right.y - top_left.y + word.size.y)
-		word.position = Vector2((width - word.size.x) / 2.0, bottom_right.y - top_left.y)
+		button.size = Vector2(width, bottom_right.y - top_left.y + SIGN_GAP + plaque.size.y)
+		plaque.position = Vector2(roundf((width - plaque.size.x) / 2.0), bottom_right.y - top_left.y + SIGN_GAP)
 
 
-## The word of a menu button goes below its target (the button itself shows nothing, it is only
-## the place to click); it lights up while the mouse is over it.
+## The word of a menu button goes on a small wooden plaque below its target (the button itself shows
+## nothing, it is only the place to click); the word lights up while the mouse is over it.
 func _build_word(button: Button, index: int) -> void:
+	var plaque := PanelContainer.new()
+	plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var wood := StyleBoxFlat.new()
+	wood.bg_color = SIGN_WOOD
+	wood.border_color = SIGN_RIM
+	wood.set_border_width_all(1)
+	wood.set_corner_radius_all(2)
+	wood.content_margin_left = 5
+	wood.content_margin_right = 5
+	wood.content_margin_top = 0
+	wood.content_margin_bottom = 1
+	wood.shadow_color = Color(0, 0, 0, 0.45)
+	wood.shadow_size = 2
+	wood.shadow_offset = Vector2(1, 1)
+	plaque.add_theme_stylebox_override("panel", wood)
 	var word := Label.new()
+	word.name = "Word"
 	word.text = button.text
 	button.text = ""
 	word.add_theme_font_size_override("font_size", WORD_SIZE)
-	word.add_theme_constant_override("outline_size", 5)
+	word.add_theme_constant_override("outline_size", 4)
 	word.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.03))
 	word.add_theme_color_override("font_color", WORD_COLOR)
 	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(word)
-	_words.append(word)
+	plaque.add_child(word)
+	button.add_child(plaque)
+	_signs.append(plaque)
 	button.mouse_entered.connect(func() -> void:
 			word.add_theme_color_override("font_color", WORD_HOVER)
+			wood.border_color = SIGN_RIM_HOVER
 			_backdrop.highlight_target(index, true))
 	button.mouse_exited.connect(func() -> void:
 			word.add_theme_color_override("font_color", WORD_COLOR)
+			wood.border_color = SIGN_RIM
 			_backdrop.highlight_target(index, false))
 
 

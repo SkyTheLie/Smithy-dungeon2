@@ -11,7 +11,8 @@ extends SubViewport
 ## `shoot(index)`: an arrow flies from below (the player) to that target and sticks in it: thunk,
 ## the target wobbles, Egon nods, then `hit`.
 ## Every movement is a tween, particles or _process, so it runs at the full frame rate.
-## Pictures: PixelLab, assets/ui/title_cave/ (counter.png = the front of the counter and the goods
+## Pictures: PixelLab, assets/ui/title_cave/; Egon is his shop picture (npcs/black_market_dealer.png)
+## (counter.png = the front of the counter and the goods
 ## on it, cut out of inside.png so Egon can stand behind it).
 
 ## Emitted when the arrow of `shoot()` sticks in its target.
@@ -23,7 +24,9 @@ enum Stage { CAVE, WALKING, INSIDE }
 
 const OUTSIDE: Texture2D = preload("res://assets/ui/title_cave/outside.png")
 const INSIDE: Texture2D = preload("res://assets/ui/title_cave/inside.png")
-const EGON: Texture2D = preload("res://assets/ui/title_cave/egon.png")
+## Egon as he stands in his shop (same picture, same size: 3 times).
+const EGON: Texture2D = preload("res://assets/sprites/npcs/black_market_dealer.png")
+const EGON_SCALE: float = 3.0
 const COUNTER: Texture2D = preload("res://assets/ui/title_cave/counter.png")
 const ARROW: Texture2D = preload("res://assets/ui/title_cave/arrow.png")
 const TARGETS: Array[Texture2D] = [
@@ -52,23 +55,25 @@ const BAT_PAUSE_MAX: float = 9.0
 
 ## --- inside ---
 ## Egon's picture (top left) behind the counter, and where the counter picture goes over him.
-const EGON_AT := Vector2(414, 150)
+const EGON_AT := Vector2(390, 118)
 const COUNTER_AT := Vector2(384, 196)
 const LANTERNS: Array[Vector2] = [Vector2(98, 112), Vector2(377, 84), Vector2(292, 144)]
 const CAMPFIRE := Vector2(328, 296)
 ## Back of the tunnel: the camera comes from there into the hall.
 const TUNNEL := Vector2(255, 150)
 const ARRIVE_ZOOM: float = 1.5
-## Feet of the six targets: Weiter, Neues Spiel, Lexikon, Erfolge, Einstellungen, Beenden.
+## Feet of the six targets: Weiter, Neues Spiel, Lexikon, Erfolge, Einstellungen, Beenden; two
+## rows like a shooting range. The target pictures are drawn twice as big.
 const TARGET_FEET: Array[Vector2] = [
-	Vector2(122, 236), Vector2(190, 239), Vector2(258, 242),
-	Vector2(138, 300), Vector2(206, 306), Vector2(270, 312),
+	Vector2(84, 248), Vector2(158, 250), Vector2(232, 252),
+	Vector2(112, 344), Vector2(188, 346), Vector2(264, 348),
 ]
+const TARGET_SCALE: float = 2.0
 ## The part of the 640x360 view that must stay on screen when the window is narrower than 16:9
 ## (targets, Egon, the cave mouth): MainMenu cuts the picture around it, not just in the middle.
-const KEEP_VIEW_LEFT: float = 76.0
+const KEEP_VIEW_LEFT: float = 28.0
 const KEEP_VIEW_RIGHT: float = 500.0
-## The bullseye, from the top of a target picture.
+## The bullseye, from the top of a target picture (in its own pixels).
 const BULLSEYE_Y: float = 13.0
 ## Where the arrows come from: the player, below the screen.
 const BOW := Vector2(344, 430)
@@ -366,6 +371,7 @@ func _build_inside() -> void:
 	_inside.add_child(_fire_glow)
 	_inside.add_child(_make_flame_sparks(CAMPFIRE + Vector2(0, -10), 8))
 	_egon = _sprite(EGON, EGON_AT)
+	_egon.scale = Vector2.ONE * EGON_SCALE
 	_inside.add_child(_egon)
 	# Egon breathes: up a pixel, down again.
 	var breathe := _egon.create_tween().set_loops()
@@ -380,6 +386,7 @@ func _build_inside() -> void:
 		# Drawn with its feet on TARGET_FEET, so it wobbles about its feet.
 		target.offset = Vector2(-floorf(texture.get_width() / 2.0), -texture.get_height())
 		target.position = TARGET_FEET[i]
+		target.scale = Vector2.ONE * TARGET_SCALE
 		_targets.append(target)
 		_inside.add_child(target)
 
@@ -399,7 +406,7 @@ func highlight_target(index: int, on: bool) -> void:
 ## Top-left and size of a target picture in picture coordinates.
 func target_rect(index: int) -> Rect2:
 	var texture: Texture2D = _targets[index].texture
-	return Rect2(TARGET_FEET[index] + _targets[index].offset, texture.get_size())
+	return Rect2(TARGET_FEET[index] + _targets[index].offset * TARGET_SCALE, texture.get_size() * TARGET_SCALE)
 
 
 ## An arrow flies from the player into target `index` and sticks; returns shortly after the hit
@@ -411,7 +418,7 @@ func shoot(index: int) -> void:
 	if stage != Stage.INSIDE:
 		skip()
 	var target: Sprite2D = _targets[index]
-	var aim: Vector2 = target_rect(index).position + Vector2(target.texture.get_width() / 2.0, BULLSEYE_Y) \
+	var aim: Vector2 = target_rect(index).position + Vector2(target.texture.get_width() / 2.0, BULLSEYE_Y) * TARGET_SCALE \
 			+ Vector2(randf_range(-2.0, 2.0), randf_range(-2.0, 2.0))
 	var arrow := Sprite2D.new()
 	arrow.texture = ARROW
