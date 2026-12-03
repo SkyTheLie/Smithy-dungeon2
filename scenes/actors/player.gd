@@ -40,6 +40,9 @@ var _still_time: float = 0.0
 ## Sticky web of a boss: slower for a while. Screen shake left.
 var _slow_left: float = 0.0
 var _shake_left: float = 0.0
+## Smoke (BossSmoke): blind for this long; the last _blind_clear seconds it thins out (HUD smoke).
+var _blind_left: float = 0.0
+var _blind_clear: float = 1.0
 ## A snare holds the player: no walking and no dash while > 0 (looking and shooting still work).
 var _hold_left: float = 0.0
 ## Wall ghost: pull of this frame (pull_towards).
@@ -131,6 +134,7 @@ func flat_speed() -> float:
 
 func _physics_process(delta: float) -> void:
 	invulnerable = maxf(0.0, invulnerable - delta)
+	_blind_left = maxf(0.0, _blind_left - delta)
 	if is_rifle_mode():
 		_rifle_move(delta)
 		return
@@ -331,6 +335,17 @@ func _apply_tether(delta: float) -> void:
 	var outward: float = velocity.dot(-back)
 	if outward > 0.0:
 		velocity += back * outward
+
+
+## Smoke in the eyes (BossSmoke): blind for `time` seconds, the last `clear` of them it thins out.
+func blind(time: float, clear: float) -> void:
+	_blind_left = maxf(_blind_left, time)
+	_blind_clear = maxf(0.05, clear)
+
+
+## How blind the player is now: 1 = full smoke, 0 = clear (the HUD's smoke screen).
+func blindness() -> float:
+	return clampf(_blind_left / _blind_clear, 0.0, 1.0)
 
 
 ## A boss web: slower for `time` seconds.

@@ -37,6 +37,8 @@ var _potion_key: Label
 var _stat_list: StatList
 ## Damage per second, top middle (coloured by tier).
 var _dps_meter: DpsMeter
+## Smoke over the screen while the player is blind (BossSmoke).
+var _smoke: SmokeScreen
 ## The item shown in the preview ("" = none) and the time to the next pedestal check.
 var _preview_id: String = ""
 var _preview_check: float = 0.0
@@ -107,6 +109,9 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	_build_talk_prompt()
 	_build_loot_popups()
 	_build_low_life()
+	_smoke = SmokeScreen.new()
+	screen.add_child(_smoke)
+	screen.move_child(_smoke, _hurt.get_index() + 1)
 	_build_ammo()
 	run.loot_picked.connect(_on_loot_picked)
 	dungeon.enemy_damaged.connect(func(_enemy: Enemy, _amount: float, killed: bool) -> void: _crosshair.show_hit(killed))
@@ -155,6 +160,8 @@ func is_map_open() -> bool:
 
 func _process(delta: float) -> void:
 	_refresh_talk_prompt()
+	if _smoke and player:
+		_smoke.amount = player.blindness()
 	# Which item pedestal is near (not every frame: it walks the pedestals).
 	_preview_check -= delta
 	if _preview_check <= 0.0:
