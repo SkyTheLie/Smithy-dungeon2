@@ -642,6 +642,12 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - **Musik:** Szene still; Phase 1 `deep` (Chor, Posaune, Orgel, Gong), Phase 2 `boss` (Chor und Blech), Phase 3 `boss_rock` etwas schneller (`dragon_hoard.json` `music`, `intensity`). Alle Töne der Halle sind `SoundSynth`-Stimmen in der JSON (Atem, Herzschlag, Auge, Brüllen, Grollen, Risse, Münzen).
 - Der alte Vulkandrache ist jetzt Boss der Magmakammer. Test: `test_dragon_hoard_play` (ganze Szene, alle Angriffe, Risse, Einsturz, Tod in der Lava).
 
+## Kristallspiegel und Wildhüter-Pfeile – 2026-12-04 (`feature/koloss-spiegel-wildhueter`)
+
+- **Kristallkoloss** (`crystal_colossus`, Angriff `mirrors`, `scenes/objects/crystal_mirror.gd`, `CrystalMirror`): `count` (ab Phase 2 `count_angry`) Kristallspiegel wachsen `distance` m vor ihm aus dem Boden (`grow` s, Klirren, Funken), dem Spieler zugewandt, höchstens `max` gleichzeitig (sonst Schuss-Kreuz). Ein Geschoss des Spielers (`Projectile`, nicht Bomben), das von vorn hineinfliegt, prallt ab: heller Ton, der Spiegel blitzt, ein Gegner-Schuss fliegt vom Trefferpunkt zum Spieler (`speed`, `damage`). Nach `hits` Abprallern oder `life` s zerspringt er (Glas-Ton), stirbt der Boss, zerspringen alle. Strahl, Schwert und Bomben gehen nicht über Spiegel.
+- **Wildhüter** (`wild_warden`): `lead` 1,0 = gezielter Schuss und Pfeil-Fächer zielen dorthin, wo der Spieler hinläuft (`BossBrain._lead_aim`: Laufgeschwindigkeit × Flugzeit); `shot_swerve` 1,0 = fliegt ein Schuss so nah (plus Spieler-Radius) neben dem Spieler vorbei, knickt er einmal zu ihm ab (Zischen, Funke; `EnemyShot.swerve`); `shot_speed` 6,5 statt 5. Die Ziel-Linie beim Spannen zeigt weiter auf den Spieler.
+- Test: `test_mirror_warden_play`.
+
 ## Greifenhorst: Endboss des Frostgipfels – 2026-12-04 (`feature/greif-halle`)
 
 - **Halle** (`GriffinNest`, `scenes/run/griffin_nest.gd`, Daten `data/griffin_nest.json`): `dungeons.json` frost `end_room: "griffin_nest"`, Endboss `griffin`. Weit weg vom Raster (`Dungeon.NEST_CELL` = (-16, -16)), wie die anderen End-Hallen (`in_end_hall`, `rect_of`, `room_size`, Portal, `_go_to_boss`, Admin „Greifenhorst“ und „Greifen-Szene überspringen“). Groß (24 × 24 m) und dunkel, keine Fackeln: Leuchtkugeln schweben (`orbs`, nur `lit` davon mit Licht, weil der Renderer je Fläche nur wenige Lichter nimmt; bewegt in `tick`), in der Mitte ein Nest aus Zweigen (Schale + `twigs` gekreuzte Stäbe, ein Material, das beim Aufleuchten glüht).

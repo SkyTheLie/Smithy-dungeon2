@@ -1025,6 +1025,8 @@ func shoot_from(at: Vector3, direction: Vector3, options: Dictionary) -> void:
 	shot.burst = int(options.get("burst", 0))
 	shot.size = float(options.get("size", 1.0))
 	shot.homing = float(options.get("homing", 0.0))
+	# Data "shot_swerve": metres beside the player at which its shots turn at them (once).
+	shot.swerve = float(options.get("swerve", data.get("shot_swerve", 0.0)))
 	shot.lifetime = float(options.get("life", EnemyShot.LIFETIME))
 	shot.arrow = bool(options.get("arrow", false))
 	shot.damage = hit_damage(maxi(1, int(options.get("damage", 1))))

@@ -73,6 +73,10 @@ extends RefCounted
 ##   talon_dive  up into the air (wings), a red circle where the player stands, then it swoops
 ##             down onto it, very fast, claws first ("talon" damage, a lot); a moment on the
 ##             floor, then back up if it flies.
+## Kristallkoloss: mirrors   crystal mirrors grow out of the floor in front of it (chime); the
+##             player's shots bounce off them back at the player (CrystalMirror, "mirrors").
+## Wildhüter: "lead" aims its arrows where the player walks to; "shot_swerve" makes them turn
+##             once at the player when passing close beside them.
 ## "airborne" {from_phase, height}: from that phase on it stays up in the air between attacks
 ## (hits only when aimed up; it comes down for its dives).
 ## "orb_guard" {from_phase, …}: from that phase normal hits bounce off a shield (only its own orb
@@ -572,6 +576,29 @@ func _surprise_chain(delta: float) -> void:
 	boss.dungeon.effects.add_child(chain)
 
 
+## Flat direction at the player; with data "lead" (0..1) aimed ahead along the way they walk, so
+## that they would walk into a shot of `speed_factor` × "shot_speed".
+func _lead_aim(speed_factor: float) -> Vector3:
+	var target: Vector3 = boss.player.global_position
+	var lead: float = float(boss.data.get("lead", 0.0))
+	if lead > 0.0:
+		var speed: float = float(boss.data.get("shot_speed", 4.0)) * speed_factor * shot_factor()
+		var walk: Vector3 = boss.player.velocity * Vector3(1, 0, 1)
+		var time: float = boss.global_position.distance_to(target) / maxf(0.5, speed)
+		target += walk * time * lead
+	var aim: Vector3 = (target - boss.global_position) * Vector3(1, 0, 1)
+	return aim.normalized() if aim.length() > 0.05 else Vector3.FORWARD
+
+
+## Mirrors of this boss that stand (or grow) right now.
+func _mirror_count() -> int:
+	var count: int = 0
+	for node: Node in boss.get_tree().get_nodes_in_group(CrystalMirror.GROUP):
+		if (node as CrystalMirror).boss == boss:
+			count += 1
+	return count
+
+
 ## Data "airborne": true once it flies (from its phase on).
 func airborne() -> bool:
 	var rules: Dictionary = boss.data.get("airborne", {})
@@ -724,7 +751,32 @@ func _start(toward: Vector3) -> void:
 				boss.throw_snare(middle + Vector3.FORWARD.rotated(Vector3.UP, turn + TAU * i / 3.0) * SNARE_RING, SNARE_LIFE)
 		"volley":
 			_left = 0.7
-			boss.shoot_spray(5 if angry() else 3, 16.0, {"arrow": true, "speed": ARROW_SPEED * 0.75})
+			# Data "lead": the fan is aimed where the player will be (not where they are).
+			var forward: Vector3 = _lead_aim(ARROW_SPEED * 0.75)
+			var arrows: int = 5 if angry() else 3
+			for i in arrows:
+				boss.shoot(forward.rotated(Vector3.UP, deg_to_rad((i - (arrows - 1) / 2.0) * 16.0)), {"arrow": true, "speed": ARROW_SPEED * 0.75})
+		"mirrors":
+			var rules: Dictionary = boss.data.get("mirrors", {})
+			# Not more than "max" at a time: a cross of shots instead.
+			if _mirror_count() >= int(rules.get("max", 4)):
+				_attack = "cross"
+				_start(toward)
+				return
+			var count: int = int(rules.get("count_angry" if angry() else "count", 2))
+			var gap: float = float(rules.get("gap", 2.2))
+			var side: Vector3 = toward.cross(Vector3.UP).normalized()
+			for i in count:
+				var at: Vector3 = boss.global_position + toward * float(rules.get("distance", 2.6)) + side * (i - (count - 1) / 2.0) * gap
+				var rect: Rect2 = boss.room_rect(0.8)
+				at = Vector3(clampf(at.x, rect.position.x, rect.end.x), 0.0, clampf(at.z, rect.position.y, rect.end.y))
+				var mirror := CrystalMirror.new()
+				mirror.setup(boss, rules, boss.player.global_position)
+				boss.dungeon.effects.add_child(mirror)
+				mirror.global_position = at
+			_left = float(rules.get("grow", 0.5)) + 0.4
+			boss.wobble(0.5)
+			boss.cry("attack")
 		"laser":
 			_left = 1.6
 			var aim: float = 0.7 if angry() else 0.9
@@ -1018,8 +1070,7 @@ func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 		"aimed_shot":
 			if _left <= RELEASE and not _done_once:
 				_done_once = true
-				var aim: Vector3 = (boss.player.global_position - boss.global_position) * Vector3(1, 0, 1)
-				boss.shoot(aim.normalized(), {"arrow": true, "speed": ARROW_SPEED, "damage": 2})
+				boss.shoot(_lead_aim(ARROW_SPEED), {"arrow": true, "speed": ARROW_SPEED, "damage": 2})
 			return Vector3.ZERO
 		"cross":
 			if _left <= 0.6 and not _done_once:
