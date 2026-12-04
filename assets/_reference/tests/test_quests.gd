@@ -104,7 +104,7 @@ func _shop_dragging() -> void:
 	check_eq(meta.call("sell", stone), 0, "Egon does not buy it")
 	check(shop.call("_can_drop_on_quest", Vector2.ZERO, stone_drag), "the quest place takes it")
 	shop.call("_refresh")
-	check((shop.find_child("QuestsButton", true, false) as Button).text.ends_with("!"), "the Quests button says it can be handed in")
+	check_eq(script("res://scenes/shop/shop.gd").call("badge_of", shop.find_child("QuestsButton", true, false)), "!", "the Quests button says it can be handed in (badge)")
 	var window: Control = shop.call("get_quest_window")
 	(shop.find_child("QuestsButton", true, false) as Button).pressed.emit()
 	await process_frame

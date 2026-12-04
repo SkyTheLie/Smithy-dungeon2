@@ -24,6 +24,21 @@ func run() -> void:
 		var button: Control = shop.find_child(name, true, false)
 		check(button != null and button.position.y + button.size.y >= 350.0, "%s lies at the bottom edge" % name)
 	check(shop.find_child("BackpacksButton", true, false) == null, "no extra backpack window any more")
+	# The bar in the bottom right corner: small icon buttons, the name in the tooltip.
+	var bar: Array[Button] = []
+	for name: String in ["MenuButton", "DungeonsButton", "SkillsButton", "QuestsButton", "AchievementsButton"]:
+		var icon_button: Button = shop.find_child(name, true, false)
+		check(icon_button != null and icon_button.icon != null and icon_button.text.is_empty() and not icon_button.tooltip_text.is_empty(), "%s: an icon with its name in the tooltip" % name)
+		check(icon_button.position.x >= 440.0 and icon_button.position.x + icon_button.size.x <= 640.0 and icon_button.position.y + icon_button.size.y <= 360.0, "%s lies in the bottom right corner" % name)
+		for other: Button in bar:
+			check(not Rect2(icon_button.position, icon_button.size).intersects(Rect2(other.position, other.size)), "%s and %s do not overlap" % [name, other.name])
+		bar.append(icon_button)
+	meta.call("write_value", "skill_points", 2)
+	shop.call("_refresh")
+	check_eq(script("res://scenes/shop/shop.gd").call("badge_of", bar[2]), "2", "waiting skill points: a badge on the Skills icon")
+	meta.call("write_value", "skill_points", 0)
+	shop.call("_refresh")
+	check_eq(script("res://scenes/shop/shop.gd").call("badge_of", bar[2]), "", "no points: no badge")
 
 	# Moving in the stash: the copper backpack (3 x 3) at 0,0, the pouch (2 x 2) beside it.
 	var own: Array = meta.call("stash")

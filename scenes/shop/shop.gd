@@ -6,7 +6,8 @@ extends Control
 ## (Ausrüstung: the hero with his equipment, HeroPanel; Inventar: the bag of the next run with its
 ## backpacks and the safe place, BackpackBoard), bottom the stash (a grid 5 × 4, MetaState.stash;
 ## what has no room lies beside it under "Kein Platz"), in the middle Egon's speech window
-## (DialogBox), Egon himself on the right, the buttons along the bottom edge.
+## (DialogBox), Egon himself on the right, small icon buttons in the bottom right corner
+## (name in the tooltip; from the right: Hauptmenü, Dungeons, Skills, Quests, Erfolge).
 ##   Lever: MetaState.pull_lever (first pull of a day free, then dearer); the table flips over.
 ##   Click on goods: buy (MetaState.buy). Click on gear in the stash: put it on (equip), click on
 ##   a backpack: attach it (attach_backpack_anywhere), click on a hero place: take it off.
@@ -24,10 +25,10 @@ extends Control
 ##   pops up below it; drag the stone of an open quest there or onto the word
 ##   (MetaState.deliver_quest); Egon talks, pays, and moves on with his shop (MetaState.location:
 ##   another background).
-##   "Quests" (bottom): the quest window (QuestWindow).
-##   "Skills" (bottom right): the skill tree (SkillTreeWindow); the day, the player level and the
+##   "Quests" (icon, bottom right; badge "!" when a quest can be handed in): the quest window.
+##   "Skills" (icon, bottom right; badge = waiting skill points): the skill tree (SkillTreeWindow); the day, the player level and the
 ##   EXP at the top left.
-##   "Dungeons" (bottom right): the dungeon board; "Betreten" starts the run at once, as the
+##   "Dungeons" (icon, bottom right): the dungeon board; "Betreten" starts the run at once, as the
 ##   character of the weapon on the hero (MetaState.run_character), no choice window.
 ## First visit (MetaState.tutorial_done false): Egon shows everything himself: he pulls the lever,
 ## his gifts (data/shop.json tutorial) shine, he buys them, they land in the inventory, he puts
@@ -65,6 +66,11 @@ const BAG_ROOM := Vector2(212, 140)
 ## Where the things right of the wide left column start.
 const MIDDLE_X: float = 244.0
 const BUTTON_Y: float = 334.0
+## The icon buttons in the bottom right corner (main menu, dungeons, skills, quests, achievements).
+const BAR_BUTTON_SIZE := Vector2(24, 22)
+const BAR_GAP: float = 3.0
+## Where the next icon button of the bar ends (they are made from the right).
+var _bar_left: float = SCREEN.x - 6.0
 const MERCHANT_SCALE: float = 3.0
 const LEVER_SCALE: float = 1.6
 ## Egon (bottom right, his feet behind the buttons) and the money box above him.
@@ -340,28 +346,24 @@ func _build() -> void:
 	_frame.add_child(_dialog)
 	_dialog.hide()
 
-	# The buttons along the bottom edge.
-	_menu_button = _button(Language.translate("Hauptmenü"), Vector2(8, BUTTON_Y))
+	# Small icon buttons in the bottom right corner (the name in the tooltip), from the right:
+	# main menu, dungeons, skills, quests, achievements. A badge shows waiting skill points / "!".
+	_menu_button = _bar_button("MenuButton", "res://assets/ui/kit/icon_menu.png", Language.translate("Hauptmenü"))
 	_menu_button.pressed.connect(Game.to_main_menu)
-	_dungeons_button = _button(Language.translate("Dungeons"), Vector2(0, BUTTON_Y))
-	_dungeons_button.name = "DungeonsButton"
+	_dungeons_button = _bar_button("DungeonsButton", "res://assets/ui/kit/icon_dungeons.png", Language.translate("Dungeons"))
 	_dungeons_button.pressed.connect(_open_board)
-	_dungeons_button.position.x = SCREEN.x - 8 - _dungeons_button.get_combined_minimum_size().x
-	_skills_button = _button(Language.translate("Skills"), Vector2(0, BUTTON_Y))
-	_skills_button.name = "SkillsButton"
+	_skills_button = _bar_button("SkillsButton", "res://assets/ui/kit/icon_skills.png", Language.translate("Skills"))
 	_skills_button.pressed.connect(_open_skills)
-	_quests_button = _button(Language.translate("Quests"), Vector2(0, BUTTON_Y))
-	_quests_button.name = "QuestsButton"
+	_quests_button = _bar_button("QuestsButton", "res://assets/ui/kit/icon_quests.png", Language.translate("Quests"))
 	_quests_button.pressed.connect(_open_quests)
-	_achievements_button = _button(Language.translate("Erfolge"), Vector2(0, BUTTON_Y))
-	_achievements_button.name = "AchievementsButton"
+	_achievements_button = _bar_button("AchievementsButton", "res://assets/ui/kit/icon_achievements.png", Language.translate("Erfolge"))
 	_achievements_button.pressed.connect(_open_achievements)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
 	_key_help = _label(Language.translate("Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
 	_key_help.name = "KeyHelp"
 	_key_help.add_theme_constant_override("outline_size", 0)
 	_key_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# Between the menu button and the buttons on the right, under the stash.
+	# Left of the icon buttons, under the stash.
 	_key_help.position = Vector2(70, BUTTON_Y + 6)
 	_key_help.size = Vector2(420, 10)
 	_key_help.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1039,15 +1041,45 @@ func _panel(at: Vector2) -> PanelContainer:
 	return panel
 
 
-func _button(text: String, at: Vector2) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", 14)
-	button.position = at
+## One icon button of the bar in the bottom right corner, left of the ones made before.
+func _bar_button(button_name: String, icon_path: String, tip: String) -> Button:
+	var button: Button = _icon_button(button_name, icon_path)
+	button.custom_minimum_size = BAR_BUTTON_SIZE
+	button.tooltip_text = tip
+	var size_now: Vector2 = button.get_combined_minimum_size()
+	button.size = size_now
+	button.position = Vector2(_bar_left - size_now.x, SCREEN.y - 4 - size_now.y)
+	_bar_left = button.position.x - BAR_GAP
+	var badge := Label.new()
+	badge.name = "Badge"
+	badge.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	badge.add_theme_font_size_override("font_size", 10)
+	badge.add_theme_color_override("font_color", Color(1, 0.92, 0.6))
+	badge.add_theme_color_override("font_outline_color", Color(0.45, 0.06, 0.05))
+	badge.add_theme_constant_override("outline_size", 4)
+	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.size = Vector2(BAR_BUTTON_SIZE.x, 10)
+	badge.position = Vector2(2, -6)
+	badge.hide()
+	button.add_child(badge)
 	_frame.add_child(button)
 	return button
+
+
+## The small badge on a bar button ("" = none), e.g. waiting skill points or "!".
+static func set_badge(button: Button, text: String) -> void:
+	var badge: Label = button.get_node_or_null("Badge") as Label
+	if badge == null:
+		return
+	badge.text = text
+	badge.visible = not text.is_empty()
+
+
+## The badge text of a bar button ("" = none).
+static func badge_of(button: Button) -> String:
+	var badge: Label = button.get_node_or_null("Badge") as Label
+	return badge.text if badge != null and badge.visible else ""
 
 
 func _label(text: String, font_size: int, color: Color) -> Label:
@@ -1067,18 +1099,13 @@ func _refresh() -> void:
 	var to_next: int = Skills.exp_to_next(MetaState.level())
 	var exp_text: String = "" if to_next == 0 else " (%d/%d EXP)" % [MetaState.exp_points(), to_next]
 	_day.text = Language.translate("Tag %d") % MetaState.day() + " · " + Language.translate("Stufe %d") % MetaState.level() + exp_text
-	# "Skills (2)" while skill points wait; it stays left of "Dungeons".
+	# A badge with the waiting skill points on the Skills icon.
 	var points: int = MetaState.skill_points()
-	_skills_button.text = Language.translate("Skills") + (" (%d)" % points if points > 0 else "")
-	_skills_button.reset_size()
-	_skills_button.position.x = _dungeons_button.position.x - 6 - _skills_button.get_combined_minimum_size().x
+	set_badge(_skills_button, str(points) if points > 0 else "")
+	_skills_button.tooltip_text = Language.translate("Skills") + (" (%d)" % points if points > 0 else "")
 	_refresh_quest_place()
 	_refresh_buy_back()
 	_refresh_sell_all_button()
-	_quests_button.reset_size()
-	_quests_button.position.x = _skills_button.position.x - 6 - _quests_button.get_combined_minimum_size().x
-	_achievements_button.reset_size()
-	_achievements_button.position.x = _quests_button.position.x - 6 - _achievements_button.get_combined_minimum_size().x
 	var price: int = MetaState.lever_price()
 	_lever_price.text = Language.translate("Gratis") if price == 0 else Language.translate("%d Gold") % price
 	var laid: Array = ShopGoods.table_layout(MetaState.table())
@@ -1439,7 +1466,8 @@ func _refresh_quest_place() -> void:
 	_quest_label.text = Language.translate(String(Quests.data(open[0]).get("name", ""))) if not open.is_empty() else Language.translate("Keine Quest")
 	var ready_now: bool = Quests.deliverable_index() >= 0 or Quests.stone_in_bag() >= 0
 	_quest_slot.set_glow(ready_now)
-	_quests_button.text = Language.translate("Quests") + (" !" if ready_now else "")
+	set_badge(_quests_button, "!" if ready_now else "")
+	_quests_button.tooltip_text = Language.translate("Quests") + (" !" if ready_now else "")
 	_quest_title.text = Language.translate("Quest") + (" !" if ready_now else "")
 	_location.text = "  " + Language.translate(String(Quests.location_data(MetaState.location()).get("name", "")))
 

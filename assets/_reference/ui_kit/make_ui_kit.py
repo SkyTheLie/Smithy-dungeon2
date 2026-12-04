@@ -316,6 +316,125 @@ def icon_sell():
     return img
 
 
+# Shop bar icons (16 x 16): one letter = one pixel. "." = clear, the rest: MASK_COLOURS.
+MASK_COLOURS = {
+    "o": "outline", "G": "gold_hi", "g": "gold", "b": "bronze", "d": "bronze_dark",
+    "D": "bronze_deep", "w": "wood_light", "l": "leather_hi", "L": "leather_top",
+    "p": "parchment", "P": "parchment_dark", "r": "red", "R": "red_dark",
+}
+
+SHOP_ICONS = {
+    # Main menu: a wooden door in a gold arch, a knob.
+    "icon_menu": [
+        "....oooooooo....",
+        "...oGGGGGGGGo...",
+        "..oGbbbbbbbbgo..",
+        "..oGbLLlLLLbgo..",
+        ".oGbLLLlLLLLbgo.",
+        ".oGbLLLlLLLLbgo.",
+        ".oGbLLLlLLLLbgo.",
+        ".oGbLLLlLLLLbgo.",
+        ".oGbLLLlLLGGbgo.",
+        ".oGbLLLlLLGGbgo.",
+        ".oGbLLLlLLLLbgo.",
+        ".oGbLLLlLLLLbgo.",
+        ".oGbLLLlLLLLbgo.",
+        ".oGbLLLlLLLLbgo.",
+        "oGGGGGGGGGGGGGGo",
+        "oddddddddddddddo",
+    ],
+    # Dungeons: an unrolled map with a dotted way to a red cross.
+    "icon_dungeons": [
+        "................",
+        ".oooooooooooooo.",
+        "oGpppppppppppppo",
+        "oGpPppppppprpRpo",
+        "oGpdpppppppprRpo",
+        "oGppdppppppRprpo",
+        "oGpppdpppppppppo",
+        "oGppppdpdpppppPo",
+        "oGpppppppdppdppo",
+        "oGppPppppppppppo",
+        "oGpppppPpppppPpo",
+        "oGppppppppPppppo",
+        "oGpppppppppppppo",
+        ".oooooooooooooo.",
+        "................",
+        "................",
+    ],
+    # Skills: three gold frames joined by lines, like the skill tree.
+    "icon_skills": [
+        "......oooo......",
+        ".....oGGGGo.....",
+        ".....oGddgo.....",
+        ".....oGddgo.....",
+        "......obbo......",
+        ".......bb.......",
+        "..bbbbbbbbbbbb..",
+        "..bb........bb..",
+        "..bb........bb..",
+        ".oooo......oooo.",
+        "oGGGGo....oGGGGo",
+        "oGddgo....oGddgo",
+        "oGddgo....oGddgo",
+        ".obbo......obbo.",
+        "................",
+        "................",
+    ],
+    # Quests: a rolled-up note with a red "!".
+    "icon_quests": [
+        "..oooooooooooo..",
+        ".oDbbbbbbbbbbDo.",
+        "..oppppppppppo..",
+        "..oppppRRppppo..",
+        "..opppprrppppo..",
+        "..opppprrppppo..",
+        "..opppprrppppo..",
+        "..opppprrppppo..",
+        "..oppppRRppppo..",
+        "..oppppppppppo..",
+        "..oppppRRppppo..",
+        "..opppprrppppo..",
+        "..oPppppppppPo..",
+        ".oDbbbbbbbbbbDo.",
+        "..oooooooooooo..",
+        "................",
+    ],
+    # Achievements: a gold cup with handles on a dark foot.
+    "icon_achievements": [
+        "..oooooooooooo..",
+        ".ooGGGGGGGGGgoo.",
+        "oGoGGGggggggboGo",
+        "ogoGGgggggggboGo",
+        "ogoGGgggggggbogo",
+        ".oboGgggggggbobo",
+        "..ooGgggggggboo.",
+        "....oGgggggbo...",
+        ".....oGgggbo....",
+        "......oggbo.....",
+        ".......obo......",
+        ".......obo......",
+        ".....oogggoo....",
+        "....oGGGGGGgo...",
+        "....oddddddddo..",
+        "....oooooooooo..",
+    ],
+}
+
+
+def icon_from_mask(rows):
+    """A 16 x 16 icon from SHOP_ICONS (one letter per pixel)."""
+    colours = dict(PALETTE)
+    colours.update({"parchment": (214, 190, 140), "parchment_dark": (170, 140, 96),
+                    "red": (200, 50, 40), "red_dark": (130, 26, 22)})
+    img = new(16, 16)
+    for y, row in enumerate(rows):
+        for x, letter in enumerate(row):
+            if letter != ".":
+                px(img, x, y, colours[MASK_COLOURS[letter]])
+    return img
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     p = PALETTE
@@ -342,6 +461,9 @@ def main():
         "icon_sort": icon_sort(),
         "icon_sell": icon_sell(),
     }
+    for name, rows in SHOP_ICONS.items():
+        assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
+        pictures[name] = icon_from_mask(rows)
     for name, img in pictures.items():
         img.save(os.path.join(OUT, name + ".png"))
     print("%d pictures written to %s" % (len(pictures), OUT))
