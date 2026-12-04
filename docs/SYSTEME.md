@@ -75,6 +75,8 @@ Jedes System: Zweck, Dateien, wie es funktioniert. Neue Systeme hier anhängen.
 
 `bash assets/_reference/run_tests.sh [Name]`: Kompilier-Check aller Skripte/Szenen, `test_floor_layout`, `test_run_state`, `test_content`, `test_language`, `test_dungeon_play` (echte Run-Szene: Kampfraum, echter Schuss, Strahl, Bombe, Boss, Falltür, Tod).
 
+Die Tests laufen gleichzeitig (Standard: halb so viele wie CPU-Kerne, `-j N` ändert das, `-j 1` = nacheinander): erst der Kompilier-Check allein, dann alle Tests, die langsamsten zuerst (Dauer des letzten Laufs in `.godot/test_logs/times/`). Ausgabe je Test mit Dauer, am Ende die Gesamtzeit. Mehrere Namen gehen auch: `run_tests.sh shop bag`. Während der Arbeit nur die passenden Tests laufen lassen, vor dem Merge alle.
+
 ## Fortschritt und Lexikon (Progress, LexiconWindow)
 
 - **Dateien:** `scripts/systems/progress.gd` (statische Klasse, `user://progress.cfg`), `scenes/ui/menus/lexicon_window.tscn/.gd`, Knopf „Lexikon“ im Hauptmenü
