@@ -141,6 +141,9 @@ msgstr "Tous les objets lâchés"
 msgid "Alle Items ablegen"
 msgstr "Lâcher tous les objets"
 
+msgid "Alle Kerzen aus! Jetzt ist er verwundbar!"
+msgstr "Toutes les bougies éteintes ! Maintenant il est vulnérable !"
+
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "Tous les sacs sont attachés. D'autres dans l'arbre de compétences."
 
@@ -302,6 +305,9 @@ msgstr "À l'impact, le tir éclate en quatre étincelles"
 
 msgid "Beine"
 msgstr "Jambes"
+
+msgid "Beißkopf"
+msgstr "Tête mordeuse"
 
 msgid "Belegt: %d/%d"
 msgstr "Occupé : %d/%d"
@@ -675,6 +681,9 @@ msgstr "Le marchand du donjon paie 2 pièces d'or de plus pour chaque butin."
 msgid "Der Händler kauft Beute: Tab, Rechtsklick"
 msgstr "Le marchand achète le butin : Tab, clic droit"
 
+msgid "Der Körper ist zu zäh. Schlag ihr die Köpfe ab!"
+msgstr "Le corps est trop coriace. Tranche-lui les têtes !"
+
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "L'opale ! Elle brille ! Presque autant que mon avenir."
 
@@ -752,6 +761,9 @@ msgstr "L'arme du guerrier : un coup d'épée frappe tous ceux devant toi"
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "L'arme du mage : lance des boules de feu"
+
+msgid "Die Wände rücken näher! Schlag die Kugel zurück!"
+msgstr "Les murs se rapprochent ! Renvoie l'orbe !"
 
 msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
 msgstr "Ta propre bombe, l'ami ? On la lance loin. Loin de soi. Petit conseil, gratuit. Exceptionnel."
@@ -1374,6 +1386,9 @@ msgstr "Déverrouiller"
 msgid "Episch"
 msgstr "Épique"
 
+msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
+msgstr "Il est enragé ! Esquive jusqu'à ce qu'il fonce dans le mur !"
+
 msgid "Erdkoloss"
 msgstr "Colosse de terre"
 
@@ -1448,6 +1463,9 @@ msgstr "Survole un objet avec la souris"
 
 msgid "Fallen-Fan"
 msgstr "Fan des pièges"
+
+msgid "Falsche Irrlichtkönigin"
+msgstr "Fausse reine des feux follets"
 
 msgid "Farbe"
 msgstr "Couleur"
@@ -1833,6 +1851,9 @@ msgstr "Goule"
 msgid "Gib her, gib her! Bei mir ist er sicher. Sicherer als dein Gold in der Dose. Ehrlich!"
 msgstr "Donne, donne ! Chez moi, il est en sécurité. Plus que ton or dans la boîte. Parole !"
 
+msgid "Giftkopf"
+msgstr "Tête venimeuse"
+
 msgid "Giftratte"
 msgstr "Rat venimeux"
 
@@ -2048,6 +2069,9 @@ msgstr "Griffon"
 
 msgid "Greifenfell"
 msgstr "Fourrure de griffon"
+
+msgid "Greifenhorst"
+msgstr "Aire du griffon"
 
 msgid "Greifenmantel"
 msgstr "Cape de griffon"
@@ -3417,6 +3441,9 @@ msgstr "Sacs %d/%d"
 msgid "Rudelführer"
 msgstr "Chef de meute"
 
+msgid "Rufkopf"
+msgstr "Tête appelante"
+
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "Mains sûres, tirs plus rapides."
 
@@ -3770,6 +3797,12 @@ msgstr "Protège la tête. La plupart du temps."
 
 msgid "Sechs Münzen, drei Bomben, drei Schlüssel"
 msgstr "Six pièces, trois bombes, trois clés"
+
+msgid "Seelengeist"
+msgstr "Fantôme d'âme"
+
+msgid "Seelenkerzen schützen ihn! Schieß sie aus!"
+msgstr "Des bougies d'âmes le protègent ! Éteins-les à coups de tir !"
 
 msgid "Seelensplitter"
 msgstr "Éclat d'âme"
@@ -4988,6 +5021,12 @@ msgstr "Écraser"
 
 msgid "Übungsratte"
 msgstr "Rat d'entraînement"
+
+msgid "„Ich sehe dich … du siehst mich.“"
+msgstr "« Je te vois … tu me vois. »"
+
+msgid "„Ich sehe dich … du siehst mich.“ Schau weg oder geh hinter einen Stein!"
+msgstr "« Je te vois … tu me vois. » Détourne le regard ou cache-toi derrière un rocher !"
 
 msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
 msgstr "• Récompense en vidant une salle : %s %% (sans chance %s %%)"

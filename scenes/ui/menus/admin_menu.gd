@@ -181,6 +181,8 @@ func _build_travel() -> Control:
 	_end_button(ends, "Räderkluft", GearChasm.TYPE, func() -> void: _act(dungeon.enter_gear_chasm))
 	_end_button(ends, "Drachenhort", DragonHoard.TYPE, func() -> void: _act(dungeon.enter_dragon_hoard))
 	_button(ends, "Drachen-Szene überspringen", func() -> void: _act(dungeon.skip_dragon_scene))
+	_end_button(ends, "Greifenhorst", GriffinNest.TYPE, func() -> void: _act(dungeon.enter_griffin_nest))
+	_button(ends, "Greifen-Szene überspringen", func() -> void: _act(dungeon.skip_griffin_scene))
 	# The rooms of this floor; its boss room is a normal boss (not the end boss).
 	var rooms := _group(groups, "RÄUME DIESER EBENE", Color(0.75, 0.75, 0.8))
 	_button(rooms, "Boss-Raum (Ebenen-Boss)", _on_room.bind(FloorLayout.BOSS))

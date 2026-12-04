@@ -141,6 +141,9 @@ msgstr "全アイテムを外した"
 msgid "Alle Items ablegen"
 msgstr "全アイテムを外す"
 
+msgid "Alle Kerzen aus! Jetzt ist er verwundbar!"
+msgstr "ろうそくが全部消えた！今なら攻撃が効く！"
+
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "リュックはすべて取り付け済み。スキルツリーでもっと手に入る。"
 
@@ -302,6 +305,9 @@ msgstr "命中すると4つの火花に弾ける"
 
 msgid "Beine"
 msgstr "脚"
+
+msgid "Beißkopf"
+msgstr "噛みつく首"
 
 msgid "Belegt: %d/%d"
 msgstr "使用中：%d/%d"
@@ -675,6 +681,9 @@ msgstr "ダンジョンの商人が戦利品1つにつき2ゴールド多く払�
 msgid "Der Händler kauft Beute: Tab, Rechtsklick"
 msgstr "商人が戦利品を買い取る：Tab、右クリック"
 
+msgid "Der Körper ist zu zäh. Schlag ihr die Köpfe ab!"
+msgstr "胴体は硬すぎる。首を落とせ！"
+
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "オパールだ！光ってる！俺の未来くらい明るい。"
 
@@ -752,6 +761,9 @@ msgstr "戦士の武器：剣のひと振りで前方の敵すべてに当たる
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "魔法使いの武器：火の玉を撃つ"
+
+msgid "Die Wände rücken näher! Schlag die Kugel zurück!"
+msgstr "壁が迫ってくる！球を打ち返せ！"
 
 msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
 msgstr "自分の爆弾か、相棒？投げるんだよ。自分から遠くへ。ちょっとした助言、無料。今回だけな。"
@@ -1374,6 +1386,9 @@ msgstr "ロック解除"
 msgid "Episch"
 msgstr "エピック"
 
+msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
+msgstr "怒り狂っている！壁に突っ込むまでかわせ！"
+
 msgid "Erdkoloss"
 msgstr "大地の巨像"
 
@@ -1448,6 +1463,9 @@ msgstr "アイテムにマウスを合わせる"
 
 msgid "Fallen-Fan"
 msgstr "罠マニア"
+
+msgid "Falsche Irrlichtkönigin"
+msgstr "偽の鬼火の女王"
 
 msgid "Farbe"
 msgstr "色"
@@ -1833,6 +1851,9 @@ msgstr "グール"
 msgid "Gib her, gib her! Bei mir ist er sicher. Sicherer als dein Gold in der Dose. Ehrlich!"
 msgstr "よこせ、よこせ！俺のところなら安全だ。缶の中のお前の金よりな。正直に！"
 
+msgid "Giftkopf"
+msgstr "毒の首"
+
 msgid "Giftratte"
 msgstr "毒ネズミ"
 
@@ -2048,6 +2069,9 @@ msgstr "グリフォン"
 
 msgid "Greifenfell"
 msgstr "グリフォンの毛皮"
+
+msgid "Greifenhorst"
+msgstr "グリフォンの巣"
 
 msgid "Greifenmantel"
 msgstr "グリフォンのマント"
@@ -3417,6 +3441,9 @@ msgstr "リュック %d/%d"
 msgid "Rudelführer"
 msgstr "群れのリーダー"
 
+msgid "Rufkopf"
+msgstr "呼ぶ首"
+
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "手が安定し、射撃が速くなる。"
 
@@ -3770,6 +3797,12 @@ msgstr "頭を守る。たいていは。"
 
 msgid "Sechs Münzen, drei Bomben, drei Schlüssel"
 msgstr "コイン6枚、爆弾3個、鍵3本"
+
+msgid "Seelengeist"
+msgstr "魂の幽霊"
+
+msgid "Seelenkerzen schützen ihn! Schieß sie aus!"
+msgstr "魂のろうそくが守っている！撃って消せ！"
 
 msgid "Seelensplitter"
 msgstr "魂の欠片"
@@ -4988,6 +5021,12 @@ msgstr "上書き"
 
 msgid "Übungsratte"
 msgstr "練習用ネズミ"
+
+msgid "„Ich sehe dich … du siehst mich.“"
+msgstr "「お前が見える……お前も私を見ている。」"
+
+msgid "„Ich sehe dich … du siehst mich.“ Schau weg oder geh hinter einen Stein!"
+msgstr "「お前が見える……お前も私を見ている。」目をそらすか、岩の陰に隠れろ！"
 
 msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
 msgstr "• 部屋を片付けた報酬：%s %%（運なし %s %%）"

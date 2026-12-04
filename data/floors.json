@@ -2805,7 +2805,7 @@
 			]
 		}
 	],
-	"arrow_traps": {
+	"arrow_traps": { "hole_textures": ["res://assets/sprites/traps/arrow_hole_0.png", "res://assets/sprites/traps/arrow_hole_1.png", "res://assets/sprites/traps/arrow_hole_2.png", "res://assets/sprites/traps/arrow_hole_3.png", "res://assets/sprites/traps/arrow_hole_4.png"],
 		"_info": "Pfeil-Löcher in den Wänden normaler Räume (scenes/objects/arrow_trap.gd, Dungeon._maybe_add_arrow_traps). chance je Raum (eine Ebene kann arrow_trap_chance setzen), ab Ebene from_floor (0 = erste), nicht direkt am Start. warn = Sekunden Vorwarnung (Loch glüht rot, Klicken), damage = Schaden am Spieler in halben Kohlen, enemy_damage = Schaden an Gegnern, speed = m/s. kinds [[Art, Gewicht]]: timed (1–2 Löcher, schießen alle cycle Sekunden), row (Löcher entlang der Nord- oder Südwand an spots, nacheinander mit gap Sekunden, alle cycle Sekunden), plate (Löcher in lanes, Druckplatte in einer Bahn: wer drauftritt, löst aus; Gegner auch; Fliegende nicht).",
 		"chance": 0.15,
 		"from_floor": 1,
@@ -2816,9 +2816,9 @@
 		"kinds": [["timed", 3], ["row", 2], ["plate", 2]],
 		"timed": {"count": [1, 2], "cycle": [2.5, 3.5], "lanes": [-3.5, -2.5, 2.5, 3.5]},
 		"row": {"spots": [-5.5, -3.5, 3.5, 5.5], "gap": 0.35, "cycle": 4.0},
-		"plate": {"lanes": [-3.5, 3.5], "size": 0.9, "cooldown": 2.0}
+		"plate": { "textures": ["res://assets/sprites/traps/plate_0.png", "res://assets/sprites/traps/plate_1.png", "res://assets/sprites/traps/plate_2.png"],"lanes": [-3.5, 3.5], "size": 0.9, "cooldown": 2.0}
 	},
-	"fire_floors": {"_info": "Brennende Räume (scenes/objects/fire_floor.gd, Dungeon._rolls_fire_floor): der ganze Boden brennt, nur tiles Steinplatten (tile_size Meter) sind sicher und wandern mit speed m/s in einer Runde von Tür zu Tür (alle vier Richtungen; ohne Tür biegen sie nahe der Mitte ab) und tragen den Spieler. damage = halbe Herzen im Feuer, Fliegen schützt. Keine Gegner, Steine oder Fallen dort. chance je normalem Raum ab Ebene from_floor (eine Ebene kann fire_floor_chance setzen); 0 = noch nicht im Spiel, nur über das Admin-Menü (Feuer-Raum hier). Flammen-Löcher: hazard_types flame_vent (noch in keinem Thema).", "chance": 0.0, "from_floor": 1, "tiles": 3, "tile_size": 1.8, "speed": 1.4, "damage": 2},
+	"fire_floors": { "texture": "res://assets/sprites/traps/fire_floor.png", "tile_textures": ["res://assets/sprites/traps/fire_slab_0.png", "res://assets/sprites/traps/fire_slab_1.png", "res://assets/sprites/traps/fire_slab_2.png", "res://assets/sprites/traps/fire_slab_3.png"],"_info": "Brennende Räume (scenes/objects/fire_floor.gd, Dungeon._rolls_fire_floor): der ganze Boden brennt, nur tiles Steinplatten (tile_size Meter) sind sicher und wandern mit speed m/s in einer Runde von Tür zu Tür (alle vier Richtungen; ohne Tür biegen sie nahe der Mitte ab) und tragen den Spieler. damage = halbe Herzen im Feuer, Fliegen schützt. Keine Gegner, Steine oder Fallen dort. chance je normalem Raum ab Ebene from_floor (eine Ebene kann fire_floor_chance setzen); 0 = noch nicht im Spiel, nur über das Admin-Menü (Feuer-Raum hier). Flammen-Löcher: hazard_types flame_vent (noch in keinem Thema).", "chance": 0.0, "from_floor": 1, "tiles": 3, "tile_size": 1.8, "speed": 1.4, "damage": 2},
 	"spike_stones": {
 		"_info": "Stachelsteine (scenes/objects/spike_stone.gd): bewegen sich auf festen Bahnen durch normale Räume (nicht in Stein-Kammern, nicht direkt am Start, ab Ebene from_floor). chance je Raum (Ebene: spike_stone_chance), count = [min, max] Steine, paths [[Bahn, Gewicht]]: line_x (hin und her quer), line_z (hin und her längs), square (Rechteck-Runde), circle (Kreis um die Mitte). damage in halben Kohlen, push = Rückstoß, speed in m/s. Fliegende Spieler sind sicher; Schüsse fliegen hindurch.",
 		"chance": 0.12,
@@ -2829,7 +2829,7 @@
 		"push": 4.0,
 		"speed": 2.2
 	},
-	"ceiling_traps": {
+	"ceiling_traps": { "textures": ["res://assets/sprites/traps/plate_0.png", "res://assets/sprites/traps/plate_1.png", "res://assets/sprites/traps/plate_2.png"],
 		"_info": "Monster-Falle: versteckte Platte in normalen Räumen (nicht Stein-Kammer, nicht direkt am Start, ab Ebene from_floor), chance je Raum (Ebene: ceiling_trap_chance). Tritt der Spieler drauf (nicht fliegend): Klick, Platte wird sichtbar, Grollen von oben, Staub rieselt, rote Schatten zeigen für warn Sekunden, wo count [min, max] Gegner der Ebene landen (spread [min, max] Meter um den Spieler), dann fallen sie herunter (Aufprall, Staub, Wackeln) und die Türen gehen zu. Nur einmal.",
 		"chance": 0.1,
 		"from_floor": 1,
@@ -2839,8 +2839,8 @@
 	},
 	"quiet_rooms": {"_info": "Stille Räume (Dungeon._rolls_quiet_room): ein normaler Raum ohne Gegner (nicht neben dem Start, nicht im Tutorial, ab Ebene from_floor). chance je Raum. types = [[Art, Gewicht]]: traps = nur Fallen (Boden-Fallen der Ebene, sonst trap_hazards; mit arrow_chance Pfeil-Wände; stones = [min, max] Stachelsteine), empty = ganz leer, nur Stille. Kein Anführer und kein Mysterium in so einem Raum.", "chance": 0.14, "from_floor": 1, "types": [["traps", 3], ["empty", 1]], "trap_hazards": [["spikes", [2, 3]], ["hidden_spikes", [1, 2]]], "arrow_chance": 0.6, "stones": [1, 2]},
 	"hazard_types": {
-		"_info": "Fallen auf dem Boden der normalen Räume (Gebiet/Ebene \"hazards\": [Art, [min, max] je Raum]). Drüberlaufen kostet damage halbe Herzen (dann kurz unverwundbar wie bei jedem Treffer). size [min, max] = Seitenlänge in Metern. cycle [unten, oben] = Stacheln fahren aus und ein, Schaden nur wenn oben (fehlt = immer gefährlich). color = Farbe (RGB), glow = Leuchten. hold = Sekunden, die eine Falle (Fangeisen) den Spieler festhält; sie schnappt einmal zu und ist dann weg. hidden: true = kaum zu sehen (im hohen Gras fast unsichtbar). snare_thrown = das Fangeisen, das ein Boss wirft (enemies.json snare). decor = etwas, das auf einer sichtbaren Falle sitzt (sprite = Bildstreifen, frames, fps, height in m, count, return = Sekunden, bis es nach dem Aufscheuchen wiederkommt); die Tauben fliegen auf, wenn man hineintritt. owner = player: eine eigene Falle des Spielers (von Items/Relikten traps [{kind, chance}]: der Schuss legt sie, wo er endet); sie trifft nur Gegner (nicht fliegende): damage_mult x Schuss-Schaden, höchstens alle every Sekunden je Gegner, mit hold schnappt sie einmal zu und betäubt; life = Sekunden, bis sie weg ist. look: crack = glühende Risse statt Stacheln (mit cycle: zu = dunkel und harmlos, kurz vorher flackern sie, offen = sie glühen und brennen). slide = Glatteis: tut nicht weh, man rutscht (Griff 0..1, kleiner = rutschiger; wer fliegt, rutscht nicht).",
-		"lava": {
+		"_info": "textures = Bilder der Falle von oben (assets/sprites/traps/, PixelLab), je Falle eins zufällig und um 0/90/180/270 Grad gedreht; texture_shut = Bild des zugeschnappten Fangeisens. Fallen auf dem Boden der normalen Räume (Gebiet/Ebene \"hazards\": [Art, [min, max] je Raum]). Drüberlaufen kostet damage halbe Herzen (dann kurz unverwundbar wie bei jedem Treffer). size [min, max] = Seitenlänge in Metern. cycle [unten, oben] = Stacheln fahren aus und ein, Schaden nur wenn oben (fehlt = immer gefährlich). color = Farbe (RGB), glow = Leuchten. hold = Sekunden, die eine Falle (Fangeisen) den Spieler festhält; sie schnappt einmal zu und ist dann weg. hidden: true = kaum zu sehen (im hohen Gras fast unsichtbar). snare_thrown = das Fangeisen, das ein Boss wirft (enemies.json snare). decor = etwas, das auf einer sichtbaren Falle sitzt (sprite = Bildstreifen, frames, fps, height in m, count, return = Sekunden, bis es nach dem Aufscheuchen wiederkommt); die Tauben fliegen auf, wenn man hineintritt. owner = player: eine eigene Falle des Spielers (von Items/Relikten traps [{kind, chance}]: der Schuss legt sie, wo er endet); sie trifft nur Gegner (nicht fliegende): damage_mult x Schuss-Schaden, höchstens alle every Sekunden je Gegner, mit hold schnappt sie einmal zu und betäubt; life = Sekunden, bis sie weg ist. look: crack = glühende Risse statt Stacheln (mit cycle: zu = dunkel und harmlos, kurz vorher flackern sie, offen = sie glühen und brennen). slide = Glatteis: tut nicht weh, man rutscht (Griff 0..1, kleiner = rutschiger; wer fliegt, rutscht nicht). slow = Raureif/Furche (Spur der Frostmähne, Furchen des Riesenkeilers): tut nicht weh, man ist darauf langsamer (und so viele Sekunden danach; Knirschen beim Betreten).",
+		"lava": {"textures": ["res://assets/sprites/traps/lava_0.png", "res://assets/sprites/traps/lava_1.png", "res://assets/sprites/traps/lava_2.png", "res://assets/sprites/traps/lava_3.png", "res://assets/sprites/traps/lava_4.png"], 
 			"name": "Lava",
 			"damage": 2,
 			"size": [
@@ -2862,9 +2862,9 @@
 				"return": 5.0
 			}
 		},
-		"embers": {"name": "Glutreste", "damage": 1, "size": [1.0, 1.2], "color": [1.0, 0.45, 0.1], "glow": 1.4},
-		"acid": {"name": "Säurepfütze", "damage": 1, "size": [1.2, 1.6], "color": [0.65, 0.95, 0.2], "glow": 0.9},
-		"poison": {
+		"embers": {"textures": ["res://assets/sprites/traps/embers_0.png", "res://assets/sprites/traps/embers_1.png", "res://assets/sprites/traps/embers_2.png", "res://assets/sprites/traps/embers_3.png", "res://assets/sprites/traps/embers_4.png"], "name": "Glutreste", "damage": 1, "size": [1.0, 1.2], "color": [1.0, 0.45, 0.1], "glow": 1.4},
+		"acid": {"textures": ["res://assets/sprites/traps/acid_0.png", "res://assets/sprites/traps/acid_1.png", "res://assets/sprites/traps/acid_2.png", "res://assets/sprites/traps/acid_3.png", "res://assets/sprites/traps/acid_4.png"], "name": "Säurepfütze", "damage": 1, "size": [1.2, 1.6], "color": [0.65, 0.95, 0.2], "glow": 0.9},
+		"poison": {"textures": ["res://assets/sprites/traps/poison_0.png", "res://assets/sprites/traps/poison_1.png", "res://assets/sprites/traps/poison_2.png", "res://assets/sprites/traps/poison_3.png", "res://assets/sprites/traps/poison_4.png"], 
 			"name": "Giftpfütze",
 			"damage": 1,
 			"size": [
@@ -2886,7 +2886,7 @@
 				"return": 5.0
 			}
 		},
-		"spikes": {
+		"spikes": {"textures": ["res://assets/sprites/traps/spikes_0.png", "res://assets/sprites/traps/spikes_1.png", "res://assets/sprites/traps/spikes_2.png", "res://assets/sprites/traps/spikes_3.png", "res://assets/sprites/traps/spikes_4.png"], 
 			"name": "Stacheln",
 			"damage": 1,
 			"size": [
@@ -2912,7 +2912,7 @@
 				"return": 5.0
 			}
 		},
-		"ice_spikes": {
+		"ice_spikes": {"textures": ["res://assets/sprites/traps/ice_spikes_0.png", "res://assets/sprites/traps/ice_spikes_1.png", "res://assets/sprites/traps/ice_spikes_2.png", "res://assets/sprites/traps/ice_spikes_3.png", "res://assets/sprites/traps/ice_spikes_4.png"], 
 			"name": "Eisstacheln",
 			"damage": 2,
 			"size": [
@@ -2938,7 +2938,7 @@
 				"return": 5.0
 			}
 		},
-		"snare": {
+		"snare": {"textures": ["res://assets/sprites/traps/snare_open.png"], "texture_shut": "res://assets/sprites/traps/snare_shut.png", 
 			"name": "Fangeisen",
 			"damage": 1,
 			"size": [
@@ -2954,7 +2954,7 @@
 			],
 			"glow": 0.0
 		},
-		"snare_thrown": {
+		"snare_thrown": {"textures": ["res://assets/sprites/traps/snare_open.png"], "texture_shut": "res://assets/sprites/traps/snare_shut.png", 
 			"name": "Fangeisen",
 			"damage": 1,
 			"size": [
@@ -2969,7 +2969,7 @@
 			],
 			"glow": 0.0
 		},
-		"hidden_spikes": {
+		"hidden_spikes": {"textures": ["res://assets/sprites/traps/spikes_0.png", "res://assets/sprites/traps/spikes_1.png", "res://assets/sprites/traps/spikes_2.png", "res://assets/sprites/traps/spikes_3.png", "res://assets/sprites/traps/spikes_4.png"], 
 			"name": "Versteckte Stacheln",
 			"damage": 1,
 			"size": [
@@ -2988,8 +2988,8 @@
 			],
 			"glow": 0.0
 		},
-		"flame_vent": {"name": "Flammen-Loch", "damage": 2, "size": [0.9, 0.9], "cycle": [3.5, 2.0], "look": "vent", "color": [1.0, 0.45, 0.1], "glow": 1.5},
-		"ember_crack": {
+		"flame_vent": {"textures": ["res://assets/sprites/traps/vent_0.png", "res://assets/sprites/traps/vent_1.png", "res://assets/sprites/traps/vent_2.png", "res://assets/sprites/traps/vent_3.png", "res://assets/sprites/traps/vent_4.png"], "name": "Flammen-Loch", "damage": 2, "size": [0.9, 0.9], "cycle": [3.5, 2.0], "look": "vent", "color": [1.0, 0.45, 0.1], "glow": 1.5},
+		"ember_crack": {"textures": ["res://assets/sprites/traps/crack_0.png", "res://assets/sprites/traps/crack_1.png", "res://assets/sprites/traps/crack_2.png", "res://assets/sprites/traps/crack_3.png", "res://assets/sprites/traps/crack_4.png"], 
 			"name": "Glut-Riss",
 			"damage": 1,
 			"size": [
@@ -3008,7 +3008,9 @@
 			],
 			"glow": 1.8
 		},
-		"ice_floor": {
+		"frost_trail": {"name": "Raureif", "damage": 0, "slow": 0.3, "size": [1.5, 1.5], "color": [0.82, 0.94, 1.0], "glow": 0.3},
+		"mud_furrow": {"name": "Furche", "damage": 0, "slow": 0.3, "size": [1.2, 1.2], "color": [0.38, 0.27, 0.16], "glow": 0.0},
+		"ice_floor": {"textures": ["res://assets/sprites/traps/ice_floor_0.png", "res://assets/sprites/traps/ice_floor_1.png", "res://assets/sprites/traps/ice_floor_2.png", "res://assets/sprites/traps/ice_floor_3.png", "res://assets/sprites/traps/ice_floor_4.png"], 
 			"name": "Glatteis",
 			"damage": 0,
 			"slide": 0.12,
@@ -3023,7 +3025,7 @@
 			],
 			"glow": 0.15
 		},
-		"player_spikes": {
+		"player_spikes": {"textures": ["res://assets/sprites/traps/caltrops_0.png", "res://assets/sprites/traps/caltrops_1.png", "res://assets/sprites/traps/caltrops_2.png", "res://assets/sprites/traps/caltrops_3.png", "res://assets/sprites/traps/caltrops_4.png"], 
 			"name": "Krähenfüße",
 			"owner": "player",
 			"damage_mult": 0.6,
@@ -3040,7 +3042,7 @@
 			],
 			"glow": 0.0
 		},
-		"player_fire": {
+		"player_fire": {"textures": ["res://assets/sprites/traps/embers_0.png", "res://assets/sprites/traps/embers_1.png", "res://assets/sprites/traps/embers_2.png", "res://assets/sprites/traps/embers_3.png", "res://assets/sprites/traps/embers_4.png"], 
 			"name": "Glutfleck",
 			"owner": "player",
 			"damage_mult": 0.4,
@@ -3057,7 +3059,7 @@
 			],
 			"glow": 1.4
 		},
-		"player_snare": {
+		"player_snare": {"textures": ["res://assets/sprites/traps/snare_open.png"], "texture_shut": "res://assets/sprites/traps/snare_shut.png", 
 			"name": "Eigenes Fangeisen",
 			"owner": "player",
 			"damage_mult": 1.0,

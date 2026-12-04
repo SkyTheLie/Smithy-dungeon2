@@ -141,6 +141,9 @@ msgstr "Все предметы сброшены"
 msgid "Alle Items ablegen"
 msgstr "Сбросить все предметы"
 
+msgid "Alle Kerzen aus! Jetzt ist er verwundbar!"
+msgstr "Все свечи погасли! Теперь он уязвим!"
+
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "Все рюкзаки пристёгнуты. Больше — в древе навыков."
 
@@ -302,6 +305,9 @@ msgstr "При попадании снаряд распадается на че�
 
 msgid "Beine"
 msgstr "Ноги"
+
+msgid "Beißkopf"
+msgstr "Кусающая голова"
 
 msgid "Belegt: %d/%d"
 msgstr "Занято: %d/%d"
@@ -675,6 +681,9 @@ msgstr "Торговец в подземелье платит на 2 золот�
 msgid "Der Händler kauft Beute: Tab, Rechtsklick"
 msgstr "Торговец покупает добычу: Tab, правый клик"
 
+msgid "Der Körper ist zu zäh. Schlag ihr die Köpfe ab!"
+msgstr "Тело слишком прочное. Сруби ей головы!"
+
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "Опал! Он светится! Почти как моё будущее."
 
@@ -752,6 +761,9 @@ msgstr "Оружие воина: взмах меча бьёт всех пере�
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "Оружие мага: стреляет огненными шарами"
+
+msgid "Die Wände rücken näher! Schlag die Kugel zurück!"
+msgstr "Стены сдвигаются! Отбей шар обратно!"
 
 msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
 msgstr "Своя бомба, партнёр? Её бросают подальше. От себя. Маленький совет, бесплатно. Один раз."
@@ -1374,6 +1386,9 @@ msgstr "Открепить"
 msgid "Episch"
 msgstr "Эпический"
 
+msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
+msgstr "Он в ярости! Уворачивайся, пока он не врежется в стену!"
+
 msgid "Erdkoloss"
 msgstr "Земляной колосс"
 
@@ -1448,6 +1463,9 @@ msgstr "Наведи мышь на предмет"
 
 msgid "Fallen-Fan"
 msgstr "Любитель ловушек"
+
+msgid "Falsche Irrlichtkönigin"
+msgstr "Ложная королева огоньков"
 
 msgid "Farbe"
 msgstr "Цвет"
@@ -1833,6 +1851,9 @@ msgstr "Упырь"
 msgid "Gib her, gib her! Bei mir ist er sicher. Sicherer als dein Gold in der Dose. Ehrlich!"
 msgstr "Давай, давай! У меня он в безопасности. Надёжнее, чем твоё золото в банке. Честно!"
 
+msgid "Giftkopf"
+msgstr "Ядовитая голова"
+
 msgid "Giftratte"
 msgstr "Ядовитая крыса"
 
@@ -2048,6 +2069,9 @@ msgstr "Грифон"
 
 msgid "Greifenfell"
 msgstr "Мех грифона"
+
+msgid "Greifenhorst"
+msgstr "Гнездо грифона"
 
 msgid "Greifenmantel"
 msgstr "Плащ грифона"
@@ -3417,6 +3441,9 @@ msgstr "Рюкзаки %d/%d"
 msgid "Rudelführer"
 msgstr "Вожак стаи"
 
+msgid "Rufkopf"
+msgstr "Зовущая голова"
+
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "Твёрдая рука, быстрее выстрелы."
 
@@ -3770,6 +3797,12 @@ msgstr "Защищает голову. Обычно."
 
 msgid "Sechs Münzen, drei Bomben, drei Schlüssel"
 msgstr "Шесть монет, три бомбы, три ключа"
+
+msgid "Seelengeist"
+msgstr "Призрак души"
+
+msgid "Seelenkerzen schützen ihn! Schieß sie aus!"
+msgstr "Его защищают свечи душ! Погаси их выстрелами!"
 
 msgid "Seelensplitter"
 msgstr "Осколок души"
@@ -4988,6 +5021,12 @@ msgstr "Перезаписать"
 
 msgid "Übungsratte"
 msgstr "Учебная крыса"
+
+msgid "„Ich sehe dich … du siehst mich.“"
+msgstr "«Я вижу тебя … ты видишь меня.»"
+
+msgid "„Ich sehe dich … du siehst mich.“ Schau weg oder geh hinter einen Stein!"
+msgstr "«Я вижу тебя … ты видишь меня.» Отвернись или спрячься за камнем!"
 
 msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
 msgstr "• Награда за зачистку комнаты: %s %% (без удачи %s %%)"

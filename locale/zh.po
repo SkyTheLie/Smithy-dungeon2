@@ -141,6 +141,9 @@ msgstr "已丢弃所有物品"
 msgid "Alle Items ablegen"
 msgstr "丢弃所有物品"
 
+msgid "Alle Kerzen aus! Jetzt ist er verwundbar!"
+msgstr "蜡烛全灭了！现在他能被伤到了！"
+
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "所有背包都已装上。技能树里还有更多。"
 
@@ -302,6 +305,9 @@ msgstr "命中时子弹炸成四颗火花"
 
 msgid "Beine"
 msgstr "腿部"
+
+msgid "Beißkopf"
+msgstr "撕咬之首"
 
 msgid "Belegt: %d/%d"
 msgstr "已用：%d/%d"
@@ -675,6 +681,9 @@ msgstr "地牢商人每件战利品多付2金币。"
 msgid "Der Händler kauft Beute: Tab, Rechtsklick"
 msgstr "商人收购战利品：Tab，右键"
 
+msgid "Der Körper ist zu zäh. Schlag ihr die Köpfe ab!"
+msgstr "身体太结实了。砍掉她的头！"
+
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "蛋白石！它在发光！差不多跟我的前途一样亮。"
 
@@ -752,6 +761,9 @@ msgstr "战士的武器：挥剑击中你前方的所有敌人"
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "法师的武器：发射火球"
+
+msgid "Die Wände rücken näher! Schlag die Kugel zurück!"
+msgstr "墙壁在逼近！把球打回去！"
 
 msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
 msgstr "自己的炸弹，伙计？要扔出去。离自己远点。小建议，免费。仅此一次。"
@@ -1374,6 +1386,9 @@ msgstr "解锁"
 msgid "Episch"
 msgstr "史诗"
 
+msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
+msgstr "他发狂了！躲开，直到他撞上墙！"
+
 msgid "Erdkoloss"
 msgstr "大地巨像"
 
@@ -1448,6 +1463,9 @@ msgstr "将鼠标悬停在物品上"
 
 msgid "Fallen-Fan"
 msgstr "陷阱爱好者"
+
+msgid "Falsche Irrlichtkönigin"
+msgstr "假鬼火女王"
 
 msgid "Farbe"
 msgstr "颜色"
@@ -1833,6 +1851,9 @@ msgstr "食尸鬼"
 msgid "Gib her, gib her! Bei mir ist er sicher. Sicherer als dein Gold in der Dose. Ehrlich!"
 msgstr "给我，给我！放我这儿很安全。比你罐子里的金子还安全。说真的！"
 
+msgid "Giftkopf"
+msgstr "毒液之首"
+
 msgid "Giftratte"
 msgstr "毒鼠"
 
@@ -2048,6 +2069,9 @@ msgstr "狮鹫"
 
 msgid "Greifenfell"
 msgstr "狮鹫毛皮"
+
+msgid "Greifenhorst"
+msgstr "狮鹫巢穴"
 
 msgid "Greifenmantel"
 msgstr "狮鹫斗篷"
@@ -3417,6 +3441,9 @@ msgstr "背包 %d/%d"
 msgid "Rudelführer"
 msgstr "狼群首领"
 
+msgid "Rufkopf"
+msgstr "呼唤之首"
+
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "手稳，射得更快。"
 
@@ -3770,6 +3797,12 @@ msgstr "保护头部。大多数时候。"
 
 msgid "Sechs Münzen, drei Bomben, drei Schlüssel"
 msgstr "六枚硬币、三枚炸弹、三把钥匙"
+
+msgid "Seelengeist"
+msgstr "灵魂幽灵"
+
+msgid "Seelenkerzen schützen ihn! Schieß sie aus!"
+msgstr "灵魂蜡烛在保护他！把它们射灭！"
 
 msgid "Seelensplitter"
 msgstr "灵魂碎片"
@@ -4988,6 +5021,12 @@ msgstr "覆盖"
 
 msgid "Übungsratte"
 msgstr "练习鼠"
+
+msgid "„Ich sehe dich … du siehst mich.“"
+msgstr "“我看见你……你也看见我。”"
+
+msgid "„Ich sehe dich … du siehst mich.“ Schau weg oder geh hinter einen Stein!"
+msgstr "“我看见你……你也看见我。”把目光移开，或躲到石头后面！"
 
 msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
 msgstr "• 清空房间的奖励：%s %%（无幸运 %s %%）"

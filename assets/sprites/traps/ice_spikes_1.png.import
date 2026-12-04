@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcpvbfwlwxh6l"
-path="res://.godot/imported/counter.png-14c12f819cb81a3afb118b0f034930c4.ctex"
+uid="uid://2uqed5nh8m22"
+path="res://.godot/imported/ice_spikes_1.png-5008788cbb01aab74870b364390a4cef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/title_cave/counter.png"
-dest_files=["res://.godot/imported/counter.png-14c12f819cb81a3afb118b0f034930c4.ctex"]
+source_file="res://assets/sprites/traps/ice_spikes_1.png"
+dest_files=["res://.godot/imported/ice_spikes_1.png-5008788cbb01aab74870b364390a4cef.ctex"]
 
 [params]
 

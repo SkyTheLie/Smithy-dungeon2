@@ -12,6 +12,8 @@ extends RefCounted
 ##     snares …, the ones a boss throws (add_hazard) and the player's own (place_player_trap).
 ## Every room rolls with its own random numbers, so the rest of the floor stays the same for a seed.
 
+## The player stood on Raureif last frame (for the crunch when stepping on).
+var _on_frost: bool = false
 var dungeon: Dungeon
 
 
@@ -75,6 +77,7 @@ func add_arrow_traps(room: DungeonRoom, kind: String, rng: RandomNumberGenerator
 			var plate := PressurePlate.new()
 			plate.size = float(settings.get("size", 0.9))
 			plate.cooldown = float(settings.get("cooldown", 2.0))
+			plate.textures = settings.get("textures", [])
 			room.add_child(plate)
 			plate.position = Vector3(rng.randf_range(-3.0, 3.0), 0, float(lanes[rng.randi_range(0, lanes.size() - 1)]))
 			room.plates.append(plate)
@@ -161,6 +164,7 @@ func add_ceiling_trap(room: DungeonRoom, at: Vector3) -> PressurePlate:
 	var plate := PressurePlate.new()
 	plate.hidden = true
 	plate.ambush = true
+	plate.textures = Content.floors_extra("ceiling_traps").get("textures", [])
 	room.add_child(plate)
 	plate.position = at
 	room.plates.append(plate)
@@ -439,6 +443,15 @@ func check_hazards() -> void:
 	# Flying over the traps (fly, ghost): they do nothing to the player.
 	if player.flying():
 		return
+	# Raureif: slowed while standing on it (a crunch when stepping on).
+	var on_frost: bool = false
+	for hazard: Hazard in room.hazards:
+		if hazard.slows() and hazard.is_dangerous() and hazard.covers(player.global_position, 0.0):
+			on_frost = true
+			player.slow_down(float(hazard.data.get("slow", 0.3)))
+	if on_frost and not _on_frost:
+		AudioManager.play_sound("ice_hit", randf_range(0.6, 0.75))
+	_on_frost = on_frost
 	for hazard: Hazard in room.hazards:
 		if hazard.hurts_at(player.global_position):
 			hazard.scare()

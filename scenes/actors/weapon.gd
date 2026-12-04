@@ -289,6 +289,7 @@ func _beam_end(origin: Vector3, direction: Vector3, length: float) -> Vector3:
 func _beam_damage(origin: Vector3, end: Vector3, width: float, amount: float, s: ShotStats) -> void:
 	var direction: Vector3 = (end - origin).normalized()
 	BossChain.hit_segment(get_tree(), origin, end, width, amount)
+	ShotTarget.hit_segment(get_tree(), origin, end, width, amount)
 	for enemy: Enemy in dungeon.get_enemies():
 		var center: Vector3 = enemy.aim_point()
 		var closest: Vector3 = Geometry3D.get_closest_point_to_segment(center, origin, end)
@@ -481,15 +482,22 @@ func _swing(s: ShotStats, charge: float) -> void:
 		enemy.take_damage(amount, offset.normalized() * s.knockback * 2.0, s.has("bread"))
 		enemy.afflict(s.roll_flags(), amount)
 		hit.append(enemy)
+	# Soul candles, bats, cheese (ShotTarget) in reach are hit too.
+	ShotTarget.hit_arc(get_tree(), player.global_position, forward, reach, arc, amount)
 	# Looking down while chained (BossChain): the swing cuts at the chain.
 	BossChain.strike_down(player, amount)
 	# Feuerhieb (sword + fire staff): a band of fire flies on, as far as reach + fire range.
 	if s.has("fire_slash"):
 		var slash := FireSlash.new()
 		var slash_damage: float = amount * float(effects.get("fire_slash_damage", 0.6))
-		slash.setup(dungeon, s, forward, maxf(1.0, reach + s.reach - SLASH_START), slash_damage, hit)
+		# It flies where the player looks: from chest height at the crosshair (up or down too).
+		var start: Vector3 = player.global_position + Vector3(0, FireSlash.MIDDLE_Y, 0) + forward * (SLASH_START - FireSlash.RADIUS)
+		var aim: Vector3 = _aim_point() - (start + forward * FireSlash.RADIUS)
+		if aim.length() < 0.5:
+			aim = player.aim_direction()
+		slash.setup(dungeon, s, aim, maxf(1.0, reach + s.reach - SLASH_START), slash_damage, hit)
 		dungeon.effects.add_child(slash)
-		slash.global_position = player.global_position * Vector3(1, 0, 1) + forward * (SLASH_START - FireSlash.RADIUS)
+		slash.global_position = start
 	for shot: Node in get_tree().get_nodes_in_group(EnemyShot.GROUP):
 		var offset: Vector3 = ((shot as Node3D).global_position - player.global_position) * Vector3(1, 0, 1)
 		if offset.length() < reach + 0.3 and forward.angle_to(offset.normalized()) < arc / 2.0:

@@ -1,0 +1,20 @@
+{
+	"_info": "Greifenhorst (scenes/run/griffin_nest.gd): End-Halle des Frostgipfels (dungeons.json end_room griffin_nest). Groß und dunkel, Leuchtkugeln schweben durch die Luft, in der Mitte ein Vogelnest. Maße in Metern: half = halbe Größe [breit, tief]. orbs: count Kugeln, lit = so viele davon werfen Licht (Renderer: wenige Lichter je Fläche), size [min, max] Radius, height [min, max] Höhe, drift = Meter, die sie hin und her schweben, colors = Farben (zufällig), light_range = Reichweite ihres Lichts. nest: radius = Außenrand, twigs = Zweige, height = Höhe des Rands, glow = Farbe beim Aufleuchten. Szene (Sekunden): look (Stille, Blick aufs Nest), feather (die Feder fällt vom Himmel ins Nest), glow (Nest leuchtet auf), bolt (Blitz schlägt ein), wake (Greif sitzt im Nest), rise (fliegt hoch, rise_height Meter), hover, land, screech (Schrei, dann Kampf). ambient = Umgebungslicht (Faktor auf das normale) dunkel / im Kampf / nach dem Sieg. Töne: feather, chime, thunder, wings, screech (SoundSynth). reward_spot = wo nach dem Sieg das goldene Licht steht.",
+	"name": "Greifenhorst",
+	"half": [12.0, 12.0],
+	"wall_height": 10.0,
+	"floor_texture": "res://assets/sprites/rooms/styles/floor_tourney_silver.png",
+	"wall_texture": "res://assets/sprites/rooms/styles/wall_tourney_silver.png",
+	"gate": "res://assets/sprites/altar/gate.png",
+	"feather": "res://assets/sprites/items/feather.png",
+	"ambient": {"dark": 0.04, "awake": 0.12, "won": 0.45},
+	"orbs": {"count": 22, "lit": 6, "size": [0.08, 0.2], "height": [1.5, 8.0], "drift": 0.8, "light_range": 6.0, "colors": [[0.55, 0.8, 1.0], [0.75, 0.6, 1.0], [1.0, 0.85, 0.55]]},
+	"nest": {"radius": 2.3, "twigs": 90, "height": 0.7, "color": [0.36, 0.25, 0.15], "glow": [1.0, 0.85, 0.45]},
+	"scene": {"look": 1.6, "feather": 3.2, "glow": 0.9, "bolt": 0.7, "wake": 0.8, "rise": 0.9, "rise_height": 3.5, "hover": 0.5, "land": 0.35, "screech": 1.0},
+	"reward_spot": [0.0, 4.0],
+	"feather_sound": {"wave": "sine", "freq": 1800, "slide": 0.8, "length": 0.6, "noise": 0.3, "vibrato": 0.4, "rise": 0.4, "fade": 2.0},
+	"chime": {"wave": "sine", "freq": 1320, "slide": 1.0, "length": 1.2, "noise": 0.0, "vibrato": 0.15, "rise": 0.02, "fade": 2.5, "repeat": 3, "gap": 0.12, "repeat_pitch": 1.26},
+	"thunder": {"wave": "noise", "freq": 90, "slide": 0.5, "length": 1.8, "noise": 1.0, "noise_end": 1.0, "rough": 9, "rise": 0.01, "fade": 1.2},
+	"wings": {"wave": "noise", "freq": 380, "slide": 0.8, "length": 0.25, "noise": 1.0, "rough": 3, "rise": 0.3, "fade": 2.0, "repeat": 3, "gap": 0.12, "repeat_pitch": 1.0},
+	"screech": {"wave": "saw", "freq": 900, "slide": 0.55, "length": 0.9, "noise": 0.45, "noise_end": 0.7, "rough": 3, "vibrato": 0.5, "rise": 0.1, "fade": 1.4}
+}

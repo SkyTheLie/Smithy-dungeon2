@@ -141,6 +141,9 @@ msgstr "All items dropped"
 msgid "Alle Items ablegen"
 msgstr "Drop all items"
 
+msgid "Alle Kerzen aus! Jetzt ist er verwundbar!"
+msgstr "All candles out! Now he can be hurt!"
+
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "All backpacks are attached. More in the skill tree."
 
@@ -302,6 +305,9 @@ msgstr "On a hit the shot bursts into four sparks"
 
 msgid "Beine"
 msgstr "Legs"
+
+msgid "Beißkopf"
+msgstr "Biting Head"
 
 msgid "Belegt: %d/%d"
 msgstr "Filled: %d/%d"
@@ -675,6 +681,9 @@ msgstr "The merchant in the dungeon pays 2 gold more for each piece of loot."
 msgid "Der Händler kauft Beute: Tab, Rechtsklick"
 msgstr "The merchant buys loot: Tab, right click"
 
+msgid "Der Körper ist zu zäh. Schlag ihr die Köpfe ab!"
+msgstr "The body is too tough. Cut off her heads!"
+
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "The opal! It glows! Almost as bright as my future."
 
@@ -752,6 +761,9 @@ msgstr "The warrior's weapon: a sword swing hits everyone in front of you"
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "The mage's weapon: shoots fireballs"
+
+msgid "Die Wände rücken näher! Schlag die Kugel zurück!"
+msgstr "The walls are closing in! Knock the orb back!"
 
 msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
 msgstr "Your own bomb, partner? You throw it away. Away from you. Small tip, free. Just this once."
@@ -1374,6 +1386,9 @@ msgstr "Unlock"
 msgid "Episch"
 msgstr "Epic"
 
+msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
+msgstr "He is raging! Dodge until he runs into the wall!"
+
 msgid "Erdkoloss"
 msgstr "Earth Colossus"
 
@@ -1448,6 +1463,9 @@ msgstr "Hover over an item"
 
 msgid "Fallen-Fan"
 msgstr "Trap fan"
+
+msgid "Falsche Irrlichtkönigin"
+msgstr "False Wisp Queen"
 
 msgid "Farbe"
 msgstr "Color"
@@ -1833,6 +1851,9 @@ msgstr "Ghoul"
 msgid "Gib her, gib her! Bei mir ist er sicher. Sicherer als dein Gold in der Dose. Ehrlich!"
 msgstr "Give it, give it! It's safe with me. Safer than your gold in the tin. Honest!"
 
+msgid "Giftkopf"
+msgstr "Venom Head"
+
 msgid "Giftratte"
 msgstr "Poison Rat"
 
@@ -2048,6 +2069,9 @@ msgstr "Griffin"
 
 msgid "Greifenfell"
 msgstr "Griffin Fur"
+
+msgid "Greifenhorst"
+msgstr "Griffin's Eyrie"
 
 msgid "Greifenmantel"
 msgstr "Griffin Cloak"
@@ -3417,6 +3441,9 @@ msgstr "Backpacks %d/%d"
 msgid "Rudelführer"
 msgstr "Pack Leader"
 
+msgid "Rufkopf"
+msgstr "Calling Head"
+
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "Steady hands, faster shots."
 
@@ -3770,6 +3797,12 @@ msgstr "Protects your head. Mostly."
 
 msgid "Sechs Münzen, drei Bomben, drei Schlüssel"
 msgstr "Six coins, three bombs, three keys"
+
+msgid "Seelengeist"
+msgstr "Soul Ghost"
+
+msgid "Seelenkerzen schützen ihn! Schieß sie aus!"
+msgstr "Soul candles protect him! Shoot them out!"
 
 msgid "Seelensplitter"
 msgstr "Soul Shard"
@@ -4988,6 +5021,12 @@ msgstr "Overwrite"
 
 msgid "Übungsratte"
 msgstr "Practice Rat"
+
+msgid "„Ich sehe dich … du siehst mich.“"
+msgstr "“I see you … you see me.”"
+
+msgid "„Ich sehe dich … du siehst mich.“ Schau weg oder geh hinter einen Stein!"
+msgstr "“I see you … you see me.” Look away or get behind a rock!"
 
 msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
 msgstr "• Reward for clearing a room: %s %% (without luck %s %%)"

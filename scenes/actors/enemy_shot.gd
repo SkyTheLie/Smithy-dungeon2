@@ -16,6 +16,9 @@ var velocity: Vector3 = Vector3.ZERO
 var player: Player
 var damage: int = 1
 var homing: float = 0.0
+## Metres: passing this close beside the player, it turns once towards them (Wildhüter).
+var swerve: float = 0.0
+var _swerved: bool = false
 var slows: bool = false
 var returns_to: Node3D = null
 var burst: int = 0
@@ -28,6 +31,9 @@ var cause: String = ""
 ## > 0: it also hurts enemies it flies through (arrow traps in the walls), then ends.
 var enemy_damage: float = 0.0
 var dungeon: Dungeon = null
+## Looks like a real shot but does nothing (the false Irrlichtköniginnen in the dark): it just
+## bursts into a pale puff on the player.
+var harmless: bool = false
 
 var _age: float = 0.0
 var _returning: bool = false
@@ -169,6 +175,10 @@ func _physics_process(delta: float) -> void:
 		pop()
 		return
 	if player and player.is_hit_by(global_position, radius()):
+		if harmless:
+			Fx.puff(get_parent() as Node3D, global_position, "ghost_puff", 0.5)
+			queue_free()
+			return
 		player.take_hit(damage, cause)
 		if slows:
 			player.slow_down(2.0)
@@ -210,7 +220,22 @@ func _hit_enemy() -> bool:
 	return false
 
 
+## A short hiss when a shot turns towards the player ("swerve").
+const SWERVE_SOUND := {"wave": "noise", "freq": 2200, "slide": 1.6, "length": 0.14, "noise": 0.9, "rough": 1, "rise": 0.05, "fade": 3.0}
+
+
 func _steer(delta: float) -> void:
+	if swerve > 0.0 and not _swerved and player:
+		var offset: Vector3 = (player.global_position - global_position) * Vector3(1, 0, 1)
+		if offset.length() < swerve + player.hit_radius():
+			# Close beside the player: one sharp turn at them (a hiss, a spark).
+			_swerved = true
+			var speed: float = Vector2(velocity.x, velocity.z).length()
+			velocity = offset.normalized() * speed
+			var parent := get_parent() as Node3D
+			if parent:
+				AudioManager.play_stream_at(SoundSynth.make(SWERVE_SOUND, "shot_swerve"), global_position, parent, randf_range(0.95, 1.1), -2.0)
+				Fx.puff(parent, global_position, "spark", 0.35)
 	if homing > 0.0 and player:
 		var want: Vector3 = ((player.global_position + Vector3(0, 1.0, 0)) - global_position).normalized() * velocity.length()
 		want.y = 0.0

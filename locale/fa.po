@@ -141,6 +141,9 @@ msgstr "همه آیتم‌ها رها شدند"
 msgid "Alle Items ablegen"
 msgstr "رها کردن همه آیتم‌ها"
 
+msgid "Alle Kerzen aus! Jetzt ist er verwundbar!"
+msgstr "همه شمع‌ها خاموش شدند! حالا آسیب‌پذیر است!"
+
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "همه کوله‌ها وصل شده‌اند. بیشترش در درخت مهارت."
 
@@ -302,6 +305,9 @@ msgstr "هنگام برخورد، گلوله به چهار جرقه تبدیل �
 
 msgid "Beine"
 msgstr "پاها"
+
+msgid "Beißkopf"
+msgstr "سر گازگیر"
 
 msgid "Belegt: %d/%d"
 msgstr "پر: %d/%d"
@@ -675,6 +681,9 @@ msgstr "فروشندهٔ سیاه‌چال برای هر غنیمت ۲ طلا ب
 msgid "Der Händler kauft Beute: Tab, Rechtsklick"
 msgstr "فروشنده غنیمت می‌خرد: Tab، کلیک راست"
 
+msgid "Der Körper ist zu zäh. Schlag ihr die Köpfe ab!"
+msgstr "بدنش خیلی سفت است. سرهایش را بزن!"
+
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "عقیق! می‌درخشد! تقریباً به روشنی آینده‌ام."
 
@@ -752,6 +761,9 @@ msgstr "سلاح جنگجو: یک ضربه‌ی شمشیر به همه‌ی جل
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "سلاح جادوگر: گلوله‌های آتشین شلیک می‌کند"
+
+msgid "Die Wände rücken näher! Schlag die Kugel zurück!"
+msgstr "دیوارها نزدیک می‌شوند! گوی را برگردان!"
 
 msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
 msgstr "بمب خودت، رفیق؟ باید پرتش کنی. دور از خودت. یک نکته کوچک، رایگان. فقط همین یک بار."
@@ -1374,6 +1386,9 @@ msgstr "باز کردن قفل"
 msgid "Episch"
 msgstr "حماسی"
 
+msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
+msgstr "خشمگین است! جاخالی بده تا به دیوار بخورد!"
+
 msgid "Erdkoloss"
 msgstr "غول خاکی"
 
@@ -1448,6 +1463,9 @@ msgstr "ماوس را روی یک آیتم ببر"
 
 msgid "Fallen-Fan"
 msgstr "طرفدار تله"
+
+msgid "Falsche Irrlichtkönigin"
+msgstr "ملکه دروغین آتش‌های سرگردان"
 
 msgid "Farbe"
 msgstr "رنگ"
@@ -1833,6 +1851,9 @@ msgstr "غول"
 msgid "Gib her, gib her! Bei mir ist er sicher. Sicherer als dein Gold in der Dose. Ehrlich!"
 msgstr "بده، بده! پیش من امن است. امن‌تر از طلای تو در قوطی. صادقانه!"
 
+msgid "Giftkopf"
+msgstr "سر زهرآگین"
+
 msgid "Giftratte"
 msgstr "موش سمی"
 
@@ -2048,6 +2069,9 @@ msgstr "شیردال"
 
 msgid "Greifenfell"
 msgstr "پوست گریفون"
+
+msgid "Greifenhorst"
+msgstr "آشیانهٔ گریفون"
 
 msgid "Greifenmantel"
 msgstr "ردای گریفون"
@@ -3417,6 +3441,9 @@ msgstr "کوله‌ها %d/%d"
 msgid "Rudelführer"
 msgstr "سردسته گله"
 
+msgid "Rufkopf"
+msgstr "سر فراخوان"
+
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "دست‌های آرام، شلیک‌های سریع‌تر."
 
@@ -3770,6 +3797,12 @@ msgstr "از سر محافظت می‌کند. معمولاً."
 
 msgid "Sechs Münzen, drei Bomben, drei Schlüssel"
 msgstr "شش سکه، سه بمب، سه کلید"
+
+msgid "Seelengeist"
+msgstr "روح سرگردان"
+
+msgid "Seelenkerzen schützen ihn! Schieß sie aus!"
+msgstr "شمع‌های روح از او محافظت می‌کنند! با شلیک خاموششان کن!"
 
 msgid "Seelensplitter"
 msgstr "تکه روح"
@@ -4988,6 +5021,12 @@ msgstr "بازنویسی"
 
 msgid "Übungsratte"
 msgstr "موش تمرینی"
+
+msgid "„Ich sehe dich … du siehst mich.“"
+msgstr "«من تو را می‌بینم … تو مرا می‌بینی.»"
+
+msgid "„Ich sehe dich … du siehst mich.“ Schau weg oder geh hinter einen Stein!"
+msgstr "«من تو را می‌بینم … تو مرا می‌بینی.» نگاهت را برگردان یا پشت یک سنگ برو!"
 
 msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
 msgstr "• پاداش پاک‌کردن یک اتاق: %s %% (بدون شانس %s %%)"

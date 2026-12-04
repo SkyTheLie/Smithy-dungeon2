@@ -11,8 +11,11 @@ extends SubViewport
 ## `shoot(index)`: an arrow flies from below (the player) to that target and sticks in it: thunk,
 ## the target wobbles, Egon nods, then `hit`.
 ## Every movement is a tween, particles or _process, so it runs at the full frame rate.
-## Pictures: PixelLab, assets/ui/title_cave/ (counter.png = the front of the counter and the goods
-## on it, cut out of inside.png so Egon can stand behind it).
+## Pictures: PixelLab, assets/ui/title_cave/. Egon (egon_sitting.png: his shop picture
+## npcs/black_market_dealer.png redrawn by PixelLab sitting, same look and size, 3 times as big)
+## sits on the floor with his back against his counter; now and then he flips a coin up from his
+## thumb and catches it, flies circle his head like in the moor shop (gimmick "mosquitoes"), and he
+## slaps at them.
 
 ## Emitted when the arrow of `shoot()` sticks in its target.
 signal hit
@@ -23,8 +26,23 @@ enum Stage { CAVE, WALKING, INSIDE }
 
 const OUTSIDE: Texture2D = preload("res://assets/ui/title_cave/outside.png")
 const INSIDE: Texture2D = preload("res://assets/ui/title_cave/inside.png")
-const EGON: Texture2D = preload("res://assets/ui/title_cave/egon.png")
-const COUNTER: Texture2D = preload("res://assets/ui/title_cave/counter.png")
+## Egon sitting against his counter, drawn 3 times as big like in his shop.
+const EGON: Texture2D = preload("res://assets/ui/title_cave/egon_sitting.png")
+const EGON_SCALE: float = 3.0
+## The middle of Egon's head, in his own pixels.
+const EGON_HEAD := Vector2(28, 19)
+## The coin: how high it flies (Egon's pixels), how long, how often it turns, the pause between flips.
+## Where the coin starts and lands: just above his raised thumb (Egon's own pixels). It only shows
+## while it flies.
+const COIN_REST := Vector2(16, 19)
+const COIN_HEIGHT: float = 14.0
+const COIN_TIME: float = 0.75
+const COIN_TURNS: float = 5.0
+const COIN_PAUSE_MIN: float = 2.5
+const COIN_PAUSE_MAX: float = 5.0
+## Dark blue-grey: shows against the brown wood and Egon's black coat.
+const FLY_COLOR := Color(0.24, 0.25, 0.3)
+const FLY_COUNT: int = 3
 const ARROW: Texture2D = preload("res://assets/ui/title_cave/arrow.png")
 const TARGETS: Array[Texture2D] = [
 	preload("res://assets/ui/title_cave/target_0.png"),
@@ -51,24 +69,25 @@ const BAT_PAUSE_MIN: float = 4.0
 const BAT_PAUSE_MAX: float = 9.0
 
 ## --- inside ---
-## Egon's picture (top left) behind the counter, and where the counter picture goes over him.
-const EGON_AT := Vector2(414, 150)
-const COUNTER_AT := Vector2(384, 196)
+## Egon's picture (top left): sitting on the floor (y 312) with his back against the counter front.
+const EGON_AT := Vector2(347, 183)
 const LANTERNS: Array[Vector2] = [Vector2(98, 112), Vector2(377, 84), Vector2(292, 144)]
 const CAMPFIRE := Vector2(328, 296)
 ## Back of the tunnel: the camera comes from there into the hall.
 const TUNNEL := Vector2(255, 150)
 const ARRIVE_ZOOM: float = 1.5
-## Feet of the six targets: Weiter, Neues Spiel, Lexikon, Erfolge, Einstellungen, Beenden.
+## Feet of the six targets: Weiter, Neues Spiel, Lexikon, Erfolge, Einstellungen, Beenden; two
+## rows like a shooting range. The target pictures are drawn twice as big.
 const TARGET_FEET: Array[Vector2] = [
-	Vector2(122, 236), Vector2(190, 239), Vector2(258, 242),
-	Vector2(138, 300), Vector2(206, 306), Vector2(270, 312),
+	Vector2(84, 248), Vector2(158, 250), Vector2(232, 252),
+	Vector2(112, 344), Vector2(188, 346), Vector2(264, 348),
 ]
+const TARGET_SCALE: float = 2.0
 ## The part of the 640x360 view that must stay on screen when the window is narrower than 16:9
 ## (targets, Egon, the cave mouth): MainMenu cuts the picture around it, not just in the middle.
-const KEEP_VIEW_LEFT: float = 76.0
+const KEEP_VIEW_LEFT: float = 28.0
 const KEEP_VIEW_RIGHT: float = 500.0
-## The bullseye, from the top of a target picture.
+## The bullseye, from the top of a target picture (in its own pixels).
 const BULLSEYE_Y: float = 13.0
 ## Where the arrows come from: the player, below the screen.
 const BOW := Vector2(344, 430)
@@ -100,6 +119,10 @@ var _bat_texture: Texture2D
 var _lantern_glows: Array[Sprite2D] = []
 var _fire_glow: Sprite2D
 var _egon: Sprite2D
+var _coin: Sprite2D
+## How far the coin is in its flight (0..1); < 0 = it rests on the thumb.
+var _coin_flight: float = -1.0
+var _flies: Array[Sprite2D] = []
 var _targets: Array[Sprite2D] = []
 ## Full-screen colour over the picture (black when walking in).
 var _veil: ColorRect
@@ -161,6 +184,7 @@ func _process(delta: float) -> void:
 	for bat in _bats:
 		if is_instance_valid(bat):
 			bat.scale.y = 1.0 if int(t * 12.0 + bat.position.x) % 2 == 0 else -0.6
+	_animate_egon(t)
 	_shake = maxf(0.0, _shake - delta * 14.0)
 	var jitter: Vector2 = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake if _shake > 0.0 else Vector2.ZERO
 	_camera.offset = jitter + _bob
@@ -366,12 +390,29 @@ func _build_inside() -> void:
 	_inside.add_child(_fire_glow)
 	_inside.add_child(_make_flame_sparks(CAMPFIRE + Vector2(0, -10), 8))
 	_egon = _sprite(EGON, EGON_AT)
+	_egon.scale = Vector2.ONE * EGON_SCALE
 	_inside.add_child(_egon)
+	# Centred on its middle so it turns about it; it rests on the thumb.
+	_coin = Sprite2D.new()
+	_coin.texture = _make_coin_texture()
+	_coin.position = COIN_REST
+	_coin.visible = false
+	_egon.add_child(_coin)
+	var dot := _pixel_texture()
+	for i in FLY_COUNT:
+		var fly := Sprite2D.new()
+		fly.texture = dot
+		# One of Egon's pixels big.
+		fly.scale = Vector2.ONE * EGON_SCALE
+		fly.modulate = FLY_COLOR
+		_flies.append(fly)
+		_inside.add_child(fly)
+	_coin_loop()
+	_slap_loop()
 	# Egon breathes: up a pixel, down again.
 	var breathe := _egon.create_tween().set_loops()
 	breathe.tween_property(_egon, "position:y", EGON_AT.y - 1.0, 0.9).set_trans(Tween.TRANS_SINE)
 	breathe.tween_property(_egon, "position:y", EGON_AT.y, 0.9).set_trans(Tween.TRANS_SINE)
-	_inside.add_child(_sprite(COUNTER, COUNTER_AT))
 	for i in TARGET_FEET.size():
 		var texture: Texture2D = TARGETS[i % TARGETS.size()]
 		var target := Sprite2D.new()
@@ -380,8 +421,70 @@ func _build_inside() -> void:
 		# Drawn with its feet on TARGET_FEET, so it wobbles about its feet.
 		target.offset = Vector2(-floorf(texture.get_width() / 2.0), -texture.get_height())
 		target.position = TARGET_FEET[i]
+		target.scale = Vector2.ONE * TARGET_SCALE
 		_targets.append(target)
 		_inside.add_child(target)
+
+
+## Every frame: the coin turns while it flies, the flies circle Egon's head.
+func _animate_egon(t: float) -> void:
+	if _coin_flight >= 0.0:
+		_coin.scale.x = maxf(0.25, absf(cos(_coin_flight * COIN_TURNS * PI)))
+	else:
+		_coin.scale.x = 1.0
+	var head: Vector2 = _egon.position + EGON_HEAD * EGON_SCALE
+	for i in _flies.size():
+		var angle: float = t * (3.0 + i) + i * 2.1
+		# Wider than in the shop: his black hood would hide them.
+		_flies[i].position = (head + Vector2(cos(angle) * (26 + i * 6), sin(angle * 1.3) * 12)).round()
+
+
+## Now and then Egon flips his coin up and catches it again (a little clink).
+func _coin_loop() -> void:
+	while _playing and is_inside_tree():
+		await get_tree().create_timer(randf_range(COIN_PAUSE_MIN, COIN_PAUSE_MAX), false).timeout
+		if not is_inside_tree() or not _inside.visible:
+			continue
+		var flip := _coin.create_tween()
+		flip.tween_method(_flip_coin, 0.0, 1.0, COIN_TIME)
+		await flip.finished
+		_flip_coin(-1.0)
+		AudioManager.play_sound("coin", 1.6)
+
+
+## The coin at `amount` of its flight (0..1, -1 = resting on the thumb): up and down on a curve
+## like a thrown thing (fast at the thumb, slow at the top).
+func _flip_coin(amount: float) -> void:
+	_coin_flight = amount
+	_coin.visible = amount >= 0.0
+	var lift: float = 0.0 if amount < 0.0 else sin(amount * PI) * COIN_HEIGHT
+	_coin.position = (COIN_REST - Vector2(0, lift)).round()
+
+
+## Now and then Egon slaps at the flies (like in the moor shop).
+func _slap_loop() -> void:
+	while _playing and is_inside_tree():
+		await get_tree().create_timer(randf_range(4.0, 7.0), false).timeout
+		if not is_inside_tree() or not _inside.visible:
+			continue
+		AudioManager.play_stream(SoundSynth.make(MerchantShop.SLAP, "cry"), 1.0, -6.0)
+		var slap := _egon.create_tween()
+		slap.tween_property(_egon, "position:x", EGON_AT.x - 3.0, 0.05)
+		slap.tween_property(_egon, "position:x", EGON_AT.x, 0.1)
+
+
+## A tiny gold coin (4x4 of Egon's pixels): dark rim, bright face.
+static func _make_coin_texture() -> Texture2D:
+	var rows: Array[String] = [".##.", "#oo#", "#oo#", ".##."]
+	var image := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+	for y in rows.size():
+		for x in rows[y].length():
+			match rows[y][x]:
+				"#":
+					image.set_pixel(x, y, Color(0.72, 0.48, 0.1))
+				"o":
+					image.set_pixel(x, y, Color(1.0, 0.86, 0.32))
+	return ImageTexture.create_from_image(image)
 
 
 ## Shows or hides a target (e.g. "Weiter" when there is no game to go on with).
@@ -399,7 +502,7 @@ func highlight_target(index: int, on: bool) -> void:
 ## Top-left and size of a target picture in picture coordinates.
 func target_rect(index: int) -> Rect2:
 	var texture: Texture2D = _targets[index].texture
-	return Rect2(TARGET_FEET[index] + _targets[index].offset, texture.get_size())
+	return Rect2(TARGET_FEET[index] + _targets[index].offset * TARGET_SCALE, texture.get_size() * TARGET_SCALE)
 
 
 ## An arrow flies from the player into target `index` and sticks; returns shortly after the hit
@@ -411,7 +514,7 @@ func shoot(index: int) -> void:
 	if stage != Stage.INSIDE:
 		skip()
 	var target: Sprite2D = _targets[index]
-	var aim: Vector2 = target_rect(index).position + Vector2(target.texture.get_width() / 2.0, BULLSEYE_Y) \
+	var aim: Vector2 = target_rect(index).position + Vector2(target.texture.get_width() / 2.0, BULLSEYE_Y) * TARGET_SCALE \
 			+ Vector2(randf_range(-2.0, 2.0), randf_range(-2.0, 2.0))
 	var arrow := Sprite2D.new()
 	arrow.texture = ARROW

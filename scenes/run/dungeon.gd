@@ -77,6 +77,8 @@ const ALTAR_CELL: Vector2i = Vector2i(-12, 12)
 const CHASM_CELL: Vector2i = Vector2i(14, -14)
 ## The Drachenhort (DragonHoard), far away from the floor grid as well.
 const HOARD_CELL: Vector2i = Vector2i(16, 16)
+## The Greifenhorst (GriffinNest), far away from the floor grid as well.
+const NEST_CELL: Vector2i = Vector2i(-16, -16)
 ## Walking this close to the portal in the boss room leads to the Boss-Altar.
 const PORTAL_TOUCH: float = 1.2
 ## Seconds of climbing up the rope (then RunScene fades out) and how high the player gets.
@@ -113,6 +115,8 @@ var chests := DungeonChests.new(self)
 ## Secret room, Opferstein, Glutpakt/Schrein behind the boss: DungeonExtraRooms.
 var extra_rooms := DungeonExtraRooms.new(self)
 var _fighting: bool = false
+## Metres the walls of the room moved in (the Torwächter's ClosingWalls), 0 = none.
+var squeeze: float = 0.0
 ## A cursed Mysterium-Raum ("double"): enemies hit this many times as hard (Enemy.hit_damage).
 var curse_damage_mult: float = 1.0
 ## The Mysterium-Raum the player was in last (its on_leave when walking on).
@@ -127,6 +131,8 @@ var altar: BossAltar = null
 var chasm: GearChasm = null
 ## Drachenhort (DragonHoard): built the first time the player is taken there (enter_dragon_hoard).
 var hoard: DragonHoard = null
+## Greifenhorst (GriffinNest): built the first time the player is taken there (enter_griffin_nest).
+var nest: GriffinNest = null
 ## After the boss of the last floor (leads to the Boss-Altar); null before.
 var _portal: Portal = null
 ## After the very first boss: the way out (null else).
@@ -901,6 +907,11 @@ func _physics_process(delta: float) -> void:
 		if _fighting and enemies.is_empty():
 			_clear_room(hoard)
 		return
+	if in_griffin_nest():
+		nest.tick(delta)
+		if _fighting and enemies.is_empty():
+			_clear_room(nest)
+		return
 	if _check_portal(pos):
 		return
 	var cell: Vector2i = RoomBuilder.cell_at(pos)
@@ -1018,13 +1029,25 @@ static func summon_max() -> int:
 	return maxi(0, int(Content.get_file("enemies").get("summon_max", 5)))
 
 
-## Enemies alive besides the boss (in a boss fight: its helpers).
+## Enemies alive besides the boss (in a boss fight: its helpers). Parts of the boss (enemies.json
+## "part": the hydra's heads, the false Irrlichtköniginnen) do not count.
 func helper_count() -> int:
-	return enemies.size() - (1 if boss != null and enemies.has(boss) else 0)
+	var count: int = 0
+	for enemy: Enemy in enemies:
+		if enemy != boss and not bool(enemy.data.get("part", false)):
+			count += 1
+	return count
 
 
 func _on_enemy_died(enemy: Enemy) -> void:
 	enemies.erase(enemy)
+	# Bosses still fighting hear it (the Totenbeschwörer's ghosts).
+	for other: Enemy in enemies:
+		if other.is_boss and other.alive:
+			other.helper_died(enemy)
+	# A part of the boss (a hydra head, a false queen): no loot, no kill to count.
+	if bool(enemy.data.get("part", false)):
+		return
 	run.kills += 1
 	var leader_rules: Dictionary = Content.floors_extra("mini_boss")
 	run.add_kill_exp(enemy.is_boss or enemy.is_leader, float(floor_data.get("exp_mult", 1.0)) * (float(leader_rules.get("exp_share", 0.5)) if enemy.is_leader else 1.0))
@@ -1137,6 +1160,11 @@ func _clear_room(room: DungeonRoom) -> void:
 	if room == hoard:
 		hoard.on_cleared()
 		_boss_rewards(room, hoard.reward_spot(), true)
+		AudioManager.play_music(String(floor_data.get("music", "")))
+		return
+	if room == nest and nest != null:
+		nest.on_cleared()
+		_boss_rewards(room, nest.reward_spot(), true)
 		AudioManager.play_music(String(floor_data.get("music", "")))
 		return
 	if room == chasm:
@@ -1291,7 +1319,7 @@ func _boss_rewards(room: DungeonRoom, base: Vector3, way_down: bool) -> void:
 			first.taken.connect(func(_p: Pedestal) -> void: second.show_item(""))
 			second.taken.connect(func(_p: Pedestal) -> void: first.show_item(""))
 	drop_pickup(room, room.position + base + Vector3(2.0, 0, 0), "heart")
-	if room == altar or room == chasm or room == hoard:
+	if room == altar or room == chasm or room == hoard or (room == nest and nest != null):
 		message.emit("Du hast den Dungeon bezwungen!")
 		return
 	extra_rooms.open_special_room()
@@ -1500,12 +1528,15 @@ func rect_of(cell: Vector2i, margin: float) -> Rect2:
 		return chasm.inner_rect(margin)
 	if hoard and cell == HOARD_CELL:
 		return hoard.inner_rect(margin)
+	if nest and cell == NEST_CELL:
+		return nest.inner_rect(margin)
 	return RoomBuilder.inner_rect(cell, margin)
 
 
-## Walkable area of the room the player is in (enemies, traps and the player stay inside).
+## Walkable area of the room the player is in (enemies, traps and the player stay inside); the
+## Torwächter's walls (ClosingWalls) make it smaller by `squeeze` metres on every side.
 func room_rect(margin: float) -> Rect2:
-	return rect_of(current_cell, margin)
+	return rect_of(current_cell, margin + squeeze)
 
 
 ## Size (x, z in metres, walls included) of the room at `cell` (the map draws it).
@@ -1516,6 +1547,8 @@ func room_size(cell: Vector2i) -> Vector2:
 		return (chasm.half + Vector2(RoomBuilder.WALL_T, RoomBuilder.WALL_T)) * 2.0
 	if hoard and cell == HOARD_CELL:
 		return (hoard.half + Vector2(RoomBuilder.WALL_T, RoomBuilder.WALL_T)) * 2.0
+	if nest and cell == NEST_CELL:
+		return (nest.half + Vector2(RoomBuilder.WALL_T, RoomBuilder.WALL_T)) * 2.0
 	return Vector2(RoomBuilder.ROOM_W, RoomBuilder.ROOM_D)
 
 
@@ -1541,6 +1574,8 @@ func _check_portal(pos: Vector3) -> bool:
 		enter_gear_chasm()
 	elif String(Content.dungeon().get("end_room", "")) == DragonHoard.TYPE:
 		enter_dragon_hoard()
+	elif String(Content.dungeon().get("end_room", "")) == GriffinNest.TYPE:
+		enter_griffin_nest()
 	else:
 		enter_boss_altar()
 	return true
@@ -1658,6 +1693,8 @@ func teleport_to_cell(cell: Vector2i) -> void:
 		chasm.on_leave()
 	if in_dragon_hoard():
 		hoard.on_leave()
+	if in_griffin_nest():
+		nest.on_leave()
 	_move_player(RoomBuilder.cell_center(cell) + Vector3(0, 0, 1.5))
 	_enter_room(cell)
 
@@ -1675,6 +1712,8 @@ func _go_to_boss(place: String) -> void:
 			enter_gear_chasm()
 		DragonHoard.TYPE:
 			enter_dragon_hoard()
+		GriffinNest.TYPE:
+			enter_griffin_nest()
 		_:
 			teleport_to_boss_altar()
 
@@ -1682,6 +1721,8 @@ func _go_to_boss(place: String) -> void:
 ## Admin menu: straight into the Boss-Altar (ends a fight first).
 func teleport_to_boss_altar() -> void:
 	end_fight_now()
+	if in_griffin_nest():
+		nest.on_leave()
 	enter_boss_altar()
 
 
@@ -1693,7 +1734,7 @@ func in_gear_chasm() -> bool:
 
 ## In the hall of the end boss (Boss-Altar, Räderkluft or Drachenhort).
 func in_end_hall() -> bool:
-	return in_boss_altar() or in_gear_chasm() or in_dragon_hoard()
+	return in_boss_altar() or in_gear_chasm() or in_dragon_hoard() or in_griffin_nest()
 
 
 ## Admin menu: the dragon's waking scene ends at once.
@@ -1714,6 +1755,8 @@ func enter_dragon_hoard() -> void:
 		altar.on_leave()
 	if in_gear_chasm():
 		chasm.on_leave()
+	if in_griffin_nest():
+		nest.on_leave()
 	if end_boss_id.is_empty():
 		end_boss_id = Content.end_boss()
 	if end_boss_id.is_empty():
@@ -1736,6 +1779,48 @@ func enter_dragon_hoard() -> void:
 	hoard.on_enter()
 
 
+## Admin menu: the Greif's waking scene ends at once.
+func skip_griffin_scene() -> void:
+	if nest:
+		nest.skip_intro()
+
+
+func in_griffin_nest() -> bool:
+	return nest != null and current_cell == NEST_CELL
+
+
+## Into the Greifenhorst (built the first time), in front of its gate; the Greif wakes in its
+## scene (GriffinNest). From the portal of the last floor, or the admin menu (ends a fight first).
+func enter_griffin_nest() -> void:
+	end_fight_now()
+	if in_boss_altar():
+		altar.on_leave()
+	if in_gear_chasm():
+		chasm.on_leave()
+	if in_dragon_hoard():
+		hoard.on_leave()
+	if end_boss_id.is_empty():
+		end_boss_id = Content.end_boss()
+	if end_boss_id.is_empty():
+		end_boss_id = boss_id
+	if nest == null:
+		nest = GriffinNest.new()
+		nest.setup(self, player, NEST_CELL)
+		add_child(nest)
+		rooms[NEST_CELL] = nest
+		nest.cutscene_changed.connect(cutscene_changed.emit)
+	current_cell = NEST_CELL
+	nest.visited = true
+	_show_near(NEST_CELL)
+	_move_player(nest.arrival_point())
+	player.rotation.y = 0.0
+	player.camera.rotation.x = 0.0
+	run.refresh_mantle()
+	room_entered.emit(NEST_CELL)
+	message.emit(String(nest.settings.get("name", "")))
+	nest.on_enter()
+
+
 ## Into the Räderkluft (built the first time), on its south door platform, looking at the
 ## center; the end boss of the dungeon appears on the dais (not again once beaten). From the
 ## portal of the last floor, or the admin menu (ends a fight first).
@@ -1743,6 +1828,8 @@ func enter_gear_chasm() -> void:
 	end_fight_now()
 	if in_boss_altar():
 		altar.on_leave()
+	if in_griffin_nest():
+		nest.on_leave()
 	if chasm == null:
 		chasm = GearChasm.new()
 		chasm.setup(self, player, CHASM_CELL)
@@ -1795,6 +1882,8 @@ func toggle_test_room() -> void:
 		chasm.on_leave()
 	if in_dragon_hoard():
 		hoard.on_leave()
+	if in_griffin_nest():
+		nest.on_leave()
 	_return_cell = current_cell
 	_return_position = player.global_position
 	current_cell = TEST_CELL

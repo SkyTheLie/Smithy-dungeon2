@@ -1,12 +1,12 @@
 class_name FireSlash
 extends Node3D
 ## Feuerhieb (sword + fire staff, flag "fire_slash"): every swing sends a curved band of fire
-## forward. It flies through enemies and hurts each one once (with the shot's flags, e.g. burn),
+## where the player looks (also up or down, at the crosshair). It flies through enemies and hurts each one once (with the shot's flags, e.g. burn),
 ## knocks enemy shots out of the air and goes out at a wall, a rock (not with "spectral") or at
 ## the end of its way. Built in code: the band is a small mesh, bright in the middle row.
 ## Numbers: data/player.json effects fire_slash_damage, fire_slash_speed.
 
-## How wide the band is bent, its radius, and how high it flies.
+## How wide the band is bent, its radius, and how high it starts (the node sits in its middle).
 const ARC_DEGREES: float = 110.0
 const RADIUS: float = 1.1
 const MIDDLE_Y: float = 1.05
@@ -23,7 +23,10 @@ var damage: float = 1.0
 var distance: float = 3.0
 var speed: float = 10.0
 
+## Flight direction (3D: tilted up or down like the view).
 var _forward: Vector3 = Vector3.FORWARD
+## Points along the middle of the band (local), for the hits.
+var _arc: PackedVector3Array = PackedVector3Array()
 var _hit: Array[Node] = []
 var _flags: Dictionary[String, bool] = {}
 var _traveled: float = 0.0
@@ -36,7 +39,7 @@ var _done: bool = false
 func setup(the_dungeon: Dungeon, the_stats: ShotStats, forward: Vector3, way: float, amount: float, already_hit: Array[Node]) -> void:
 	dungeon = the_dungeon
 	stats = the_stats
-	_forward = (forward * Vector3(1, 0, 1)).normalized()
+	_forward = forward.normalized() if forward.length() > 0.001 else Vector3.FORWARD
 	distance = way
 	damage = amount
 	speed = float((Content.player().get("effects", {}) as Dictionary).get("fire_slash_speed", 10.0))
@@ -45,8 +48,10 @@ func setup(the_dungeon: Dungeon, the_stats: ShotStats, forward: Vector3, way: fl
 
 
 func _ready() -> void:
-	# -Z of this node looks along the flight direction.
-	global_basis = Basis.looking_at(_forward, Vector3.UP)
+	# -Z of this node looks along the flight direction (tilted with it; straight up or down the
+	# band keeps lying across).
+	var up: Vector3 = Vector3.UP if absf(_forward.y) < 0.98 else Vector3.FORWARD
+	global_basis = Basis.looking_at(_forward, up)
 	var mesh_instance := MeshInstance3D.new()
 	mesh_instance.mesh = _build_band()
 	_material = StandardMaterial3D.new()
@@ -62,7 +67,7 @@ func _ready() -> void:
 	_light.light_color = Color(1, 0.55, 0.2)
 	_light.light_energy = 1.6
 	_light.omni_range = 3.0
-	_light.position = Vector3(0, MIDDLE_Y, -RADIUS)
+	_light.position = Vector3(0, 0, -RADIUS)
 	add_child(_light)
 
 
@@ -80,9 +85,10 @@ func _build_band() -> ArrayMesh:
 		var taper: float = cos(angle / half * PI / 2.0)
 		var at := Vector3(sin(angle), 0, -cos(angle)) * RADIUS
 		var height: float = lerpf(0.03, HALF_HEIGHT, taper)
-		rows[0].append(at + Vector3(0, MIDDLE_Y - height, 0))
-		rows[1].append(at + Vector3(0, MIDDLE_Y, 0))
-		rows[2].append(at + Vector3(0, MIDDLE_Y + height, 0))
+		rows[0].append(at + Vector3(0, -height, 0))
+		rows[1].append(at)
+		rows[2].append(at + Vector3(0, height, 0))
+		_arc.append(at)
 	var colors: Array[Color] = [edge, middle, edge]
 	for row in 2:
 		for i in SEGMENTS:
@@ -117,7 +123,7 @@ func _physics_process(delta: float) -> void:
 ## true if the middle of the band would run into a wall (or a rock) this frame; crates and
 ## barrels on the way break.
 func _blocked(step: float) -> bool:
-	var from: Vector3 = global_position + Vector3(0, MIDDLE_Y, 0) + _forward * (RADIUS - 0.1)
+	var from: Vector3 = global_position + _forward * (RADIUS - 0.1)
 	var mask: int = RoomBuilder.LAYER_WORLD if _flags.has("spectral") else RoomBuilder.LAYER_WORLD | RoomBuilder.LAYER_ROCKS
 	var query := PhysicsRayQueryParameters3D.create(from, from + _forward * (step + 0.1), mask)
 	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
@@ -131,18 +137,34 @@ func _blocked(step: float) -> bool:
 	return not hit.is_empty()
 
 
-## true if a body at `at` with `body_radius` is inside the band right now.
-func _touches(at: Vector3, body_radius: float) -> bool:
-	var offset: Vector3 = (at - global_position) * Vector3(1, 0, 1)
-	var length: float = offset.length()
-	if length > RADIUS + body_radius or length < RADIUS - HIT_DEPTH - body_radius or length < 0.001:
-		return false
-	return _forward.angle_to(offset / length) <= deg_to_rad(ARC_DEGREES) / 2.0 + body_radius / RADIUS
+## The middle of the band right now, in the world.
+func _arc_points() -> PackedVector3Array:
+	var points := PackedVector3Array()
+	for at: Vector3 in _arc:
+		points.append(global_transform * at)
+	return points
+
+
+## true if a ball at `at` with `ball_radius` touches the band right now.
+func _touches(points: PackedVector3Array, at: Vector3, ball_radius: float) -> bool:
+	for point: Vector3 in points:
+		if point.distance_to(at) < ball_radius + HALF_HEIGHT:
+			return true
+	return false
+
+
+## true if the band touches `enemy` (its upright body, also high in the air).
+func _touches_enemy(points: PackedVector3Array, enemy: Enemy) -> bool:
+	for point: Vector3 in points:
+		if enemy.hits(point, HALF_HEIGHT + HIT_DEPTH * 0.5):
+			return true
+	return false
 
 
 func _hurt_enemies() -> void:
+	var points: PackedVector3Array = _arc_points()
 	for enemy: Enemy in dungeon.get_enemies().duplicate():
-		if _hit.has(enemy) or enemy.hidden_phase or not _touches(enemy.global_position, enemy.radius):
+		if _hit.has(enemy) or enemy.hidden_phase or not _touches_enemy(points, enemy):
 			continue
 		_hit.append(enemy)
 		enemy.take_damage(damage, _forward * stats.knockback, _flags.has("bread"))
@@ -150,8 +172,9 @@ func _hurt_enemies() -> void:
 
 
 func _pop_enemy_shots() -> void:
+	var points: PackedVector3Array = _arc_points()
 	for shot: Node in get_tree().get_nodes_in_group(EnemyShot.GROUP):
-		if _touches((shot as Node3D).global_position, EnemyShot.RADIUS):
+		if _touches(points, (shot as Node3D).global_position, EnemyShot.RADIUS):
 			(shot as EnemyShot).pop()
 
 

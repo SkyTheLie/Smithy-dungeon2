@@ -148,6 +148,18 @@ func _physics_process(delta: float) -> void:
 	if not is_bomb and BossChain.hit_segment(get_tree(), global_position, global_position + motion, radius, hit_damage()):
 		_end(false)
 		return
+	# A crystal mirror (Kristallkoloss) sends the shot back at the player.
+	if not is_bomb:
+		var mirror: CrystalMirror = CrystalMirror.reflect_shot(get_tree(), global_position, global_position + motion, radius)
+		if mirror:
+			mirror.bounce(global_position + motion * 0.5)
+			_done = true
+			queue_free()
+			return
+	# Soul candles, bats, cheese … (ShotTarget): the shot ends on them.
+	if not is_bomb and ShotTarget.hit_any(get_tree(), global_position + motion, radius, hit_damage(), velocity):
+		_end(false)
+		return
 	if _move(motion):
 		return
 	_traveled += motion.length()

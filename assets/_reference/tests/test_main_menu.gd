@@ -32,8 +32,8 @@ func run() -> void:
 	var rects: Array[Rect2] = []
 	for name in names:
 		var button: Button = again.get_node(name)
-		var word: Label = button.get_child(0) as Label
-		check(word != null and not word.text.is_empty(), "%s has its word below the target" % name)
+		var word: Label = button.find_child("Word", true, false) as Label
+		check(word != null and not word.text.is_empty(), "%s has its word on a sign below the target" % name)
 		check(button.size.x > 10.0 and button.size.y > 20.0, "%s covers its target" % name)
 		check(page.get_global_rect().encloses(button.get_global_rect()), "%s is on the screen" % name)
 		for other in rects:
