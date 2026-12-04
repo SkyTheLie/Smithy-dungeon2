@@ -40,6 +40,8 @@ const GLOW_MIN: float = 0.35
 const GLOW_MAX: float = 2.4
 const GLOW_RANGE: float = 4.5
 const GLOW_COLOR := Color(0.9, 0.12, 0.08)
+## Altar and basket are not shaded by the room light (too dark there), only tinted a little.
+const TINT := Color(0.92, 0.9, 0.92)
 ## Size of the red burst (metres) per reward tier.
 const BURST_SIZE: Dictionary = {"small": 0.9, "medium": 1.4, "large": 2.2}
 
@@ -57,12 +59,13 @@ var basket_stage: int = 0
 func _ready() -> void:
 	_sprite = Fx.billboard(FILLS[0], HEIGHT)
 	_sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	_sprite.shaded = true
+	# Own colours, not darkened by the room (the sacrifice room is dark): a slight tint only.
+	_sprite.modulate = TINT
 	_sprite.position.y = HEIGHT / 2.0
 	add_child(_sprite)
 	_basket = Fx.billboard(BASKETS[0], BASKET_HEIGHT)
 	_basket.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	_basket.shaded = true
+	_basket.modulate = TINT
 	_basket.position = BASKET_AT + Vector3(0, BASKET_HEIGHT / 2.0, 0)
 	add_child(_basket)
 	# The block: solid like a wall (no mesh shown, the picture is the altar).
