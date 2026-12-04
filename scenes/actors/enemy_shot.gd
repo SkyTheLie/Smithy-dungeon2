@@ -31,6 +31,9 @@ var cause: String = ""
 ## > 0: it also hurts enemies it flies through (arrow traps in the walls), then ends.
 var enemy_damage: float = 0.0
 var dungeon: Dungeon = null
+## Looks like a real shot but does nothing (the false Irrlichtköniginnen in the dark): it just
+## bursts into a pale puff on the player.
+var harmless: bool = false
 
 var _age: float = 0.0
 var _returning: bool = false
@@ -172,6 +175,10 @@ func _physics_process(delta: float) -> void:
 		pop()
 		return
 	if player and player.is_hit_by(global_position, radius()):
+		if harmless:
+			Fx.puff(get_parent() as Node3D, global_position, "ghost_puff", 0.5)
+			queue_free()
+			return
 		player.take_hit(damage, cause)
 		if slows:
 			player.slow_down(2.0)

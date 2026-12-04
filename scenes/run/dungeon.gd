@@ -115,6 +115,8 @@ var chests := DungeonChests.new(self)
 ## Secret room, Opferstein, Glutpakt/Schrein behind the boss: DungeonExtraRooms.
 var extra_rooms := DungeonExtraRooms.new(self)
 var _fighting: bool = false
+## Metres the walls of the room moved in (the Torwächter's ClosingWalls), 0 = none.
+var squeeze: float = 0.0
 ## A cursed Mysterium-Raum ("double"): enemies hit this many times as hard (Enemy.hit_damage).
 var curse_damage_mult: float = 1.0
 ## The Mysterium-Raum the player was in last (its on_leave when walking on).
@@ -1027,13 +1029,25 @@ static func summon_max() -> int:
 	return maxi(0, int(Content.get_file("enemies").get("summon_max", 5)))
 
 
-## Enemies alive besides the boss (in a boss fight: its helpers).
+## Enemies alive besides the boss (in a boss fight: its helpers). Parts of the boss (enemies.json
+## "part": the hydra's heads, the false Irrlichtköniginnen) do not count.
 func helper_count() -> int:
-	return enemies.size() - (1 if boss != null and enemies.has(boss) else 0)
+	var count: int = 0
+	for enemy: Enemy in enemies:
+		if enemy != boss and not bool(enemy.data.get("part", false)):
+			count += 1
+	return count
 
 
 func _on_enemy_died(enemy: Enemy) -> void:
 	enemies.erase(enemy)
+	# Bosses still fighting hear it (the Totenbeschwörer's ghosts).
+	for other: Enemy in enemies:
+		if other.is_boss and other.alive:
+			other.helper_died(enemy)
+	# A part of the boss (a hydra head, a false queen): no loot, no kill to count.
+	if bool(enemy.data.get("part", false)):
+		return
 	run.kills += 1
 	var leader_rules: Dictionary = Content.floors_extra("mini_boss")
 	run.add_kill_exp(enemy.is_boss or enemy.is_leader, float(floor_data.get("exp_mult", 1.0)) * (float(leader_rules.get("exp_share", 0.5)) if enemy.is_leader else 1.0))
@@ -1519,9 +1533,10 @@ func rect_of(cell: Vector2i, margin: float) -> Rect2:
 	return RoomBuilder.inner_rect(cell, margin)
 
 
-## Walkable area of the room the player is in (enemies, traps and the player stay inside).
+## Walkable area of the room the player is in (enemies, traps and the player stay inside); the
+## Torwächter's walls (ClosingWalls) make it smaller by `squeeze` metres on every side.
 func room_rect(margin: float) -> Rect2:
-	return rect_of(current_cell, margin)
+	return rect_of(current_cell, margin + squeeze)
 
 
 ## Size (x, z in metres, walls included) of the room at `cell` (the map draws it).

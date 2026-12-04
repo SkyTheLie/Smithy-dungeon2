@@ -156,6 +156,10 @@ func _physics_process(delta: float) -> void:
 			_done = true
 			queue_free()
 			return
+	# Soul candles, bats, cheese … (ShotTarget): the shot ends on them.
+	if not is_bomb and ShotTarget.hit_any(get_tree(), global_position + motion, radius, hit_damage(), velocity):
+		_end(false)
+		return
 	if _move(motion):
 		return
 	_traveled += motion.length()

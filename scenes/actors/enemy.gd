@@ -152,6 +152,13 @@ var stun_left: float = 0.0
 var _brain: BossBrain = null
 ## The newer ai kinds (EnemyMoves.KINDS).
 var _moves: EnemyMoves = null
+## ai "hydra_head": a head of the Sumpfhydra (HydraHead keeps it on the body and attacks).
+var hydra_head: HydraHead = null
+## Raging (Riesenkeiler, BoarRage): red, hits bounce off.
+var raging: bool = false
+## Something it runs to instead of the player (the Rattenkönig's cheese, BossCheese): the
+## instance id, 0 = none.
+var lure_id: int = 0
 ## The colour of the picture ("tint"), white without.
 var _base_color: Color = Color.WHITE
 ## Its own "tint" (or white); boss phases colour it on top.
@@ -228,6 +235,8 @@ func setup(enemy_id: String, the_dungeon: Dungeon, the_player: Player, rng_seed:
 		_brain = BossBrain.new(self)
 	if EnemyMoves.KINDS.has(_ai):
 		_moves = EnemyMoves.new(self)
+	if _ai == "hydra_head":
+		hydra_head = HydraHead.new(self)
 	var tint: Array = data.get("tint", [])
 	if tint.size() >= 3:
 		_base_color = Color(float(tint[0]), float(tint[1]), float(tint[2]))
@@ -389,6 +398,12 @@ func take_damage(amount: float, push: Vector3, confuse: bool) -> void:
 		Fx.puff(dungeon.effects, aim_point(), "spark", 0.4)
 		_brain.note_blocked()
 		return
+	# Soul candles burn, raging, the hydra's body …: hits bounce off (BossBrain.blocks_hit).
+	if _brain and amount < FORCED_DAMAGE and _brain.blocks_hit():
+		_flash = 0.0
+		sound("blocked", randf_range(1.0, 1.2))
+		Fx.puff(dungeon.effects, aim_point(), "spark", 0.4)
+		return
 	# The boss died: its helpers go too, without their death tricks.
 	_forced = amount >= FORCED_DAMAGE
 	if armored and not _forced:
@@ -490,7 +505,8 @@ func _update_effects(delta: float) -> void:
 	_thorns_wait = maxf(0.0, _thorns_wait - delta)
 	stun_left = maxf(0.0, stun_left - delta)
 	var damage: float = status.tick(delta, _rng)
-	if damage <= 0.0:
+	# Shielded (soul candles, raging, the hydra's body): burning and poison do nothing either.
+	if damage <= 0.0 or (_brain and _brain.shielded()):
 		return
 	hp -= damage
 	_flash = 0.06
@@ -833,6 +849,27 @@ func boss_phase() -> int:
 	return _brain.phase if _brain else 1
 
 
+## The boss's brain (null for other enemies).
+func brain() -> BossBrain:
+	return _brain
+
+
+## Dies at once with its normal death (the hydra when its last head falls, a false
+## Irrlichtkönigin when the lights come back).
+func die_now() -> void:
+	if not alive:
+		return
+	hp = 0.0
+	finished_on_ground = false
+	_die()
+
+
+## Another enemy of the room died (Dungeon): a boss may react (the Totenbeschwörer's ghosts).
+func helper_died(other: Enemy) -> void:
+	if _brain and alive and other != self:
+		_brain.helper_died(other)
+
+
 func _die() -> void:
 	alive = false
 	invisible = false
@@ -914,7 +951,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if not _awake:
 		_wake_left -= delta
-		if _wake_left <= 0.0 or distance < 1.8:
+		if _wake_left <= 0.0 or distance < 1.8 or lure_id != 0:
 			_awake = true
 			_set_sheet(_walk)
 			cry("wake")
@@ -957,7 +994,25 @@ func _physics_process(delta: float) -> void:
 
 ## Velocity this frame, by "ai".
 func _think(delta: float, toward: Vector3, distance: float) -> Vector3:
+	# A lure (the Rattenkönig's cheese): run there instead, stand and nibble once there.
+	if lure_id != 0:
+		if is_instance_id_valid(lure_id):
+			var bait := instance_from_id(lure_id) as Node3D
+			var to_bait: Vector3 = (bait.global_position - global_position) * Vector3(1, 0, 1)
+			if to_bait.length() > radius + 0.35:
+				return to_bait.normalized() * _speed * 1.4
+			return Vector3.ZERO
+		lure_id = 0
 	match _ai:
+		"decoy":
+			# A false Irrlichtkönigin: circles the player at "keep_distance" (BossBrain lights_out).
+			var keep: float = float(data.get("keep_distance", 4.5))
+			var way: float = 1.0 if get_instance_id() % 2 == 0 else -1.0
+			var around: Vector3 = toward.cross(Vector3.UP) * way
+			var closer: Vector3 = toward * clampf((distance - keep) / 2.0, -1.0, 1.0)
+			return (around * 0.8 + closer).normalized() * _speed
+		"hydra_head":
+			return hydra_head.update(delta, toward, distance)
 		"lurk", "chase":
 			return toward * _speed
 		"fly":
@@ -1031,6 +1086,7 @@ func shoot_from(at: Vector3, direction: Vector3, options: Dictionary) -> void:
 	shot.arrow = bool(options.get("arrow", false))
 	shot.damage = hit_damage(maxi(1, int(options.get("damage", 1))))
 	shot.cause = "enemy:" + id
+	shot.harmless = bool(options.get("harmless", false))
 	if bool(options.get("returns", false)):
 		shot.returns_to = self
 	dungeon.effects.add_child(shot)
@@ -1262,6 +1318,8 @@ func _animate(move: Vector3) -> void:
 		_sprite.modulate = Color(0.75 + sin(_anim_time * 20.0) * 0.2, 0.75, 1.0)
 	elif stun_left > 0.0:
 		_sprite.modulate = Color(1.0, 1.0, 0.45)
+	elif raging:
+		_sprite.modulate = Color(1.0, 0.35 + sin(_anim_time * 16.0) * 0.1, 0.3)
 	elif _flash > 0.0:
 		_sprite.modulate = Color(1, 0.35, 0.35)
 	elif _confused > 0.0:

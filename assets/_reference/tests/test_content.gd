@@ -86,7 +86,7 @@ func run() -> void:
 		_check_sheet(id, enemies[id], walk_path)
 		check(float(enemies[id].get("hp", 0)) > 0.0, "enemy %s has life" % id)
 		check(not (enemies[id].get("voice", {}) as Dictionary).is_empty(), "enemy %s has its own voice" % id)
-		check(String(enemies[id].get("ai", "")) in ["lurk", "chase", "fly", "hop", "shooter", "guard", "boss", "charger", "turret", "wall", "bouncer", "spawner", "shell", "wall_ghost"], "enemy %s: known ai" % id)
+		check(String(enemies[id].get("ai", "")) in ["lurk", "chase", "fly", "hop", "shooter", "guard", "boss", "charger", "turret", "wall", "bouncer", "spawner", "shell", "wall_ghost", "decoy", "hydra_head"], "enemy %s: known ai" % id)
 		_check_enemy_tricks(id, enemies)
 		if bool(enemies[id].get("front_guard", false)):
 			check(enemies[id].get("ai", "") == "guard", "enemy %s: shield bearers use ai guard (so they can be beaten)" % id)
@@ -104,7 +104,8 @@ func run() -> void:
 	# Every boss is different: known attacks, no two with the same list.
 	var known_attacks: Array[String] = ["dash", "charge", "summon", "rat_wave", "ring", "spray", "spiral", "burrow", "leap", "teleport", "phase", "mirror", "web", "axes", "boulder", "skulls", "march",
 			"aimed_shot", "snares", "volley", "laser", "laser_sweep", "cross", "worm_dive", "acid_spit", "sky_meteors", "dive", "gust",
-			"fire_breath", "dragon_flight", "lava_fissure", "fire_rain", "return_orb", "wall_toss", "chain", "smoke", "slash", "claw_slash", "talon_dive", "mirrors", "ice_wall"]
+			"fire_breath", "dragon_flight", "lava_fissure", "fire_rain", "return_orb", "wall_toss", "chain", "smoke", "slash", "claw_slash", "talon_dive", "mirrors", "ice_wall",
+			"blood_bond", "bat_swarm", "sewer_dive", "cheese", "rage_charge", "lights_out", "ember_ring", "bubbles"]
 	var attack_lists: Array = []
 	for id: String in enemies:
 		if enemies[id].get("ai", "") != "boss":
@@ -159,6 +160,20 @@ func _check_enemy_tricks(id: String, enemies: Dictionary) -> void:
 		check(String(spawn[0]) != id, "enemy %s does not split into itself (no end)" % id)
 	if String(data.get("ai", "")) == "spawner":
 		check(enemies.has(String(data.get("summon", ""))), "enemy %s: spawner calls a known enemy" % id)
+	# Boss parts and helpers named in the boss's data exist and are of the right kind.
+	for head_id: Variant in (data.get("heads", {}) as Dictionary).get("list", []):
+		check(String((enemies.get(String(head_id), {}) as Dictionary).get("ai", "")) == "hydra_head", "enemy %s: head %s is a hydra_head" % [id, head_id])
+	if data.has("lights_out"):
+		var decoy: String = String((data["lights_out"] as Dictionary).get("decoy", ""))
+		check(String((enemies.get(decoy, {}) as Dictionary).get("ai", "")) == "decoy", "enemy %s: its false queen %s is a decoy" % [id, decoy])
+	if data.has("ghosts"):
+		check(enemies.has(String((data["ghosts"] as Dictionary).get("id", ""))), "enemy %s: its ghost exists" % id)
+	if String(data.get("ai", "")) in ["hydra_head", "decoy"]:
+		check(bool(data.get("part", false)), "enemy %s: a part of a boss (no loot)" % id)
+	if data.has("rage"):
+		var furrow: String = String((data["rage"] as Dictionary).get("furrow", ""))
+		var hazard_types: Dictionary = script("res://scripts/core/content.gd").call("floors_extra", "hazard_types")
+		check(furrow.is_empty() or hazard_types.has(furrow), "enemy %s: its furrow %s is a known hazard" % [id, furrow])
 	if data.has("snare") or (data.get("attacks", []) as Array).has("snares"):
 		var kind: String = String(data.get("snare", "snare_thrown"))
 		var types: Dictionary = script("res://scripts/core/content.gd").call("floors_extra", "hazard_types")
@@ -193,6 +208,9 @@ func _check_loot(content: Script, enemies: Dictionary) -> void:
 			var amount: Array = drop.get("amount", [1, 1])
 			check(amount.size() == 2 and int(amount[0]) >= 1 and int(amount[1]) >= int(amount[0]), "enemy %s: amount [min, max]" % enemy_id)
 	for enemy_id: String in enemies:
+		# Parts of a boss (hydra heads, false queens) drop nothing on purpose.
+		if bool((enemies[enemy_id] as Dictionary).get("part", false)):
+			continue
 		check(tables.has(enemy_id), "enemy %s drops something (loot.json)" % enemy_id)
 	var exit_chance: float = float((content.call("floors_extra", "exit") as Dictionary).get("chance", -1.0))
 	check(exit_chance >= 0.0 and exit_chance <= 1.0, "floors.json exit.chance (the ladder out) is 0-1")

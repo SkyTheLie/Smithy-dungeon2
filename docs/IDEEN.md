@@ -445,11 +445,11 @@ Heute zieht Egon nach einer Quest schon um (`quests.json` `locations`: anderer H
 - ✅ Feuerkugeln, Feuerstrahl, Fliegen und Landen auf dem Spieler (Phase 1 und 2).
 - Später denkbar: eigene Drachen-Musik (LMMS), Kamerafahrt um den Drachen beim Sieg, Gold einsammeln nach dem Kampf, Drachenei als seltene Beute.
 
-## Boss-Variation: Vorschläge (2026-12-04, Claude) – offen, nichts gebaut
+## Boss-Variation: Vorschläge (2026-12-04, Claude) – ✅ = gebaut (`feature/boss-mechaniken-9`, Details `docs/SYSTEME.md`; teils nach Wunsch geändert: Keiler tobt statt Schlammsuhle, Hydra-Köpfe mit eigener Aufgabe, falsche Königinnen mit kleinen Unterschieden statt Summen, Vampir-Band nur bei gegenseitigem Blick)
 
 Viele Bosse haben nur Fächer/Ring/Spirale/Ansturm/Helfer. Je Boss 1–2 eigene Ideen, im Stil von Greif, Kette, Spiegeln (Vorwarnung + Ton, ein klarer Konter). **Bausteine**, die mehrfach vorkommen dürfen: Linie bis zur Wand (BossSlash), Wand aus dem Boden (IceWall), Spur am Boden (`trail`), Spiegel/Abpraller, Überraschungs-Angriff (`surprise`), Fliegen ab Phase 2 (`airborne`), vorausgezielte/abknickende Schüsse (`lead`, `shot_swerve`).
 
-- **Rattenkönig:** *Gullys* – drei Gitter im Boden, er taucht ab und kommt aus einem anderen (Quieken aus dem nächsten). *Käsekrümel* – wirft Käse, alle Ratten rennen hin; Käse wegschießen lenkt sie um.
+- ✅ **Rattenkönig:** *Gullys* – drei Gitter im Boden, er taucht ab und kommt aus einem anderen (Quieken aus dem nächsten). *Käsekrümel* – wirft Käse, alle Ratten rennen hin; Käse wegschießen lenkt sie um.
 - **Ork-Häuptling:** *Kriegstrommel* – stellt eine Trommel auf, solange sie steht, sind seine Orks schneller (Trommel zerschießbar, Takt hörbar). *Schildwall* – frontal unverwundbar, nur von der Seite.
 - **Stollenratte:** *Grubenlampe* – Raum wird dunkel, nur ihre Lampe leuchtet (Lampe abschießen = sie ist blind und stolpert). *Stützbalken* – nagt Balken an, Steine fallen mit Schattenkreis (Baustein Meteor).
 - **Spinnenmutter:** *Von der Decke* – verschwindet nach oben, seilt sich auf den Spieler ab (Schatten wird größer, Faden knarzt). *Eiersäcke* an den Wänden schlüpfen, wenn man sie nicht rechtzeitig zerschießt.
@@ -457,14 +457,14 @@ Viele Bosse haben nur Fächer/Ring/Spirale/Ansturm/Helfer. Je Boss 1–2 eigene 
 - **Minotaurus:** *Labyrinth* – Mauern fahren aus dem Boden (Baustein IceWall, aus Stein), sein Ansturm gegen eine Mauer = er ist betäubt.
 - **Knochengeneral:** *Fahnenträger* – solange seine Fahne steht, stehen Skelette wieder auf. *Formation* – Schildreihe rückt vor, mit einer Lücke (wie `march`, aber mit Körpern).
 - **Geisterfürst:** *Spukbilder* – drei Kopien, nur die echte wirft einen Schatten. *Eisiger Hauch* – Bildschirm friert vom Rand her zu, bis man ihn trifft.
-- **Vampir:** *Blutband* – roter Strahl saugt Leben, solange er dich sieht; hinter Steine gehen. *Fledermaus-Form* – zerfällt in Fledermäuse, setzt sich wieder zusammen (die übrigen zeigen wo).
-- **Totenbeschwörer (Lich):** *Seelenkerzen* – vier Kerzen, solange eine brennt, ist er unverwundbar; Kerzen auspusten (schießen), er zündet sie wieder an. *Totentanz* – besiegte Helfer kommen als Geister zurück.
-- **Riesenkeiler:** *Schlammsuhle* – wälzt sich im Schlamm: gepanzert, Feuer trocknet die Kruste. *Furchen* – sein Ansturm reißt Gräben, die langsam machen (Baustein `trail`).
+- ✅ **Vampir:** *Blutband* – roter Strahl saugt Leben, solange er dich sieht; hinter Steine gehen. *Fledermaus-Form* – zerfällt in Fledermäuse, setzt sich wieder zusammen (die übrigen zeigen wo).
+- ✅ **Totenbeschwörer (Lich):** *Seelenkerzen* – vier Kerzen, solange eine brennt, ist er unverwundbar; Kerzen auspusten (schießen), er zündet sie wieder an. *Totentanz* – besiegte Helfer kommen als Geister zurück.
+- ✅ **Riesenkeiler:** *Schlammsuhle* – wälzt sich im Schlamm: gepanzert, Feuer trocknet die Kruste. *Furchen* – sein Ansturm reißt Gräben, die langsam machen (Baustein `trail`).
 - **Varrik der Fuchs:** *Doppelgänger im Rauch* – aus der Wolke kommen zwei Varriks, einer zerplatzt bei Treffer. *Stolperdraht* – unsichtbare Drähte, die beim Auslösen klingeln und Äxte werfen.
 - **Brakk der Brecher:** *Bodenplatten* – stampft, Platten kippen hoch (Deckung für beide, Schüsse prallen ab). *Schockwellen* – Ringe am Boden, die man überspringen muss.
-- **Sumpfhydra:** *Köpfe* – jeder Kopf eigene Leben; ein abgeschlagener wächst doppelt nach, außer er brennt (Feuer-Treffer).
+- ✅ **Sumpfhydra:** *Köpfe* – jeder Kopf eigene Leben; ein abgeschlagener wächst doppelt nach, außer er brennt (Feuer-Treffer).
 - **Säurewurm:** *Säurepfützen* bleiben, wo er auftaucht (Baustein `trail`); *Tunnelbeben* – wo er unter dem Boden ist, wackelt das Bild.
-- **Irrlichtkönigin:** *Lichter aus* – Raum dunkel, nur sie leuchtet, ihre Irrlichter sehen aus wie sie (nur die echte summt). *Falsche Herzen* – Irrlichter tarnen sich als Herzen am Boden.
+- ✅ **Irrlichtkönigin:** *Lichter aus* – Raum dunkel, nur sie leuchtet, ihre Irrlichter sehen aus wie sie (nur die echte summt). *Falsche Herzen* – Irrlichter tarnen sich als Herzen am Boden.
 - **Rudelführer:** *Im toten Winkel* – sein Rudel greift nur von hinten an (Knurren aus der Richtung). *Schneespur* – verschwindet im Schneetreiben, nur Pfotenabdrücke zeigen, wo er ist.
 - **Hippogreif:** *Federmesser* – Federn bleiben im Boden stecken und werden zu Stacheln. *Windwirbel* – drückt dich zur Wand, an der Stacheln wachsen.
 - **Frostmähne:** + *Eisatem* – ein Kegel friert den Spieler kurz ein (frei rütteln mit WASD).
@@ -472,11 +472,11 @@ Viele Bosse haben nur Fächer/Ring/Spirale/Ansturm/Helfer. Je Boss 1–2 eigene 
 - **Sturmadler:** *Blitzableiter* – Blitze schlagen in den höchsten Punkt: Säulen im Raum, oder du, wenn du fliegst.
 - **Harpyien-Matriarchin:** *Kreischen* – vertauscht kurz links und rechts (Ton vorher, Bild verzerrt). *Diebin* – schnappt eine Bombe/einen Schlüssel und fliegt weg; abschießen = zurück.
 - **Salamanderkönigin:** *Lavapfützen* – taucht in eine ab und kommt aus einer anderen. *Schwanz abwerfen* – der Schwanz zappelt weiter und spuckt Feuer.
-- **Glutdrache:** *Funkenhülle* – Ring kreisender Feuerbälle um ihn, der sich ausdehnt und zusammenzieht (Lücke finden).
+- ✅ **Glutdrache:** *Funkenhülle* – Ring kreisender Feuerbälle um ihn, der sich ausdehnt und zusammenzieht (Lücke finden).
 - **Erdkoloss:** *Felsrüstung* – Rüstung muss erst mit Bomben abgesprengt werden. *Steinspitzen* – Linie aus Spitzen zum Spieler (Baustein IceWall, aus Stein, mit Schaden).
 - **Drache (Magmakammer):** *Flügelsturm* – schiebt den Spieler weg; *Lava steigt* – der Boden flutet, Inseln bleiben (wie Drachenhort Phase 3, schwächer).
 - **Vulkandrache:** *Ausbruch* – Lava-Brocken in Bögen, die Glut am Boden lassen.
-- **Torwächter:** *Das Tor schließt* – die Wände rücken langsam ein, bis man die Kugel zurückschlägt.
+- ✅ **Torwächter:** *Das Tor schließt* – die Wände rücken langsam ein, bis man die Kugel zurückschlägt.
 - **Schattenfürst:** *Dein Schatten* – dein Schatten wird lebendig und schießt deine Schüsse mit 1 s Verzögerung nach.
 - **Höllenwächter:** *Höllenkreis* – Feuerring am Rand, der schrumpft. *Ketten aus dem Boden* (Baustein Kette, aber aus dem Boden).
-- **Moormutter:** *Moorblasen* – Blasen steigen auf, platzen in Giftwolken (Blubbern vorher).
+- ✅ **Moormutter:** *Moorblasen* – Blasen steigen auf, platzen in Giftwolken (Blubbern vorher).

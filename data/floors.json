@@ -3009,6 +3009,7 @@
 			"glow": 1.8
 		},
 		"frost_trail": {"name": "Raureif", "damage": 0, "slow": 0.3, "size": [1.5, 1.5], "color": [0.82, 0.94, 1.0], "glow": 0.3},
+		"mud_furrow": {"name": "Furche", "damage": 0, "slow": 0.3, "size": [1.2, 1.2], "color": [0.38, 0.27, 0.16], "glow": 0.0},
 		"ice_floor": {
 			"name": "Glatteis",
 			"damage": 0,

@@ -289,6 +289,7 @@ func _beam_end(origin: Vector3, direction: Vector3, length: float) -> Vector3:
 func _beam_damage(origin: Vector3, end: Vector3, width: float, amount: float, s: ShotStats) -> void:
 	var direction: Vector3 = (end - origin).normalized()
 	BossChain.hit_segment(get_tree(), origin, end, width, amount)
+	ShotTarget.hit_segment(get_tree(), origin, end, width, amount)
 	for enemy: Enemy in dungeon.get_enemies():
 		var center: Vector3 = enemy.aim_point()
 		var closest: Vector3 = Geometry3D.get_closest_point_to_segment(center, origin, end)
@@ -481,6 +482,8 @@ func _swing(s: ShotStats, charge: float) -> void:
 		enemy.take_damage(amount, offset.normalized() * s.knockback * 2.0, s.has("bread"))
 		enemy.afflict(s.roll_flags(), amount)
 		hit.append(enemy)
+	# Soul candles, bats, cheese (ShotTarget) in reach are hit too.
+	ShotTarget.hit_arc(get_tree(), player.global_position, forward, reach, arc, amount)
 	# Looking down while chained (BossChain): the swing cuts at the chain.
 	BossChain.strike_down(player, amount)
 	# Feuerhieb (sword + fire staff): a band of fire flies on, as far as reach + fire range.

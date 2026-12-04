@@ -141,6 +141,9 @@ msgstr "Todos los objetos soltados"
 msgid "Alle Items ablegen"
 msgstr "Soltar todos los objetos"
 
+msgid "Alle Kerzen aus! Jetzt ist er verwundbar!"
+msgstr "¡Todas las velas apagadas! ¡Ahora es vulnerable!"
+
 msgid "Alle Rucksäcke sind angebaut. Mehr gibt es im Skillbaum."
 msgstr "Todas las mochilas están acopladas. Hay más en el árbol de habilidades."
 
@@ -302,6 +305,9 @@ msgstr "Al impactar, el disparo estalla en cuatro chispas"
 
 msgid "Beine"
 msgstr "Piernas"
+
+msgid "Beißkopf"
+msgstr "Cabeza mordedora"
 
 msgid "Belegt: %d/%d"
 msgstr "Ocupado: %d/%d"
@@ -675,6 +681,9 @@ msgstr "El mercader de la mazmorra paga 2 de oro más por cada botín."
 msgid "Der Händler kauft Beute: Tab, Rechtsklick"
 msgstr "El mercader compra botín: Tab, clic derecho"
 
+msgid "Der Körper ist zu zäh. Schlag ihr die Köpfe ab!"
+msgstr "El cuerpo es demasiado duro. ¡Córtale las cabezas!"
+
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "¡El ópalo! ¡Brilla! Casi tanto como mi futuro."
 
@@ -752,6 +761,9 @@ msgstr "El arma del guerrero: un tajo golpea a todos frente a ti"
 
 msgid "Die Waffe des Magiers: schießt Feuerbälle"
 msgstr "El arma del mago: dispara bolas de fuego"
+
+msgid "Die Wände rücken näher! Schlag die Kugel zurück!"
+msgstr "¡Las paredes se acercan! ¡Devuelve la esfera!"
 
 msgid "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig."
 msgstr "¿Tu propia bomba, socio? Se lanza lejos. Lejos de ti. Pequeño consejo, gratis. Solo esta vez."
@@ -1374,6 +1386,9 @@ msgstr "Desbloquear"
 msgid "Episch"
 msgstr "Épico"
 
+msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
+msgstr "¡Está furioso! ¡Esquiva hasta que choque contra la pared!"
+
 msgid "Erdkoloss"
 msgstr "Coloso de tierra"
 
@@ -1448,6 +1463,9 @@ msgstr "Pasa el ratón sobre un objeto"
 
 msgid "Fallen-Fan"
 msgstr "Fan de las trampas"
+
+msgid "Falsche Irrlichtkönigin"
+msgstr "Falsa reina de los fuegos fatuos"
 
 msgid "Farbe"
 msgstr "Color"
@@ -1832,6 +1850,9 @@ msgstr "Ghoul"
 
 msgid "Gib her, gib her! Bei mir ist er sicher. Sicherer als dein Gold in der Dose. Ehrlich!"
 msgstr "¡Dámelo, dámelo! Conmigo está seguro. Más seguro que tu oro en la lata. ¡De verdad!"
+
+msgid "Giftkopf"
+msgstr "Cabeza venenosa"
 
 msgid "Giftratte"
 msgstr "Rata venenosa"
@@ -3420,6 +3441,9 @@ msgstr "Mochilas %d/%d"
 msgid "Rudelführer"
 msgstr "Líder de la manada"
 
+msgid "Rufkopf"
+msgstr "Cabeza llamadora"
+
 msgid "Ruhige Hände, schnellere Schüsse."
 msgstr "Manos firmes, disparos más rápidos."
 
@@ -3773,6 +3797,12 @@ msgstr "Protege la cabeza. Casi siempre."
 
 msgid "Sechs Münzen, drei Bomben, drei Schlüssel"
 msgstr "Seis monedas, tres bombas, tres llaves"
+
+msgid "Seelengeist"
+msgstr "Fantasma de alma"
+
+msgid "Seelenkerzen schützen ihn! Schieß sie aus!"
+msgstr "¡Las velas de almas lo protegen! ¡Apágalas a tiros!"
 
 msgid "Seelensplitter"
 msgstr "Fragmento de alma"
@@ -4991,6 +5021,12 @@ msgstr "Sobrescribir"
 
 msgid "Übungsratte"
 msgstr "Rata de práctica"
+
+msgid "„Ich sehe dich … du siehst mich.“"
+msgstr "«Te veo … tú me ves.»"
+
+msgid "„Ich sehe dich … du siehst mich.“ Schau weg oder geh hinter einen Stein!"
+msgstr "«Te veo … tú me ves.» ¡Aparta la mirada o ponte detrás de una roca!"
 
 msgid "• Belohnung beim Räumen eines Raums: %s %% (ohne Glück %s %%)"
 msgstr "• Recompensa al limpiar una sala: %s %% (sin suerte %s %%)"

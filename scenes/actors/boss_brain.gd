@@ -81,6 +81,27 @@ extends RefCounted
 ##             that slows the player; floors.json hazard_types).
 ## Wildhüter: "lead" aims its arrows where the player walks to; "shot_swerve" makes them turn
 ##             once at the player when passing close beside them.
+## Totenbeschwörer: "candles" (SoulCandles): soul candles in the corners; while one burns he cannot
+##             be hurt; shot out, he lights them again. "ghosts": a helper ("summon") that dies
+##             comes back after "delay" seconds as a ghost ("id").
+## Vampir:     blood_bond  a red band (BloodBond) sucks life while he and the player see each
+##             other (nothing between them and the player looks at him).
+##             bat_swarm   he bursts into bats (BatSwarm) and forms again where they gather.
+## Rattenkönig: sewer_dive dives into one of the grates of his room and comes out of another
+##             (RatSewers, "sewers"; the squeak from the exit warns). cheese  throws a cheese
+##             (BossCheese, "cheese"), the rats run to it; shooting it away leads them off.
+## Riesenkeiler: rage_charge  rages (cannot be hurt), rushes 3 times, faster each time, the last
+##             one into a wall: dazed (BoarRage, "rage"; the rushes leave furrows).
+## Sumpfhydra: "heads" (HydraBody): the body cannot be hurt, only its heads (each its own life and
+##             job, HydraHead); a fallen head grows back with less life unless all are down.
+## Irrlichtkönigin: lights_out  the room goes dark, false queens stand round the player with her;
+##             all shoot together, only her shots hurt (WispDarkness, "lights_out").
+## Glutdrache: ember_ring  a ring of fireballs circles him, swelling and shrinking; find the gap
+##             (EmberRing, "ember_ring").
+## Torwächter: "closing_walls" (ClosingWalls): from its shield phase the walls move in, until the
+##             player bats its orb back at it.
+## Moormutter: bubbles  bubbles swell out of the floor (blubbering) and burst into poison clouds
+##             (BogBubble, "bubbles").
 ## "airborne" {from_phase, height}: from that phase on it stays up in the air between attacks
 ## (hits only when aimed up; it comes down for its dives).
 ## "orb_guard" {from_phase, …}: from that phase normal hits bounce off a shield (only its own orb
@@ -151,6 +172,16 @@ var _chain_wait: float = -1.0
 var _trail_last: Vector3 = Vector3.INF
 var _trail: Array = []
 var chain_surprise: bool = true
+## The boss's own things in the room, made once the fight starts (_set_up): soul candles, grates,
+## heads, closing walls; and the rage of the Riesenkeiler.
+var candles: SoulCandles = null
+var sewers: RatSewers = null
+var hydra: HydraBody = null
+var walls: ClosingWalls = null
+var rage: BoarRage = null
+var _set_up_done: bool = false
+## Hints already shown (blocked hits: candles, heads, rage).
+var _told: Array[String] = []
 ## "airborne": how high it hovers right now (glides to _rest_height between attacks).
 var _air: float = 0.0
 var _hinted: bool = false
@@ -173,6 +204,7 @@ const VOLLEY_GAP: float = 0.35
 const BREATH_CHARGE: float = 1.1
 ## "airborne": metres per second it climbs or sinks to its resting height.
 const AIR_CLIMB: float = 3.0
+const GHOST_WAIL := {"wave": "sine", "freq": 520, "slide": 0.6, "length": 0.7, "noise": 0.3, "vibrato": 0.8, "rise": 0.4, "fade": 1.2}
 const WIND := {"wave": "noise", "freq": 380, "slide": 0.8, "length": 0.6, "noise": 1.0, "vibrato": 0.2}
 
 
@@ -286,10 +318,114 @@ func orb_struck(stun: float) -> void:
 	boss.shake(0.4)
 	boss.sound("boss_land", 0.8)
 	boss.set_guard_look(false)
+	if walls and is_instance_valid(walls):
+		walls.push_back()
+
+
+## Its own things, once, when the fight starts: soul candles, grates, heads.
+func _set_up() -> void:
+	_set_up_done = true
+	if boss.dungeon == null:
+		return
+	if boss.data.has("candles"):
+		candles = SoulCandles.new()
+		candles.setup(boss, boss.data["candles"])
+		boss.dungeon.effects.add_child(candles)
+	if boss.data.has("sewers"):
+		sewers = RatSewers.new()
+		sewers.setup(boss, boss.data["sewers"])
+		boss.dungeon.effects.add_child(sewers)
+	if boss.data.has("heads"):
+		hydra = HydraBody.new(boss, boss.data["heads"])
+		hydra.spawn_heads()
+
+
+## "closing_walls": from its phase on the walls move in (once).
+func _start_walls() -> void:
+	var rules: Dictionary = boss.data.get("closing_walls", {})
+	if rules.is_empty() or walls != null or phase < int(rules.get("from_phase", 2)) or boss.dungeon == null:
+		return
+	walls = ClosingWalls.new()
+	walls.setup(boss, rules)
+	boss.dungeon.effects.add_child(walls)
+
+
+## true if a hit of the player does nothing right now: a soul candle burns, it rages, it is the
+## hydra's body. The first time a hint says why.
+func blocks_hit() -> bool:
+	var why: String = _shield_reason()
+	if why.is_empty():
+		return false
+	if not _told.has(why):
+		_told.append(why)
+		# (The rage says it itself when it starts.)
+		match why:
+			"candles":
+				boss.dungeon.message.emit("Seelenkerzen schützen ihn! Schieß sie aus!")
+			"heads":
+				boss.dungeon.message.emit("Der Körper ist zu zäh. Schlag ihr die Köpfe ab!")
+	return true
+
+
+## Why hits do nothing right now ("" = they do): candles, rage, heads.
+func _shield_reason() -> String:
+	if candles and is_instance_valid(candles) and candles.any_lit():
+		return "candles"
+	if boss.raging:
+		return "rage"
+	if hydra:
+		return "heads"
+	return ""
+
+
+## Like blocks_hit, without the hint (burning and poison do nothing then either).
+func shielded() -> bool:
+	return not _shield_reason().is_empty()
+
+
+## A helper of this boss died (Dungeon): "ghosts" makes it come back as a ghost.
+func helper_died(other: Enemy) -> void:
+	var rules: Dictionary = boss.data.get("ghosts", {})
+	if rules.is_empty() or other.id != String(boss.data.get("summon", "")) or boss.dungeon == null:
+		return
+	var at: Vector3 = other.global_position
+	var delay: float = float(rules.get("delay", 1.5))
+	# The warning: a pale glow where it fell, a whisper.
+	boss.mark(at, 0.7, delay)
+	Fx.puff(boss.dungeon.effects, at + Vector3(0, 0.6, 0), "ghost_puff", 0.9)
+	AudioManager.play_stream_at(SoundSynth.make(GHOST_WAIL, "ghost_wail"), at + Vector3(0, 1.0, 0), boss.dungeon.effects, randf_range(0.9, 1.1), -2.0)
+	# Static (bound to the script, not to this brain): the boss may be gone when it fires.
+	boss.get_tree().create_timer(delay, false).timeout.connect(BossBrain._raise_ghost.bind(boss.get_instance_id(), String(rules.get("id", "lich_ghost")), at))
+
+
+## The ghost of a helper rises at `at` (if its boss `boss_id` still fights).
+static func _raise_ghost(boss_id: int, ghost: String, at: Vector3) -> void:
+	if not is_instance_id_valid(boss_id):
+		return
+	var lich := instance_from_id(boss_id) as Enemy
+	if lich == null or not lich.alive or lich.dungeon == null:
+		return
+	lich.dungeon.summon(ghost, at)
+	Fx.puff(lich.dungeon.effects, at + Vector3(0, 0.8, 0), "ghost_puff", 1.4)
+
+
+## A patch of `kind` (floors.json hazard_types) at `at` for `life` seconds; taken away again when
+## it has faded (like the "trail").
+func lay_patch(kind: String, at: Vector3, life: float) -> void:
+	if boss.dungeon == null:
+		return
+	var patch: Hazard = boss.dungeon.traps.add_hazard(kind, at, life)
+	if patch:
+		_trail.append(patch)
 
 
 ## Movement of this frame.
 func update(delta: float, toward: Vector3, distance: float) -> Vector3:
+	if not _set_up_done:
+		_set_up()
+	if hydra and hydra.tick(delta):
+		return Vector3.ZERO
+	_start_walls()
 	if _transition_left > 0.0:
 		_hover(delta)
 		_transition_left -= delta
@@ -360,6 +496,15 @@ func _walk_between(toward: Vector3, distance: float) -> Vector3:
 		return (around * 0.8 + closer).normalized() * boss.speed()
 	var side: Vector3 = toward.cross(Vector3.UP) * sin(boss.age() * 1.3) * 0.5
 	return (toward + side).normalized() * boss.speed()
+
+
+## In the dark of lights_out she moves like the false queens ("decoy" in enemies.json).
+func _walk_between_like_decoy(toward: Vector3, distance: float) -> Vector3:
+	var keep: float = float((boss.data.get("lights_out", {}) as Dictionary).get("ring", 4.5))
+	var way: float = 1.0 if boss.get_instance_id() % 2 == 0 else -1.0
+	var around: Vector3 = toward.cross(Vector3.UP) * way
+	var closer: Vector3 = toward * clampf((distance - keep) / 2.0, -1.0, 1.0)
+	return (around * 0.8 + closer).normalized() * boss.speed()
 
 
 ## Trait "evade": a shot of the player flies at it -> a quick jump aside (not while drawing the
@@ -610,8 +755,7 @@ func _mirror_count() -> int:
 ## Data "trail": every "step" metres it walks, a patch of "kind" (lasts "life" seconds) where
 ## it stands; faded patches are taken away again.
 func _lay_trail() -> void:
-	var rules: Dictionary = boss.data.get("trail", {})
-	if rules.is_empty() or boss.hidden_phase or boss.dungeon == null:
+	if boss.dungeon == null:
 		return
 	for i in range(_trail.size() - 1, -1, -1):
 		var old: Variant = _trail[i]
@@ -622,6 +766,9 @@ func _lay_trail() -> void:
 				if room:
 					room.hazards.erase(old)
 				(old as Node).queue_free()
+	var rules: Dictionary = boss.data.get("trail", {})
+	if rules.is_empty() or boss.hidden_phase:
+		return
 	var at: Vector3 = boss.global_position * Vector3(1, 0, 1)
 	if _trail_last != Vector3.INF and at.distance_to(_trail_last) < float(rules.get("step", 0.8)):
 		return
@@ -657,6 +804,8 @@ func _volleys() -> int:
 
 
 func _finish() -> void:
+	if rage and _attack == "rage_charge":
+		rage.stop()
 	boss.end_attack()
 	boss.hidden_phase = false
 	boss.set_jump(_air)
@@ -903,6 +1052,68 @@ func _start(toward: Vector3) -> void:
 			_turn = 0.0
 			boss.wobble(0.6)
 			AudioManager.play_stream_at(SoundSynth.make(WIND, "cry"), boss.global_position, boss.dungeon.effects, 0.7, 0.0)
+		"blood_bond":
+			var bond := BloodBond.new()
+			bond.setup(boss, boss.data.get("blood_bond", {}))
+			boss.dungeon.effects.add_child(bond)
+			_left = bond.total_time() + 0.2
+		"bat_swarm":
+			var swarm := BatSwarm.new()
+			swarm.setup(boss, boss.data.get("bats", {}))
+			boss.dungeon.effects.add_child(swarm)
+			_left = swarm.total_time() + 0.1
+		"sewer_dive":
+			if sewers == null:
+				_attack = "burrow"
+				_start(toward)
+				return
+			sewers.start_dive()
+			_left = sewers.dive_time() + 0.5
+		"cheese":
+			var rules: Dictionary = boss.data.get("cheese", {})
+			var aside: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, boss.rng.randf() * TAU) * float(rules.get("near", 2.0))
+			var cheese := BossCheese.new()
+			cheese.setup(boss, rules, boss.player.global_position + aside)
+			boss.dungeon.effects.add_child(cheese)
+			_left = cheese.throw_time() + 0.4
+			boss.wobble(0.3)
+			boss.cry("attack")
+			# Hungry rats come running from the walls.
+			for i in int(rules.get("rats", 2)):
+				var rect: Rect2 = boss.room_rect(1.0)
+				var x: float = rect.position.x if i % 2 == 0 else rect.end.x
+				boss.summon_at(Vector3(x, 0, boss.rng.randf_range(rect.position.y, rect.end.y)))
+		"rage_charge":
+			rage = BoarRage.new(boss, self, boss.data.get("rage", {}))
+			rage.start()
+			_left = 30.0
+		"lights_out":
+			var dark := WispDarkness.new()
+			dark.setup(boss, boss.data.get("lights_out", {}))
+			boss.dungeon.effects.add_child(dark)
+			_left = dark.total_time()
+		"ember_ring":
+			var ring := EmberRing.new()
+			ring.setup(boss, boss.data.get("ember_ring", {}))
+			boss.dungeon.effects.add_child(ring)
+			_left = ring.total_time()
+		"bubbles":
+			var rules: Dictionary = boss.data.get("bubbles", {})
+			var count: int = int(rules.get("count_angry" if angry() else "count", 4))
+			var spread: Array = rules.get("spread", [1.0, 3.0])
+			var rect: Rect2 = boss.room_rect(0.8)
+			boss.wobble(0.5)
+			boss.cry("attack")
+			for i in count:
+				var at: Vector3 = boss.player.global_position
+				if i > 0:
+					at += Vector3.FORWARD.rotated(Vector3.UP, boss.rng.randf() * TAU) * boss.rng.randf_range(float(spread[0]), float(spread[-1]))
+				at = Vector3(clampf(at.x, rect.position.x, rect.end.x), 0.0, clampf(at.z, rect.position.y, rect.end.y))
+				var bubble := BogBubble.new()
+				bubble.setup(boss, rules)
+				boss.dungeon.effects.add_child(bubble)
+				bubble.global_position = at
+			_left = float(rules.get("grow", 1.3)) + 0.4
 		"return_orb":
 			if _orb != null and is_instance_valid(_orb):
 				_attack = "spray"
@@ -922,6 +1133,21 @@ func _start(toward: Vector3) -> void:
 
 func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 	match _attack:
+		"sewer_dive":
+			var move: Vector3 = sewers.dive(delta)
+			if sewers.done():
+				_left = minf(_left, 0.3)
+			return move
+		"rage_charge":
+			var rush: Vector3 = rage.update(delta, toward)
+			if rage.done():
+				_left = 0.0
+			return rush
+		"lights_out":
+			# She circles the player like her false copies (nobody can tell them apart).
+			return _walk_between_like_decoy(toward, distance)
+		"ember_ring":
+			return toward * boss.speed() * 0.35 if distance > 1.5 else Vector3.ZERO
 		"spray":
 			var volleys: int = _volleys()
 			if int(_turn) < volleys and _left <= 0.5 + (volleys - 1 - _turn) * VOLLEY_GAP:
