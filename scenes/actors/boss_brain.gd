@@ -33,6 +33,9 @@ extends RefCounted
 ##             locks (blinks) just before; then the hook flies very fast. Caught = chained to the
 ##             boss (Player.tether_to, "length" metres) until the player shoots the chain off at
 ##             their ankle (looking down, "hp") or it rusts apart ("max_hold"). BossChain.
+##             "surprise" [min, max] (in "chain"): besides its attacks it throws the chain at a
+##             random moment, min..max seconds after the fight starts and after each chain is
+##             gone; with "aim": 0 without any warning.
 ##   slash     (Grimbald, "slash" in enemies.json) raises the sword (scrape), a line on the floor
 ##             through the player to the wall locks and blinks, then a vertical stroke: a blade
 ##             of light runs along the whole line (any distance). Step aside. BossSlash.
@@ -133,6 +136,10 @@ var _from: Vector3 = Vector3.ZERO
 var _dust_wait: float = 0.0
 ## orb_guard: the orb that is out (one at a time); the hint was shown.
 var _orb: ReturnOrb = null
+## "chain" "surprise": seconds until the next surprise chain (-1 = roll anew).
+var _chain_wait: float = -1.0
+## Tests turn the surprise chains off (to throw by hand).
+var chain_surprise: bool = true
 ## "airborne": how high it hovers right now (glides to _rest_height between attacks).
 var _air: float = 0.0
 var _hinted: bool = false
@@ -288,6 +295,7 @@ func update(delta: float, toward: Vector3, distance: float) -> Vector3:
 		if boss.stun_left > 0.0 and _attack.is_empty():
 			return Vector3.ZERO
 	_traits(delta)
+	_surprise_chain(delta)
 	_evade_wait = maxf(0.0, _evade_wait - delta)
 	if _evade_left > 0.0:
 		_evade_left -= delta
@@ -541,6 +549,27 @@ func _dust(delta: float) -> void:
 	if _dust_wait <= 0.0:
 		_dust_wait = 0.18
 		Fx.puff(boss.dungeon.effects, boss.global_position + Vector3(boss.rng.randf_range(-0.4, 0.4), 0.15, boss.rng.randf_range(-0.4, 0.4)), "dust", 0.7)
+
+
+## "chain" "surprise" [min, max]: a chain at a random moment, whatever it is doing (one at a
+## time; the wait starts anew once the chain is gone).
+func _surprise_chain(delta: float) -> void:
+	var rules: Dictionary = boss.data.get("chain", {})
+	var window: Array = rules.get("surprise", [])
+	if window.size() < 2 or not chain_surprise or boss.hidden_phase:
+		return
+	if BossChain.of_boss(boss) != null:
+		_chain_wait = -1.0
+		return
+	if _chain_wait < 0.0:
+		_chain_wait = boss.rng.randf_range(float(window[0]), float(window[1]))
+	_chain_wait -= delta
+	if _chain_wait > 0.0:
+		return
+	_chain_wait = -1.0
+	var chain := BossChain.new()
+	chain.setup(boss, rules, angry())
+	boss.dungeon.effects.add_child(chain)
 
 
 ## Data "airborne": true once it flies (from its phase on).

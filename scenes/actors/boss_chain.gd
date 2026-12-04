@@ -13,6 +13,8 @@ extends Node3D
 ##      look down at their feet. It has `hp` life (the player's damage, like on an enemy); each hit
 ##      clanks and sparks. At 0 it breaks. After `max_hold` seconds it rusts apart by itself.
 ## One chain per boss at a time. When the boss dies the chain falls off.
+## "aim": 0 = no warning at all: no line, no rattle; the hook flies at once (only the whoosh of
+## the throw). The Minotaurus throws it that way at random moments (BossBrain, "surprise").
 
 const GROUP: StringName = &"boss_chains"
 const HAND_HEIGHT: float = 1.3
@@ -124,7 +126,10 @@ func _ready() -> void:
 	_hook = Fx.billboard(Fx.colored_shape("chain_hook", "diamond", Color(0.95, 0.95, 1.0), Color(0.45, 0.45, 0.55)), 0.32)
 	_hook.visible = false
 	add_child(_hook)
-	boss.wobble(_aim_time)
+	if _aim_time > 0.0:
+		boss.wobble(_aim_time)
+	else:
+		_aim_line.visible = false
 
 
 func _physics_process(delta: float) -> void:
@@ -159,6 +164,12 @@ func ankle() -> Vector3:
 ## Aiming: the line follows the player, then locks and blinks; the chain rattles.
 func _aim(delta: float) -> void:
 	var to_player: Vector3 = (player.global_position - boss.global_position) * Vector3(1, 0, 1)
+	if _aim_time <= 0.0:
+		# No warning: straight at the player, now.
+		if to_player.length() > 0.05:
+			_dir = to_player.normalized()
+		_throw(boss.global_position + Vector3(0, FLY_HEIGHT, 0))
+		return
 	if _time < _aim_time - _lock_time and to_player.length() > 0.05:
 		_dir = to_player.normalized()
 	elif not _locked:
@@ -173,13 +184,18 @@ func _aim(delta: float) -> void:
 	var from: Vector3 = boss.global_position + Vector3(0, FLY_HEIGHT, 0)
 	_show_line(from, from + _dir * _wall_distance(from, _dir, _range), 0.05 if not _locked else 0.08)
 	if _time >= _aim_time:
-		_state = State.FLY
-		_aim_line.visible = false
-		_hook.visible = true
-		_head = from + _dir * boss.radius
-		_flown = 0.0
-		boss.sound("swing", 0.7)
-		AudioManager.play_stream_at(SoundSynth.make(WHOOSH, "chain_whoosh"), _head, dungeon.effects, 1.0, 0.0)
+		_throw(from)
+
+
+## The hook leaves the hand (`from`): it flies, a whoosh.
+func _throw(from: Vector3) -> void:
+	_state = State.FLY
+	_aim_line.visible = false
+	_hook.visible = true
+	_head = from + _dir * boss.radius
+	_flown = 0.0
+	boss.sound("swing", 0.7)
+	AudioManager.play_stream_at(SoundSynth.make(WHOOSH, "chain_whoosh"), _head, dungeon.effects, 1.0, 0.0)
 
 
 ## The hook flies; it catches the player or misses at a wall / after `range` metres.

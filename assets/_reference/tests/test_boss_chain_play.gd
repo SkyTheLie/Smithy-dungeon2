@@ -2,8 +2,9 @@ extends "res://assets/_reference/_lib/base_test.gd"
 ## Minotaurus chain (BossBrain "chain", BossChain, enemies.json minotaur "chain"): in the real run
 ## scene the hook catches a player who stands still and chains them (pulled in to "length", cannot
 ## get farther away); a shot straight ahead does not reach the chain, a fireball aimed down at the
-## ankle does; at 0 life the chain breaks and the player is free. Stepping aside after the line
-## locks dodges it. When the boss dies the chain falls off.
+## ankle does; at 0 life the chain breaks and the player is free. It comes without any warning
+## (no line, flies at once), at a random moment 1–6 s into the fight ("surprise"). When the boss
+## dies the chain falls off.
 
 var scene: Node
 var dungeon: Node
@@ -30,16 +31,33 @@ func run() -> void:
 	room = dungeon.call("get_room", dungeon.get("current_cell"))
 	rules = (script("res://scripts/core/content.gd").call("enemy", "minotaur") as Dictionary).get("chain", {})
 	check(not rules.is_empty(), "the minotaur has chain values")
-	check(((script("res://scripts/core/content.gd").call("enemy", "minotaur") as Dictionary).get("attacks", []) as Array).has("chain"), "and throws it")
+	check((rules.get("surprise", []) as Array).size() == 2, "and throws it by surprise")
 	player.global_position = room.global_position + Vector3(-3.0, 0, 0)
 	boss = dungeon.call("spawn_enemy", "minotaur", room.global_position + Vector3(3.0, 0, 0))
 	await physics_frame
 	brain = boss.get("_brain")
 	brain.set("_wait", 999.0)
+	await _surprise()
+	brain.set("chain_surprise", false)
 	await _caught()
 	await _shoot_off()
-	await _dodge()
+	await _no_warning()
 	await _boss_dies()
+
+
+## Of itself, at a random moment within the "surprise" window (seconds into the fight).
+func _surprise() -> void:
+	var window: Array = rules.get("surprise", [1.0, 6.0])
+	# Untouchable: the hook misses and comes back.
+	player.set("invulnerable", 999.0)
+	await create_timer(maxf(0.0, float(window[0]) - 0.3)).timeout
+	check(_chains().is_empty(), "no chain in the first %.1f s" % float(window[0]))
+	check(await wait_until(func() -> bool: return not _chains().is_empty(), float(window[1]) - float(window[0]) + 0.8), "then it comes by itself (within %.1f s)" % float(window[1]))
+	check(await wait_until(func() -> bool: return _chains().is_empty(), 3.0), "missed: it comes back")
+	# It walked about meanwhile: back to the start.
+	boss.call("move_to", room.global_position + Vector3(3.0, 0, 0))
+	player.global_position = room.global_position + Vector3(-3.0, 0, 0)
+	await physics_frame
 
 
 func _chains() -> Array:
@@ -55,7 +73,6 @@ func _throw() -> void:
 func _caught() -> void:
 	_throw()
 	check_eq(_chains().size(), 1, "a chain is out")
-	check(not player.call("is_tethered"), "while it aims, the player is free")
 	check(await wait_until(func() -> bool: return player.call("is_tethered"), 2.5), "standing still, the player is caught")
 	var length: float = float(rules.get("length", 3.5))
 	check(await wait_until(func() -> bool: return _flat_distance() <= length + 0.15, 2.0), "pulled in to the chain's length (%.1f m)" % _flat_distance())
@@ -87,17 +104,21 @@ func _shoot_off() -> void:
 	check(await wait_until(func() -> bool: return _chains().is_empty(), 1.0), "and it is pulled back")
 
 
-func _dodge() -> void:
+## No warning: no line, the hook is out at once.
+func _no_warning() -> void:
 	player.global_position = boss.global_position + Vector3(-5.0, 0, 0)
 	await physics_frame
 	_throw()
-	var aim: float = float(rules.get("aim", 0.85))
-	var lock: float = float(rules.get("lock", 0.3))
-	# After the line locked: two steps aside.
-	check(await wait_until(func() -> bool: return float((_chains()[0] as Object).get("_time")) > aim - lock + 0.05, 2.0), "the line locks")
-	player.global_position += Vector3(0, 0, 2.0)
-	check(await wait_until(func() -> bool: return _chains().is_empty(), 2.5), "the hook misses and comes back")
-	check(not player.call("is_tethered"), "stepped aside: not caught")
+	await physics_frame
+	var chain: Object = _chains()[0]
+	check(not (chain.get("_aim_line") as Node3D).visible, "no line shows where it goes")
+	check((chain.get("_hook") as Node3D).visible, "the hook flies at once")
+	check(await wait_until(func() -> bool: return player.call("is_tethered"), 1.0), "and catches the player")
+	for i in 20:
+		if not player.call("is_tethered"):
+			break
+		chain.call("take_hit", 1.0)
+	await wait_until(func() -> bool: return _chains().is_empty(), 1.0)
 
 
 func _boss_dies() -> void:
