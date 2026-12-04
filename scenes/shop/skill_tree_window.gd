@@ -4,15 +4,23 @@ extends PanelContainer
 ## the next level, the skill points and the gold; below the tree (SkillTree in a PanZoomView: pull
 ## in every direction with the mouse, wheel zooms). A click on a gold frame learns the next level
 ## (MetaState.buy_skill); `learned` lets the shop update gold and the hero. Esc / "Schließen".
+## The mouse on an icon shows its text at once in an info box beside it (not Godot's tooltip, which
+## sometimes stayed away inside the zoomed view); the box follows the icon while the tree moves.
 
 signal learned(id: String)
 
 const VIEW_SIZE := Vector2(560, 250)
 const COLOR_TITLE := Color(1, 0.86, 0.55)
+## Space between an icon and its info box.
+const INFO_GAP: float = 6.0
 
 var _header: Label
 var _view: PanZoomView
 var _tree: SkillTree
+var _info: PanelContainer
+var _info_label: Label
+## The icon the info box belongs to (null = none).
+var _info_button: Button
 
 
 func _ready() -> void:
@@ -61,6 +69,10 @@ func _ready() -> void:
 	close_button.focus_mode = Control.FOCUS_NONE
 	close_button.pressed.connect(hide)
 	column.add_child(close_button)
+	_build_info()
+	_tree.info_shown.connect(_show_info)
+	_tree.info_hidden.connect(_hide_info)
+	visibility_changed.connect(_hide_info)
 
 
 func open() -> void:
@@ -74,7 +86,71 @@ func get_tree_view() -> SkillTree:
 	return _tree
 
 
+func get_info_box() -> PanelContainer:
+	return _info
+
+
+## The info box: looks like a tooltip, lies over everything, never takes the mouse.
+func _build_info() -> void:
+	_info = PanelContainer.new()
+	_info.name = "SkillInfo"
+	_info.theme_type_variation = &"TooltipPanel"
+	_info.top_level = true
+	_info.z_index = 10
+	_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_info.hide()
+	add_child(_info)
+	_info_label = Label.new()
+	_info_label.theme_type_variation = &"TooltipLabel"
+	# The text is translated already (SkillTree.describe).
+	_info_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_info_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_info.add_child(_info_label)
+
+
+func _show_info(button: Button) -> void:
+	var text: String = SkillTree.info_of(button)
+	if text.is_empty():
+		return
+	_info_button = button
+	_info_label.text = text
+	_info.reset_size()
+	_info.show()
+	_place_info()
+
+
+## Hides the box (only if it belongs to `button`; without one: always).
+func _hide_info(button: Button = null) -> void:
+	if button != null and button != _info_button:
+		return
+	_info_button = null
+	_info.hide()
+
+
+## Right of the icon, or left of it if there is no room; always inside the screen.
+func _place_info() -> void:
+	if not is_instance_valid(_info_button) or not _info_button.is_visible_in_tree():
+		_hide_info()
+		return
+	var xform: Transform2D = _info_button.get_global_transform()
+	var icon := Rect2(xform.origin, _info_button.size * xform.get_scale())
+	var box: Vector2 = _info.get_combined_minimum_size()
+	var screen: Vector2 = get_viewport_rect().size
+	var x: float = icon.end.x + INFO_GAP
+	if x + box.x > screen.x:
+		x = icon.position.x - INFO_GAP - box.x
+	var y: float = icon.get_center().y - box.y / 2.0
+	_info.position = Vector2(clampf(x, 2.0, maxf(2.0, screen.x - box.x - 2.0)), clampf(y, 2.0, maxf(2.0, screen.y - box.y - 2.0)))
+
+
+func _process(_delta: float) -> void:
+	# Pulled or zoomed: the box stays beside its icon.
+	if _info.visible:
+		_place_info()
+
+
 func _refresh() -> void:
+	_hide_info()
 	_tree.build()
 	var to_next: int = Skills.exp_to_next(MetaState.level())
 	var exp_text: String = Language.translate("max.") if to_next == 0 else "%d/%d" % [MetaState.exp_points(), to_next]

@@ -9,7 +9,7 @@ extends Control
 ## same row (further out) hangs on the last level of that skill with a straight line.
 ## Under each icon: what that level costs (or a tick when learned). The frame shows the state:
 ## gold (pulsing) = can be learned now, green = learned, grey = the next one but too dear / level
-## too low, dark = the level above (or the skill before) is missing. The tooltip says everything.
+## too low, dark = the level above (or the skill before) is missing. The info box says everything.
 ## Groups (skills.json "groups"): a title over the skills of a group ("big": the side titles).
 ## Left of column 0 the skills that cost only skill points (they grow to the left), right of it
 ## those that cost only gold (they grow to the right); a line in column 0 parts the two sides.
@@ -17,6 +17,12 @@ extends Control
 ## (pull in every direction, wheel zooms): a click that was a drag learns nothing.
 
 signal learn_requested(id: String)
+## The mouse came onto / left an icon: the window shows / hides its text (info_of).
+signal info_shown(button: Button)
+signal info_hidden(button: Button)
+
+## Meta key on every icon: its text (describe).
+const INFO_META: StringName = &"skill_info"
 
 const CELL := Vector2(52, 42)
 const NODE_SIZE := Vector2(24, 24)
@@ -43,6 +49,11 @@ var _any_affordable: bool = false
 var _divider_x: float = NAN
 const DIVIDER := Color(0.9, 0.78, 0.3, 0.35)
 var _pulse_time: float = 0.0
+
+
+## The text of an icon (what its info box says), "" for anything else.
+static func info_of(button: Control) -> String:
+	return String(button.get_meta(INFO_META, "")) if button != null else ""
 
 
 func build() -> void:
@@ -180,7 +191,11 @@ func _add_node(id: String, level: int, center: Vector2) -> void:
 	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(info)
 	info.text = LEARNED_MARK if level <= MetaState.skill_level(id) else cost_text(id, level)
-	button.tooltip_text = describe(id, level)
+	# Not Godot's tooltip (it sometimes stayed away inside the zoomed view): the window shows the
+	# text in its own box as soon as the mouse is on the icon (info_shown / info_hidden).
+	button.set_meta(INFO_META, describe(id, level))
+	button.mouse_entered.connect(func() -> void: info_shown.emit(button))
+	button.mouse_exited.connect(func() -> void: info_hidden.emit(button))
 	var frame := Rect2(button.position, NODE_SIZE).grow(FRAME_GROW)
 	var problem: String = level_problem(id, level)
 	if problem == "Voll ausgebaut":

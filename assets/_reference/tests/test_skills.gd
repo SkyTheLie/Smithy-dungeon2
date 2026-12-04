@@ -174,7 +174,18 @@ func _window() -> void:
 		check(tree.find_child("Skill_leichtfuss_%d" % level, true, false) != null, "every level of a skill is its own button (%d)" % level)
 	check(tree.find_child("Skill_leichtfuss_4", true, false) == null, "no more than max_level")
 	var button: Button = tree.find_child("Skill_leichtfuss_%d" % (before + 1), true, false)
-	check(button != null and button.tooltip_text.contains("Leichtfuß"), "the tooltip names it")
+	var tree_script: Script = script("res://scenes/shop/skill_tree.gd")
+	check(button != null and String(tree_script.call("info_of", button)).contains("Leichtfuß"), "the info text names it")
+	check(button.tooltip_text.is_empty(), "no Godot tooltip (it sometimes stayed away in the zoomed view)")
+	var info: Control = window.call("get_info_box")
+	button.mouse_entered.emit()
+	await process_frame
+	check(info.visible and String((info.get_child(0) as Label).text).contains("Leichtfuß"), "the mouse on an icon shows its info box at once")
+	var icon_x: float = button.get_global_transform().origin.x
+	check(info.position.x > icon_x or info.position.x + info.size.x < icon_x, "the box lies beside the icon, not on it")
+	button.mouse_exited.emit()
+	await process_frame
+	check(not info.visible, "leaving the icon hides it")
 	var top: Button = tree.find_child("Skill_leichtfuss_1", true, false)
 	var below: Button = tree.find_child("Skill_leichtfuss_2", true, false)
 	check(below.position.x < top.position.x and is_equal_approx(below.position.y, top.position.y), "the levels grow sideways (left side: to the left)")

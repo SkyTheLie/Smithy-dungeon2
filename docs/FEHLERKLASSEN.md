@@ -32,6 +32,8 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-12-04 · fix/skill-tooltip · Godots Tooltip an Knöpfen in einer gezoomten `PanZoomView` kam manchmal nicht (Zeitgeber/Popup, im Versuch nur ab und zu nachstellbar) · neu: Infos zu Knöpfen in skalierten/verschiebbaren Ansichten über eine eigene Box an `mouse_entered`/`mouse_exited` zeigen, nicht über `tooltip_text`
+
 - 2026-12-04 · feature/blutaltar · Der Blutaltar würfelte seine Schwelle beim Bauen der Ebene mit `Dungeon.random()`: alle späteren Würfe (Gegner, Schüsse) verschoben sich, zwei Kampf-Tests schlugen fehl · neu: neue Systeme, die beim Bauen würfeln, bekommen einen eigenen Zufall mit festem Seed (`hash([run.seed_value, floor_index, "name"])`), nicht `Dungeon.random()`
 
 - 2026-12-03 · fix/test-fehler · `wait_until`-Lambdas hielten Objekte fest, die beim Warten freigegeben wurden (alte Szene, Irrlicht, Bombe, Fass): „Lambda capture … was freed“ in 4 Tests · neu: Lambdas, die auf das Verschwinden eines Objekts warten, halten nur dessen `get_instance_id()` und prüfen `is_instance_id_valid`
