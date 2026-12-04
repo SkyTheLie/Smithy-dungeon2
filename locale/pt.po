@@ -114,6 +114,9 @@ msgstr "Aventura"
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "Mas assim não, sem equipamento nenhum. Vem, dá uma olhada na minha loja primeiro."
 
+msgid "Aber im Lager nützt der dir gar nichts, Partner. Der muss ans Inventar."
+msgstr "Mas no depósito ela não serve pra nada, parceiro. Tem que ir para o inventário."
+
 msgid "Abgeben"
 msgstr "Entregar"
 
@@ -3150,6 +3153,9 @@ msgstr "Ofensivo"
 msgid "Oger"
 msgstr "Ogro"
 
+msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
+msgstr "Oh! Uma mochila! Couro finíssimo, quase sem furos. Sério!"
+
 msgid "Onyx"
 msgstr "Ônix"
 
@@ -3206,6 +3212,9 @@ msgstr "Parceiro! Morto de novo? Fiquei preocupado. Quase dois minutos inteiros!
 
 msgid "Pass auf, ich hab da was Neues reinbekommen. Ganz legal. Hebel, bitte!"
 msgstr "Olha, chegou uma coisa nova. Totalmente legal. Alavanca, por favor!"
+
+msgid "Pass auf, ich zeig's dir einmal. Gratis! Das Zeigen, mein ich."
+msgstr "Olha, eu te mostro uma vez. De graça! O mostrar, digo."
 
 msgid "Pause"
 msgstr "Pausa"
@@ -3458,6 +3467,9 @@ msgstr "Mochila"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Arraste uma mochila do depósito para o inventário (R gira). Devolva ao depósito para soltar."
+
+msgid "Rucksack im Lager packen, an den Rand vom Inventar ziehen, loslassen. Fertig!"
+msgstr "Pegue a mochila no depósito, arraste até a borda do inventário, solte. Pronto!"
 
 msgid "Rucksack-Platz"
 msgstr "Espaço de mochila"
@@ -3908,6 +3920,9 @@ msgstr "Ele deixou cair algo. Passe por cima para pegar."
 
 msgid "Siegerring"
 msgstr "Anel do vencedor"
+
+msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
+msgstr "Viu? Mais espaço para saque! E mais saque quer dizer mais compras. Pra m… é, pra nós!"
 
 msgid "Silber"
 msgstr "Prata"
@@ -4886,6 +4901,9 @@ msgstr "Puxe a alavanca do Egon %d vezes"
 
 msgid "Ziehe Egons Hebel"
 msgstr "Puxe a alavanca do Egon"
+
+msgid "Ziehen verschiebt ihn, solange nichts drin liegt, R dreht ihn. Zurück ins Lager ziehen nimmt ihn ab."
+msgstr "Arrastar move a mochila enquanto não houver nada dentro, R gira. Arrastar de volta ao depósito a remove."
 
 msgid "Ziehen: anbauen · R / Rechtsklick beim Ziehen: drehen · Auf die Liste ziehen: abnehmen"
 msgstr "Arrastar: prender · R / clique direito ao arrastar: girar · Para a lista: soltar"

@@ -12,6 +12,8 @@ extends RefCounted
 ##          backpacks; every piece {id, count, x, y, rot} (ItemGrid).
 ##   table, pulls_today, equipment, tutorial_done  Egon's shop (see below).
 ##   backpacks  the backpacks attached to the bag (BagLayout placements, attach_backpack).
+##   backpack_tour_done  Egon showed once how a backpack goes from the stash onto the bag
+##          (backpack_tour_due: the first backpack lies in the stash, none attached yet).
 ##   guide_done  the guide of the first run is over (DungeonGuide).
 ##   bag    the bag brought home ({id, count, x, y, rot}): loot stays in it between runs
 ##          (bag_places, Bag.restore at the start of a run); dragged into the stash in the shop.
@@ -1151,6 +1153,18 @@ static func admin_finish_quest(id: String) -> bool:
 	return true
 
 
+## Egon's backpack show is due at the next visit: the attached backpacks go into the stash
+## (with what lies on them), a Kräutertasche comes if there is no backpack, not shown yet.
+static func admin_backpack_tour_due() -> void:
+	write_value("tutorial_done", true)
+	for entry: Variant in backpacks():
+		detach_backpack(BagLayout.key_of(entry as Dictionary))
+	if first_backpack_index() < 0:
+		give_piece({"id": "kraeutertasche", "backpack": true})
+	write_value("backpack_tour_done", false)
+	save_game()
+
+
 ## Egon's potion show is due at the next visit (died often enough, not shown yet).
 static func admin_potion_tour_due() -> void:
 	write_value("potions_unlocked", false)
@@ -1180,6 +1194,27 @@ static func lay_tutorial_table() -> void:
 
 static func finish_tutorial() -> void:
 	write_value("tutorial_done", true)
+	save_game()
+
+
+## Place of the first backpack in the stash (-1 = none).
+static func first_backpack_index() -> int:
+	var own: Array[Dictionary] = stash()
+	for i in own.size():
+		if ShopGoods.is_backpack(own[i]):
+			return i
+	return -1
+
+
+## true if Egon should show how a backpack is attached: after the tour, a backpack lies in the
+## stash, none is attached yet (who did it alone needs no show), one more may be attached, and
+## he has not shown it before.
+static func backpack_tour_due() -> bool:
+	return tutorial_done() and not bool(read_value("backpack_tour_done", false)) 			and backpacks().is_empty() and can_attach_backpack() and first_backpack_index() >= 0
+
+
+static func finish_backpack_tour() -> void:
+	write_value("backpack_tour_done", true)
 	save_game()
 
 

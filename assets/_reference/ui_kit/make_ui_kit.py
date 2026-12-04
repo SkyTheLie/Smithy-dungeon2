@@ -400,6 +400,25 @@ SHOP_ICONS = {
         "..oooooooooooo..",
         "................",
     ],
+    # Egon's hand (shows how to drag): a glove pointing up, the fingertip at (4, 0).
+    "icon_hand": [
+        "....oo..........",
+        "...oppo.........",
+        "...oppo.........",
+        "...oppo.........",
+        "...oppoooooo....",
+        "...oppoppoppoo..",
+        "...oppoppoppopo.",
+        ".ooopppppppppppo",
+        "oppopppppppppppo",
+        "oppppppppppppppo",
+        ".opppppppppppppo",
+        "..oppppppppPPPo.",
+        "...opppppPPPPo..",
+        "....oPPPPPPPo...",
+        ".....obbbbbbo...",
+        ".....oooooooo...",
+    ],
     # Achievements: a gold cup with handles on a dark foot.
     "icon_achievements": [
         "..oooooooooooo..",

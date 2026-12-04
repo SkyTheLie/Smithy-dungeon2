@@ -228,6 +228,9 @@ func _build_progress() -> Control:
 	_button(story, "Trank-Vorführung zeigen", func() -> void:
 		MetaState.admin_potion_tour_due()
 		Game.to_shop())
+	_button(story, "Rucksack-Vorführung zeigen", func() -> void:
+		MetaState.admin_backpack_tour_due()
+		Game.to_shop())
 	_button(story, "Laden neu öffnen", func() -> void: Game.to_shop())
 	return page
 

@@ -827,3 +827,8 @@ Jede Mechanik ist eine eigene Klasse, `BossBrain` ruft sie nur auf (Angriff in `
 ## Laden: Icon-Leiste unten rechts – 2026-12-04, `feature/laden-icon-leiste`
 
 - Hauptmenü, Dungeons, Skills, Quests, Erfolge sind kleine Icon-Knöpfe in der Ecke unten rechts (`MerchantShop._bar_button`, von rechts nach links gebaut, `BAR_BUTTON_SIZE`, `BAR_GAP`); der Name steht im Tooltip. Badge am Icon (`set_badge`, `badge_of`): Skills = wartende Skillpunkte, Quests = „!“, wenn eine Quest abgegeben werden kann. Bilder: `assets/ui/kit/icon_*.png` aus `make_ui_kit.py` (`SHOP_ICONS`, je ein Buchstabe pro Pixel). Test: `test_backpack_shop` (Ecke, keine Überlappung, Badge).
+
+## Egons Rucksack-Vorführung – 2026-12-04, `feature/egon-rucksack-vorfuehrung`
+
+- `MetaState.backpack_tour_due`: nach Egons Tour, ein Rucksack im Lager (`first_backpack_index`), noch keiner angebaut, noch Platz (`can_attach_backpack`), noch nicht gezeigt (`backpack_tour_done`). Start: `MerchantShop._ready` (nach Trank-Vorführung), `_check_backpack_tour` nach dem Lernen eines Skills und nach einem Tausch.
+- `EgonScenes.run_backpack_tour`: Reiter Inventar, Rucksack leuchtet (`backpack_new`), Lager und Inventar leuchten (`backpack_drag`), `_drag_backpack`: Hand (`icon_hand.png`, Fingerspitze `HAND_TIP`) kommt, packt (Teil im Lager blass, `faint_index`), zieht Bild und Hand zu `BagLayout.first_spot` (`BackpackBoard.global_rect_of`), `MetaState.attach_backpack`; dann `backpack_done`. Admin: `MetaState.admin_backpack_tour_due`. Test: `test_backpack_tour`.

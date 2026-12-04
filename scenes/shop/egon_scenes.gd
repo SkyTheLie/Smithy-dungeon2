@@ -4,7 +4,8 @@ extends Node
 ## makes one as its child (MerchantShop.egon) and starts a scene when the shop opens:
 ##   - run_tutorial: his tour on the first visit (lever, goods, gifts, dressing, money, board);
 ##   - run_potion_tour: the potion show after the second death;
-##   - run_ruby: he takes the ruby after the rope of the first boss and gives a relic.
+##   - run_ruby: he takes the ruby after the rope of the first boss and gives a relic;
+##   - run_backpack_tour: the first backpack lies in the stash: his hand drags it onto the bag.
 ## Also used by the shop itself: say (Egon speaks story.json lines) and fly_to_egon (a picture
 ## flies into his hands, e.g. a quest stone).
 ## These scenes are a part of the shop: they use its own members (the ones with "_") directly.
@@ -201,6 +202,107 @@ func run_ruby() -> void:
 				return
 			shop._stash_board.set_glow(gift, false)
 	_finish()
+
+
+# --- Egon's backpack show (the first backpack lies in the stash) -----------------------
+
+## Egon's glove (icon_hand: the fingertip at HAND_TIP of the 16 px picture).
+const HAND_ICON: String = "res://assets/ui/kit/icon_hand.png"
+const HAND_TIP := Vector2(4, 0)
+const HAND_MOVE_TIME: float = 0.6
+const HAND_DRAG_TIME: float = 1.0
+
+
+## The first backpack shines in the stash, Egon tells what it is for, then his hand takes it and
+## drags it slowly onto the edge of the bag (tab Inventar), where it stays attached; he explains
+## moving, turning and taking it off. Starts on opening the shop, after learning a skill or a
+## trade that brought the first backpack (MetaState.backpack_tour_due).
+func run_backpack_tour() -> void:
+	_begin()
+	shop._skill_window.hide()
+	shop._board.hide()
+	shop._quest_window.hide()
+	shop._show_tab("inventory")
+	await get_tree().create_timer(MerchantShop.FADE_TIME, false).timeout
+	var index: int = MetaState.first_backpack_index()
+	if not is_inside_tree() or index < 0:
+		if is_inside_tree():
+			_finish()
+		return
+	shop._stash_board.set_glow(index, true)
+	if not await say("backpack_new"):
+		return
+	shop._stash_board.set_glow(index, false)
+	if not await _explain("backpack_drag", [shop._stash_panel, shop._backpack_board]):
+		return
+	shop._dialog.hide()
+	await _drag_backpack(MetaState.first_backpack_index())
+	if not is_inside_tree():
+		return
+	MetaState.finish_backpack_tour()
+	if not await _explain("backpack_done", [shop._backpack_board]):
+		return
+	_finish()
+
+
+## Egon's hand comes to the backpack on stash place `index`, takes it and drags it onto the first
+## free spot at the bag (BagLayout.first_spot); there it is attached (MetaState.attach_backpack).
+func _drag_backpack(index: int) -> void:
+	if index < 0:
+		return
+	var piece: Dictionary = MetaState.stash()[index]
+	var id: String = String(piece.get("id", ""))
+	var spot: Dictionary = BagLayout.first_spot(MetaState.backpacks(), id)
+	if spot.is_empty():
+		return
+	var at := Vector2i(int(spot["x"]), int(spot["y"]))
+	var rot: bool = bool(spot["rot"])
+	var from: Rect2 = shop._stash_rect(index)
+	var to: Rect2 = shop._backpack_board.global_rect_of(at, BagLayout.turned(BagLayout.backpack_size(id), rot))
+	var hand := TextureRect.new()
+	hand.texture = load(HAND_ICON) as Texture2D
+	hand.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	hand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hand.z_index = 31
+	shop._frame.add_child(hand)
+	# From Egon's side to the backpack.
+	hand.global_position = from.get_center() + Vector2(60, 40) - HAND_TIP
+	var come := create_tween()
+	come.tween_property(hand, "global_position", from.get_center() - HAND_TIP, HAND_MOVE_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await come.finished
+	if not is_inside_tree():
+		return
+	# Grab: the backpack lifts off the stash (faint there, as in a real drag) and goes with the hand.
+	AudioManager.play_sound("pickup", 0.9)
+	shop._stash_board.faint_index = index
+	shop._stash_board.queue_redraw()
+	var picture := TextureRect.new()
+	picture.texture = ShopSlot.icon_of_piece(piece)
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.z_index = 30
+	shop._frame.add_child(picture)
+	picture.global_position = from.position
+	picture.size = from.size
+	var drag := create_tween().set_parallel(true)
+	drag.tween_property(picture, "global_position", to.position, HAND_DRAG_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	drag.tween_property(picture, "size", to.size, HAND_DRAG_TIME)
+	drag.tween_property(hand, "global_position", to.get_center() - HAND_TIP, HAND_DRAG_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await drag.finished
+	picture.queue_free()
+	if not is_inside_tree():
+		return
+	shop._stash_board.faint_index = -1
+	# Let go: attached.
+	if MetaState.attach_backpack(index, at, rot):
+		AudioManager.play_sound("unlock", 1.2)
+	shop._refresh()
+	var away := create_tween()
+	away.tween_property(hand, "modulate:a", 0.0, 0.3)
+	await away.finished
+	hand.queue_free()
 
 
 ## Place of the last relic `id` in the stash (Egon's gift), -1 if there is none.

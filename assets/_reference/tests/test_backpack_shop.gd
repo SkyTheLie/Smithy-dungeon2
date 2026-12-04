@@ -9,6 +9,8 @@ func run() -> void:
 	var meta: Script = script("res://scripts/systems/meta_state.gd")
 	meta.call("start_new")
 	meta.call("finish_tutorial")
+	# Egon's backpack show is its own test (test_backpack_tour); here the player knows it already.
+	meta.call("finish_backpack_tour")
 	meta.call("announce_quest", "glutrubin")
 	meta.call("give_piece", {"id": "kupferrucksack", "backpack": true})
 	meta.call("give_piece", {"id": "kraeutertasche", "backpack": true})

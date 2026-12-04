@@ -114,6 +114,9 @@ msgstr "冒険"
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "でも装備なしじゃだめだ。まずは俺の店を見ていきな。"
 
+msgid "Aber im Lager nützt der dir gar nichts, Partner. Der muss ans Inventar."
+msgstr "でも倉庫にあっても何の役にも立たないぞ、相棒。インベントリに付けないとな。"
+
 msgid "Abgeben"
 msgstr "渡す"
 
@@ -3150,6 +3153,9 @@ msgstr "攻撃"
 msgid "Oger"
 msgstr "オーガ"
 
+msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
+msgstr "おっ！リュックだ！極上の革、穴もほとんどない。本当だぞ！"
+
 msgid "Onyx"
 msgstr "オニキス"
 
@@ -3206,6 +3212,9 @@ msgstr "相棒！また死んだのか？心配したぞ。ほぼ2分間もな�
 
 msgid "Pass auf, ich hab da was Neues reinbekommen. Ganz legal. Hebel, bitte!"
 msgstr "見てくれ、新入荷だ。完全に合法。レバー、どうぞ！"
+
+msgid "Pass auf, ich zeig's dir einmal. Gratis! Das Zeigen, mein ich."
+msgstr "見てな、一度だけ見せてやる。タダで！見せるのが、な。"
 
 msgid "Pause"
 msgstr "ポーズ"
@@ -3458,6 +3467,9 @@ msgstr "リュック"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "リュックを倉庫から持ち物へドラッグ（Rで回転）。倉庫に戻すと取り外し。"
+
+msgid "Rucksack im Lager packen, an den Rand vom Inventar ziehen, loslassen. Fertig!"
+msgstr "倉庫のリュックをつかんで、インベントリの端までドラッグして、放す。おしまい！"
 
 msgid "Rucksack-Platz"
 msgstr "リュック枠"
@@ -3908,6 +3920,9 @@ msgstr "何か落とした。上を歩いて拾おう。"
 
 msgid "Siegerring"
 msgstr "勝者の指輪"
+
+msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
+msgstr "ほらな？戦利品の置き場が増えた！戦利品が増えれば買い取りも増える。俺の…いや、俺たちのためにな！"
 
 msgid "Silber"
 msgstr "銀"
@@ -4886,6 +4901,9 @@ msgstr "エゴンのレバーを%d回引く"
 
 msgid "Ziehe Egons Hebel"
 msgstr "エゴンのレバーを引く"
+
+msgid "Ziehen verschiebt ihn, solange nichts drin liegt, R dreht ihn. Zurück ins Lager ziehen nimmt ihn ab."
+msgstr "中が空ならドラッグで動かせる、Rで回せる。倉庫に戻せば外れる。"
 
 msgid "Ziehen: anbauen · R / Rechtsklick beim Ziehen: drehen · Auf die Liste ziehen: abnehmen"
 msgstr "ドラッグ：取り付け · ドラッグ中にR / 右クリック：回転 · リストへ：取り外し"

@@ -114,6 +114,9 @@ msgstr "Приключения"
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "Но не так же, совсем без снаряжения. Пойдём, сначала глянь мою лавку."
 
+msgid "Aber im Lager nützt der dir gar nichts, Partner. Der muss ans Inventar."
+msgstr "Но на складе он тебе совсем ни к чему, партнёр. Его надо к инвентарю."
+
 msgid "Abgeben"
 msgstr "Сдать"
 
@@ -3150,6 +3153,9 @@ msgstr "Атака"
 msgid "Oger"
 msgstr "Огр"
 
+msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
+msgstr "О! Рюкзак! Лучшая кожа, почти без дырок. Честно!"
+
 msgid "Onyx"
 msgstr "Оникс"
 
@@ -3206,6 +3212,9 @@ msgstr "Партнёр! Опять мёртв? Я волновался. Почт
 
 msgid "Pass auf, ich hab da was Neues reinbekommen. Ganz legal. Hebel, bitte!"
 msgstr "Смотри, у меня новинка. Всё законно. Рычаг, пожалуйста!"
+
+msgid "Pass auf, ich zeig's dir einmal. Gratis! Das Zeigen, mein ich."
+msgstr "Смотри, покажу один раз. Бесплатно! В смысле, показ."
 
 msgid "Pause"
 msgstr "Пауза"
@@ -3458,6 +3467,9 @@ msgstr "Рюкзак"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Перетащи рюкзак со склада к инвентарю (R поворачивает). Обратно на склад — снять."
+
+msgid "Rucksack im Lager packen, an den Rand vom Inventar ziehen, loslassen. Fertig!"
+msgstr "Хватай рюкзак на складе, тащи к краю инвентаря, отпускай. Готово!"
 
 msgid "Rucksack-Platz"
 msgstr "Место для рюкзака"
@@ -3908,6 +3920,9 @@ msgstr "Она что-то обронила. Пройди по этому, чт�
 
 msgid "Siegerring"
 msgstr "Кольцо победителя"
+
+msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
+msgstr "Видишь? Больше места для добычи! А больше добычи — больше скупки. Для ме… э-э, для нас!"
 
 msgid "Silber"
 msgstr "Серебро"
@@ -4886,6 +4901,9 @@ msgstr "Дёрни рычаг Эгона %d раз"
 
 msgid "Ziehe Egons Hebel"
 msgstr "Дёрни рычаг Эгона"
+
+msgid "Ziehen verschiebt ihn, solange nichts drin liegt, R dreht ihn. Zurück ins Lager ziehen nimmt ihn ab."
+msgstr "Перетаскивание сдвигает его, пока внутри пусто, R поворачивает. Перетащи обратно на склад, чтобы снять."
 
 msgid "Ziehen: anbauen · R / Rechtsklick beim Ziehen: drehen · Auf die Liste ziehen: abnehmen"
 msgstr "Тянуть: пристегнуть · R / ПКМ при перетаскивании: повернуть · На список: снять"

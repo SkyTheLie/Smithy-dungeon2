@@ -114,6 +114,9 @@ msgstr "ماجراجویی"
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "ولی نه این‌طوری، بدون هیچ تجهیزاتی. بیا، اول یه نگاهی به مغازه‌ام بنداز."
 
+msgid "Aber im Lager nützt der dir gar nichts, Partner. Der muss ans Inventar."
+msgstr "ولی توی انبار هیچ فایده‌ای برایت ندارد، رفیق. باید به کوله‌بار وصل شود."
+
 msgid "Abgeben"
 msgstr "تحویل"
 
@@ -3150,6 +3153,9 @@ msgstr "تهاجمی"
 msgid "Oger"
 msgstr "غول‌پیکر"
 
+msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
+msgstr "اوه! یک کوله‌پشتی! بهترین چرم، تقریباً بدون سوراخ. راست می‌گویم!"
+
 msgid "Onyx"
 msgstr "عقیق سیاه"
 
@@ -3206,6 +3212,9 @@ msgstr "شریک! باز هم مُردی؟ نگرانت شدم. تقریباً �
 
 msgid "Pass auf, ich hab da was Neues reinbekommen. Ganz legal. Hebel, bitte!"
 msgstr "ببین، یک چیز تازه رسیده. کاملاً قانونی. اهرم، لطفاً!"
+
+msgid "Pass auf, ich zeig's dir einmal. Gratis! Das Zeigen, mein ich."
+msgstr "ببین، یک بار نشانت می‌دهم. مجانی! منظورم نشان دادنش است."
 
 msgid "Pause"
 msgstr "توقف"
@@ -3458,6 +3467,9 @@ msgstr "کوله‌پشتی"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "کوله را از انبار به کیف بکش (R می‌چرخاند). برگرداندن به انبار = جدا کردن."
+
+msgid "Rucksack im Lager packen, an den Rand vom Inventar ziehen, loslassen. Fertig!"
+msgstr "کوله را در انبار بگیر، تا لبه‌ی کوله‌بار بکش، رها کن. تمام!"
 
 msgid "Rucksack-Platz"
 msgstr "جای کوله"
@@ -3908,6 +3920,9 @@ msgstr "چیزی انداخت. از رویش رد شو تا برداری‌اش.
 
 msgid "Siegerring"
 msgstr "انگشتر پیروز"
+
+msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
+msgstr "دیدی؟ جای بیشتر برای غنیمت! و غنیمت بیشتر یعنی خرید بیشتر. برای مَ… اِ، برای ما!"
 
 msgid "Silber"
 msgstr "نقره"
@@ -4886,6 +4901,9 @@ msgstr "%d بار اهرم اگون را بکش"
 
 msgid "Ziehe Egons Hebel"
 msgstr "اهرم اگون را بکش"
+
+msgid "Ziehen verschiebt ihn, solange nichts drin liegt, R dreht ihn. Zurück ins Lager ziehen nimmt ihn ab."
+msgstr "تا وقتی خالی است با کشیدن جابه‌جا می‌شود، R آن را می‌چرخاند. کشیدنش به انبار آن را جدا می‌کند."
 
 msgid "Ziehen: anbauen · R / Rechtsklick beim Ziehen: drehen · Auf die Liste ziehen: abnehmen"
 msgstr "کشیدن: وصل کردن · R / کلیک راست هنگام کشیدن: چرخاندن · روی فهرست: جدا کردن"

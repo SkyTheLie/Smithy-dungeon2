@@ -114,6 +114,9 @@ msgstr "Aventura"
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "Pero así no, sin nada de equipo. Ven, mira primero mi tienda."
 
+msgid "Aber im Lager nützt der dir gar nichts, Partner. Der muss ans Inventar."
+msgstr "Pero en el almacén no te sirve de nada, socio. Tiene que ir al inventario."
+
 msgid "Abgeben"
 msgstr "Entregar"
 
@@ -3150,6 +3153,9 @@ msgstr "Ofensivo"
 msgid "Oger"
 msgstr "Ogro"
 
+msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
+msgstr "¡Oh! ¡Una mochila! Cuero finísimo, casi sin agujeros. ¡De verdad!"
+
 msgid "Onyx"
 msgstr "Ónice"
 
@@ -3206,6 +3212,9 @@ msgstr "¡Socio! ¿Otra vez muerto? Me preocupé. ¡Casi dos minutos enteros!"
 
 msgid "Pass auf, ich hab da was Neues reinbekommen. Ganz legal. Hebel, bitte!"
 msgstr "Mira, me ha llegado algo nuevo. Totalmente legal. ¡La palanca, por favor!"
+
+msgid "Pass auf, ich zeig's dir einmal. Gratis! Das Zeigen, mein ich."
+msgstr "Mira, te lo enseño una vez. ¡Gratis! Lo de enseñar, digo."
 
 msgid "Pause"
 msgstr "Pausa"
@@ -3458,6 +3467,9 @@ msgstr "Mochila"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Arrastra una mochila del almacén al inventario (R gira). Devuélvela al almacén para quitarla."
+
+msgid "Rucksack im Lager packen, an den Rand vom Inventar ziehen, loslassen. Fertig!"
+msgstr "Agarra la mochila en el almacén, arrástrala al borde del inventario, suéltala. ¡Listo!"
 
 msgid "Rucksack-Platz"
 msgstr "Espacio de mochila"
@@ -3908,6 +3920,9 @@ msgstr "Ha soltado algo. Pasa por encima para recogerlo."
 
 msgid "Siegerring"
 msgstr "Anillo del vencedor"
+
+msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
+msgstr "¿Ves? ¡Más sitio para el botín! Y más botín significa más compras. Para m… eh, ¡para nosotros!"
 
 msgid "Silber"
 msgstr "Plata"
@@ -4886,6 +4901,9 @@ msgstr "Tira de la palanca de Egon %d veces"
 
 msgid "Ziehe Egons Hebel"
 msgstr "Tira de la palanca de Egon"
+
+msgid "Ziehen verschiebt ihn, solange nichts drin liegt, R dreht ihn. Zurück ins Lager ziehen nimmt ihn ab."
+msgstr "Arrastrar la mueve mientras no haya nada dentro, R la gira. Arrastrarla de vuelta al almacén la quita."
 
 msgid "Ziehen: anbauen · R / Rechtsklick beim Ziehen: drehen · Auf die Liste ziehen: abnehmen"
 msgstr "Arrastrar: acoplar · R / clic derecho al arrastrar: girar · A la lista: quitar"

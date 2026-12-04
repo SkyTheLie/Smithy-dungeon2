@@ -49,6 +49,8 @@
 
 13. **Volles Lager:** Ist das Lager voll, verkauft Egon nichts, so schwer es ihm fällt: „Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen.“ (`story.json` `barks.stash_full`, seit 2026-12-03).
 
+14. **Der erste Rucksack (2026-12-04, `story.json` `backpack_*`):** Liegt der erste Rucksack im Lager, lobt Egon ihn als „feinstes Leder, fast ohne Löcher“ und zieht ihn mit eigener Hand ans Inventar. Das Zeigen ist gratis, betont er, nicht etwa der Rucksack. Mehr Platz für Beute findet er großartig: „Für mi… äh, für uns!“
+
 ## Was andere über Egon schreiben (Wand-Schriften im Dungeon)
 
 Frühere Abenteurer kratzen Sätze an die Wände (`data/story.json` `walls`, `walls_<dungeon>`). Sie zeigen Egon von außen: Seine Kunden kommen selten gut weg, er selbst nie schlecht genug, um aufzuhören.

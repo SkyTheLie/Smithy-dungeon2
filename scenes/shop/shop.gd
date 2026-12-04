@@ -40,6 +40,9 @@ extends Control
 ## Egon's ruby (MetaState.ruby_due: after climbing out at the rope of the first boss): the ruby
 ## shines in the inventory and flies over to Egon (MetaState.deliver_ruby); without one he asks
 ## for it again (until one comes home).
+## Egon's backpack show (MetaState.backpack_tour_due: the first backpack lies in the stash, none
+## attached): on opening, after learning a skill or a trade that brought it; his hand drags it
+## from the stash onto the bag (EgonScenes.run_backpack_tour).
 ## Containers (data/containers.json) lie in the stash: a click opens one in its own window
 ## (ContainerWindow, several at once, moved by its title bar); drag a piece onto a container or one of its places = put it in, a place into the
 ## stash = take one out (StashContainers.container_put / container_take).
@@ -218,6 +221,8 @@ func _ready() -> void:
 		egon.run_ruby()
 	elif MetaState.potion_tour_due():
 		egon.run_potion_tour()
+	elif MetaState.backpack_tour_due():
+		egon.run_backpack_tour()
 	elif not MetaState.broken_relic().is_empty():
 		_bark("relic_broken")
 		MetaState.clear_broken_relic()
@@ -380,7 +385,9 @@ func _build() -> void:
 	windows.add_child(_board)
 	_skill_window = SkillTreeWindow.new()
 	_skill_window.hide()
-	_skill_window.learned.connect(func(_id: String) -> void: _refresh())
+	_skill_window.learned.connect(func(_id: String) -> void:
+		_refresh()
+		_check_backpack_tour())
 	windows.add_child(_skill_window)
 	_quest_window = QuestWindow.new()
 	_quest_window.hide()
@@ -544,6 +551,15 @@ func get_trade_panel() -> TradePanel:
 	return _trade_panel
 
 
+## The first backpack just came into the stash (a skill, a trade): Egon shows how it is attached.
+## true if his show started.
+func _check_backpack_tour() -> bool:
+	if _locked or egon == null or not MetaState.backpack_tour_due():
+		return false
+	egon.run_backpack_tour()
+	return true
+
+
 ## Tausch: Trades.trade; the new piece shines in the stash, Egon is pleased.
 func _on_trade_requested(id: String) -> void:
 	if _locked or not Trades.trade(id):
@@ -552,6 +568,8 @@ func _on_trade_requested(id: String) -> void:
 	AudioManager.play_sound("unlock", 1.1)
 	_bark("traded")
 	_refresh()
+	if _check_backpack_tour():
+		return
 	if Trades.piece_of(Trades.find(id)).is_empty():
 		return
 	var index: int = MetaState.stash().size() - 1

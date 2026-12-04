@@ -114,6 +114,9 @@ msgstr "Aventure"
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "Mais pas comme ça, sans aucun équipement. Viens, jette d'abord un œil à ma boutique."
 
+msgid "Aber im Lager nützt der dir gar nichts, Partner. Der muss ans Inventar."
+msgstr "Mais dans la réserve, il ne te sert à rien, partenaire. Il doit aller sur l'inventaire."
+
 msgid "Abgeben"
 msgstr "Remettre"
 
@@ -3150,6 +3153,9 @@ msgstr "Offensif"
 msgid "Oger"
 msgstr "Ogre"
 
+msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
+msgstr "Oh ! Un sac à dos ! Cuir de premier choix, presque sans trous. Parole !"
+
 msgid "Onyx"
 msgstr "Onyx"
 
@@ -3206,6 +3212,9 @@ msgstr "Partenaire ! Encore mort ? Je me suis inquiété. Presque deux minutes e
 
 msgid "Pass auf, ich hab da was Neues reinbekommen. Ganz legal. Hebel, bitte!"
 msgstr "Regarde, j'ai reçu du nouveau. Tout à fait légal. Le levier, s'il te plaît !"
+
+msgid "Pass auf, ich zeig's dir einmal. Gratis! Das Zeigen, mein ich."
+msgstr "Regarde, je te montre une fois. Gratuit ! La démonstration, je veux dire."
 
 msgid "Pause"
 msgstr "Pause"
@@ -3458,6 +3467,9 @@ msgstr "Sac à dos"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Glisse un sac de la réserve vers l'inventaire (R tourne). Remets-le dans la réserve pour le détacher."
+
+msgid "Rucksack im Lager packen, an den Rand vom Inventar ziehen, loslassen. Fertig!"
+msgstr "Attrape le sac dans la réserve, tire-le au bord de l'inventaire, lâche. Terminé !"
 
 msgid "Rucksack-Platz"
 msgstr "Emplacement de sac"
@@ -3908,6 +3920,9 @@ msgstr "Il a laissé tomber quelque chose. Marche dessus pour le ramasser."
 
 msgid "Siegerring"
 msgstr "Anneau du vainqueur"
+
+msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
+msgstr "Tu vois ? Plus de place pour le butin ! Et plus de butin, ça veut dire plus de rachats. Pour m… euh, pour nous !"
 
 msgid "Silber"
 msgstr "Argent"
@@ -4886,6 +4901,9 @@ msgstr "Tire %d fois le levier d'Egon"
 
 msgid "Ziehe Egons Hebel"
 msgstr "Tire le levier d'Egon"
+
+msgid "Ziehen verschiebt ihn, solange nichts drin liegt, R dreht ihn. Zurück ins Lager ziehen nimmt ihn ab."
+msgstr "Le tirer le déplace tant qu'il est vide, R le tourne. Le remettre dans la réserve l'enlève."
 
 msgid "Ziehen: anbauen · R / Rechtsklick beim Ziehen: drehen · Auf die Liste ziehen: abnehmen"
 msgstr "Glisser : attacher · R / clic droit en glissant : tourner · Sur la liste : détacher"

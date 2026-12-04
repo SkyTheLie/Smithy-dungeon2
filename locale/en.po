@@ -114,6 +114,9 @@ msgstr "Adventure"
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "But not like that, without any equipment. Come, have a look at my shop first."
 
+msgid "Aber im Lager nützt der dir gar nichts, Partner. Der muss ans Inventar."
+msgstr "But in the stash it's no use to you at all, partner. It has to go on the inventory."
+
 msgid "Abgeben"
 msgstr "Hand in"
 
@@ -3150,6 +3153,9 @@ msgstr "Offensive"
 msgid "Oger"
 msgstr "Ogre"
 
+msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
+msgstr "Oh! A backpack! Finest leather, almost no holes. Honest!"
+
 msgid "Onyx"
 msgstr "Onyx"
 
@@ -3206,6 +3212,9 @@ msgstr "Partner! Dead again? I was worried. For almost two whole minutes!"
 
 msgid "Pass auf, ich hab da was Neues reinbekommen. Ganz legal. Hebel, bitte!"
 msgstr "Look, I've got something new in. Totally legal. Lever, please!"
+
+msgid "Pass auf, ich zeig's dir einmal. Gratis! Das Zeigen, mein ich."
+msgstr "Watch, I'll show you once. For free! The showing, I mean."
 
 msgid "Pause"
 msgstr "Paused"
@@ -3458,6 +3467,9 @@ msgstr "Backpack"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "Drag a backpack from the stash to the inventory (R rotates). Drag it back into the stash to detach."
+
+msgid "Rucksack im Lager packen, an den Rand vom Inventar ziehen, loslassen. Fertig!"
+msgstr "Grab the backpack in the stash, drag it to the edge of the inventory, let go. Done!"
 
 msgid "Rucksack-Platz"
 msgstr "Backpack slot"
@@ -3908,6 +3920,9 @@ msgstr "It dropped something. Walk over it to pick it up."
 
 msgid "Siegerring"
 msgstr "Victor's Ring"
+
+msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
+msgstr "See? More room for loot! And more loot means more buying. For m… uh, for us!"
 
 msgid "Silber"
 msgstr "Silver"
@@ -4886,6 +4901,9 @@ msgstr "Pull Egon's lever %d times"
 
 msgid "Ziehe Egons Hebel"
 msgstr "Pull Egon's lever"
+
+msgid "Ziehen verschiebt ihn, solange nichts drin liegt, R dreht ihn. Zurück ins Lager ziehen nimmt ihn ab."
+msgstr "Dragging moves it as long as nothing is inside, R turns it. Dragging it back into the stash takes it off."
 
 msgid "Ziehen: anbauen · R / Rechtsklick beim Ziehen: drehen · Auf die Liste ziehen: abnehmen"
 msgstr "Drag: attach · R / right click while dragging: rotate · Drag onto the list: detach"

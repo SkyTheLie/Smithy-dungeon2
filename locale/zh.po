@@ -114,6 +114,9 @@ msgstr "冒险"
 msgid "Aber doch nicht so, ganz ohne Ausrüstung. Komm, schau dir erst meinen Laden an."
 msgstr "可别就这样去，一件装备都没有。来，先看看我的店。"
 
+msgid "Aber im Lager nützt der dir gar nichts, Partner. Der muss ans Inventar."
+msgstr "但放在仓库里一点用都没有，伙计。得挂到物品栏上。"
+
 msgid "Abgeben"
 msgstr "交付"
 
@@ -3150,6 +3153,9 @@ msgstr "进攻"
 msgid "Oger"
 msgstr "食人魔"
 
+msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
+msgstr "哦！一个背包！上等皮革，几乎没有破洞。说真的！"
+
 msgid "Onyx"
 msgstr "缟玛瑙"
 
@@ -3206,6 +3212,9 @@ msgstr "伙计！又死了？我可担心了。足足快两分钟！"
 
 msgid "Pass auf, ich hab da was Neues reinbekommen. Ganz legal. Hebel, bitte!"
 msgstr "瞧，我进了点新货。完全合法。拉杆，请！"
+
+msgid "Pass auf, ich zeig's dir einmal. Gratis! Das Zeigen, mein ich."
+msgstr "看好，我演示一次。免费！我是说演示免费。"
 
 msgid "Pause"
 msgstr "暂停"
@@ -3458,6 +3467,9 @@ msgstr "背包"
 
 msgid "Rucksack aus dem Lager an das Inventar ziehen (R dreht). Zurück ins Lager ziehen = abnehmen."
 msgstr "把背包从仓库拖到背包栏（R 旋转）。拖回仓库即卸下。"
+
+msgid "Rucksack im Lager packen, an den Rand vom Inventar ziehen, loslassen. Fertig!"
+msgstr "在仓库里抓住背包，拖到物品栏边上，松手。搞定！"
 
 msgid "Rucksack-Platz"
 msgstr "背包位"
@@ -3908,6 +3920,9 @@ msgstr "它掉了东西。走过去捡起来。"
 
 msgid "Siegerring"
 msgstr "胜者之戒"
+
+msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
+msgstr "看到没？装战利品的地方更多了！战利品越多，收购就越多。对我…呃，对我们有好处！"
 
 msgid "Silber"
 msgstr "银"
@@ -4886,6 +4901,9 @@ msgstr "拉埃贡的拉杆%d次"
 
 msgid "Ziehe Egons Hebel"
 msgstr "拉埃贡的拉杆"
+
+msgid "Ziehen verschiebt ihn, solange nichts drin liegt, R dreht ihn. Zurück ins Lager ziehen nimmt ihn ab."
+msgstr "里面没东西时可以拖动它，R 旋转。拖回仓库就能取下。"
 
 msgid "Ziehen: anbauen · R / Rechtsklick beim Ziehen: drehen · Auf die Liste ziehen: abnehmen"
 msgstr "拖动：装上 · 拖动时按 R / 右键：旋转 · 拖到列表：卸下"

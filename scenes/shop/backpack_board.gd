@@ -124,6 +124,14 @@ func _rect_of(cell: Vector2i, cells: Vector2i) -> Rect2:
 	return Rect2(Vector2(cell - _area.position) * cell_px, Vector2(cells) * cell_px)
 
 
+## Where `cells` cells from `cell` (bag coordinates) lie on screen (global), e.g. for a backpack
+## Egon drags there.
+func global_rect_of(cell: Vector2i, cells: Vector2i) -> Rect2:
+	var local: Rect2 = _rect_of(cell, cells)
+	var xform: Transform2D = get_global_transform()
+	return Rect2(xform * local.position, local.size * xform.get_scale())
+
+
 static func color_of(id: String) -> Color:
 	var rgb: Array = BagLayout.backpack(id).get("color", [0.5, 0.4, 0.3])
 	return Color(float(rgb[0]), float(rgb[1]), float(rgb[2]))
