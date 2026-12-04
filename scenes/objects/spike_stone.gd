@@ -21,11 +21,15 @@ var _target: int = 1
 var _step: int = 1
 var _rumble_wait: float = 0.0
 var _body: Node3D
+var _ring: Sprite3D
 var _time: float = 0.0
 
 const RADIUS: float = 0.55
 const HEIGHT: float = 1.1
-const SPIKES: int = 8
+## The spike ring: its picture and height (the stone is about 2/5 of it), how far behind the stone.
+const RING: Texture2D = preload("res://assets/sprites/objects/spike_stone_ring.png")
+const RING_HEIGHT: float = 1.6
+const RING_BEHIND: float = 0.12
 const RUMBLE_EVERY: float = 0.55
 
 
@@ -42,20 +46,24 @@ func _ready() -> void:
 		sprite.modulate = Color(0.85, 0.7, 0.65)
 		sprite.position.y = HEIGHT / 2.0
 		_body.add_child(sprite)
-	# Iron spikes all round (small cones pointing out).
-	for i in SPIKES:
-		var angle: float = TAU * i / SPIKES
-		var spike := MeshInstance3D.new()
-		var cone := CylinderMesh.new()
-		cone.top_radius = 0.0
-		cone.bottom_radius = 0.09
-		cone.height = 0.4
-		spike.mesh = cone
-		spike.material_override = RoomBuilder.color_material(Color(0.6, 0.6, 0.65), 0.2)
-		var out := Vector3(cos(angle), 0, sin(angle))
-		spike.position = out * (RADIUS + 0.12) + Vector3(0, HEIGHT * (0.35 if i % 2 == 0 else 0.65), 0)
-		spike.basis = Basis(Quaternion(Vector3.UP, out))
-		_body.add_child(spike)
+	# Iron spikes all round: a ring of spikes (objects/spike_stone_ring.png) just behind the stone,
+	# so they stick out round its edge from every side (_process keeps it behind).
+	_ring = Fx.billboard(RING, RING_HEIGHT)
+	_ring.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	_ring.shaded = true
+	_ring.position.y = HEIGHT / 2.0
+	_body.add_child(_ring)
+
+
+## The spike ring stays a little behind the stone, seen from the camera.
+func _process(_delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var away: Vector3 = global_position - camera.global_position
+	away.y = 0.0
+	if away.length() > 0.01:
+		_ring.global_position = global_position + Vector3(0, HEIGHT / 2.0, 0) + away.normalized() * RING_BEHIND
 
 
 func tick(delta: float) -> void:

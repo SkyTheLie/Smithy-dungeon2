@@ -7,12 +7,15 @@ extends Control
 ## footsteps), then he introduces himself (story.json intro). Then it goes dark and his shop opens
 ## (Game.to_shop). Space, Enter or a click: next line. Escape: skip to the shop.
 ## Built in code on a small stage (STAGE pixels, scaled up): rock wall from Smithy
-## (mine/cliff_open.png), ground and path drawn, Egon (npcs/black_market_dealer.png) with a
+## (mine/cliff_open.png), ground with the path (story/intro_ground.png), Egon (npcs/black_market_dealer.png) with a
 ## waving arm (WavingHand), his stall (finster/hideout_table.png).
 
 const CLIFF: Texture2D = preload("res://assets/sprites/mine/cliff_open.png")
 const MERCHANT: Texture2D = preload("res://assets/sprites/npcs/black_market_dealer.png")
 const STALL: Texture2D = preload("res://assets/sprites/finster/hideout_table.png")
+## The ground in front of the wall with the glowing ember path into the entrance (PixelLab,
+## STAGE wide, from GROUND_TOP down).
+const GROUND: Texture2D = preload("res://assets/sprites/story/intro_ground.png")
 ## The stage in picture pixels (scaled to cover the screen).
 const STAGE := Vector2(320, 180)
 ## The part of the rock wall with the entrance (its jagged top edge is above the screen).
@@ -21,14 +24,7 @@ const WALL_TOP: float = -8.0
 const GROUND_TOP: float = 110.0
 ## The dark opening of the entrance on the stage (glows a little).
 const DOOR_INSIDE := Rect2(122, 52, 36, 58)
-## The glowing path from the entrance down to the front edge.
-const PATH: PackedVector2Array = [
-	Vector2(126, 110), Vector2(156, 110), Vector2(158, 125), Vector2(150, 145), Vector2(136, 165),
-	Vector2(126, 180), Vector2(80, 180), Vector2(96, 160), Vector2(112, 140), Vector2(120, 124)]
-const GROUND_COLOR := Color(0.27, 0.22, 0.17)
-const PEBBLE_COLOR := Color(0.2, 0.16, 0.13)
 const EMBER_COLOR := Color(1.0, 0.5, 0.12)
-const EMBER_LIGHT := Color(1.0, 0.75, 0.3)
 ## Egon's feet on the stage, his feet in his sprite, his size on the stage.
 const FEET := Vector2(92, 116)
 const SPRITE_FEET := Vector2(24, 41)
@@ -47,37 +43,24 @@ const WALK_TIME: float = 1.2
 const STEPS_PER_WALK: int = 4
 const BOB: float = 5.0
 const FADE_OUT_TIME: float = 0.6
-const PEBBLES: int = 40
 
 var _stage: Control
-var _ground: Control
 var _black: ColorRect
 var _dialog: DialogBox
 var _fade: Tween
 var _zoom: float = ZOOMS[0]
 var _bob: float = 0.0
 var _leaving: bool = false
-## Pebbles on the ground (rectangles), rolled once with a fixed seed.
-var _pebbles: Array[Rect2] = []
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_roll_pebbles()
 	_build()
 	resized.connect(_apply_layout)
 	_apply_layout()
 	AudioManager.play_music("title")
 	_play()
-
-
-func _roll_pebbles() -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	for i in PEBBLES:
-		var at := Vector2(rng.randf_range(0, STAGE.x), rng.randf_range(GROUND_TOP + 2, STAGE.y))
-		_pebbles.append(Rect2(at.round(), Vector2(rng.randi_range(1, 3), 1)))
 
 
 func _build() -> void:
@@ -100,11 +83,12 @@ func _build() -> void:
 	var flicker := create_tween().set_loops()
 	flicker.tween_property(door_glow, "modulate:a", 0.5, 0.7).set_trans(Tween.TRANS_SINE)
 	flicker.tween_property(door_glow, "modulate:a", 1.0, 0.9).set_trans(Tween.TRANS_SINE)
-	_ground = Control.new()
-	_ground.size = STAGE
-	_ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ground.draw.connect(_draw_ground)
-	_stage.add_child(_ground)
+	var ground := TextureRect.new()
+	ground.texture = GROUND
+	ground.position = Vector2(0, GROUND_TOP)
+	ground.size = GROUND.get_size()
+	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(ground)
 	_stage.add_child(_standing(STALL, STALL_FEET, Vector2(STALL.get_width() / 2.0, STALL.get_height()), STALL_SCALE))
 	var merchant := _standing(MERCHANT, FEET, SPRITE_FEET, MERCHANT_SCALE)
 	merchant.add_child(WavingHand.new())
@@ -156,15 +140,6 @@ func _standing(texture: Texture2D, at: Vector2, feet: Vector2, scale_by: float) 
 	picture.position = at - feet * scale_by
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return picture
-
-
-func _draw_ground() -> void:
-	_ground.draw_rect(Rect2(0, GROUND_TOP, STAGE.x, STAGE.y - GROUND_TOP), GROUND_COLOR)
-	for pebble: Rect2 in _pebbles:
-		_ground.draw_rect(pebble, PEBBLE_COLOR)
-	_ground.draw_colored_polygon(PATH, EMBER_COLOR)
-	# A brighter seam in the middle of the path.
-	_ground.draw_line(Vector2(141, 111), Vector2(103, 180), EMBER_LIGHT, 2.0)
 
 
 ## Dark, light, he calls; walk, walk; he introduces himself; dark, shop.

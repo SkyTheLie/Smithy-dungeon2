@@ -8,7 +8,7 @@
 - Kein Gamepad.
 - Wer einen Run über Pause → Hauptmenü verlässt, verliert das Gold aus dem Dungeon-Shop (wie beim Tod); das Gold zu Hause bleibt in der Dose.
 - Das Repository hat gemischte Zeilenenden (LF/CRLF, von Dungeon Smithy geerbt). Geänderte Dateien behalten ihre Zeilenenden; eine `.gitattributes` zum Vereinheitlichen wäre ein eigener Schritt.
-- Waffen: Feuerlanze (Strahl) und Pulverhandschuh (Bomben) verdrängen noch die Hauptwaffe (z. B. das Schwert des Kriegers), weil der Modus Strahl > Bombe > Nahkampf > Feuer gilt. Abhilfe: weitere Waffen-Kreuzungen wie der Feuerhieb, Vorschläge in `docs/SYNERGIEN.md`. Die Kriegsaxt hat in der Hand nur das Bild des Axtkopfs.
+- Waffen: Feuerlanze (Strahl) und Pulverhandschuh (Bomben) verdrängen noch die Hauptwaffe (z. B. das Schwert des Kriegers), weil der Modus Strahl > Bombe > Nahkampf > Feuer gilt. Abhilfe: weitere Waffen-Kreuzungen wie der Feuerhieb, Vorschläge in `docs/SYNERGIEN.md`.
 
 ## Ideen (Backlog)
 
@@ -19,5 +19,5 @@ Bekannt: Werte sind noch nicht ausbalanciert (203 Items, 6 Ebenen, Bosse). Krieg
 - **2026-11-26 · Run-Shop-Preise ungeprüft:** Gold im Run kommt jetzt nur aus verkaufter Beute (4 Taschen-Plätze, Beute stapelt nicht, Werte 1–30). Item 15, Herz 3, Bombe/Schlüssel 5 sind ein erster Vorschlag, im Spiel ausprobieren. Die Spardose (freischalten mit 55 Gold gleichzeitig) ist damit schwerer zu bekommen.
 
 - **2026-11-27 · Balance nur gerechnet:** Alle Werte der vier Dungeons kommen aus `assets/_reference/balance/balance.py`, nicht aus dem Spielen. Prüfliste: `docs/BALANCE.md`.
-- **2026-11-27 · Fallen:** die Bodenfallen haben seit 2026-12-04 Bilder (`assets/sprites/traps/`); seit 2026-12-04 auch Pfeil-Löcher, Druckplatten und der Feuer-Boden; nur die Stacheln (Kegel) und die Stacheln am Stachelstein sind noch aus dem Code. Auf manchen Fallen picken Tauben (`world_props/city_7_walk`), die beim Hineintreten auffliegen. Fallen der Welt treffen absichtlich keine Gegner; eigene Fallen des Spielers (Logik fertig) hat noch kein Item.
+- **2026-11-27 · Fallen:** die Bodenfallen haben seit 2026-12-04 Bilder (`assets/sprites/traps/`); seit 2026-12-04 auch Pfeil-Löcher, Druckplatten und der Feuer-Boden; seit 2026-12-04 auch die ausfahrenden Stacheln (`traps/spike_iron.png`, `spike_ice.png`) und der Stachelkranz am Stachelstein (`objects/spike_stone_ring.png`). Die Tauben auf den Fallen sind seit 2026-12-04 weg (Wunsch des Entwicklers). Fallen der Welt treffen absichtlich keine Gegner; eigene Fallen des Spielers (Logik fertig) hat noch kein Item.
 - **2026-11-27 · Chinesisch:** das Material „Gold“ nutzt den Text „Gold“ (= 金币, Münzen) aus dem übrigen Spiel.

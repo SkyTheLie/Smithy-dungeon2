@@ -5,13 +5,12 @@ extends Node3D
 ## every enemy shot that touches him bursts on it (a soft thud, he squishes and blinks), so he
 ## takes the hits meant for the player. He never gets hurt. Values: player.json "effects"
 ## (guardian_radius, guardian_orbit, guardian_speed, guardian_body).
-## The picture is drawn once in code (own graphics, no enemy picture: he must not look like one).
+## His picture: companions/moppel.png (PixelLab; own graphics, no enemy picture: he must not look like one).
 
 const HEIGHT: float = 1.0
 const PICTURE_HEIGHT: float = 0.95
+const PICTURE: Texture2D = preload("res://assets/sprites/companions/moppel.png")
 const BUMP := {"wave": "sine", "freq": 150, "slide": 0.6, "length": 0.14, "noise": 0.25, "rise": 0.02, "fade": 3.0}
-
-static var _texture: Texture2D
 
 var body_radius: float = 0.55
 var _sprite: Sprite3D
@@ -23,7 +22,7 @@ var blocked: int = 0
 
 func _ready() -> void:
 	top_level = true
-	_sprite = Fx.billboard(picture(), PICTURE_HEIGHT)
+	_sprite = Fx.billboard(PICTURE, PICTURE_HEIGHT)
 	add_child(_sprite)
 	_time = randf() * TAU
 
@@ -55,48 +54,3 @@ func catch_shots(effects: Node3D) -> int:
 		AudioManager.play_stream_at(SoundSynth.make(BUMP, "guardian_bump"), global_position, effects, randf_range(0.85, 1.1), 0.0)
 		AudioManager.play_sound_at("blocked", global_position, effects, 0.55)
 	return caught
-
-
-## His picture: a round pink body, a light belly, two eyes, rosy cheeks and little wings.
-static func picture() -> Texture2D:
-	if _texture:
-		return _texture
-	var width: int = 34
-	var height: int = 28
-	var image := Image.create(width, height, false, Image.FORMAT_RGBA8)
-	image.fill(Color(0, 0, 0, 0))
-	var outline := Color(0.42, 0.2, 0.22)
-	var skin := Color(0.96, 0.7, 0.66)
-	var shade := Color(0.85, 0.55, 0.55)
-	var belly := Color(1.0, 0.88, 0.8)
-	var wing := Color(0.86, 0.94, 1.0)
-	var wing_edge := Color(0.5, 0.62, 0.8)
-	# Wings behind the body.
-	_ellipse(image, Vector2(5, 10), Vector2(4.5, 5.5), wing_edge)
-	_ellipse(image, Vector2(5, 10), Vector2(3.5, 4.5), wing)
-	_ellipse(image, Vector2(29, 10), Vector2(4.5, 5.5), wing_edge)
-	_ellipse(image, Vector2(29, 10), Vector2(3.5, 4.5), wing)
-	# The fat round body: outline, skin, a darker lower edge, the light belly.
-	_ellipse(image, Vector2(17, 15.5), Vector2(13.5, 12), outline)
-	_ellipse(image, Vector2(17, 15.5), Vector2(12.5, 11), shade)
-	_ellipse(image, Vector2(17, 14.5), Vector2(12, 10), skin)
-	_ellipse(image, Vector2(17, 19), Vector2(8, 5.5), belly)
-	# Eyes with a white glint, rosy cheeks, a small smile.
-	for x: int in [12, 21]:
-		image.fill_rect(Rect2i(x, 10, 2, 3), Color(0.12, 0.08, 0.1))
-		image.set_pixel(x, 10, Color.WHITE)
-	for x: int in [9, 24]:
-		image.fill_rect(Rect2i(x, 14, 2, 1), Color(1.0, 0.5, 0.55))
-	image.fill_rect(Rect2i(15, 15, 4, 1), outline)
-	image.set_pixel(14, 14, outline)
-	image.set_pixel(19, 14, outline)
-	_texture = ImageTexture.create_from_image(image)
-	return _texture
-
-
-static func _ellipse(image: Image, centre: Vector2, radius: Vector2, colour: Color) -> void:
-	for y in image.get_height():
-		for x in image.get_width():
-			var offset: Vector2 = (Vector2(x + 0.5, y + 0.5) - centre) / radius
-			if offset.length_squared() <= 1.0:
-				image.set_pixel(x, y, colour)

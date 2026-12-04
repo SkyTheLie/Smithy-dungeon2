@@ -1,6 +1,5 @@
 extends "res://assets/_reference/_lib/base_test.gd"
-## Traps in the real run scene: pigeons sit on a visible trap (hazard_types decor) and fly off
-## when the player steps in; the player's own traps (owner "player") hurt enemies on the ground,
+## Traps in the real run scene: no pigeons on the traps any more (decor removed), lava hurts; the player's own traps (owner "player") hurt enemies on the ground,
 ## not flying ones and never the player; an own snare stuns; a shot with "traps" from an item or
 ## relic (ShotStats.traps) lays its trap where it ends; at most PLAYER_TRAPS_MAX in a room.
 
@@ -22,33 +21,22 @@ func run() -> void:
 	await physics_frame
 	dungeon = scene.get_node("%Dungeon")
 	player = scene.get_node("%Player") as Node3D
-	await _pigeons()
+	await _lava()
 	await _own_traps()
 	await _shot_lays_trap()
 
 
-func _pigeons() -> void:
+func _lava() -> void:
 	var at: Vector3 = player.global_position + Vector3(3.0, 0, 0)
 	var lava: Node3D = (dungeon.get("traps") as Object).call("add_hazard", "lava", at, 0.0)
 	await process_frame
-	var birds: Array = lava.get("_decor_sprites")
-	check_eq(birds.size(), 1, "pigeons sit on the lava")
-	var first: int = (birds[0] as Sprite3D).frame
-	check(await wait_until(func() -> bool: return (birds[0] as Sprite3D).frame != first, 1.0), "they peck (the picture changes)")
-	var snare: Node3D = (dungeon.get("traps") as Object).call("add_hazard", "snare", at + Vector3(0, 0, 3.0), 0.0)
-	await process_frame
-	check((snare.get("_decor_sprites") as Array).is_empty(), "no pigeons on a hidden snare")
-	(dungeon.get("rooms") as Dictionary)[dungeon.get("current_cell")].get("hazards").erase(snare)
-	snare.queue_free()
+	check((lava.get("_decor_sprites") as Array).is_empty(), "no pigeons on the traps (removed 2026-12-04)")
 	player.set("invulnerable", 0.0)
 	var before: int = int(run_state.get("health")) + int(run_state.get("shield"))
 	player.global_position = Vector3(lava.global_position.x, player.global_position.y, lava.global_position.z)
 	(dungeon.get("traps") as Object).call("check_hazards")
-	check(lava.call("is_scared"), "stepping in scares them off")
-	check(int(run_state.get("health")) + int(run_state.get("shield")) < before, "and the lava hurts")
-	# Off the lava again (standing on it would burn the player down while the pigeons are away).
+	check(int(run_state.get("health")) + int(run_state.get("shield")) < before, "the lava hurts")
 	player.global_position += Vector3(0, 0, 3.0)
-	check(await wait_until(func() -> bool: return not lava.call("is_scared"), 7.0), "they come back after a while")
 	(dungeon.get("rooms") as Dictionary)[dungeon.get("current_cell")].get("hazards").erase(lava)
 	lava.queue_free()
 	player.global_position = Vector3(0, player.global_position.y, 0) + (dungeon.get("rooms") as Dictionary)[dungeon.get("current_cell")].global_position

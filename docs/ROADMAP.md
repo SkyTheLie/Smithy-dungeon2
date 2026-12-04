@@ -94,7 +94,7 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 
 ### Fallen-Grafik, eigene Fallen, Vulkandrache (2026-11-27)
 
-- ✅ Tauben (`city_7_walk`) auf sichtbaren Fallen, fliegen beim Hineintreten auf.
+- ✅ Tauben (`city_7_walk`) auf sichtbaren Fallen, fliegen beim Hineintreten auf (2026-12-04 wieder entfernt).
 - ✅ Logik für eigene Fallen (treffen nur Gegner; Item-Feld `traps`).
 - ✅ Vulkandrache als großer End-Boss des Glutschlunds mit eigener Arena.
 - Offen: Items/Relikte, die Fallen legen.

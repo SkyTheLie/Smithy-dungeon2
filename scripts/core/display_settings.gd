@@ -94,7 +94,8 @@ static func view_fit(area: Vector2, aspect: String) -> Array[Vector2]:
 
 
 static func apply() -> void:
-	if DisplayServer.get_name() == "headless":
+	# Headless, or a picture tool started with map_tools/bg_godot.sh (window off screen, no focus).
+	if DisplayServer.get_name() == "headless" or OS.get_environment("SMITHY_BACKGROUND") == "1":
 		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if is_vsync() else DisplayServer.VSYNC_DISABLED)
 	match get_mode():

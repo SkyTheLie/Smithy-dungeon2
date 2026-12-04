@@ -111,7 +111,7 @@ Die Tests laufen gleichzeitig (Standard: halb so viele wie CPU-Kerne, `-j N` än
 - **Verteidigung:** damage_cap, dodge (Chance), `guard_time`, thorns, still_guard, regen, kill_heal, double_heal, desperate, fury, small, stomp, extra_life, blue_burst.
 - **Geld:** discount, magnet, choice (zwei Boss-Items), `spawn` (Pickups beim Aufheben).
 - **Begleiter-Funken** (`helpers`): kreisen um den Spieler (seit 2026-12-03, vorher folgten sie; `player.json` `helper_orbit`, `helper_speed`, `helper_height`) und schießen auf den nächsten Gegner (`Weapon._update_helpers`). Ihr Körper (`helper_body`) lässt Gegner-Schüsse zerplatzen (`Weapon._block_shots`).
-- **Moppel** (`guardians`, Item `moppel`, 2026-12-03): dicker Begleiter (`scenes/actors/fat_companion.gd`, `FatCompanion`, Bild im Code gezeichnet, Icon `items/moppel.png`), kreist langsam andersherum (`guardian_orbit`, `guardian_speed`) auf Brusthöhe; jeder Gegner-Schuss, der seinen Bauch (`guardian_body`) berührt, zerplatzt (Plopp, er quetscht sich). Er nimmt keinen Schaden.
+- **Moppel** (`guardians`, Item `moppel`, 2026-12-03): dicker Begleiter (`scenes/actors/fat_companion.gd`, `FatCompanion`, Bild `companions/moppel.png` von PixelLab, Icon `items/moppel.png`), kreist langsam andersherum (`guardian_orbit`, `guardian_speed`) auf Brusthöhe; jeder Gegner-Schuss, der seinen Bauch (`guardian_body`) berührt, zerplatzt (Plopp, er quetscht sich). Er nimmt keinen Schaden.
 - Obergrenzen: Laufen `move_speed_min/max`, Schussrate `fire_delay_min` (`player.json limits`).
 - HUD links: Tempo, Schaden, Schüsse/s, Reichweite, Schusstempo, Glück, Sonderraum-Chance.
 - Neue Freischalt-Arten: `best` (hearts, coins, blue, clean_floors, pacts, floor) und `fast_win` (Minuten).
@@ -179,7 +179,7 @@ Die Tests laufen gleichzeitig (Standard: halb so viele wie CPU-Kerne, `-j N` än
 
 - **Dateien:** `scenes/ui/main_menu/slot_select.gd` (`SlotSelect`), `scenes/story/intro.tscn/.gd` (`Intro`), `scenes/story/waving_hand.gd` (`WavingHand`), `scenes/shop/shop.tscn/.gd` (`MerchantShop`), `scenes/shop/dungeon_board.gd` (`DungeonBoard`), Daten `data/dungeons.json`
 - **Hauptmenü:** Sprache (erster Start) → Spielstand-Wahl A/B/C (einmal je Programmstart, `MainMenu.slot_chosen`) → Schmiede-Tür → Amboss-Menü. „Weiter“ steht oben, nur wenn der Platz einen Spielstand hat. „Neues Spiel“ fragt bei einem belegten Platz nach („überschreiben?“), dann wird es schwarz → Intro.
-- **Intro** (Einsteiger-Szene, Skizze `assets/_reference/vorlagen/intro_skizze.png`): kurz schwarz, dann hell; draußen vor der Felswand (`mine/cliff_open.png`) mit dem Dungeon-Eingang, davor ein glühender Weg (gezeichnet). Links daneben Egon an seinem Stand, er winkt (`WavingHand`) und ruft dich (`story.json` `intro_call`). Drei Bilder (`ZOOMS`): man geht in zwei Schritten auf ihn zu (Zoom mit Wippen), dann stellt er sich vor (`intro`). Danach schwarz → Laden. Leertaste/Klick = nächster Satz, Esc = überspringen.
+- **Intro** (Einsteiger-Szene, Skizze `assets/_reference/vorlagen/intro_skizze.png`): kurz schwarz, dann hell; draußen vor der Felswand (`mine/cliff_open.png`) mit dem Dungeon-Eingang, davor Boden mit glühendem Glutweg (`story/intro_ground.png`, PixelLab). Links daneben Egon an seinem Stand, er winkt (`WavingHand`) und ruft dich (`story.json` `intro_call`). Drei Bilder (`ZOOMS`): man geht in zwei Schritten auf ihn zu (Zoom mit Wippen), dann stellt er sich vor (`intro`). Danach schwarz → Laden. Leertaste/Klick = nächster Satz, Esc = überspringen.
 - **Laden:** siehe „Egons Laden“ unten.
 - **Dungeon-Brett** (wie das Brett der Abenteuergilde in Smithy): links Reiter je Gebiet (`region`) mit seinen Dungeons, rechts Name, Stufe, Anzahl Ebenen und Gebiete (aus `floors.json`), Beschreibung, „Betreten“ → sofort der Run (Charakter = Klasse der angelegten Waffe, `MetaState.run_character`). Bisher spielen alle Dungeons die Ebenen aus `floors.json`.
 
@@ -341,7 +341,7 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 
 ## Tauben auf Fallen, eigene Fallen, Vulkandrache – 2026-11-27
 
-- **Tauben** (`floors.json` `hazard_types` `decor`: sprite `world_props/city_7_walk.png`, 6 Bilder, fps, height, count, return): `Hazard._build_decor` stellt sie auf sichtbare Fallen (nie auf `hidden`), sie picken; `Hazard.scare()` (von `DungeonTraps.check_hazards`, wenn der Spieler getroffen wird) lässt sie hoch und weg fliegen, nach `return` Sekunden landen sie wieder.
+- **Tauben** (seit 2026-12-04 bei keiner Falle mehr, Wunsch des Entwicklers; die Technik bleibt) (`floors.json` `hazard_types` `decor`: sprite `world_props/city_7_walk.png`, 6 Bilder, fps, height, count, return): `Hazard._build_decor` stellt sie auf sichtbare Fallen (nie auf `hidden`), sie picken; `Hazard.scare()` (von `DungeonTraps.check_hazards`, wenn der Spieler getroffen wird) lässt sie hoch und weg fliegen, nach `return` Sekunden landen sie wieder.
 - **Eigene Fallen** (Logik fertig, noch kein Item): `hazard_types` mit `owner: "player"` (Krähenfüße `player_spikes`, Glutfleck `player_fire`, eigenes Fangeisen `player_snare`). `Hazard.from_player`, `touch_enemy` (Schaden `damage_mult` × Schuss-Schaden, je Gegner höchstens alle `every` s, Fangeisen betäubt `hold` s über `stun_left`; fliegende und eingegrabene Gegner nicht), `hurts_at` trifft nie den Spieler bei eigenen Fallen. Item-/Relikt-Feld `traps` [{kind, chance}] → `ShotStats.traps` (`RunState.compute_stats`) → `Projectile._end` → `DungeonTraps.shot_ended` würfelt und ruft `place_player_trap` (höchstens `PLAYER_TRAPS_MAX` 6 je Raum, die älteste geht, verschwindet nach `life`).
 - **Große Gegner-Bilder:** `enemies.json` `frame` [Breite, Höhe] (Standard 48 × 48), `attack_sheets` {Angriff: Endung} → `Enemy.show_attack` / `end_attack` (von `BossBrain._start` / `_finish`).
 - **Boss-Arena:** `enemies.json` `arena` {light, hazards} → `Dungeon._build_arena` nach der Boss-Wahl (eigener Zufall; `_place_hazards` wie bei normalen Räumen, Tür-Wege und Mitte frei).
@@ -687,7 +687,7 @@ Jede Mechanik ist eine eigene Klasse, `BossBrain` ruft sie nur auf (Angriff in `
 
 ## Glut-Risse (Regel der Glut) – 2026-11-28 (`feature/glut-risse`)
 
-- Falle `ember_crack` (`floors.json` `hazard_types`, `look: crack`): statt Stacheln ein Riss-Bild auf dem Boden (`Hazard.crack_texture`, im Code gezeichnet). Mit `cycle` [zu, offen]: zu = dunkel und harmlos, kurz vorher flackert er, offen glüht und brennt er (`Hazard._glow_crack`). Im Goblinstollen 0–2, in der Totengruft 1–2 je Raum; der Rattenkeller (Ebene 1–2) bleibt ohne Fallen. Test: `test_dungeons`.
+- Falle `ember_crack` (`floors.json` `hazard_types`, `look: crack`): statt Stacheln ein Riss-Bild auf dem Boden (`traps/crack_*.png`). Mit `cycle` [zu, offen]: zu = dunkel und harmlos, kurz vorher flackert er, offen glüht und brennt er (`Hazard._glow_crack`). Im Goblinstollen 0–2, in der Totengruft 1–2 je Raum; der Rattenkeller (Ebene 1–2) bleibt ohne Fallen. Test: `test_dungeons`.
 
 ## Anführer (Mini-Boss) – 2026-11-28 (`feature/mini-boss`)
 

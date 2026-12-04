@@ -32,7 +32,10 @@ extends Node3D
 ## picture and "texture_shut" once it snapped. Without "textures" the trap is a plain coloured patch.
 ## Built in code, no scene. Timers run with _process, so they stop while the game is paused.
 
-const SPIKE_ROWS: int = 3
+const SPIKE_ROWS: int = 4
+## Distance between two spikes, as a part of the trap's side (the holes in traps/spikes_*.png).
+const SPIKE_STEP: float = 0.18
+const SPIKE_DEFAULT: String = "res://assets/sprites/traps/spike_iron.png"
 const SPIKE_HEIGHT: float = 0.45
 const WARN_TIME: float = 0.35
 ## Snare: number of teeth around the ring, how long it fades after use / at the end of its life.
@@ -77,8 +80,6 @@ var _decor_sprites: Array[Sprite3D] = []
 var _decor_time: float = 0.0
 ## Seconds until scared pigeons come back (0 = they sit there).
 var _decor_away: float = 0.0
-## Crack picture (look "crack"), made once (read-only cache).
-static var _crack_texture: Texture2D = null
 ## Vent (look "vent"): the flame column, its light; 0 = off, 1 = warning, 2 = burning.
 var _flame: Node3D
 var _flame_light: OmniLight3D
@@ -125,11 +126,6 @@ func _ready() -> void:
 		_floor_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 		_floor_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		patch.rotation.y = PI / 2.0 * randi_range(0, 3)
-	elif is_crack():
-		_floor_mat.albedo_texture = crack_texture()
-		_floor_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-		_floor_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		_floor_mat.albedo_color = color
 	if is_hidden():
 		# Hard to see: a faint, see-through patch.
 		_floor_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -153,7 +149,7 @@ func _ready() -> void:
 	patch.position.y = 0.02
 	add_child(patch)
 	if has_cycle() and not is_crack():
-		_build_spikes(color)
+		_build_spikes()
 	elif is_crack():
 		_glow_crack()
 
@@ -576,55 +572,18 @@ func _glow_crack() -> void:
 	_floor_mat.albedo_color.v = 0.55 if warn else 0.3
 
 
-## A pattern of zigzag cracks with a few branches (white on clear, tinted by the material).
-static func crack_texture() -> Texture2D:
-	if _crack_texture:
-		return _crack_texture
-	const SIDE: int = 32
-	var image := Image.create(SIDE, SIDE, false, Image.FORMAT_RGBA8)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	for line in 3:
-		var at := Vector2(rng.randi_range(2, SIDE - 3), 0 if line % 2 == 0 else rng.randi_range(4, SIDE - 4))
-		var heading: float = PI / 2.0 + rng.randf_range(-0.6, 0.6) if line % 2 == 0 else rng.randf_range(-0.5, 0.5)
-		for step in 40:
-			heading += rng.randf_range(-0.7, 0.7)
-			at += Vector2.from_angle(heading)
-			var x: int = clampi(int(at.x), 0, SIDE - 1)
-			var y: int = clampi(int(at.y), 0, SIDE - 1)
-			image.set_pixel(x, y, Color.WHITE)
-			if step % 3 == 0:
-				image.set_pixel(clampi(x + 1, 0, SIDE - 1), y, Color.WHITE)
-			if at.x < 0 or at.y < 0 or at.x >= SIDE or at.y >= SIDE:
-				break
-	_crack_texture = ImageTexture.create_from_image(image)
-	return _crack_texture
-
-
-## A grid of thin cones on the patch.
-func _build_spikes(color: Color) -> void:
+## A 4 x 4 grid of spikes (data "spike_texture", one spike seen from the side, turning only round
+## the up axis), standing in the holes of the trap pictures.
+func _build_spikes() -> void:
 	_spikes = Node3D.new()
 	add_child(_spikes)
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.0
-	mesh.bottom_radius = 0.09
-	mesh.height = SPIKE_HEIGHT
-	mesh.radial_segments = 6
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.metallic = 0.6
-	var glow: float = float(data.get("glow", 0.0))
-	if glow > 0.0:
-		material.emission_enabled = true
-		material.emission = color
-		material.emission_energy_multiplier = glow
-	mesh.material = material
-	var step: float = size / SPIKE_ROWS
+	var texture := load(String(data.get("spike_texture", SPIKE_DEFAULT))) as Texture2D
 	for x in SPIKE_ROWS:
 		for z in SPIKE_ROWS:
-			var spike := MeshInstance3D.new()
-			spike.mesh = mesh
-			spike.position = Vector3(-size / 2.0 + step * (x + 0.5), SPIKE_HEIGHT / 2.0, -size / 2.0 + step * (z + 0.5))
+			var spike := Fx.billboard(texture, SPIKE_HEIGHT)
+			spike.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+			spike.position = Vector3(size * SPIKE_STEP * (x - (SPIKE_ROWS - 1) / 2.0), SPIKE_HEIGHT / 2.0,
+				size * SPIKE_STEP * (z - (SPIKE_ROWS - 1) / 2.0))
 			_spikes.add_child(spike)
 	_move_spikes()
 
