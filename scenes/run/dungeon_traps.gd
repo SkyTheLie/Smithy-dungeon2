@@ -77,6 +77,7 @@ func add_arrow_traps(room: DungeonRoom, kind: String, rng: RandomNumberGenerator
 			var plate := PressurePlate.new()
 			plate.size = float(settings.get("size", 0.9))
 			plate.cooldown = float(settings.get("cooldown", 2.0))
+			plate.textures = settings.get("textures", [])
 			room.add_child(plate)
 			plate.position = Vector3(rng.randf_range(-3.0, 3.0), 0, float(lanes[rng.randi_range(0, lanes.size() - 1)]))
 			room.plates.append(plate)
@@ -163,6 +164,7 @@ func add_ceiling_trap(room: DungeonRoom, at: Vector3) -> PressurePlate:
 	var plate := PressurePlate.new()
 	plate.hidden = true
 	plate.ambush = true
+	plate.textures = Content.floors_extra("ceiling_traps").get("textures", [])
 	room.add_child(plate)
 	plate.position = at
 	room.plates.append(plate)

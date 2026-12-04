@@ -29,6 +29,11 @@ func _run() -> void:
 	_shot(out + "/4_flying.png")
 	await create_timer(0.3).timeout
 	_shot(out + "/5_hit.png")
+	# The coin at the top of its flight, with the flies around Egon.
+	backdrop.call("_flip_coin", 0.5)
+	await process_frame
+	await process_frame
+	_shot(out + "/6_coin.png")
 	quit()
 
 

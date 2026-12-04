@@ -7,6 +7,8 @@ extends Node3D
 ## Before every shot it warns (Rule 12): the hole glows red and rattles, a mechanical click is
 ## heard from it; then the arrow hisses out. Arrows hurt the player and enemies alike (lure
 ## enemies onto the plate!). The Dungeon calls tick() only for the room the player is in.
+## With "hole_textures" (floors.json arrow_traps) the hole is a picture of a stone block with an
+## iron-ringed hole (one at random, HOLE_PICTURE times as big) that glows red while it warns.
 
 ## Direction the arrows fly (into the room), set before adding it.
 var direction: Vector3 = Vector3.RIGHT
@@ -23,9 +25,13 @@ var delay: float = 1.0
 var _wait: float = 0.0
 var _warn_left: float = 0.0
 var _hole: MeshInstance3D
+## The hole picture's material (null = plain dark square).
+var _hole_mat: StandardMaterial3D
 var _time: float = 0.0
 
 const HOLE_SIZE: float = 0.32
+## A hole picture shows the stone block around the hole too, so it is drawn bigger.
+const HOLE_PICTURE: float = 1.8
 const SHOT_HEIGHT: float = 0.8
 const COLOR_IDLE := Color(0.08, 0.06, 0.05)
 const COLOR_WARN := Color(1.0, 0.25, 0.1)
@@ -40,6 +46,17 @@ func _ready() -> void:
 	quad.size = Vector2(HOLE_SIZE, HOLE_SIZE)
 	_hole.mesh = quad
 	_hole.material_override = RoomBuilder.color_material(COLOR_IDLE)
+	var pictures: Array = settings.get("hole_textures", [])
+	if not pictures.is_empty():
+		quad.size = Vector2(HOLE_SIZE, HOLE_SIZE) * HOLE_PICTURE
+		_hole_mat = StandardMaterial3D.new()
+		_hole_mat.albedo_texture = load(String(pictures[randi() % pictures.size()])) as Texture2D
+		_hole_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		_hole_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		_hole_mat.emission_enabled = true
+		_hole_mat.emission = COLOR_WARN
+		_hole_mat.emission_energy_multiplier = 0.0
+		_hole.material_override = _hole_mat
 	add_child(_hole)
 	_hole.position = Vector3(0, SHOT_HEIGHT, 0)
 	# The quad faces +Z; turn it to face into the room.
@@ -68,7 +85,11 @@ func warn() -> void:
 	if _warn_left > 0.0:
 		return
 	_warn_left = float(settings.get("warn", 0.6))
-	_hole.material_override = RoomBuilder.color_material(COLOR_WARN, 2.0)
+	if _hole_mat:
+		_hole_mat.albedo_color = Color(1.0, 0.55, 0.45)
+		_hole_mat.emission_energy_multiplier = 0.9
+	else:
+		_hole.material_override = RoomBuilder.color_material(COLOR_WARN, 2.0)
 	AudioManager.play_stream_at(SoundSynth.make(CLICK, "cry"), global_position + Vector3(0, SHOT_HEIGHT, 0), dungeon.effects if dungeon else null, randf_range(0.95, 1.05), -2.0)
 
 
@@ -79,7 +100,11 @@ func is_warning() -> bool:
 func _shoot() -> void:
 	_warn_left = 0.0
 	_hole.position = Vector3(0, SHOT_HEIGHT, 0)
-	_hole.material_override = RoomBuilder.color_material(COLOR_IDLE)
+	if _hole_mat:
+		_hole_mat.albedo_color = Color.WHITE
+		_hole_mat.emission_energy_multiplier = 0.0
+	else:
+		_hole.material_override = RoomBuilder.color_material(COLOR_IDLE)
 	if dungeon == null:
 		return
 	var shot := EnemyShot.new()

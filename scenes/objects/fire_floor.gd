@@ -22,6 +22,8 @@ var points: Array[Vector3] = []
 var tile_size: float = 1.8
 var speed: float = 1.4
 var damage: int = 2
+## floors.json "fire_floors" (also its pictures: "texture" flames, "tile_textures" slabs).
+var _rules: Dictionary = {}
 ## Half size of the burning area (local, around the middle).
 var half: Vector2 = Vector2(6.5, 4.5)
 
@@ -39,6 +41,7 @@ var _riding: int = -1
 
 ## `rules` = floors.json "fire_floors"; `doors` = directions with a door the player can use.
 func setup(rules: Dictionary, doors: Array[Vector2i], seed_value: int) -> void:
+	_rules = rules
 	tile_size = float(rules.get("tile_size", 1.8))
 	speed = float(rules.get("speed", 1.4))
 	damage = int(rules.get("damage", 2))
@@ -74,6 +77,13 @@ func _ready() -> void:
 		tile.mesh = box
 		var material := StandardMaterial3D.new()
 		material.albedo_color = Color(0.22, 0.2, 0.2)
+		var slabs: Array = _rules.get("tile_textures", [])
+		if not slabs.is_empty():
+			material.albedo_texture = load(String(slabs[_rng.randi() % slabs.size()])) as Texture2D
+			material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			material.albedo_color = Color.WHITE
+			# A box spreads its UVs over 3 x 2 faces: this gives every face the whole picture.
+			material.uv1_scale = Vector3(3, 2, 1)
 		material.roughness = 0.95
 		material.emission_enabled = true
 		material.emission = Color(1.0, 0.4, 0.1)
@@ -99,7 +109,13 @@ func _build_fire() -> void:
 	plane.size = half * 2.0
 	patch.mesh = plane
 	_fire_mat = StandardMaterial3D.new()
-	_fire_mat.albedo_texture = FireFloor.fire_texture()
+	# The flames picture of the data, else the pattern made in code.
+	var picture: Texture2D = FireFloor.fire_texture()
+	if _rules.has("texture"):
+		var loaded := load(String(_rules["texture"])) as Texture2D
+		if loaded:
+			picture = loaded
+	_fire_mat.albedo_texture = picture
 	_fire_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	_fire_mat.uv1_scale = Vector3(half.x / 2.0, half.y / 2.0, 1.0)
 	_fire_mat.emission_enabled = true

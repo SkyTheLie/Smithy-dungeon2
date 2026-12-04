@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://co35qvuvps1dx"
-path="res://.godot/imported/egon.png-7cdd4e439a5fac3dab591fb4fece364f.ctex"
+uid="uid://ewr3m3v56sxf"
+path="res://.godot/imported/poison_0.png-50d72dcead9cc87790dea65702260902.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/title_cave/egon.png"
-dest_files=["res://.godot/imported/egon.png-7cdd4e439a5fac3dab591fb4fece364f.ctex"]
+source_file="res://assets/sprites/traps/poison_0.png"
+dest_files=["res://.godot/imported/poison_0.png-50d72dcead9cc87790dea65702260902.ctex"]
 
 [params]
 
