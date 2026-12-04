@@ -29,9 +29,12 @@ func _run() -> void:
 	var extra: Object = dungeon.get("extra_rooms")
 	var altar: Node3D = extra.get("altar")
 	altar.call("set_fill", 0.5, 0.6, 0.55)
-	player.global_position = altar.global_position + Vector3(0.3, player.global_position.y, 3.2)
-	player.rotation.y = 0.0
-	await create_timer(1.5).timeout
-	root.get_texture().get_image().save_png(out + "/altar_room.png")
-	print("saved ", out + "/altar_room.png")
+	# Close in front, then from the side (the bodies are real 3D).
+	var views: Array = [[Vector3(0.2, 0, 2.0), 0.0, "altar_room.png"], [Vector3(2.2, 0, 1.6), 0.95, "altar_side.png"]]
+	for view: Array in views:
+		player.global_position = altar.global_position + view[0] + Vector3(0, player.global_position.y - altar.global_position.y, 0)
+		player.rotation.y = float(view[1])
+		await create_timer(1.2).timeout
+		root.get_texture().get_image().save_png(out + "/" + String(view[2]))
+		print("saved ", out + "/" + String(view[2]))
 	quit()
