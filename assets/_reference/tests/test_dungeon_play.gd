@@ -50,7 +50,7 @@ func run() -> void:
 	await _sword()
 	_secret_wall(layout)
 	await _boss(layout)
-	await _every_boss(layout)
+	# Every boss once: test_every_boss_<n>_play.gd (split, so they run side by side).
 	await _test_room()
 	await _pause_items()
 	await _death()
@@ -262,27 +262,6 @@ func _test_room() -> void:
 	check(await wait_until(func() -> bool: return String(first.get("item_id")) != first_item, 2.0), "next page shows other items")
 	dungeon.call("toggle_test_room")
 	check_eq(dungeon.get("current_cell"), back_cell, "P again goes back")
-
-
-## Every boss fights a few seconds in the boss room without errors (the player cannot die).
-func _every_boss(layout: Object) -> void:
-	var cell: Vector2i = layout.call("cell_of", "boss")
-	var center: Vector3 = (dungeon.get("rooms") as Dictionary)[cell].global_position
-	(player as Node3D).global_position = center + Vector3(0, 0, 3.0)
-	var enemies: Dictionary = script("res://scripts/core/content.gd").call("enemies")
-	for id: String in enemies:
-		if enemies[id].get("ai", "") != "boss":
-			continue
-		var boss: Node3D = dungeon.call("spawn_enemy", id, center + Vector3(0, 0, -3.0))
-		for i in 240:
-			player.set("invulnerable", 10.0)
-			await physics_frame
-		check(is_instance_valid(boss), "boss %s fought for 4 seconds" % id)
-		for other: Node in (dungeon.call("get_enemies") as Array).duplicate():
-			other.set("hidden_phase", false)
-			other.call("take_damage", 99999.0, Vector3.ZERO, false)
-		await physics_frame
-	player.set("invulnerable", 0.0)
 
 
 ## Esc: the items are listed on the left, hovering one shows its effect.
