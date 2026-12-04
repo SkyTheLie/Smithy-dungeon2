@@ -18,6 +18,9 @@ const EXPLOSION_SHEET: Texture2D = preload("res://assets/sprites/effects/firebal
 const EXPLOSION_GRID: Vector2i = Vector2i(4, 3)
 const EXPLOSION_FRAMES: int = 10
 const EXPLOSION_TIME: float = 0.55
+## The thrown star: 2 pictures of 16 px side by side (straight and turned), switched fast = spinning.
+const SHURIKEN_SHEET: Texture2D = preload("res://assets/sprites/effects/shuriken.png")
+const SHURIKEN_SPIN: float = 0.12
 ## Width of the body rings on the floor (Fx.ring), in metres.
 const RING_WIDTH: float = 0.04
 
@@ -131,6 +134,71 @@ static func fireball(ball_height: float) -> Sprite3D:
 	var tween := sprite.create_tween().set_loops()
 	tween.tween_method(func(f: float) -> void: sprite.frame = int(f) % FIREBALL_FRAMES, 0.0, float(FIREBALL_FRAMES) - 0.01, FIREBALL_LOOP)
 	return sprite
+
+
+## A spinning throwing star (loops). `height`: how big it looks.
+static func shuriken(height: float) -> Sprite3D:
+	var sprite := sheet_billboard(SHURIKEN_SHEET, Vector2i(2, 1), height)
+	sprite.frame = randi() % 2
+	var tween := sprite.create_tween().set_loops()
+	tween.tween_callback(func() -> void: sprite.frame = 1 - sprite.frame).set_delay(SHURIKEN_SPIN / 2.0)
+	return sprite
+
+
+## Makes a sprite partly see-through (`alpha` 0..1), so enemies behind it stay visible.
+## A cut-out sprite (ALPHA_CUT_DISCARD) ignores alpha, so it is switched to real blending.
+static func see_through(sprite: SpriteBase3D, alpha: float) -> void:
+	if alpha >= 1.0:
+		return
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	sprite.transparent = true
+	sprite.modulate.a = alpha
+
+
+## An arrow made of three boxes, pointing along -Z (turn it with Basis.looking_at): a wooden
+## shaft, a tip in `tip` (glowing by `tip_glow`) and feathers in `feather` at the back.
+## `length` in metres; tip and feathers grow with it.
+static func arrow_model(length: float, tip: Color, feather: Color, tip_glow: float = 0.0) -> Node3D:
+	var holder := Node3D.new()
+	var size: float = length / 0.7
+	var shaft := MeshInstance3D.new()
+	var shaft_mesh := BoxMesh.new()
+	shaft_mesh.size = Vector3(0.04, 0.04, length) * Vector3(size, size, 1.0)
+	shaft.mesh = shaft_mesh
+	shaft.material_override = RoomBuilder.color_material(Color(0.55, 0.38, 0.2))
+	holder.add_child(shaft)
+	var head := MeshInstance3D.new()
+	var head_mesh := BoxMesh.new()
+	head_mesh.size = Vector3(0.08, 0.08, 0.12) * size
+	head.mesh = head_mesh
+	head.material_override = RoomBuilder.color_material(tip, tip_glow)
+	head.position.z = -length / 2.0
+	holder.add_child(head)
+	var fletching := MeshInstance3D.new()
+	var fletching_mesh := BoxMesh.new()
+	fletching_mesh.size = Vector3(0.12, 0.02, 0.14) * size
+	fletching.mesh = fletching_mesh
+	fletching.material_override = RoomBuilder.color_material(feather)
+	fletching.position.z = length / 2.0 - 0.07 * size
+	holder.add_child(fletching)
+	# A second feather pair upright, so the arrow seen from behind is a cross, not a line.
+	var upright := MeshInstance3D.new()
+	var upright_mesh := BoxMesh.new()
+	upright_mesh.size = Vector3(0.02, 0.12, 0.14) * size
+	upright.mesh = upright_mesh
+	upright.material_override = RoomBuilder.color_material(feather)
+	upright.position.z = fletching.position.z
+	holder.add_child(upright)
+	return holder
+
+
+## Turns `node` (an arrow_model) to fly along `velocity`.
+static func point_along(node: Node3D, velocity: Vector3) -> void:
+	if velocity.length() < 0.01:
+		return
+	var direction: Vector3 = velocity.normalized()
+	var up: Vector3 = Vector3.UP if absf(direction.y) < 0.99 else Vector3.FORWARD
+	node.basis = Basis.looking_at(direction, up)
 
 
 ## Soft glow around something bright (fireball, torch flame): a camera-facing square with a round,
@@ -392,24 +460,3 @@ static func facing_wedge(parent: Node3D, radius: float, color: Color) -> MeshIns
 	node.position.y = 0.025
 	parent.add_child(node)
 	return node
-
-
-## A small grey four-pointed throwing star.
-static func star_texture() -> Texture2D:
-	if _textures.has("star"):
-		return _textures["star"]
-	var size: int = 13
-	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
-	var middle: int = size / 2
-	for y in size:
-		for x in size:
-			var dx: int = absi(x - middle)
-			var dy: int = absi(y - middle)
-			# Four points along the axes, thinner towards the tips; a hole in the middle.
-			var on_arm: bool = (dx <= 1 and dy <= middle - dx * 2) or (dy <= 1 and dx <= middle - dy * 2) or (dx <= 2 and dy <= 2)
-			if on_arm and not (dx == 0 and dy == 0):
-				var light: float = 0.55 + 0.4 * (1.0 - float(dx + dy) / size)
-				image.set_pixel(x, y, Color(light, light, light * 1.05))
-	var texture := ImageTexture.create_from_image(image)
-	_textures["star"] = texture
-	return texture
