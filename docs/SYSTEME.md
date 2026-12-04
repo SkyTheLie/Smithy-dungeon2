@@ -642,6 +642,12 @@ Zahlen und Ziele: `docs/BALANCE.md`, Rechner `py assets/_reference/balance/balan
 - **Musik:** Szene still; Phase 1 `deep` (Chor, Posaune, Orgel, Gong), Phase 2 `boss` (Chor und Blech), Phase 3 `boss_rock` etwas schneller (`dragon_hoard.json` `music`, `intensity`). Alle Töne der Halle sind `SoundSynth`-Stimmen in der JSON (Atem, Herzschlag, Auge, Brüllen, Grollen, Risse, Münzen).
 - Der alte Vulkandrache ist jetzt Boss der Magmakammer. Test: `test_dragon_hoard_play` (ganze Szene, alle Angriffe, Risse, Einsturz, Tod in der Lava).
 
+## Eiswand und Raureif-Spur – 2026-12-04 (`feature/eisgolem-frostmaehne`)
+
+- **Frostgolem** (`frost_golem`, Angriff `ice_wall`, `scenes/objects/ice_wall.gd`, `IceWall`): holt aus (`charge` s, wackelt, Knistern), dann rollt eine große Eiskugel (Gegner-Schuss, trifft mit `damage`) zum Spieler; hinter ihr wächst alle `gap` m eine Eissäule (echter `Rock` des Raums, Bild `texture`, `melt` Feuerbälle schmelzen sie, Bomben sprengen sie; Klirren, Funken), nie auf dem Spieler (1,1 m frei) oder im Golem. Nach `life` s tauen die übrigen Säulen (Schmelz-Ton) und verschwinden aus `room.rocks`.
+- **Frostmähne** (`frost_mane`, Wert `trail`): `BossBrain._lay_trail` legt alle `step` m, die sie läuft, ein Feld `kind` (`floors.json` `hazard_types` `frost_trail` = Raureif, über `DungeonTraps.add_hazard`) für `life` s; verblasste Felder nimmt sie wieder weg (aus `room.hazards`, frei). Hazard `slow` (`Hazard.slows`): tut nicht weh, `DungeonTraps.check_hazards` bremst den Spieler darauf (`Player.slow_down`, halbe Geschwindigkeit, noch `slow` s danach), Knirschen beim Betreten; wer fliegt, wird nicht gebremst.
+- Test: `test_frost_bosses_play`.
+
 ## Kristallspiegel und Wildhüter-Pfeile – 2026-12-04 (`feature/koloss-spiegel-wildhueter`)
 
 - **Kristallkoloss** (`crystal_colossus`, Angriff `mirrors`, `scenes/objects/crystal_mirror.gd`, `CrystalMirror`): `count` (ab Phase 2 `count_angry`) Kristallspiegel wachsen `distance` m vor ihm aus dem Boden (`grow` s, Klirren, Funken), dem Spieler zugewandt, höchstens `max` gleichzeitig (sonst Schuss-Kreuz). Ein Geschoss des Spielers (`Projectile`, nicht Bomben), das von vorn hineinfliegt, prallt ab: heller Ton, der Spiegel blitzt, ein Gegner-Schuss fliegt vom Trefferpunkt zum Spieler (`speed`, `damage`). Nach `hits` Abprallern oder `life` s zerspringt er (Glas-Ton), stirbt der Boss, zerspringen alle. Strahl, Schwert und Bomben gehen nicht über Spiegel.

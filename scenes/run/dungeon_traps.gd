@@ -12,6 +12,8 @@ extends RefCounted
 ##     snares …, the ones a boss throws (add_hazard) and the player's own (place_player_trap).
 ## Every room rolls with its own random numbers, so the rest of the floor stays the same for a seed.
 
+## The player stood on Raureif last frame (for the crunch when stepping on).
+var _on_frost: bool = false
 var dungeon: Dungeon
 
 
@@ -439,6 +441,15 @@ func check_hazards() -> void:
 	# Flying over the traps (fly, ghost): they do nothing to the player.
 	if player.flying():
 		return
+	# Raureif: slowed while standing on it (a crunch when stepping on).
+	var on_frost: bool = false
+	for hazard: Hazard in room.hazards:
+		if hazard.slows() and hazard.is_dangerous() and hazard.covers(player.global_position, 0.0):
+			on_frost = true
+			player.slow_down(float(hazard.data.get("slow", 0.3)))
+	if on_frost and not _on_frost:
+		AudioManager.play_sound("ice_hit", randf_range(0.6, 0.75))
+	_on_frost = on_frost
 	for hazard: Hazard in room.hazards:
 		if hazard.hurts_at(player.global_position):
 			hazard.scare()

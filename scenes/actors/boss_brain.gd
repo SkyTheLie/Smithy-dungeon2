@@ -75,6 +75,10 @@ extends RefCounted
 ##             floor, then back up if it flies.
 ## Kristallkoloss: mirrors   crystal mirrors grow out of the floor in front of it (chime); the
 ##             player's shots bounce off them back at the player (CrystalMirror, "mirrors").
+## Frostgolem: ice_wall  winds up (crackle), an ice ball rolls along the floor at the player,
+##             behind it ice pillars grow into a wall (IceWall, "ice_wall"; fire melts them).
+## Frostmähne: "trail" {kind, step, life}: wherever it goes it leaves Raureif behind (a hazard
+##             that slows the player; floors.json hazard_types).
 ## Wildhüter: "lead" aims its arrows where the player walks to; "shot_swerve" makes them turn
 ##             once at the player when passing close beside them.
 ## "airborne" {from_phase, height}: from that phase on it stays up in the air between attacks
@@ -143,6 +147,9 @@ var _orb: ReturnOrb = null
 ## "chain" "surprise": seconds until the next surprise chain (-1 = roll anew).
 var _chain_wait: float = -1.0
 ## Tests turn the surprise chains off (to throw by hand).
+## "trail": where the last patch was laid, and the patches still lying (taken away when gone).
+var _trail_last: Vector3 = Vector3.INF
+var _trail: Array = []
 var chain_surprise: bool = true
 ## "airborne": how high it hovers right now (glides to _rest_height between attacks).
 var _air: float = 0.0
@@ -300,6 +307,7 @@ func update(delta: float, toward: Vector3, distance: float) -> Vector3:
 			return Vector3.ZERO
 	_traits(delta)
 	_surprise_chain(delta)
+	_lay_trail()
 	_evade_wait = maxf(0.0, _evade_wait - delta)
 	if _evade_left > 0.0:
 		_evade_left -= delta
@@ -599,6 +607,30 @@ func _mirror_count() -> int:
 	return count
 
 
+## Data "trail": every "step" metres it walks, a patch of "kind" (lasts "life" seconds) where
+## it stands; faded patches are taken away again.
+func _lay_trail() -> void:
+	var rules: Dictionary = boss.data.get("trail", {})
+	if rules.is_empty() or boss.hidden_phase or boss.dungeon == null:
+		return
+	for i in range(_trail.size() - 1, -1, -1):
+		var old: Variant = _trail[i]
+		if not is_instance_valid(old) or (old as Hazard).gone():
+			_trail.remove_at(i)
+			if is_instance_valid(old):
+				var room: DungeonRoom = (old as Node).get_parent() as DungeonRoom
+				if room:
+					room.hazards.erase(old)
+				(old as Node).queue_free()
+	var at: Vector3 = boss.global_position * Vector3(1, 0, 1)
+	if _trail_last != Vector3.INF and at.distance_to(_trail_last) < float(rules.get("step", 0.8)):
+		return
+	_trail_last = at
+	var patch: Hazard = boss.dungeon.traps.add_hazard(String(rules.get("kind", "")), at, float(rules.get("life", 5.0)))
+	if patch:
+		_trail.append(patch)
+
+
 ## Data "airborne": true once it flies (from its phase on).
 func airborne() -> bool:
 	var rules: Dictionary = boss.data.get("airborne", {})
@@ -756,6 +788,12 @@ func _start(toward: Vector3) -> void:
 			var arrows: int = 5 if angry() else 3
 			for i in arrows:
 				boss.shoot(forward.rotated(Vector3.UP, deg_to_rad((i - (arrows - 1) / 2.0) * 16.0)), {"arrow": true, "speed": ARROW_SPEED * 0.75})
+		"ice_wall":
+			var wall := IceWall.new()
+			wall.setup(boss, boss.data.get("ice_wall", {}))
+			boss.dungeon.effects.add_child(wall)
+			_left = wall.throw_time() + 0.6
+			boss.cry("attack")
 		"mirrors":
 			var rules: Dictionary = boss.data.get("mirrors", {})
 			# Not more than "max" at a time: a cross of shots instead.

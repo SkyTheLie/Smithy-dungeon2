@@ -17,6 +17,8 @@ extends Node3D
 ## (touch_enemy): "damage_mult" x the damage of the player's shot, at most every "every" seconds
 ## per enemy; with "hold" it snaps shut on the first enemy and stuns it that long. World traps
 ## (all others) never hurt enemies.
+## "slow": seconds = Raureif (the Frostmähne's trail): never hurts, the player is slowed while on
+## it and that long after (Player.slow_down; a crunch when stepping on, DungeonTraps).
 ## "slide": grip 0..1 = Glatteis: never hurts, the player slides on it (Dungeon.floor_grip, a
 ## smaller value = slower to speed up and to stop). Shiny like ice.
 ## "look": "crack" = glowing cracks in the floor instead of spikes (Glut-Risse): with a "cycle"
@@ -165,7 +167,17 @@ func is_dangerous() -> bool:
 ## true if the player standing at `at` (world position, height ignored) gets hurt: a dangerous
 ## world trap under them (the player's own traps never hurt the player).
 func hurts_at(at: Vector3) -> bool:
-	return not from_player and not slides() and is_dangerous() and covers(at, 0.0)
+	return not from_player and not slides() and not slows() and is_dangerous() and covers(at, 0.0)
+
+
+## Raureif (data "slow"): the player is slowed on it instead of getting hurt.
+func slows() -> bool:
+	return data.has("slow")
+
+
+## true once a hazard with a `life` has faded out (it can be taken away).
+func gone() -> bool:
+	return _spent and not visible
 
 
 ## Glatteis (data "slide"): the player slides on it instead of getting hurt.
