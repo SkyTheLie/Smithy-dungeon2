@@ -386,7 +386,7 @@ static func count_text(key: String, many: bool) -> String:
 		"secret_rooms":
 			return Language.translate("Finde %d geheime Räume") if many else Language.translate("Finde einen geheimen Raum")
 		"sacrifices":
-			return Language.translate("Opfere %d Herzen am Opferstein") if many else Language.translate("Opfere ein Herz am Opferstein")
+			return Language.translate("Opfere %d Herzen am Blutaltar") if many else Language.translate("Opfere ein Herz am Blutaltar")
 		"bombs_used":
 			return Language.translate("Zünde %d Bomben") if many else Language.translate("Zünde eine Bombe")
 		"chests":

@@ -119,6 +119,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(Controls.TALK) and dungeon.near_merchant():
 		get_viewport().set_input_as_handled()
 		bag_window.open(true)
+	elif event.is_action_pressed(Controls.TALK) and dungeon.extra_rooms.near_altar():
+		# F at the Blutaltar: the bag opens as the altar's window (blood or loot).
+		get_viewport().set_input_as_handled()
+		bag_window.open_altar()
 	elif event.is_action_pressed(Controls.TALK) and dungeon.chests.interact():
 		# F also opens the chest or locked door the player stands at.
 		get_viewport().set_input_as_handled()

@@ -17,7 +17,7 @@ extends Node3D
 ##     boss of the dungeon waits (dungeons.json end_boss); after it the golden light (victory).
 ## Only the room the player is in and its neighbours are visible (drawn); the rest is hidden.
 ## Extra rooms (FloorLayout.add_extras): a secret room behind a wall that a bomb blows open
-## (secret items), sometimes a sacrifice room (Opferstein: a heart for a reward) and the special
+## (secret items), sometimes a sacrifice room (Blutaltar: blood or loot for a reward) and the special
 ## room behind the boss: after the boss it may open as Glutpakt (items for heart containers) or
 ## Schrein (a free item), see RunState.roll_special_room.
 ## Tall grass (floors.json "grass", Meadow) in every room but the start room; traps a boss throws
@@ -112,7 +112,7 @@ var _rng := RandomNumberGenerator.new()
 var traps := DungeonTraps.new(self)
 ## Chests and opening things with F: DungeonChests.
 var chests := DungeonChests.new(self)
-## Secret room, Opferstein, Glutpakt/Schrein behind the boss: DungeonExtraRooms.
+## Secret room, Blutaltar, Glutpakt/Schrein behind the boss: DungeonExtraRooms.
 var extra_rooms := DungeonExtraRooms.new(self)
 var _fighting: bool = false
 ## Metres the walls of the room moved in (the Torwächter's ClosingWalls), 0 = none.
@@ -141,6 +141,8 @@ var _rope: Rope = null
 var keeper: Node3D = null
 ## true while the bag window is open as the merchant's trade window (only then he buys).
 var trading: bool = false
+## true while the bag window is open at the Blutaltar (right click gives loot, a button the blood).
+var offering: bool = false
 ## Who keeps the shop room of this floor (floors.json shop kinds): "items", "relics", "buyer";
 ## "" = nobody (or no shop room).
 var merchant_kind: String = ""
@@ -888,7 +890,6 @@ func _physics_process(delta: float) -> void:
 	run.tick(delta)
 	traps.check_hazards()
 	_check_stomp()
-	extra_rooms.check_sacrifice()
 	var pos: Vector3 = player.global_position
 	if in_boss_altar():
 		if altar.tick():

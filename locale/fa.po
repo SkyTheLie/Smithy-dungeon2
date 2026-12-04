@@ -39,6 +39,9 @@ msgstr "در یک دور ۱۰۰ دشمن را شکست دادی."
 msgid "100 verschiedene Items gefunden."
 msgstr "۱۰۰ آیتم مختلف پیدا کردی."
 
+msgid "20 Herzen am Blutaltar geopfert."
+msgstr "20 قلب در محراب خون قربانی شد."
+
 msgid "20 Herzen am Opferstein geopfert."
 msgstr "۲۰ قلب روی سنگ قربانی فدا کردی."
 
@@ -179,6 +182,9 @@ msgstr "پس بهتره خرجش کنی، رفیق. ترجیحاً پیش من!"
 
 msgid "Alt: Wert von allem"
 msgstr "Alt: ارزش همه"
+
+msgid "Am Blutaltar opfern"
+msgstr "قربانی در محراب خون"
 
 msgid "Am Dungeon der Glut"
 msgstr "کنار سیاه‌چال اخگر"
@@ -393,6 +399,9 @@ msgstr "قلب‌های آبی"
 msgid "Blaues Herz"
 msgstr "قلب آبی"
 
+msgid "Blut opfern (ein Herz)"
+msgstr "قربانی کردن خون (یک قلب)"
+
 msgid "Blutopfer"
 msgstr "قربانی خون"
 
@@ -582,6 +591,9 @@ msgstr "این پوشیدنی نیست، رفیق. باور کن، امتحان 
 msgid "Das kostet zu viel Leben"
 msgstr "این زندگی زیادی می‌گیرد"
 
+msgid "Das will der Altar nicht"
+msgstr "محراب این را نمی‌خواهد"
+
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "این؟ این را نمی‌خرم. هدیه می‌خواهمش! اِ… به‌عنوان مأموریت."
 
@@ -638,6 +650,15 @@ msgstr "اولین رئیس را شکست دادی."
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "این یکی مهمان من. مشتری مُرده که چیزی نمی‌خرد. راست می‌گویم!"
+
+msgid "Der Altar ist zufrieden"
+msgstr "محراب راضی است"
+
+msgid "Der Altar nimmt dein Opfer an"
+msgstr "محراب قربانی تو را می‌پذیرد"
+
+msgid "Der Altar nimmt deine Gabe"
+msgstr "محراب پیشکش تو را می‌گیرد"
 
 msgid "Der Balken über dem Hebel zeigt, was drin sein kann: grau ist gewöhnlich, grün solide und so weiter. Je erfahrener du bist, desto bunter wird's."
 msgstr "نوار بالای اهرم نشان می‌دهد چه چیزی ممکن است بیاید: خاکستری معمولی، سبز محکم و غیره. هرچه باتجربه‌تر، رنگارنگ‌تر."
@@ -899,6 +920,9 @@ msgstr "کمی سریع‌تر شلیک می‌کنی."
 
 msgid "Du schießt schneller"
 msgstr "سریع‌تر شلیک می‌کنی"
+
+msgid "Du schneidest dich, Blut tropft in die Schale"
+msgstr "خودت را می‌بری، خون در کاسه می‌چکد"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "به جای گوی آتش بمب پرتاب می‌کنی"
@@ -3135,8 +3159,14 @@ msgstr "جواهر عقیق"
 msgid "Opferdolch"
 msgstr "خنجر قربانی"
 
+msgid "Opfere %d Herzen am Blutaltar"
+msgstr "%d قلب در محراب خون قربانی کن"
+
 msgid "Opfere %d Herzen am Opferstein"
 msgstr "%d قلب را روی سنگ قربانی فدا کن"
+
+msgid "Opfere ein Herz am Blutaltar"
+msgstr "یک قلب در محراب خون قربانی کن"
 
 msgid "Opfere ein Herz am Opferstein"
 msgstr "یک قلب را روی سنگ قربانی فدا کن"
@@ -3288,11 +3318,17 @@ msgstr "روی چیزی در کوله راست‌کلیک کن تا اینجا �
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "کلیک راست در کوله (Tab): آن را می‌خوانی و با هرچه همراه داری فوراً بیرون هستی."
 
+msgid "Rechtsklick: Beute dem Altar geben · Oben: Blut opfern · Tab: schließen"
+msgstr "کلیک راست: دادن غنیمت به محراب · بالا: قربانی خون · Tab: بستن"
+
 msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
 msgstr "کلیک راست: منو · Ctrl+کلیک راست: فروش · Ctrl+کلیک: به انبار / به کوله · R: چرخاندن · T: مرتب‌سازی"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "کلیک راست: فروش به فروشنده · کشیدن: مرتب کردن · Tab: بستن"
+
+msgid "Rechtsklick: dem Altar geben"
+msgstr "کلیک راست: دادن به محراب"
 
 msgid "Rechtsklick: hineinschauen"
 msgstr "کلیک راست: نگاه کردن به داخل"
@@ -4991,6 +5027,9 @@ msgstr "برای همیشه می‌ماند"
 
 msgid "max."
 msgstr "حداکثر"
+
+msgid "oder Beute mit Rechtsklick geben"
+msgstr "یا با کلیک راست غنیمت بده"
 
 msgid "oder Leertaste"
 msgstr "یا کلید فاصله"

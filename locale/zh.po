@@ -39,6 +39,9 @@ msgstr "单次冒险中击败100个敌人。"
 msgid "100 verschiedene Items gefunden."
 msgstr "找到了100种不同的物品。"
 
+msgid "20 Herzen am Blutaltar geopfert."
+msgstr "在血祭坛献祭了20颗心。"
+
 msgid "20 Herzen am Opferstein geopfert."
 msgstr "在献祭石上献出了20颗心。"
 
@@ -179,6 +182,9 @@ msgstr "所以最好花掉，伙计。最好花在我这儿！"
 
 msgid "Alt: Wert von allem"
 msgstr "Alt: 全部的价值"
+
+msgid "Am Blutaltar opfern"
+msgstr "在血祭坛献祭"
 
 msgid "Am Dungeon der Glut"
 msgstr "余烬地牢旁"
@@ -393,6 +399,9 @@ msgstr "蓝心"
 msgid "Blaues Herz"
 msgstr "蓝色之心"
 
+msgid "Blut opfern (ein Herz)"
+msgstr "献祭鲜血（一颗心）"
+
 msgid "Blutopfer"
 msgstr "鲜血献祭"
 
@@ -582,6 +591,9 @@ msgstr "这个可穿不了，伙计。相信我，我试过。"
 msgid "Das kostet zu viel Leben"
 msgstr "这会消耗太多生命"
 
+msgid "Das will der Altar nicht"
+msgstr "祭坛不想要这个"
+
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "这个？我不买。我要你送我！呃……当任务交。"
 
@@ -638,6 +650,15 @@ msgstr "击败了第一个首领。"
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "这瓶免费。死掉的顾客可不会再买东西了。真的！"
+
+msgid "Der Altar ist zufrieden"
+msgstr "祭坛很满意"
+
+msgid "Der Altar nimmt dein Opfer an"
+msgstr "祭坛接受了你的献祭"
+
+msgid "Der Altar nimmt deine Gabe"
+msgstr "祭坛收下了你的供品"
 
 msgid "Der Balken über dem Hebel zeigt, was drin sein kann: grau ist gewöhnlich, grün solide und so weiter. Je erfahrener du bist, desto bunter wird's."
 msgstr "拉杆上方的条显示可能出现什么：灰色普通，绿色结实，依此类推。你越有经验，颜色越丰富。"
@@ -899,6 +920,9 @@ msgstr "射击稍快一些。"
 
 msgid "Du schießt schneller"
 msgstr "射速更快"
+
+msgid "Du schneidest dich, Blut tropft in die Schale"
+msgstr "你割伤自己，鲜血滴入碗中"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "你投掷炸弹而不是火球"
@@ -3135,8 +3159,14 @@ msgstr "蛋白石宝石"
 msgid "Opferdolch"
 msgstr "祭祀匕首"
 
+msgid "Opfere %d Herzen am Blutaltar"
+msgstr "在血祭坛献祭%d颗心"
+
 msgid "Opfere %d Herzen am Opferstein"
 msgstr "在献祭石上献出%d颗心"
+
+msgid "Opfere ein Herz am Blutaltar"
+msgstr "在血祭坛献祭一颗心"
 
 msgid "Opfere ein Herz am Opferstein"
 msgstr "在献祭石上献出一颗心"
@@ -3288,11 +3318,17 @@ msgstr "右键点击背包中的物品放到这里。"
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "在背包（Tab）中右键：阅读后立刻带着身上所有东西离开。"
 
+msgid "Rechtsklick: Beute dem Altar geben · Oben: Blut opfern · Tab: schließen"
+msgstr "右键：向祭坛献上战利品 · 上：献祭鲜血 · Tab：关闭"
+
 msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
 msgstr "右键：菜单 · Ctrl+右键：出售 · Ctrl+点击：放入仓库 / 放入背包 · R：旋转 · T：整理"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "右键：卖给商人 · 拖动：整理 · Tab：关闭"
+
+msgid "Rechtsklick: dem Altar geben"
+msgstr "右键：献给祭坛"
 
 msgid "Rechtsklick: hineinschauen"
 msgstr "右键：查看里面"
@@ -4991,6 +5027,9 @@ msgstr "永久有效"
 
 msgid "max."
 msgstr "满级"
+
+msgid "oder Beute mit Rechtsklick geben"
+msgstr "或右键献上战利品"
 
 msgid "oder Leertaste"
 msgstr "或按空格键"

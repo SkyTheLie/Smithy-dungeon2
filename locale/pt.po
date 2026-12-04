@@ -39,6 +39,9 @@ msgstr "Derrotou 100 inimigos em uma única partida."
 msgid "100 verschiedene Items gefunden."
 msgstr "Encontrou 100 itens diferentes."
 
+msgid "20 Herzen am Blutaltar geopfert."
+msgstr "20 corações sacrificados no altar de sangue."
+
 msgid "20 Herzen am Opferstein geopfert."
 msgstr "Sacrificou 20 corações na pedra de sacrifício."
 
@@ -179,6 +182,9 @@ msgstr "Então é melhor gastar, parceiro. De preferência comigo!"
 
 msgid "Alt: Wert von allem"
 msgstr "Alt: valor de tudo"
+
+msgid "Am Blutaltar opfern"
+msgstr "Sacrificar no altar de sangue"
 
 msgid "Am Dungeon der Glut"
 msgstr "Na Masmorra das Brasas"
@@ -393,6 +399,9 @@ msgstr "Corações azuis"
 msgid "Blaues Herz"
 msgstr "Coração azul"
 
+msgid "Blut opfern (ein Herz)"
+msgstr "Sacrificar sangue (um coração)"
+
 msgid "Blutopfer"
 msgstr "Oferenda de sangue"
 
@@ -582,6 +591,9 @@ msgstr "Isso não dá pra vestir, parceiro. Acredite, eu já tentei."
 msgid "Das kostet zu viel Leben"
 msgstr "Isso custa vida demais"
 
+msgid "Das will der Altar nicht"
+msgstr "O altar não quer isso"
+
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "Isso? Não compro. Quero de presente! Ah… como missão."
 
@@ -638,6 +650,15 @@ msgstr "Derrotou o primeiro chefe."
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "Essa é por conta da casa. Cliente morto não compra nada. Sério!"
+
+msgid "Der Altar ist zufrieden"
+msgstr "O altar está satisfeito"
+
+msgid "Der Altar nimmt dein Opfer an"
+msgstr "O altar aceita seu sacrifício"
+
+msgid "Der Altar nimmt deine Gabe"
+msgstr "O altar recebe sua oferenda"
 
 msgid "Der Balken über dem Hebel zeigt, was drin sein kann: grau ist gewöhnlich, grün solide und so weiter. Je erfahrener du bist, desto bunter wird's."
 msgstr "A barra acima da alavanca mostra o que pode vir: cinza é comum, verde sólido e assim por diante. Quanto mais experiente, mais colorido."
@@ -899,6 +920,9 @@ msgstr "Você atira um pouco mais rápido."
 
 msgid "Du schießt schneller"
 msgstr "Você atira mais rápido"
+
+msgid "Du schneidest dich, Blut tropft in die Schale"
+msgstr "Você se corta, sangue pinga na tigela"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "Você joga bombas em vez de bolas de fogo"
@@ -3135,8 +3159,14 @@ msgstr "Joia de opala"
 msgid "Opferdolch"
 msgstr "Faca ritual"
 
+msgid "Opfere %d Herzen am Blutaltar"
+msgstr "Sacrifique %d corações no altar de sangue"
+
 msgid "Opfere %d Herzen am Opferstein"
 msgstr "Sacrifique %d corações na pedra de sacrifício"
+
+msgid "Opfere ein Herz am Blutaltar"
+msgstr "Sacrifique um coração no altar de sangue"
 
 msgid "Opfere ein Herz am Opferstein"
 msgstr "Sacrifique um coração na pedra de sacrifício"
@@ -3288,11 +3318,17 @@ msgstr "Clique com o botão direito em algo do inventário para colocá-lo aqui.
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "Clique direito no inventário (Tab): você o lê e sai na hora com tudo o que carrega."
 
+msgid "Rechtsklick: Beute dem Altar geben · Oben: Blut opfern · Tab: schließen"
+msgstr "Botão direito: dar saque ao altar · Cima: sacrificar sangue · Tab: fechar"
+
 msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
 msgstr "Clique direito: menu · Ctrl+clique direito: vender · Ctrl+clique: pro depósito / pro inventário · R: girar · T: organizar"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Clique direito: vender ao mercador · Arrastar: organizar · Tab: fechar"
+
+msgid "Rechtsklick: dem Altar geben"
+msgstr "Botão direito: dar ao altar"
 
 msgid "Rechtsklick: hineinschauen"
 msgstr "Clique direito: olhar dentro"
@@ -4991,6 +5027,9 @@ msgstr "dura para sempre"
 
 msgid "max."
 msgstr "máx."
+
+msgid "oder Beute mit Rechtsklick geben"
+msgstr "ou dê saque com o botão direito"
 
 msgid "oder Leertaste"
 msgstr "ou aperte Espaço"

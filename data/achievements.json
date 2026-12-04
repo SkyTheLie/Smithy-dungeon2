@@ -51,7 +51,7 @@
 		"deaths_trap_5": {"name": "Fallen-Fan", "desc": "Fünfmal durch eine Falle gestorben.", "group": "geheimnisse", "tier": 1, "unlock": {"type": "count", "key": "deaths_trap", "count": 5}},
 		"deaths_bomb": {"name": "Eigentor", "desc": "An der eigenen Bombe gestorben.", "group": "geheimnisse", "tier": 1, "unlock": {"type": "count", "key": "deaths_bomb", "count": 1}},
 		"secret_rooms_5": {"name": "Spürnase", "desc": "Fünf geheime Räume gefunden.", "group": "geheimnisse", "tier": 2, "unlock": {"type": "count", "key": "secret_rooms", "count": 5}},
-		"sacrifices_20": {"name": "Blutopfer", "desc": "20 Herzen am Opferstein geopfert.", "group": "geheimnisse", "tier": 2, "unlock": {"type": "count", "key": "sacrifices", "count": 20}},
+		"sacrifices_20": {"name": "Blutopfer", "desc": "20 Herzen am Blutaltar geopfert.", "group": "geheimnisse", "tier": 2, "unlock": {"type": "count", "key": "sacrifices", "count": 20}},
 		"rocks_100": {"name": "Steinbrecher", "desc": "Hundert Steine gesprengt.", "group": "geheimnisse", "tier": 2, "unlock": {"type": "count", "key": "rocks", "count": 100}},
 		"pacts_5": {"name": "Paktierer", "desc": "Fünf Glutpakte geschlossen.", "group": "geheimnisse", "tier": 3, "unlock": {"type": "count", "key": "pacts", "count": 5}},
 		"chests_50": {"name": "Kistenknacker", "desc": "50 Kisten geöffnet.", "group": "geheimnisse", "tier": 3, "unlock": {"type": "count", "key": "chests", "count": 50}},

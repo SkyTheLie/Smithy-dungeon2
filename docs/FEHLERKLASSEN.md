@@ -32,6 +32,8 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-12-04 · feature/blutaltar · Der Blutaltar würfelte seine Schwelle beim Bauen der Ebene mit `Dungeon.random()`: alle späteren Würfe (Gegner, Schüsse) verschoben sich, zwei Kampf-Tests schlugen fehl · neu: neue Systeme, die beim Bauen würfeln, bekommen einen eigenen Zufall mit festem Seed (`hash([run.seed_value, floor_index, "name"])`), nicht `Dungeon.random()`
+
 - 2026-12-03 · fix/test-fehler · `wait_until`-Lambdas hielten Objekte fest, die beim Warten freigegeben wurden (alte Szene, Irrlicht, Bombe, Fass): „Lambda capture … was freed“ in 4 Tests · neu: Lambdas, die auf das Verschwinden eines Objekts warten, halten nur dessen `get_instance_id()` und prüfen `is_instance_id_valid`
 - 2026-12-03 · fix/test-fehler · Tests riefen `_get_drag_data` direkt auf, `set_drag_preview` geht aber nur während Godot wirklich zieht: Fehler in 3 Tests · neu: Drag-Bilder nur über `BagBoard.show_drag_preview` setzen (prüft `gui_is_dragging`)
 - 2026-12-03 · fix/test-fehler · Prüftext „10 % shared … (%s)“ mit `%`-Formatierung: „% s“ galt als Formatzeichen · 1 (in Texten mit `%`-Einsetzung ein echtes Prozentzeichen als `%%` schreiben)

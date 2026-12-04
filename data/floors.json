@@ -2501,40 +2501,59 @@
 		"chance": 0.2
 	},
 	"sacrifice": {
-		"_info": "Opferstein: jedes Mal kostet ein ganzes Herz. rewards[n] gilt für das n-te Opfer auf dieser Ebene (danach das letzte): [was, Chance]. was: bomb, key, heart, blue_heart, item oder eine Beute-Id aus loot.json (fällt als Beute heraus). Gold gibt es im Dungeon nur beim Händler.",
+		"_info": "Blutaltar (scenes/objects/blood_altar.gd, Regeln in DungeonExtraRooms): mit F (Reden) ansprechen, die Tasche öffnet sich als Altar-Fenster. Blut opfern kostet ein ganzes Herz (tötet nie) und gibt heart_favour Gunst; Beute geben (Rechtsklick, ganzer Stapel) gibt Wert in Gold x loot_favour Gunst. Erreicht die Gunst die geheime Schwelle, fällt eine Belohnung heraus und eine neue Schwelle wird gewürfelt: thresholds[n] = [min, max] für die n-te Belohnung (danach die letzte). heart_favour und Schwellen mal altar_scale des Dungeons (dungeons.json), Beute zählt ihren Gold-Wert. rewards[n] = Liste [was, Gewicht] für die n-te Belohnung (danach die letzte): item (Podest vor dem Altar), blue_heart, bomb, key, heart oder eine Beute-Id aus loot.json. Das Licht in der Schale wird heller, je näher die Gunst an der Schwelle ist. talk_distance in Metern.",
 		"room_chance": 0.5,
+		"talk_distance": 2.6,
+		"heart_favour": 30,
+		"loot_favour": 1.0,
+		"thresholds": [
+			[
+				45,
+				75
+			],
+			[
+				90,
+				140
+			],
+			[
+				150,
+				220
+			]
+		],
 		"rewards": [
 			[
-				"copper_ore",
-				0.5
+				[
+					"blue_heart",
+					3
+				],
+				[
+					"key",
+					2
+				],
+				[
+					"bomb",
+					2
+				],
+				[
+					"amber",
+					2
+				]
 			],
 			[
-				"iron_ore",
-				0.5
+				[
+					"item",
+					1
+				]
 			],
 			[
-				"key",
-				0.7
-			],
-			[
-				"bomb",
-				0.5
-			],
-			[
-				"amber",
-				0.7
-			],
-			[
-				"blue_heart",
-				0.6
-			],
-			[
-				"item",
-				0.35
-			],
-			[
-				"item",
-				0.5
+				[
+					"item",
+					2
+				],
+				[
+					"blue_heart",
+					1
+				]
 			]
 		]
 	},

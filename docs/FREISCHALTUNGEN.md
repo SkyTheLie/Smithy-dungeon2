@@ -83,8 +83,8 @@ Erzeugt aus `data/items.json` (`unlock`), wie bei The Binding of Isaac: ein gesp
 | Glücksflachs | Glück hoch | Ziehe 5-mal Egons Hebel |
 | Goldglut | Mehr Schaden für jede Münze, die du hast | Ziehe 20-mal Egons Hebel |
 | Kohlenschrot | Schrotflinte: sechs Glutbrocken auf kurze Distanz | Zerstöre 100 Steine |
-| Opferdolch | Viel mehr Schaden | Opfere 20 Herzen am Opferstein |
-| Lebenstau | Langsam heilst du dich | Opfere 50 Herzen am Opferstein |
+| Opferdolch | Viel mehr Schaden | Opfere 20 Herzen am Blutaltar |
+| Lebenstau | Langsam heilst du dich | Opfere 50 Herzen am Blutaltar |
 | Schatzkarte | Mehr Beute nach jedem Raum | Finde einen geheimen Raum |
 | Schattenmantel | Manchmal weichst du Treffern aus | Finde 5 geheime Räume |
 | Sturmkarte | Pickups fliegen zu dir, Glück hoch | Finde 10 geheime Räume |

@@ -118,7 +118,7 @@ Liste `floors` der Reihe nach: `name`, `floor_texture` (32×32), `wall_texture` 
 ## Gold im Dungeon
 
 - Es gibt keine Münzen zu finden. Gold gibt es nur beim Händler im Dungeon-Shop für Beute (`loot.json` `value`, Goldnase `sell_bonus` je Stück). Preise im Run-Shop: `floors.json` `shop`.
-- Opferstein-Belohnungen (`floors.json` `sacrifice.rewards`) dürfen Beute-Ids sein (fallen als Beute heraus).
+- Blutaltar (`floors.json` `sacrifice`): `heart_favour` (Gunst je Herz), `loot_favour` (Gunst je Gold Beute-Wert), `thresholds` (geheime Schwellen [min, max] je Belohnung), `rewards` (je Belohnung eine Liste [was, Gewicht]; Beute-Ids fallen als Beute heraus). Je Dungeon `altar_scale` in `dungeons.json`.
 - Bosse: `enemies.json` `summon_max` = so viele gerufene Helfer leben höchstens gleichzeitig.
 
 ## Relikte (`data/relics.json`)

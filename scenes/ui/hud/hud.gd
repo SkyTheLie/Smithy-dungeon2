@@ -323,10 +323,12 @@ func is_low_life_shown() -> bool:
 	return _low_life != null and _low_life.visible
 
 
-## The hint at the bottom: [F] trade with the merchant, open a chest or unlock a door
+## The hint at the bottom: [F] trade with the merchant, open a chest, unlock a door or offer at the Blutaltar
 ## (DungeonChests.interact_kind); the text only changes when what is near changes.
 func _refresh_talk_prompt() -> void:
 	var kind: String = "merchant" if dungeon.near_merchant() else dungeon.chests.interact_kind()
+	if kind.is_empty() and dungeon.extra_rooms.near_altar():
+		kind = "altar"
 	talk_prompt.visible = not kind.is_empty()
 	if kind == _talk_kind or kind.is_empty():
 		return
@@ -336,6 +338,8 @@ func _refresh_talk_prompt() -> void:
 		text = Language.translate("Kiste öffnen")
 	elif kind == "door":
 		text = Language.translate("Tür aufschließen")
+	elif kind == "altar":
+		text = Language.translate("Am Blutaltar opfern")
 	talk_prompt.text = "[%s] %s" % [Controls.binding_name(Controls.TALK), text]
 
 

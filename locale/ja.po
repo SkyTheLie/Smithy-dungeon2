@@ -39,6 +39,9 @@ msgstr "1回のランで敵を100体倒した。"
 msgid "100 verschiedene Items gefunden."
 msgstr "100種類のアイテムを見つけた。"
 
+msgid "20 Herzen am Blutaltar geopfert."
+msgstr "血の祭壇にハートを20個捧げた。"
+
 msgid "20 Herzen am Opferstein geopfert."
 msgstr "生贄の石でハートを20個捧げた。"
 
@@ -179,6 +182,9 @@ msgstr "だから使っちまいな、相棒。できればオレの店でな！
 
 msgid "Alt: Wert von allem"
 msgstr "Alt: 全部の価値"
+
+msgid "Am Blutaltar opfern"
+msgstr "血の祭壇に捧げる"
 
 msgid "Am Dungeon der Glut"
 msgstr "残り火のダンジョン前"
@@ -393,6 +399,9 @@ msgstr "青いハート"
 msgid "Blaues Herz"
 msgstr "青いハート"
 
+msgid "Blut opfern (ein Herz)"
+msgstr "血を捧げる（ハート1個）"
+
 msgid "Blutopfer"
 msgstr "血の捧げもの"
 
@@ -582,6 +591,9 @@ msgstr "それは着られないぜ、相棒。信じろ、俺も試した。"
 msgid "Das kostet zu viel Leben"
 msgstr "体力を払いすぎる"
 
+msgid "Das will der Altar nicht"
+msgstr "祭壇はそれを望んでいない"
+
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "それ？買わないよ。タダで欲しいんだ！ええと…クエストとしてね。"
 
@@ -638,6 +650,15 @@ msgstr "初めてボスを倒した。"
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "これはサービスだ。死んだ客は何も買わないからな。本当だよ！"
+
+msgid "Der Altar ist zufrieden"
+msgstr "祭壇は満足している"
+
+msgid "Der Altar nimmt dein Opfer an"
+msgstr "祭壇は生贄を受け入れた"
+
+msgid "Der Altar nimmt deine Gabe"
+msgstr "祭壇は捧げ物を受け取った"
 
 msgid "Der Balken über dem Hebel zeigt, was drin sein kann: grau ist gewöhnlich, grün solide und so weiter. Je erfahrener du bist, desto bunter wird's."
 msgstr "レバーの上のバーで何が出るか分かる：灰色は普通、緑は良品、とかな。経験を積むほど色とりどりになる。"
@@ -899,6 +920,9 @@ msgstr "少し速く撃てる。"
 
 msgid "Du schießt schneller"
 msgstr "連射速度アップ"
+
+msgid "Du schneidest dich, Blut tropft in die Schale"
+msgstr "自らを切りつけ、血が器に滴る"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "火の玉の代わりに爆弾を投げる"
@@ -3135,8 +3159,14 @@ msgstr "オパールの宝石"
 msgid "Opferdolch"
 msgstr "儀式の短刀"
 
+msgid "Opfere %d Herzen am Blutaltar"
+msgstr "血の祭壇にハートを%d個捧げる"
+
 msgid "Opfere %d Herzen am Opferstein"
 msgstr "生贄の石でハートを%d個捧げる"
+
+msgid "Opfere ein Herz am Blutaltar"
+msgstr "血の祭壇にハートを1個捧げる"
 
 msgid "Opfere ein Herz am Opferstein"
 msgstr "生贄の石でハートを捧げる"
@@ -3288,11 +3318,17 @@ msgstr "インベントリの物を右クリックするとここに置ける。
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "インベントリ（Tab）で右クリック：読むと持ち物すべてと一緒にすぐ外へ出られる。"
 
+msgid "Rechtsklick: Beute dem Altar geben · Oben: Blut opfern · Tab: schließen"
+msgstr "右クリック: 戦利品を捧げる · 上: 血を捧げる · Tab: 閉じる"
+
 msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
 msgstr "右クリック：メニュー・Ctrl+右クリック：売る・Ctrl+クリック：倉庫へ／インベントリへ・R：回転・T：整理"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "右クリック：商人に売る · ドラッグ：並べ替え · Tab：閉じる"
+
+msgid "Rechtsklick: dem Altar geben"
+msgstr "右クリック: 祭壇に捧げる"
 
 msgid "Rechtsklick: hineinschauen"
 msgstr "右クリック：中を見る"
@@ -4991,6 +5027,9 @@ msgstr "永久に持つ"
 
 msgid "max."
 msgstr "最大"
+
+msgid "oder Beute mit Rechtsklick geben"
+msgstr "または右クリックで戦利品を捧げる"
 
 msgid "oder Leertaste"
 msgstr "またはスペースキー"

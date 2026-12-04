@@ -39,6 +39,9 @@ msgstr "Defeated 100 enemies in a single run."
 msgid "100 verschiedene Items gefunden."
 msgstr "Found 100 different items."
 
+msgid "20 Herzen am Blutaltar geopfert."
+msgstr "20 hearts sacrificed at the blood altar."
+
 msgid "20 Herzen am Opferstein geopfert."
 msgstr "Sacrificed 20 hearts at the altar stone."
 
@@ -179,6 +182,9 @@ msgstr "So better spend it, partner. Preferably with me!"
 
 msgid "Alt: Wert von allem"
 msgstr "Alt: value of everything"
+
+msgid "Am Blutaltar opfern"
+msgstr "Sacrifice at the blood altar"
 
 msgid "Am Dungeon der Glut"
 msgstr "At the Dungeon of Embers"
@@ -393,6 +399,9 @@ msgstr "Blue hearts"
 msgid "Blaues Herz"
 msgstr "Blue Heart"
 
+msgid "Blut opfern (ein Herz)"
+msgstr "Sacrifice blood (one heart)"
+
 msgid "Blutopfer"
 msgstr "Blood offering"
 
@@ -582,6 +591,9 @@ msgstr "You can't wear that, partner. Trust me, I've tried."
 msgid "Das kostet zu viel Leben"
 msgstr "That costs too much life"
 
+msgid "Das will der Altar nicht"
+msgstr "The altar does not want this"
+
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "That? I'm not buying that. I want it as a gift! Er… as a quest."
 
@@ -638,6 +650,15 @@ msgstr "Defeated your first boss."
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "This one's on the house. A dead customer doesn't buy anything. Honest!"
+
+msgid "Der Altar ist zufrieden"
+msgstr "The altar is pleased"
+
+msgid "Der Altar nimmt dein Opfer an"
+msgstr "The altar accepts your sacrifice"
+
+msgid "Der Altar nimmt deine Gabe"
+msgstr "The altar takes your offering"
 
 msgid "Der Balken über dem Hebel zeigt, was drin sein kann: grau ist gewöhnlich, grün solide und so weiter. Je erfahrener du bist, desto bunter wird's."
 msgstr "The bar above the lever shows what can come: grey is common, green solid and so on. The more experienced you are, the more colourful it gets."
@@ -899,6 +920,9 @@ msgstr "You shoot a bit faster."
 
 msgid "Du schießt schneller"
 msgstr "You shoot faster"
+
+msgid "Du schneidest dich, Blut tropft in die Schale"
+msgstr "You cut yourself, blood drips into the bowl"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "You throw bombs instead of fireballs"
@@ -3135,8 +3159,14 @@ msgstr "Opal Jewel"
 msgid "Opferdolch"
 msgstr "Sacrificial Knife"
 
+msgid "Opfere %d Herzen am Blutaltar"
+msgstr "Sacrifice %d hearts at the blood altar"
+
 msgid "Opfere %d Herzen am Opferstein"
 msgstr "Sacrifice %d hearts at the altar stone"
+
+msgid "Opfere ein Herz am Blutaltar"
+msgstr "Sacrifice a heart at the blood altar"
 
 msgid "Opfere ein Herz am Opferstein"
 msgstr "Sacrifice a heart at the altar stone"
@@ -3288,11 +3318,17 @@ msgstr "Right-click something in the inventory to put it here."
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "Right-click in the inventory (Tab): you read it and are out at once with everything you carry."
 
+msgid "Rechtsklick: Beute dem Altar geben · Oben: Blut opfern · Tab: schließen"
+msgstr "Right-click: give loot to altar · Up: sacrifice blood · Tab: close"
+
 msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
 msgstr "Right click: menu · Ctrl+right click: sell · Ctrl+click: to stash / to inventory · R: turn · T: sort"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Right click: sell to the merchant · Drag: sort · Tab: close"
+
+msgid "Rechtsklick: dem Altar geben"
+msgstr "Right-click: give to altar"
 
 msgid "Rechtsklick: hineinschauen"
 msgstr "Right-click: look inside"
@@ -4991,6 +5027,9 @@ msgstr "lasts forever"
 
 msgid "max."
 msgstr "max."
+
+msgid "oder Beute mit Rechtsklick geben"
+msgstr "or right-click to give loot"
 
 msgid "oder Leertaste"
 msgstr "or press Space"

@@ -11,6 +11,9 @@ extends CanvasLayer
 ##   - opened with F at a merchant (open(true), Dungeon.trading) it is his trade window: at the
 ##     buyer a right click sells a piece (Dungeon.sell_from_bag); the relic merchant offers his
 ##     relics above the bag (Dungeon.merchant_relics, buttons: Dungeon.buy_relic);
+##   - opened with F at the Blutaltar (open_altar, Dungeon.offering) it is the altar's window: a
+##     button above the bag cuts a whole heart (DungeonExtraRooms.offer_blood), a right click
+##     gives a piece of loot (DungeonExtraRooms.offer_loot); how much is needed stays secret;
 ##   - left, small: the hero's equipment from home (HeroPanel, only shown) and the values of the
 ##     run; right the whole floor (Minimap.always_big); below the items of the run;
 ##   - the guide of the first run (DungeonGuide) can show a line at the top and let the safe place
@@ -77,6 +80,9 @@ var _drop_held: float = 0.0
 var _guide: Label
 ## The merchant's relic offer (only shown in the trade window).
 var _offer: VBoxContainer
+## The altar's row above the bag (only in the altar's window): the knife button.
+var _altar_row: HBoxContainer
+var _blood_button: Button
 ## The pickup filter: its button (top right of the bag) and its small window.
 var filter_button: Button
 var filter_panel: PickupFilterPanel
@@ -105,6 +111,8 @@ func setup(run_state: RunState, the_dungeon: Dungeon) -> void:
 func open(trade: bool = false) -> void:
 	if dungeon:
 		dungeon.trading = trade and dungeon.in_shop()
+		dungeon.offering = false
+	_altar_row.hide()
 	show_trade(false)
 	_refresh_offer()
 	_hint.text = _hint_text()
@@ -129,9 +137,21 @@ func open(trade: bool = false) -> void:
 	AudioManager.play_sound("pickup", 0.8)
 
 
+## Opened with F at the Blutaltar: the bag as the altar's window (blood button, right click gives).
+func open_altar() -> void:
+	open(false)
+	if dungeon == null:
+		return
+	dungeon.offering = true
+	_altar_row.show()
+	_refresh_altar()
+	_hint.text = _hint_text()
+
+
 func close() -> void:
 	if dungeon:
 		dungeon.trading = false
+		dungeon.offering = false
 	filter_panel.hide()
 	container_peek.hide()
 	hide()
@@ -255,6 +275,7 @@ func _build() -> void:
 	_guide.hide()
 	column.add_child(_guide)
 	column.add_child(_build_offer())
+	column.add_child(_build_altar_row())
 
 	main_board = BagBoard.new()
 	main_board.name = "MainBoard"
@@ -376,6 +397,67 @@ func _small_label(text: String, font_size: int) -> Label:
 	return label
 
 
+## true in the altar's window (right click gives loot to the Blutaltar).
+func _at_altar() -> bool:
+	return dungeon != null and dungeon.offering
+
+
+## The knife button above the bag (hidden outside the altar's window).
+func _build_altar_row() -> Control:
+	_altar_row = HBoxContainer.new()
+	_altar_row.name = "AltarRow"
+	_altar_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_altar_row.add_theme_constant_override("separation", 6)
+	_blood_button = Button.new()
+	_blood_button.name = "Blood"
+	_blood_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_blood_button.add_theme_font_size_override("font_size", 8)
+	_blood_button.focus_mode = Control.FOCUS_NONE
+	_blood_button.text = Language.translate("Blut opfern (ein Herz)")
+	_blood_button.add_theme_color_override("font_color", Color(1.0, 0.45, 0.4))
+	_blood_button.pressed.connect(offer_blood)
+	_altar_row.add_child(_blood_button)
+	var or_loot := _small_label(Language.translate("oder Beute mit Rechtsklick geben"), 8)
+	or_loot.modulate = Color(1, 1, 1, 0.75)
+	or_loot.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_altar_row.add_child(or_loot)
+	_altar_row.hide()
+	return _altar_row
+
+
+## The knife button only works with more than one heart.
+func _refresh_altar() -> void:
+	if _blood_button:
+		_blood_button.disabled = run.health + run.blue <= 2
+
+
+## The knife: a whole heart for the altar (DungeonExtraRooms.offer_blood).
+func offer_blood() -> bool:
+	if not _at_altar() or not dungeon.extra_rooms.offer_blood():
+		return false
+	_refresh_run()
+	_refresh_altar()
+	_info_name.text = ""
+	_info_text.text = Language.translate("Du schneidest dich, Blut tropft in die Schale")
+	return true
+
+
+## Gives bag place `index` to the altar (DungeonExtraRooms.offer_loot). Returns its favour.
+func offer_loot(index: int) -> float:
+	if not _at_altar():
+		return 0.0
+	var gain: float = dungeon.extra_rooms.offer_loot(index)
+	_info_name.text = ""
+	if gain <= 0.0:
+		_info_text.text = Language.translate("Das will der Altar nicht")
+		return 0.0
+	main_board.refresh()
+	safe_board.refresh()
+	_refresh_worth()
+	_info_text.text = Language.translate("Der Altar nimmt deine Gabe")
+	return gain
+
+
 ## true in the buyer's trade window (only he buys loot: right click sells).
 func _in_shop() -> bool:
 	return dungeon != null and dungeon.trading and dungeon.merchant_buys()
@@ -418,6 +500,8 @@ func _hint_text() -> String:
 	var turn: String = Language.translate("R / Rechtsklick beim Ziehen: drehen") + " · " + Language.translate("X halten: wegwerfen") + " · " + Language.translate("Shift+Klick: sicherer Platz")
 	if _in_shop():
 		return Language.translate("Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen") + "\n" + turn
+	if _at_altar():
+		return Language.translate("Rechtsklick: Beute dem Altar geben · Oben: Blut opfern · Tab: schließen") + "\n" + turn
 	if dungeon != null and dungeon.trading:
 		return Language.translate("Oben: Relikte kaufen · Tab: schließen") + "\n" + turn
 	if dungeon != null and dungeon.in_shop() and dungeon.merchant_buys():
@@ -621,6 +705,8 @@ func _on_right_click(index: int) -> void:
 		return
 	if _in_shop():
 		sell(index)
+	elif _at_altar():
+		offer_loot(index)
 	elif dungeon != null:
 		# RunScene closes the window when the scroll takes the player out.
 		dungeon.use_from_bag(index)
@@ -631,7 +717,7 @@ func _on_right_click(index: int) -> void:
 func _on_double_click(index: int) -> void:
 	if toggle_container(index):
 		return
-	if _in_shop() or dungeon == null:
+	if _in_shop() or _at_altar() or dungeon == null:
 		return
 	if dungeon.use_from_bag(index) and visible:
 		close()
@@ -706,7 +792,9 @@ func _show_info(index: int) -> void:
 	var worth: String = Language.translate("Wert: %d Gold") % int(data.get("value", 0))
 	if _in_shop() and run.sell_price(index) > 0:
 		worth = Language.translate("Rechtsklick: verkaufen für %d Gold") % run.sell_price(index)
-	elif not _in_shop() and String(data.get("use", "")) == "escape":
+	elif _at_altar() and dungeon.extra_rooms.loot_favour(index) > 0.0:
+		worth = Language.translate("Rechtsklick: dem Altar geben")
+	elif not _in_shop() and not _at_altar() and String(data.get("use", "")) == "escape":
 		worth = Language.translate("Rechtsklick: lesen")
 	_info_text.text = "%s · %d×%d · %s\n%s" % [Rarity.label(tier), cells.x, cells.y, worth, Language.translate(String(data.get("desc", "")))]
 

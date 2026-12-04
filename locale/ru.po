@@ -39,6 +39,9 @@ msgstr "Победить 100 врагов за один забег."
 msgid "100 verschiedene Items gefunden."
 msgstr "Найдено 100 разных предметов."
 
+msgid "20 Herzen am Blutaltar geopfert."
+msgstr "20 сердец принесено в жертву на алтаре крови."
+
 msgid "20 Herzen am Opferstein geopfert."
 msgstr "Пожертвовано 20 сердец на жертвенном камне."
 
@@ -179,6 +182,9 @@ msgstr "Так что лучше трать, партнёр. Желательн�
 
 msgid "Alt: Wert von allem"
 msgstr "Alt: стоимость всего"
+
+msgid "Am Blutaltar opfern"
+msgstr "Принести жертву на алтаре крови"
 
 msgid "Am Dungeon der Glut"
 msgstr "У Подземелья углей"
@@ -393,6 +399,9 @@ msgstr "Синие сердца"
 msgid "Blaues Herz"
 msgstr "Синее сердце"
 
+msgid "Blut opfern (ein Herz)"
+msgstr "Принести кровь (одно сердце)"
+
 msgid "Blutopfer"
 msgstr "Кровавая жертва"
 
@@ -582,6 +591,9 @@ msgstr "Это не наденешь, партнёр. Поверь, я проб�
 msgid "Das kostet zu viel Leben"
 msgstr "Это стоит слишком много жизни"
 
+msgid "Das will der Altar nicht"
+msgstr "Алтарь этого не хочет"
+
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "Это? Это я не покупаю. Это я хочу в подарок! Э… как задание."
 
@@ -638,6 +650,15 @@ msgstr "Победить первого босса."
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "Это за счёт заведения. Мёртвый покупатель ничего не купит. Честно!"
+
+msgid "Der Altar ist zufrieden"
+msgstr "Алтарь доволен"
+
+msgid "Der Altar nimmt dein Opfer an"
+msgstr "Алтарь принимает твою жертву"
+
+msgid "Der Altar nimmt deine Gabe"
+msgstr "Алтарь принимает твой дар"
 
 msgid "Der Balken über dem Hebel zeigt, was drin sein kann: grau ist gewöhnlich, grün solide und so weiter. Je erfahrener du bist, desto bunter wird's."
 msgstr "Полоска над рычагом показывает, что может выпасть: серое — обычное, зелёное — добротное и так далее. Чем ты опытнее, тем пестрее."
@@ -899,6 +920,9 @@ msgstr "Ты стреляешь чуть быстрее."
 
 msgid "Du schießt schneller"
 msgstr "Стреляешь быстрее"
+
+msgid "Du schneidest dich, Blut tropft in die Schale"
+msgstr "Ты режешь себя, кровь капает в чашу"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "Бросаешь бомбы вместо огненных шаров"
@@ -3135,8 +3159,14 @@ msgstr "Опаловый самоцвет"
 msgid "Opferdolch"
 msgstr "Ритуальный нож"
 
+msgid "Opfere %d Herzen am Blutaltar"
+msgstr "Пожертвуй %d сердец на алтаре крови"
+
 msgid "Opfere %d Herzen am Opferstein"
 msgstr "Пожертвуй %d сердец на жертвенном камне"
+
+msgid "Opfere ein Herz am Blutaltar"
+msgstr "Пожертвуй сердце на алтаре крови"
 
 msgid "Opfere ein Herz am Opferstein"
 msgstr "Пожертвуй сердце на жертвенном камне"
@@ -3288,11 +3318,17 @@ msgstr "ПКМ по предмету в инвентаре кладёт его �
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "ПКМ в инвентаре (Tab): прочитай его — и ты сразу снаружи со всем, что несёшь."
 
+msgid "Rechtsklick: Beute dem Altar geben · Oben: Blut opfern · Tab: schließen"
+msgstr "ПКМ: отдать добычу алтарю · Вверх: кровь в жертву · Tab: закрыть"
+
 msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
 msgstr "ПКМ: меню · Ctrl+ПКМ: продать · Ctrl+клик: на склад / в инвентарь · R: повернуть · T: сортировать"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Правый клик: продать торговцу · Перетащить: сортировать · Tab: закрыть"
+
+msgid "Rechtsklick: dem Altar geben"
+msgstr "ПКМ: отдать алтарю"
 
 msgid "Rechtsklick: hineinschauen"
 msgstr "ПКМ: заглянуть внутрь"
@@ -4991,6 +5027,9 @@ msgstr "навсегда"
 
 msgid "max."
 msgstr "макс."
+
+msgid "oder Beute mit Rechtsklick geben"
+msgstr "или отдай добычу ПКМ"
 
 msgid "oder Leertaste"
 msgstr "или пробел"

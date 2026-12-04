@@ -39,6 +39,9 @@ msgstr "100 ennemis vaincus en une seule partie."
 msgid "100 verschiedene Items gefunden."
 msgstr "Trouvé 100 objets différents."
 
+msgid "20 Herzen am Blutaltar geopfert."
+msgstr "20 cœurs sacrifiés sur l'autel de sang."
+
 msgid "20 Herzen am Opferstein geopfert."
 msgstr "Sacrifié 20 cœurs sur la pierre sacrificielle."
 
@@ -179,6 +182,9 @@ msgstr "Alors dépense-le plutôt, partenaire. De préférence chez moi !"
 
 msgid "Alt: Wert von allem"
 msgstr "Alt : valeur de tout"
+
+msgid "Am Blutaltar opfern"
+msgstr "Sacrifier sur l'autel de sang"
 
 msgid "Am Dungeon der Glut"
 msgstr "Au Donjon des Braises"
@@ -393,6 +399,9 @@ msgstr "Cœurs bleus"
 msgid "Blaues Herz"
 msgstr "Cœur bleu"
 
+msgid "Blut opfern (ein Herz)"
+msgstr "Sacrifier du sang (un cœur)"
+
 msgid "Blutopfer"
 msgstr "Offrande de sang"
 
@@ -582,6 +591,9 @@ msgstr "Ça ne se porte pas, partenaire. Crois-moi, j'ai essayé."
 msgid "Das kostet zu viel Leben"
 msgstr "Cela coûte trop de vie"
 
+msgid "Das will der Altar nicht"
+msgstr "L'autel n'en veut pas"
+
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "Ça ? Je ne l'achète pas. Je le veux en cadeau ! Euh… en quête."
 
@@ -638,6 +650,15 @@ msgstr "Premier boss vaincu."
 
 msgid "Den gibt's aufs Haus. Ein toter Kunde kauft ja nichts mehr. Ehrlich!"
 msgstr "Celle-ci est offerte. Un client mort n'achète plus rien. Promis !"
+
+msgid "Der Altar ist zufrieden"
+msgstr "L'autel est satisfait"
+
+msgid "Der Altar nimmt dein Opfer an"
+msgstr "L'autel accepte ton sacrifice"
+
+msgid "Der Altar nimmt deine Gabe"
+msgstr "L'autel prend ton offrande"
 
 msgid "Der Balken über dem Hebel zeigt, was drin sein kann: grau ist gewöhnlich, grün solide und so weiter. Je erfahrener du bist, desto bunter wird's."
 msgstr "La barre au-dessus du levier montre ce qui peut tomber : gris commun, vert solide, etc. Plus tu as d'expérience, plus c'est coloré."
@@ -899,6 +920,9 @@ msgstr "Tu tires un peu plus vite."
 
 msgid "Du schießt schneller"
 msgstr "Tu tires plus vite"
+
+msgid "Du schneidest dich, Blut tropft in die Schale"
+msgstr "Tu te coupes, le sang goutte dans la coupe"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "Tu lances des bombes au lieu de boules de feu"
@@ -3135,8 +3159,14 @@ msgstr "Joyau d'opale"
 msgid "Opferdolch"
 msgstr "Couteau rituel"
 
+msgid "Opfere %d Herzen am Blutaltar"
+msgstr "Sacrifie %d cœurs sur l'autel de sang"
+
 msgid "Opfere %d Herzen am Opferstein"
 msgstr "Sacrifie %d cœurs sur la pierre sacrificielle"
+
+msgid "Opfere ein Herz am Blutaltar"
+msgstr "Sacrifie un cœur sur l'autel de sang"
 
 msgid "Opfere ein Herz am Opferstein"
 msgstr "Sacrifie un cœur sur la pierre sacrificielle"
@@ -3288,11 +3318,17 @@ msgstr "Clic droit sur un objet de l'inventaire pour le poser ici."
 msgid "Rechtsklick im Inventar (Tab): Du liest sie und bist mit allem, was du trägst, sofort draußen."
 msgstr "Clic droit dans l'inventaire (Tab) : tu le lis et tu sors aussitôt avec tout ce que tu portes."
 
+msgid "Rechtsklick: Beute dem Altar geben · Oben: Blut opfern · Tab: schließen"
+msgstr "Clic droit : offrir du butin · Haut : sacrifier du sang · Tab : fermer"
+
 msgid "Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"
 msgstr "Clic droit : menu · Ctrl+clic droit : vendre · Ctrl+clic : vers la réserve / l'inventaire · R : tourner · T : trier"
 
 msgid "Rechtsklick: an den Händler verkaufen · Ziehen: sortieren · Tab: schließen"
 msgstr "Clic droit : vendre au marchand · Glisser : trier · Tab : fermer"
+
+msgid "Rechtsklick: dem Altar geben"
+msgstr "Clic droit : donner à l'autel"
 
 msgid "Rechtsklick: hineinschauen"
 msgstr "Clic droit : regarder dedans"
@@ -4991,6 +5027,9 @@ msgstr "dure pour toujours"
 
 msgid "max."
 msgstr "max."
+
+msgid "oder Beute mit Rechtsklick geben"
+msgstr "ou clic droit pour offrir du butin"
 
 msgid "oder Leertaste"
 msgstr "ou appuyez sur Espace"
