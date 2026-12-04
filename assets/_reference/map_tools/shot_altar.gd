@@ -35,9 +35,9 @@ func _run() -> void:
 	world.add_child(floor)
 	var altar: Node3D = (load("res://scenes/objects/blood_altar.gd") as Script).new()
 	world.add_child(altar)
-	altar.call("set_glow", 0.6)
+	altar.call("set_fill", 0.5, 0.7, 0.6)
 	var camera := Camera3D.new()
-	camera.position = Vector3(0.4, 1.4, 3.0)
+	camera.position = Vector3(0.5, 1.4, 3.4)
 	camera.rotation_degrees = Vector3(-12, 0, 0)
 	camera.fov = 70
 	world.add_child(camera)

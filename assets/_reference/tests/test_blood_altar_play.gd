@@ -1,8 +1,9 @@
 extends "res://assets/_reference/_lib/base_test.gd"
 ## The Blutaltar in the sacrifice room of the first floor (floors.json "sacrifice"): talking to it
 ## works only near it; blood costs a whole heart and never kills; loot is taken by its gold value,
-## gold and gear are not; the favour stays secret until the threshold, then a reward falls out
-## (the second one is an item on a pedestal); the bag opens as the altar's window.
+## gold and gear are not; blood fills only the bowl, loot only the basket; at the secret threshold
+## both are empty, the altar starts at 0 again and a tier (small / medium / large, 60/30/10)
+## gives its reward; the bag opens as the altar's window.
 
 var scene: Node
 var dungeon: Node
@@ -78,20 +79,60 @@ func _loot() -> void:
 
 
 func _rewards() -> void:
-	# First threshold: a small reward (no item); second: an item on a pedestal.
+	var altar: Node3D = extra.get("altar")
+	var bag: Object = run_state.get("bag")
+	# Loot fills only the basket, blood only the bowl; at the threshold both are empty again.
 	extra.set("altar_rewards", 0)
-	extra.set("threshold", 1.0)
-	var pedestals: int = get_nodes_in_group(&"item_pedestals").size()
+	extra.set("favour", 0.0)
+	extra.set("blood_favour", 0.0)
+	extra.set("gift_favour", 0.0)
+	extra.set("threshold", 100.0)
+	extra.call("_show_fill")
+	bag.call("add", "amber", 1)
+	extra.call("offer_loot", _index_of(bag, "amber"))
+	check(int(altar.get("basket_stage")) > 0, "loot fills the basket")
+	check_eq(int(altar.get("fill_stage")), 0, "and not the bowl")
+	player.set("invulnerable", 0.0)
+	extra.set("favour", 0.0)
+	extra.set("gift_favour", 0.0)
+	extra.call("_show_fill")
+	check_eq(int(altar.get("basket_stage")), 0, "(basket empty again for the next check)")
+	extra.call("offer_blood")
+	check(int(altar.get("fill_stage")) > 0, "blood fills the bowl")
+	check_eq(int(altar.get("basket_stage")), 0, "and not the basket")
+	bag.call("add", "amber", 1)
+	extra.call("offer_loot", _index_of(bag, "amber"))
+	extra.set("threshold", float(extra.get("favour")) + 1.0)
 	player.set("invulnerable", 0.0)
 	check(extra.call("offer_blood"), "blood again")
-	check_eq(int(extra.get("altar_rewards")), 1, "the threshold gives a reward")
-	check(float(extra.get("threshold")) > 1.0, "and a new, secret threshold is rolled")
-	extra.set("threshold", 1.0)
-	player.set("invulnerable", 0.0)
-	extra.call("offer_blood")
+	check_eq(int(extra.get("altar_rewards")), 1, "the threshold (blood and loot together) gives a reward")
+	check_eq(float(extra.get("favour")), 0.0, "the altar starts again at 0")
+	check_eq(int(altar.get("basket_stage")), 0, "the basket is empty again")
+	check_eq(int(altar.get("fill_stage")), 0, "the bowl is empty again")
+	var span: Array = (script("res://scripts/core/content.gd").call("floors_extra", "sacrifice") as Dictionary)["threshold"]
+	var low: float = float(span[0]) * float(script("res://scripts/core/content.gd").call("dungeon", "").get("altar_scale", 1.0))
+	check(float(extra.get("threshold")) >= low, "a new secret threshold is rolled from the range")
+	# Every tier: small gives no item, medium an item, large an item and a blue heart.
+	var pedestals: int = get_nodes_in_group(&"item_pedestals").size()
+	extra.call("_give_reward", "small")
 	await physics_frame
-	check_eq(int(extra.get("altar_rewards")), 2, "the second reward")
-	check(get_nodes_in_group(&"item_pedestals").size() > pedestals, "the second reward is an item on a pedestal")
+	check_eq(get_nodes_in_group(&"item_pedestals").size(), pedestals, "small: no item")
+	extra.call("_give_reward", "medium")
+	await physics_frame
+	check_eq(get_nodes_in_group(&"item_pedestals").size(), pedestals + 1, "medium: an item on a pedestal")
+	var blue: int = int(run_state.get("blue"))
+	extra.call("_give_reward", "large")
+	await physics_frame
+	check_eq(get_nodes_in_group(&"item_pedestals").size(), pedestals + 2, "large: an item on a pedestal")
+	check(int(run_state.get("blue")) > blue, "large: and a blue heart")
+	# The tiers come about 60 / 30 / 10.
+	var counts: Dictionary = {"small": 0, "medium": 0, "large": 0}
+	for i in 6000:
+		var tier: String = extra.call("roll_tier")
+		counts[tier] = int(counts[tier]) + 1
+	check(absf(int(counts["small"]) / 6000.0 - 0.6) < 0.03, "small about 60 %% (%d)" % int(counts["small"]))
+	check(absf(int(counts["medium"]) / 6000.0 - 0.3) < 0.03, "medium about 30 %% (%d)" % int(counts["medium"]))
+	check(absf(int(counts["large"]) / 6000.0 - 0.1) < 0.02, "large about 10 %% (%d)" % int(counts["large"]))
 
 
 func _window() -> void:

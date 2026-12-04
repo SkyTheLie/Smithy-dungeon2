@@ -10,9 +10,12 @@ extends RefCounted
 
 var dungeon: Dungeon
 ## Sacrifice room: the Blutaltar, its favour, the secret threshold (rolled from floors.json
-## "sacrifice" thresholds, times the dungeon's altar_scale) and how many rewards it gave.
+## "sacrifice" threshold [min, max], times the dungeon's altar_scale) and how many rewards it gave.
 var altar: BloodAltar = null
 var favour: float = 0.0
+## The two parts of the favour: blood fills the bowl, loot fills the basket before the altar.
+var blood_favour: float = 0.0
+var gift_favour: float = 0.0
 var threshold: float = 0.0
 var altar_rewards: int = 0
 ## The altar's own random numbers (thresholds, rewards), so the rest of the floor stays the same.
@@ -54,6 +57,8 @@ func build_sacrifice_room(room: DungeonRoom) -> void:
 	altar.position = Vector3(0, 0, -1.0)
 	room.add_child(altar)
 	favour = 0.0
+	blood_favour = 0.0
+	gift_favour = 0.0
 	altar_rewards = 0
 	_altar_rng.seed = hash([dungeon.run.seed_value, dungeon.floor_index, "blood_altar"])
 	_roll_threshold()
@@ -70,13 +75,18 @@ func _altar_scale() -> float:
 	return float(Content.dungeon().get("altar_scale", 1.0))
 
 
-## The next secret threshold: thresholds[n] = [min, max] for the n-th reward (then the last one).
+## The next secret threshold: a random number in "threshold" [min, max] (times altar_scale).
 func _roll_threshold() -> void:
-	var list: Array = _altar_rules().get("thresholds", [[50, 50]])
-	var span: Array = list[mini(altar_rewards, list.size() - 1)]
-	threshold = _altar_rng.randf_range(float(span[0]), float(span[1])) * _altar_scale()
+	var span: Array = _altar_rules().get("threshold", [50, 50])
+	threshold = maxf(1.0, _altar_rng.randf_range(float(span[0]), float(span[1])) * _altar_scale())
+	_show_fill()
+
+
+## The bowl shows the blood, the basket the loot, the light the whole favour (each as a part of
+## the secret threshold).
+func _show_fill() -> void:
 	if altar:
-		altar.set_glow(favour / threshold)
+		altar.set_fill(blood_favour / threshold, gift_favour / threshold, favour / threshold)
 
 
 ## The player stands close enough to talk to the altar (F).
@@ -118,7 +128,7 @@ func offer_blood() -> bool:
 	dungeon.player.invulnerable = Player.INVULNERABLE_TIME
 	AudioManager.play_sound("swing", 1.3)
 	AudioManager.play_sound("player_hurt")
-	_take(heart_favour())
+	_take(heart_favour(), true)
 	return true
 
 
@@ -132,52 +142,74 @@ func offer_loot(index: int) -> float:
 		return 0.0
 	dungeon.run.bag.take(index)
 	AudioManager.play_sound("altar_glow", 0.9)
-	_take(gain)
+	_take(gain, false)
 	return gain
 
 
-## Favour in; every time it reaches the secret threshold a reward falls out (and a new, higher
-## threshold is rolled). Quietly otherwise: only the light in the bowl grows.
-func _take(gain: float) -> void:
+## Favour in (`blood`: from the knife, else loot). The bowl fills only with blood, the basket only
+## with loot. When the whole favour reaches the secret threshold the altar takes the offering:
+## bowl and basket are empty, the favour starts again at 0, a reward tier is rolled and a new
+## threshold (_roll_threshold).
+func _take(gain: float, blood: bool) -> void:
 	favour += gain
-	altar.flare()
-	var gave: bool = false
-	while favour >= threshold:
-		favour -= threshold
-		_give_reward()
-		altar_rewards += 1
-		gave = true
-		_roll_threshold()
-	altar.set_glow(favour / threshold)
-	if gave:
-		dungeon.message.emit("Der Altar ist zufrieden")
+	if blood:
+		blood_favour += gain
 	else:
+		gift_favour += gain
+	altar.flare()
+	if favour < threshold:
+		_show_fill()
 		dungeon.message.emit("Der Altar nimmt dein Opfer an")
-
-
-## The reward for reaching the threshold the n-th time (floors.json "sacrifice" rewards[n], then
-## the last one): one entry picked by weight. item = an item on a pedestal before the altar;
-## blue_heart; a loot id (falls out as loot); else a pickup (heart, bomb, key).
-func _give_reward() -> void:
-	var rewards: Array = _altar_rules().get("rewards", [])
-	if rewards.is_empty():
 		return
-	var table: Array = rewards[mini(altar_rewards, rewards.size() - 1)]
-	var what: String = Content.pick_weighted(table, _altar_rng)
+	favour = 0.0
+	blood_favour = 0.0
+	gift_favour = 0.0
+	altar.clear(dungeon.effects)
+	_give_reward()
+	altar_rewards += 1
+	_roll_threshold()
+	dungeon.message.emit("Der Altar ist zufrieden")
+
+
+## Which reward tier the altar gives: "tiers" [[tier, weight]] (small 60, medium 30, large 10).
+func roll_tier() -> String:
+	return Content.pick_weighted(_altar_rules().get("tiers", [["small", 1]]), _altar_rng)
+
+
+## The threshold was reached: a tier is rolled (roll_tier, or `tier` given), then one entry of its
+## table "rewards"[tier] by weight. An entry may give several things joined with "+". Each thing:
+## item (an item on a pedestal before the altar), item:<pool> (from that pool, e.g. secret; the
+## normal pool if it is empty), blue_heart, a loot id (falls out as loot), else a pickup (heart,
+## bomb, key). The bigger the tier, the bigger the show.
+func _give_reward(tier: String = "") -> String:
+	if tier.is_empty():
+		tier = roll_tier()
+	var table: Array = (_altar_rules().get("rewards", {}) as Dictionary).get(tier, [])
+	if table.is_empty():
+		return tier
 	var room: DungeonRoom = dungeon.rooms[dungeon.current_cell]
 	var at: Vector3 = altar.global_position + Vector3(0, 0, 1.4)
-	altar.burst(dungeon.effects)
-	AudioManager.play_sound("altar_wake")
-	match what:
-		"blue_heart":
+	altar.burst(dungeon.effects, tier)
+	AudioManager.play_sound("altar_wake" if tier != "small" else "altar_glow", 1.0 if tier != "large" else 0.8)
+	var drop: int = 0
+	for what: String in Content.pick_weighted(table, _altar_rng).split("+"):
+		if what == "blue_heart":
 			dungeon.run.add_blue_hearts(1)
-		"item":
-			dungeon.add_item_pedestal(room, altar.position + Vector3(0, 0, 2.6), "item", 0)
-		_:
-			if not Content.material(what).is_empty():
-				dungeon.drop_loot(room, at, what, 1, false)
-			else:
-				dungeon.drop_pickup(room, at, what)
+		elif what == "item" or what.begins_with("item:"):
+			var pool_name: String = what.get_slice(":", 1) if what.contains(":") else "item"
+			if pool_name != "item" and dungeon.run.pick_item(pool_name, _altar_rng).is_empty():
+				pool_name = "item"
+			elif pool_name != "item":
+				# pick_item marked it as seen; give it back and let the pedestal pick it.
+				dungeon.run.seen_items.pop_back()
+			dungeon.add_item_pedestal(room, altar.position + Vector3(0, 0, 2.6), pool_name, 0)
+		elif not Content.material(what).is_empty():
+			dungeon.drop_loot(room, at + Vector3(drop * 0.5, 0, 0), what, 1, false)
+			drop += 1
+		else:
+			dungeon.drop_pickup(room, at + Vector3(drop * 0.5, 0, 0), what)
+			drop += 1
+	return tier
 
 
 ## After the boss: maybe the room behind it opens as Glutpakt or Schrein.

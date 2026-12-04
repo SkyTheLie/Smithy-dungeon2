@@ -2501,27 +2501,31 @@
 		"chance": 0.2
 	},
 	"sacrifice": {
-		"_info": "Blutaltar (scenes/objects/blood_altar.gd, Regeln in DungeonExtraRooms): mit F (Reden) ansprechen, die Tasche öffnet sich als Altar-Fenster. Blut opfern kostet ein ganzes Herz (tötet nie) und gibt heart_favour Gunst; Beute geben (Rechtsklick, ganzer Stapel) gibt Wert in Gold x loot_favour Gunst. Erreicht die Gunst die geheime Schwelle, fällt eine Belohnung heraus und eine neue Schwelle wird gewürfelt: thresholds[n] = [min, max] für die n-te Belohnung (danach die letzte). heart_favour und Schwellen mal altar_scale des Dungeons (dungeons.json), Beute zählt ihren Gold-Wert. rewards[n] = Liste [was, Gewicht] für die n-te Belohnung (danach die letzte): item (Podest vor dem Altar), blue_heart, bomb, key, heart oder eine Beute-Id aus loot.json. Das Licht in der Schale wird heller, je näher die Gunst an der Schwelle ist. talk_distance in Metern.",
+		"_info": "Blutaltar (scenes/objects/blood_altar.gd, Regeln in DungeonExtraRooms): mit F (Reden) ansprechen, die Tasche öffnet sich als Altar-Fenster. Blut opfern kostet ein ganzes Herz (tötet nie) und gibt heart_favour Gunst; Beute geben (Rechtsklick, ganzer Stapel) gibt Wert in Gold x loot_favour Gunst. Blut füllt nur die Schale, Beute nur den Opferkorb vor dem Altar (immer derselbe Beutehaufen, nicht die gegebenen Stücke); die Schwelle zählt beides zusammen. Erreicht die Gunst die geheime Schwelle (threshold = [min, max], jedes Mal neu gewürfelt), sind Schale und Korb wieder leer (Gunst wieder 0), und es wird eine Stufe gewürfelt: tiers = [[Stufe, Gewicht]] (klein 60, mittel 30, groß 10). rewards[Stufe] = Liste [was, Gewicht]; was: item (Podest vor dem Altar), item:<pool> (z. B. secret), blue_heart, bomb, key, heart oder eine Beute-Id; mehrere mit + verbinden. heart_favour und threshold mal altar_scale des Dungeons (dungeons.json), Beute zählt ihren Gold-Wert. talk_distance in Metern. Rechnung (ein Herz = 30): Schwelle im Schnitt 70 = 2,3 Herzen je Belohnung; ein Item (mittel oder groß, 40 %) kostet im Schnitt 5,8 Herzen, ein großes 23 Herzen.",
 		"room_chance": 0.5,
 		"talk_distance": 2.6,
 		"heart_favour": 30,
 		"loot_favour": 1.0,
-		"thresholds": [
+		"threshold": [
+			20,
+			120
+		],
+		"tiers": [
 			[
-				45,
-				75
+				"small",
+				60
 			],
 			[
-				90,
-				140
+				"medium",
+				30
 			],
 			[
-				150,
-				220
+				"large",
+				10
 			]
 		],
-		"rewards": [
-			[
+		"rewards": {
+			"small": [
 				[
 					"blue_heart",
 					3
@@ -2532,34 +2536,26 @@
 				],
 				[
 					"bomb",
-					2
+					3
 				],
 				[
 					"amber",
 					2
-				],
-				[
-					"item",
-					2
 				]
 			],
-			[
+			"medium": [
 				[
 					"item",
 					1
 				]
 			],
-			[
+			"large": [
 				[
-					"item",
-					2
-				],
-				[
-					"blue_heart",
+					"item:secret+blue_heart",
 					1
 				]
 			]
-		]
+		}
 	},
 	"special": {
 		"_info": "Sonderraum hinter dem Boss (Chance: RunState.roll_special_room). pact: pact_items Items, jedes kostet pact_hearts Herz-Container (Pool pact). shrine: ein Gratis-Item (Pool shrine) und ein blaues Herz.",
