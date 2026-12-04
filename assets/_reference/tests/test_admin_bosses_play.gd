@@ -36,7 +36,19 @@ func run() -> void:
 	menu.call("open")
 	var page: Node = menu.get("_boss_page")
 	check(page != null, "the admin menu has the page Bosse")
-	check_eq((page.find_child("Slots", true, false) as Node).get_child_count(), ids.size(), "one slot per boss")
+	var slots: Array[Node] = (page.find_child("Slots", true, false) as Node).find_children("Boss_*", "Button", true, false)
+	check_eq(slots.size(), ids.size(), "one slot per boss")
+	# Grouped by dungeon: every dungeon's end boss is in its group under "ENDBOSS", in a gold frame.
+	var groups: Array = page_script.call("groups_of_bosses")
+	var grouped: int = 0
+	for group: Dictionary in groups:
+		grouped += (group["end"] as Array).size() + (group["rooms"] as Array).size()
+		var dungeon_id: String = String(group["dungeon"])
+		if not dungeon_id.is_empty() and not String(content.call("end_boss", dungeon_id)).is_empty():
+			check_eq(group["end"], [content.call("end_boss", dungeon_id)], "%s: its end boss in its group" % dungeon_id)
+	check_eq(grouped, ids.size(), "every boss in exactly one group")
+	var end_slot: Button = page.find_child("Boss_" + end_home, true, false) as Button
+	check(end_slot != null and end_slot.has_theme_stylebox_override("normal"), "the end boss slot has a gold frame")
 	# A floor boss: travel, its boss room, exactly that boss.
 	page.call("fight", room_home)
 	check(not paused, "the menu closes for the travel")

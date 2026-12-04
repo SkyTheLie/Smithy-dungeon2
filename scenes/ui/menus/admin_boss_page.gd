@@ -6,12 +6,14 @@ extends VBoxContainer
 ## hall of the dungeon (Boss-Altar, Räderkluft, Drachenhort) for its end boss. Dungeon.admin_boss
 ## carries the wish over the scene change. On top: [Letzter] [Selber] [Nächster] go through the
 ## bosses in their order (and fight the one picked).
+## Grouped by dungeon: first its end boss (gold frame, "ENDBOSS"), then the bosses of its boss
+## rooms (floor by floor); bosses that no floor lists come last ("Ohne festen Ort").
 ## A tool for the developers: German only, not translated (like the rest of AdminMenu).
 
 signal chosen
 
 const SLOT_SIZE := Vector2(34, 34)
-const COLUMNS: int = 10
+const END_COLOR := Color(1.0, 0.8, 0.25)
 const LIST_HEIGHT: float = 170.0
 
 ## The boss fought last (kept over the travel: the admin menu is built new on every floor).
@@ -39,13 +41,75 @@ func setup(the_dungeon: Dungeon) -> void:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
-	var grid := GridContainer.new()
-	grid.name = "Slots"
-	grid.columns = COLUMNS
-	scroll.add_child(grid)
-	for id: String in boss_ids():
-		grid.add_child(_slot(id))
+	var groups := VBoxContainer.new()
+	groups.name = "Slots"
+	groups.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(groups)
+	for group: Dictionary in groups_of_bosses():
+		_add_group(groups, group)
 	refresh()
+
+
+## The bosses grouped by dungeon: [{"dungeon": id ("" = no home), "end": [ids], "rooms": [ids]}],
+## dungeons in the order of data/dungeons.json, floor bosses by floor.
+static func groups_of_bosses() -> Array[Dictionary]:
+	var groups: Array[Dictionary] = []
+	var by_dungeon: Dictionary = {}
+	for dungeon_id: String in Content.dungeons():
+		var group: Dictionary = {"dungeon": dungeon_id, "end": [], "rooms": []}
+		by_dungeon[dungeon_id] = group
+		groups.append(group)
+	var homeless: Dictionary = {"dungeon": "", "end": [], "rooms": []}
+	var floor_of: Dictionary = {}
+	for id: String in boss_ids():
+		var home: Dictionary = home_of(id)
+		if home.is_empty() or not by_dungeon.has(String(home["dungeon"])):
+			(homeless["rooms"] as Array).append(id)
+			continue
+		var group: Dictionary = by_dungeon[String(home["dungeon"])]
+		if String(home["place"]) == "end":
+			(group["end"] as Array).append(id)
+		else:
+			(group["rooms"] as Array).append(id)
+			floor_of[id] = int(home["floor"])
+	for group: Dictionary in groups:
+		(group["rooms"] as Array).sort_custom(func(a: String, b: String) -> bool: return int(floor_of[a]) < int(floor_of[b]))
+	if not (homeless["rooms"] as Array).is_empty():
+		groups.append(homeless)
+	var result: Array[Dictionary] = []
+	for group: Dictionary in groups:
+		if not (group["end"] as Array).is_empty() or not (group["rooms"] as Array).is_empty():
+			result.append(group)
+	return result
+
+
+## One dungeon: its name as a heading, then "ENDBOSS" + slot, then "Boss-Räume" + slots.
+func _add_group(parent: Control, group: Dictionary) -> void:
+	var dungeon_id: String = String(group["dungeon"])
+	var heading := Label.new()
+	heading.add_theme_color_override("font_color", Color(1, 0.75, 0.4))
+	heading.text = "%s (%s)" % [String(Content.dungeon(dungeon_id).get("name", dungeon_id)), dungeon_id] if not dungeon_id.is_empty() else "Ohne festen Ort"
+	parent.add_child(heading)
+	var row := HFlowContainer.new()
+	parent.add_child(row)
+	if not (group["end"] as Array).is_empty():
+		row.add_child(_tag("ENDBOSS", END_COLOR))
+		for id: String in group["end"]:
+			row.add_child(_slot(id, true))
+	if not (group["rooms"] as Array).is_empty():
+		row.add_child(_tag("Boss-Räume" if not dungeon_id.is_empty() else "Boss-Raum hier", Color(0.75, 0.75, 0.8)))
+		for id: String in group["rooms"]:
+			row.add_child(_slot(id, false))
+
+
+func _tag(text: String, color: Color) -> Label:
+	var tag := Label.new()
+	tag.text = text
+	tag.add_theme_font_size_override("font_size", 9)
+	tag.add_theme_color_override("font_color", color)
+	tag.custom_minimum_size.y = SLOT_SIZE.y
+	tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return tag
 
 
 func refresh() -> void:
@@ -61,9 +125,16 @@ func _add_button(parent: Control, text: String, action: Callable) -> Button:
 	return button
 
 
-func _slot(id: String) -> Button:
+func _slot(id: String, end_boss: bool) -> Button:
 	var slot := Button.new()
 	slot.name = "Boss_" + id
+	if end_boss:
+		# Gold frame: the end boss of the dungeon.
+		var frame := StyleBoxFlat.new()
+		frame.bg_color = Color(0.25, 0.18, 0.05)
+		frame.border_color = END_COLOR
+		frame.set_border_width_all(2)
+		slot.add_theme_stylebox_override("normal", frame)
 	slot.custom_minimum_size = SLOT_SIZE
 	slot.focus_mode = Control.FOCUS_NONE
 	slot.expand_icon = true
@@ -80,7 +151,7 @@ func _describe(id: String) -> String:
 	var where: String = "kein fester Ort (Boss-Raum hier)"
 	if not home.is_empty():
 		var dungeon_name: String = String(Content.dungeon(String(home["dungeon"])).get("name", home["dungeon"]))
-		where = "%s, Ebene %d · %s" % [dungeon_name, int(home["floor"]) + 1, "End-Halle" if String(home["place"]) == "end" else "Boss-Raum"]
+		where = "%s, Ebene %d · %s" % [dungeon_name, int(home["floor"]) + 1, "ENDBOSS, End-Halle" if String(home["place"]) == "end" else "Boss-Raum"]
 	return "%s (%s) · %s" % [String(Content.enemy(id).get("name", id)), id, where]
 
 

@@ -2,8 +2,9 @@ class_name AdminMenu
 extends CanvasLayer
 ## P during a run, only in debug builds (started from the editor): a menu for testing quickly.
 ## The game stops while it is open; P or Esc closes it. Built in code (no .tscn).
-##   Reise       other dungeon / floor (same run, Game.travel), rooms of this floor, the boss hall,
-##               skip the boss hall scene, the old test room with every item on a pedestal
+##   Reise       other dungeon / floor (same run, Game.travel); grouped: end boss rooms (Boss-Altar,
+##               Räderkluft, Drachenhort, gold), rooms of this floor (boss room = floor boss),
+##               traps and mysteries here, the old test room with every item on a pedestal
 ##   Items       give any item of the run (data/items.json), drop all
 ##   Ausrüstung  put on gear (gear.json, with rarity), relics (relics.json) and potions, take off
 ##               (MetaState, so it stays after the run; the run takes it at once)
@@ -18,6 +19,7 @@ signal closed
 
 const PANEL_COLOR := Color(0.08, 0.07, 0.1, 0.97)
 const LIST_HEIGHT: float = 170.0
+const END_COLOR := Color(1.0, 0.8, 0.25)
 
 var run: RunState
 var dungeon: Dungeon
@@ -164,21 +166,63 @@ func _build_travel() -> Control:
 	_floor_pick.value = run.floor_index + 1
 	row.add_child(_floor_pick)
 	_button(row, "Hinreisen", _on_travel)
-	var rooms := HFlowContainer.new()
-	page.add_child(rooms)
-	_button(rooms, "Boss-Altar", func() -> void: _act(dungeon.teleport_to_boss_altar))
-	_button(rooms, "Boss-Szene überspringen", _on_skip_scene)
-	_button(rooms, "Räderkluft", func() -> void: _act(dungeon.enter_gear_chasm))
-	_button(rooms, "Drachenhort", func() -> void: _act(dungeon.enter_dragon_hoard))
-	_button(rooms, "Drachen-Szene überspringen", func() -> void: _act(dungeon.skip_dragon_scene))
-	_button(rooms, "Feuer-Raum hier", func() -> void: _act(dungeon.traps.admin_fire_floor))
-	_button(rooms, "Flammen-Löcher hier", func() -> void: _act(dungeon.traps.admin_flame_vents))
-	for kind: String in ["waves", "timed", "dark", "cursed", "choice"]:
-		_button(rooms, "Mysterium: %s" % kind, func() -> void: _act(dungeon.admin_mystery.bind(kind)))
-	for type: String in [FloorLayout.START_ROOM, FloorLayout.BOSS, FloorLayout.ITEM, FloorLayout.SHOP, FloorLayout.SECRET, FloorLayout.SACRIFICE, FloorLayout.SPECIAL]:
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size.y = LIST_HEIGHT
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
+	var groups := VBoxContainer.new()
+	groups.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(groups)
+	# End halls: where a dungeon ends, its end boss waits (dungeons.json "end_room").
+	var ends := _group(groups, "ENDBOSS-RÄUME (Ende eines Dungeons)", END_COLOR)
+	_end_button(ends, "Boss-Altar", "", func() -> void: _act(dungeon.teleport_to_boss_altar))
+	_button(ends, "Boss-Szene überspringen", _on_skip_scene)
+	_end_button(ends, "Räderkluft", GearChasm.TYPE, func() -> void: _act(dungeon.enter_gear_chasm))
+	_end_button(ends, "Drachenhort", DragonHoard.TYPE, func() -> void: _act(dungeon.enter_dragon_hoard))
+	_button(ends, "Drachen-Szene überspringen", func() -> void: _act(dungeon.skip_dragon_scene))
+	# The rooms of this floor; its boss room is a normal boss (not the end boss).
+	var rooms := _group(groups, "RÄUME DIESER EBENE", Color(0.75, 0.75, 0.8))
+	_button(rooms, "Boss-Raum (Ebenen-Boss)", _on_room.bind(FloorLayout.BOSS))
+	for type: String in [FloorLayout.START_ROOM, FloorLayout.ITEM, FloorLayout.SHOP, FloorLayout.SECRET, FloorLayout.SACRIFICE, FloorLayout.SPECIAL]:
 		_button(rooms, "Raum: %s" % type, _on_room.bind(type))
-	_button(rooms, "Testraum (alle Items)", func() -> void: _act(dungeon.toggle_test_room))
+	var traps := _group(groups, "FALLEN UND MYSTERIUM (in diesem Raum)", Color(0.6, 0.85, 0.6))
+	_button(traps, "Feuer-Raum hier", func() -> void: _act(dungeon.traps.admin_fire_floor))
+	_button(traps, "Flammen-Löcher hier", func() -> void: _act(dungeon.traps.admin_flame_vents))
+	for kind: String in ["waves", "timed", "dark", "cursed", "choice"]:
+		_button(traps, "Mysterium: %s" % kind, func() -> void: _act(dungeon.admin_mystery.bind(kind)))
+	var test := _group(groups, "TEST", Color(0.6, 0.7, 1.0))
+	_button(test, "Testraum (alle Items)", func() -> void: _act(dungeon.toggle_test_room))
 	return page
+
+
+## A heading in `color` and a flowing row for its buttons (returned).
+func _group(parent: Control, heading_text: String, color: Color) -> HFlowContainer:
+	var heading := Label.new()
+	heading.text = heading_text
+	heading.add_theme_font_size_override("font_size", 10)
+	heading.add_theme_color_override("font_color", color)
+	parent.add_child(heading)
+	var flow := HFlowContainer.new()
+	parent.add_child(flow)
+	return flow
+
+
+## A button into an end hall, with the dungeons that end there ("end_room" in dungeons.json,
+## "" = Boss-Altar) and their end bosses: "Räderkluft · Moor der Irrlichter: Sumpfhydra".
+func _end_button(parent: Control, hall: String, end_room: String, action: Callable) -> Button:
+	var users: Array[String] = []
+	for id: String in Content.dungeons():
+		if String(Content.dungeon(id).get("end_room", "")) == end_room:
+			var boss: String = Content.end_boss(id)
+			var boss_name: String = String(Content.enemy(boss).get("name", boss)) if not boss.is_empty() else "-"
+			users.append("%s: %s" % [String(Content.dungeon(id).get("name", id)), boss_name])
+	var button := _button(parent, hall, action)
+	button.add_theme_color_override("font_color", END_COLOR)
+	button.tooltip_text = "Endboss-Raum von:
+" + "
+".join(users) if not users.is_empty() else "Kein Dungeon endet hier"
+	return button
 
 
 func _build_items() -> Control:
