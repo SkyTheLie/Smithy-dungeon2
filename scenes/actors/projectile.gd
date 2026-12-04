@@ -18,7 +18,6 @@ extends Node3D
 ## After `reach` metres a fireball drops to the floor and goes out (like tears).
 
 const BREAD: String = "res://assets/sprites/items/rye_bread.png"
-const ARROW: String = "res://assets/sprites/items/iron_arrow_tip.png"
 const GRAVITY: float = 14.0
 const BOMB_GRAVITY: float = 13.0
 const HOMING_RANGE: float = 9.0
@@ -49,7 +48,8 @@ var _bounces_left: int = BOUNCES
 var _hit: Array[Node] = []
 var _side: Vector3 = Vector3.ZERO
 var _wave_shift: float = 0.0
-var _sprite: Sprite3D
+## The picture: a billboard, or the 3D arrow (turned along the flight each frame).
+var _sprite: Node3D
 var _done: bool = false
 ## The flags of this one shot (fixed ones plus rolled chances).
 var flags: Dictionary[String, bool] = {}
@@ -101,27 +101,32 @@ func ignore(enemies: Array) -> void:
 func _ready() -> void:
 	# Enemies that dodge (BossBrain trait "evade") look for these.
 	add_to_group(GROUP)
-	var texture: Texture2D = Fx.ball_texture("spark" if small else "fire")
+	# player.json "shot_look": how see-through the shots are, so many fast shots never hide the
+	# enemies behind them.
+	var look: Dictionary = Content.player().get("shot_look", {})
 	var height: float = radius * 2.6
+	var fire: bool = not is_bomb and not _has("bread") and not _has("arrow") and not _has("shuriken")
 	if is_bomb:
-		texture = Pickup.icon("bomb")
-		height = radius * 3.2
+		_sprite = Fx.billboard(Pickup.icon("bomb"), radius * 3.2)
 	elif _has("bread"):
-		texture = load(BREAD) as Texture2D
-		height = radius * 3.2
+		_sprite = Fx.billboard(load(BREAD) as Texture2D, radius * 3.2)
 	elif _has("arrow"):
-		texture = load(ARROW) as Texture2D
-		height = radius * 3.0
+		# A real arrow (like the enemies' arrows) that points where it flies.
+		_sprite = Fx.arrow_model(float(look.get("arrow_length", 0.6)) * radius / 0.16, Color(0.78, 0.82, 0.88), Color(0.92, 0.9, 0.84))
+		Fx.point_along(_sprite, velocity)
 	elif _has("shuriken"):
-		texture = Fx.star_texture()
-		height = radius * 2.6
-	var plain_fire: bool = not small and not is_bomb and not _has("bread") and not _has("arrow") and not _has("shuriken")
-	# The plain fireball burns (animated sheet), everything else is one picture.
-	_sprite = Fx.fireball(height) if plain_fire else Fx.billboard(texture, height)
+		var star: Sprite3D = Fx.shuriken(radius * 2.6)
+		Fx.see_through(star, float(look.get("shuriken_alpha", 1.0)))
+		_sprite = star
+	else:
+		# The plain fireball burns (animated sheet), sparks are a small ball.
+		var ball: Sprite3D = Fx.fireball(height) if not small else Fx.billboard(Fx.ball_texture("spark"), height)
+		Fx.see_through(ball, float(look.get("alpha", 1.0)))
+		_sprite = ball
 	add_child(_sprite)
 	# Fire and sparks shine: a soft light spot around the ball.
-	if not is_bomb and not _has("bread") and not _has("arrow") and not _has("shuriken"):
-		add_child(Fx.halo(Color(1.0, 0.55, 0.2, 0.45), height * 1.9))
+	if fire:
+		add_child(Fx.halo(Color(1.0, 0.55, 0.2, float(look.get("halo_alpha", 0.45))), height * 1.9))
 	if not small and get_tree().get_node_count_in_group(&"shot_light") < 10:
 		var light := OmniLight3D.new()
 		light.light_color = Color(1, 0.6, 0.25)
@@ -163,6 +168,8 @@ func _physics_process(delta: float) -> void:
 	if _move(motion):
 		return
 	_traveled += motion.length()
+	if _has("arrow") and not is_bomb and _sprite:
+		Fx.point_along(_sprite, motion)
 	if _has("shrink") and _sprite:
 		var effects: Dictionary = Content.player().get("effects", {})
 		_sprite.scale = Vector3.ONE * lerpf(1.0, float(effects.get("shrink_end", 0.5)) / float(effects.get("shrink_start", 2.0)), _progress())

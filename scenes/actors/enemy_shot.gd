@@ -127,30 +127,10 @@ static func _color(value: Variant) -> Color:
 
 ## An arrow: a thin wooden shaft with a grey tip and a light feather end, pointing where it flies.
 func _build_arrow() -> void:
-	var holder := Node3D.new()
+	var color: Color = EnemyShot.color_for(damage)
+	var holder: Node3D = Fx.arrow_model(ARROW_LENGTH, color, Color(0.9, 0.9, 0.85).lerp(color, 0.35), 0.4)
 	add_child(holder)
-	if velocity.length() > 0.01:
-		holder.basis = Basis.looking_at(velocity.normalized(), Vector3.UP)
-	var shaft := MeshInstance3D.new()
-	var shaft_mesh := BoxMesh.new()
-	shaft_mesh.size = Vector3(0.04, 0.04, ARROW_LENGTH)
-	shaft.mesh = shaft_mesh
-	shaft.material_override = RoomBuilder.color_material(Color(0.55, 0.38, 0.2))
-	holder.add_child(shaft)
-	var tip := MeshInstance3D.new()
-	var tip_mesh := BoxMesh.new()
-	tip_mesh.size = Vector3(0.08, 0.08, 0.12)
-	tip.mesh = tip_mesh
-	tip.material_override = RoomBuilder.color_material(EnemyShot.color_for(damage), 0.4)
-	tip.position.z = -ARROW_LENGTH / 2.0
-	holder.add_child(tip)
-	var feather := MeshInstance3D.new()
-	var feather_mesh := BoxMesh.new()
-	feather_mesh.size = Vector3(0.12, 0.02, 0.14)
-	feather.mesh = feather_mesh
-	feather.material_override = RoomBuilder.color_material(Color(0.9, 0.9, 0.85).lerp(EnemyShot.color_for(damage), 0.35))
-	feather.position.z = ARROW_LENGTH / 2.0 - 0.07
-	holder.add_child(feather)
+	Fx.point_along(holder, velocity)
 
 
 func radius() -> float:
