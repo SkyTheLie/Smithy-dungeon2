@@ -64,11 +64,29 @@ func run() -> void:
 	brain.set("_attack", "dragon_flight")
 	brain.call("_start", Vector3.BACK)
 	check(await wait_until(func() -> bool: return float(dragon.get("_jump_y")) > 5.0, 2.0), "it flies up")
+	# High up its picture leans down towards the player (enemies.json "air_tilt").
+	check(float(dragon.get("_tilt_now")) > 0.3, "up in the air it leans towards the player (%.2f)" % float(dragon.get("_tilt_now")))
+	check(await wait_until(func() -> bool: return float(brain.get("_turn")) >= 3.0, 3.0), "it drops burning rocks from up there")
 	var marked: Vector3 = player.global_position
 	check(await wait_until(func() -> bool: return float(brain.get("_step")) >= 2.0, 5.0), "it crashes down")
+	await physics_frame
+	check(float(dragon.get("_tilt_now")) < 0.01, "on the floor it stands upright again")
 	check(Vector2(dragon.global_position.x - marked.x, dragon.global_position.z - marked.z).length() < 1.5, "onto the marked spot")
 	check(float(dragon.get("stun_left")) > 0.0, "and lies dazed")
 	await wait_until(func() -> bool: return String(brain.get("_attack")).is_empty(), 3.0)
+
+	# Spray: two fans one after the other ("spray_volleys").
+	dragon.call("move_to", hoard.global_position + Vector3(0, 0, -5.0))
+	player.global_position = hoard.global_position + Vector3(0, 0, 4.0)
+	await physics_frame
+	var shots_before: int = _count("EnemyShot")
+	brain.set("_attack", "spray")
+	brain.call("_start", Vector3.BACK)
+	var fan: int = int(dragon.get("data").get("spray", 1))
+	check_eq(_count("EnemyShot") - shots_before, fan, "the first fan")
+	# (Counted by the brain: shots of the first fan may already be gone at the wall.)
+	check(await wait_until(func() -> bool: return float(brain.get("_turn")) >= 2.0, 1.0), "then a second fan")
+	await wait_until(func() -> bool: return String(brain.get("_attack")).is_empty(), 2.0)
 
 	# Fissure: a crack runs at the player, fire shoots up and hurts.
 	dragon.call("move_to", hoard.global_position + Vector3(0, 0, -5.0))
@@ -111,7 +129,7 @@ func run() -> void:
 func _count(class_label: String) -> int:
 	var count: int = 0
 	var effects: Node = dungeon.get("effects")
-	var scripts := {"EnemyBeam": "res://scenes/actors/enemy_beam.gd", "FireFissure": "res://scenes/objects/fire_fissure.gd"}
+	var scripts := {"EnemyBeam": "res://scenes/actors/enemy_beam.gd", "FireFissure": "res://scenes/objects/fire_fissure.gd", "EnemyShot": "res://scenes/actors/enemy_shot.gd"}
 	var wanted: Script = script(String(scripts[class_label]))
 	for child: Node in effects.get_children():
 		if child.get_script() == wanted:

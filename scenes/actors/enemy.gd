@@ -122,6 +122,10 @@ var _flash: float = 0.0
 ## Seconds of the white hit flash left; the sprite's own material (enemy_sprite.gdshader).
 var _white_left: float = 0.0
 var _material: ShaderMaterial
+## enemies.json "air_tilt": how far its picture leans towards the player up in the air.
+var _tilt_max: float = 0.0
+var _tilt_full_at: float = 1.0
+var _tilt_now: float = -1.0
 var _confused: float = 0.0
 var _timer: float = 0.0
 var _hop_phase: bool = false
@@ -284,6 +288,9 @@ func _ready() -> void:
 	# Own material, so a hit can paint just this enemy white (billboard is done in the shader).
 	_material = ShaderMaterial.new()
 	_material.shader = SPRITE_SHADER
+	var air_tilt: Dictionary = Content.get_file("enemies").get("air_tilt", {})
+	_tilt_max = clampf(float(air_tilt.get("max", 0.0)), 0.0, 1.0)
+	_tilt_full_at = maxf(0.1, float(air_tilt.get("full_at", 1.0)))
 	_sprite.material_override = _material
 	_set_sheet(_walk if _awake else _idle)
 	_sprite.position.y = height / 2.0 + (FLY_HEIGHT if _ai == "fly" else 0.0)
@@ -1277,3 +1284,14 @@ func _animate(move: Vector3) -> void:
 		_sprite.position.y = height / 2.0 + FLY_HEIGHT + sin(_anim_time * 6.0) * 0.12
 	else:
 		_sprite.position.y = height / 2.0 + _jump_y
+	_lean_in_air()
+
+
+## High in the air (a boss flying up, a bat): the picture leans down towards the player, the
+## higher the more (enemies.json "air_tilt": up to "max" at "full_at" metres).
+func _lean_in_air() -> void:
+	var lift: float = maxf(0.0, _jump_y) + (FLY_HEIGHT if _ai == "fly" else 0.0)
+	var tilt: float = _tilt_max * clampf(lift / _tilt_full_at, 0.0, 1.0)
+	if not is_equal_approx(tilt, _tilt_now):
+		_tilt_now = tilt
+		_material.set_shader_parameter("tilt", tilt)

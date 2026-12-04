@@ -139,6 +139,8 @@ const FLIGHT_HOVER: float = 2.0
 const FLIGHT_MARK: float = 1.0
 const FLIGHT_FALL: float = 0.35
 const FLIGHT_DAZED: float = 1.3
+## spray with "spray_volleys": seconds between two fans.
+const VOLLEY_GAP: float = 0.35
 const BREATH_CHARGE: float = 1.1
 const WIND := {"wave": "noise", "freq": 380, "slide": 0.8, "length": 0.6, "noise": 1.0, "vibrato": 0.2}
 
@@ -384,6 +386,15 @@ func _dragon_flight(delta: float) -> Vector3:
 		return Vector3.ZERO
 	if spent < FLIGHT_RISE + FLIGHT_HOVER:
 		boss.set_jump(FLIGHT_HEIGHT + sin(spent * 3.0) * 0.3)
+		# Data "flight_meteors": burning rocks it drops from up there (red circle first).
+		var rocks: int = int(boss.data.get("flight_meteors", 0)) + (1 if angry() else 0)
+		var hover: float = spent - FLIGHT_RISE
+		if rocks > 0 and int(_turn) < rocks and hover >= (_turn + 0.5) * FLIGHT_HOVER / rocks:
+			var spot: Vector3 = boss.player.global_position
+			if int(_turn) % 2 == 1:
+				spot += Vector3.FORWARD.rotated(Vector3.UP, boss.rng.randf() * TAU) * boss.rng.randf_range(0.8, 2.5)
+			BossThrows.drop_meteor(boss, spot, METEOR_FALL)
+			_turn += 1.0
 		_dust_wait -= delta
 		if _dust_wait <= 0.0:
 			_dust_wait = 0.25
@@ -464,6 +475,11 @@ func _dust(delta: float) -> void:
 		Fx.puff(boss.dungeon.effects, boss.global_position + Vector3(boss.rng.randf_range(-0.4, 0.4), 0.15, boss.rng.randf_range(-0.4, 0.4)), "dust", 0.7)
 
 
+## Data "spray_volleys": how many fans one spray fires (at least 1).
+func _volleys() -> int:
+	return maxi(1, int(boss.data.get("spray_volleys", 1)))
+
+
 func _finish() -> void:
 	boss.end_attack()
 	boss.hidden_phase = false
@@ -472,7 +488,8 @@ func _finish() -> void:
 	boss.stun_left = 0.0 if _attack != "charge" else boss.stun_left
 	_quick = false
 	_attack = ""
-	_wait = PAUSE * _pause_factor()
+	# Data "attack_pause": factor on the pause of this boss (the dragon attacks more often).
+	_wait = PAUSE * _pause_factor() * maxf(0.1, float(boss.data.get("attack_pause", 1.0)))
 
 
 func _start(toward: Vector3) -> void:
@@ -504,7 +521,9 @@ func _start(toward: Vector3) -> void:
 			_left = 0.5
 			_ring(int(boss.data.get("ring", 8)) + (4 if angry() else 0), 0.0, 1.0)
 		"spray":
-			_left = 0.5
+			# Data "spray_volleys": more fans one after the other (each a bit turned).
+			_left = 0.5 + (_volleys() - 1) * VOLLEY_GAP
+			_turn = 1.0
 			boss.shoot_spray(int(boss.data.get("spray", 3)) + (2 if angry() else 0), 12.0, {})
 		"spiral":
 			_left = 2.2
@@ -647,6 +666,7 @@ func _start(toward: Vector3) -> void:
 			_left = FLIGHT_RISE + FLIGHT_HOVER + FLIGHT_MARK + FLIGHT_FALL + FLIGHT_DAZED
 			_from = boss.global_position
 			_step = 0.0
+			_turn = 0.0
 			boss.cry("attack")
 			AudioManager.play_stream_at(SoundSynth.make(WIND, "cry"), boss.global_position, boss.dungeon.effects, 0.6, 2.0)
 		"lava_fissure":
@@ -677,6 +697,17 @@ func _start(toward: Vector3) -> void:
 
 func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 	match _attack:
+		"spray":
+			var volleys: int = _volleys()
+			if int(_turn) < volleys and _left <= 0.5 + (volleys - 1 - _turn) * VOLLEY_GAP:
+				var count: int = int(boss.data.get("spray", 3)) + (2 if angry() else 0)
+				# Every second fan sits in the gaps of the first.
+				var turned: Vector3 = (boss.player.global_position - boss.global_position) * Vector3(1, 0, 1)
+				var offset: float = 6.0 if int(_turn) % 2 == 1 else 0.0
+				for i in count:
+					boss.shoot(turned.normalized().rotated(Vector3.UP, deg_to_rad((i - (count - 1) / 2.0) * 12.0 + offset)), {})
+				_turn += 1.0
+			return Vector3.ZERO
 		"fire_breath":
 			# Sparks out of the mouth while it breathes fire.
 			if _left < float(boss.data.get("breath_time", 1.4)):
