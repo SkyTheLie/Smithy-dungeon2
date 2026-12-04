@@ -1414,6 +1414,7 @@
 	"Die Erde bebt!": {"en": "The ground is shaking!", "es": "¡La tierra tiembla!", "fr": "La terre tremble !", "pt": "A terra está tremendo!", "ru": "Земля дрожит!", "ja": "地面が揺れている！", "zh": "大地在震动！", "fa": "زمین می‌لرزد!"},
 	"Nacht": {"en": "Night", "es": "Noche", "fr": "Nuit", "pt": "Noite", "ru": "Ночь", "ja": "夜", "zh": "夜晚", "fa": "شب"},
 	"Hortdrache": {"en": "Hoard Dragon", "es": "Dragón del tesoro", "fr": "Dragon du trésor", "pt": "Dragão do tesouro", "ru": "Дракон сокровищницы", "ja": "財宝竜", "zh": "宝藏巨龙", "fa": "اژدهای گنج"},
+	"Greifenhorst": {"en": "Griffin's Eyrie", "es": "Nido del grifo", "fr": "Aire du griffon", "pt": "Ninho do grifo", "ru": "Гнездо грифона", "ja": "グリフォンの巣", "zh": "狮鹫巢穴", "fa": "آشیانهٔ گریفون"},
 	"Drachenhort": {"en": "Dragon's Hoard", "es": "Guarida del dragón", "fr": "Trésor du dragon", "pt": "Tesouro do dragão", "ru": "Логово дракона", "ja": "竜の宝物庫", "zh": "巨龙宝库", "fa": "گنجینهٔ اژدها"},
 	"Alles zusammen: %d Gold": {"en": "All together: %d gold", "es": "Todo junto: %d de oro", "fr": "Le tout : %d or", "pt": "Tudo junto: %d de ouro", "ru": "Всё вместе: %d золота", "ja": "全部で: %dゴールド", "zh": "全部加起来: %d 金币", "fa": "همه با هم: %d سکه"},
 	"Alt: Wert von allem": {"en": "Alt: value of everything", "es": "Alt: valor de todo", "fr": "Alt : valeur de tout", "pt": "Alt: valor de tudo", "ru": "Alt: стоимость всего", "ja": "Alt: 全部の価値", "zh": "Alt: 全部的价值", "fa": "Alt: ارزش همه"},

@@ -10,6 +10,9 @@ extends Node3D
 ##      races along the line (`speed` m/s) to the wall. A player within `width` / 2 of the line
 ##      when it passes takes `damage` half hearts. A crack stays on the floor for a moment.
 ## Phase 2+: `fan_angry` more strokes at once, `fan_angle` degrees apart.
+## "look": "crescent" (the Greif's claw cut): the blade is an upright sickle of light, like the
+## band of the Kriegsaxt turned on its side (in "color"). `delay` (setup) starts the charge later:
+## several strokes one after the other, each aimed at where the player is then.
 
 const GROUP: StringName = &"boss_slashes"
 const MAX_LENGTH: float = 60.0
@@ -48,11 +51,13 @@ var _line_box: BoxMesh
 var _line_material: StandardMaterial3D
 var _blade: MeshInstance3D
 var _blade_material: StandardMaterial3D
+var _delay: float = 0.0
+var _crescent: bool = false
 
 
 ## `rules` = the boss's "slash"; `angry` (phase 2+): a shorter lock; `turn` (radians) turns this
 ## stroke away from the line at the player (the fan when angry).
-func setup(the_boss: Enemy, rules: Dictionary, angry: bool, turn: float) -> void:
+func setup(the_boss: Enemy, rules: Dictionary, angry: bool, turn: float, delay: float = 0.0) -> void:
 	boss = the_boss
 	player = boss.player
 	dungeon = boss.dungeon
@@ -62,6 +67,9 @@ func setup(the_boss: Enemy, rules: Dictionary, angry: bool, turn: float) -> void
 	_lock = float(rules.get("lock_angry" if angry else "lock", 0.35))
 	_width = float(rules.get("width", 1.2))
 	_speed = float(rules.get("speed", 45.0))
+	_delay = maxf(0.0, delay)
+	_charge += _delay
+	_crescent = String(rules.get("look", "")) == "crescent"
 
 
 ## Seconds from the start until the stroke comes down.
@@ -83,18 +91,60 @@ func _ready() -> void:
 	_line.material_override = _line_material
 	_line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_line)
-	var blade_box := BoxMesh.new()
-	blade_box.size = Vector3(0.18, BLADE_HEIGHT, 1.4)
-	_blade_material = _material(Color(0.85, 0.95, 1.0, 0.85))
 	_blade = MeshInstance3D.new()
-	_blade.mesh = blade_box
+	if _crescent:
+		var tint: Array = _rules.get("color", [0.85, 0.95, 1.0])
+		_blade.mesh = _crescent_mesh(Color(float(tint[0]), float(tint[1]), float(tint[2])))
+		_blade_material = _material(Color.WHITE)
+		_blade_material.vertex_color_use_as_albedo = true
+		_blade_material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		_blade_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	else:
+		var blade_box := BoxMesh.new()
+		blade_box.size = Vector3(0.18, BLADE_HEIGHT, 1.4)
+		_blade.mesh = blade_box
+		_blade_material = _material(Color(0.85, 0.95, 1.0, 0.85))
 	_blade.material_override = _blade_material
 	_blade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_blade.visible = false
 	add_child(_blade)
-	boss.wobble(_charge)
-	boss.swell(_charge)
+	if _delay <= 0.0:
+		boss.wobble(_charge)
+		boss.swell(_charge)
 	_aim()
+	_line.visible = _delay <= 0.0
+
+
+## The sickle of light: an upright curve (bulging forward, thin at both ends), as wide across as
+## the stroke hurts; three strips: faint edges, bright middle.
+func _crescent_mesh(tint: Color) -> ArrayMesh:
+	const SEGMENTS: int = 14
+	const SPAN: float = 60.0
+	var radius: float = BLADE_HEIGHT / (2.0 * sin(deg_to_rad(SPAN)))
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var edge := Color(tint.r, tint.g, tint.b, 0.0)
+	var middle := Color(lerpf(tint.r, 1.0, 0.5), lerpf(tint.g, 1.0, 0.5), lerpf(tint.b, 1.0, 0.5), 1.0)
+	var half_width: float = _width * 0.5
+	var rows: Array[PackedVector3Array] = [PackedVector3Array(), PackedVector3Array(), PackedVector3Array()]
+	for i in SEGMENTS + 1:
+		var angle: float = lerpf(-deg_to_rad(SPAN), deg_to_rad(SPAN), float(i) / SEGMENTS)
+		var taper: float = cos(angle / deg_to_rad(SPAN) * PI / 2.0)
+		var at := Vector3(0, sin(angle) * radius, -(cos(angle) - cos(deg_to_rad(SPAN))) * radius)
+		rows[0].append(at + Vector3(-half_width * taper, 0, 0))
+		rows[1].append(at)
+		rows[2].append(at + Vector3(half_width * taper, 0, 0))
+	var colors: Array[Color] = [edge, middle, edge]
+	for row in 2:
+		for i in SEGMENTS:
+			var a: Vector3 = rows[row][i]
+			var b: Vector3 = rows[row][i + 1]
+			var c: Vector3 = rows[row + 1][i]
+			var d: Vector3 = rows[row + 1][i + 1]
+			for corner: Array in [[a, row], [b, row], [c, row + 1], [b, row], [d, row + 1], [c, row + 1]]:
+				tool.set_color(colors[int(corner[1])])
+				tool.add_vertex(corner[0])
+	return tool.commit()
 
 
 func _material(colour: Color) -> StandardMaterial3D:
@@ -144,6 +194,10 @@ func _show_line(line_width: float) -> void:
 func _charging(delta: float) -> void:
 	if boss == null or not is_instance_valid(boss) or not boss.alive:
 		queue_free()
+		return
+	# A later stroke of a row: nothing to see until its turn comes.
+	_line.visible = _time >= _delay
+	if _time < _delay:
 		return
 	if _time < _charge - _lock:
 		_aim()

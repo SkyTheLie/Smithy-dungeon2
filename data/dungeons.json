@@ -40,7 +40,7 @@
 			"shop_mult": 3.5
 		},
 		"frost": {
-			"end_boss": "griffin",
+			"end_boss": "griffin", "end_room": "griffin_nest",
 			"name": "Frostgipfel",
 			"region": "Gebirge",
 			"desc": "Ein Berg aus Eis, oben tobt der Sturm. Unterwegs Wölfe, Harpyien und ein Greif. Egon empfiehlt warme Socken.",

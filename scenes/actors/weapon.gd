@@ -487,9 +487,14 @@ func _swing(s: ShotStats, charge: float) -> void:
 	if s.has("fire_slash"):
 		var slash := FireSlash.new()
 		var slash_damage: float = amount * float(effects.get("fire_slash_damage", 0.6))
-		slash.setup(dungeon, s, forward, maxf(1.0, reach + s.reach - SLASH_START), slash_damage, hit)
+		# It flies where the player looks: from chest height at the crosshair (up or down too).
+		var start: Vector3 = player.global_position + Vector3(0, FireSlash.MIDDLE_Y, 0) + forward * (SLASH_START - FireSlash.RADIUS)
+		var aim: Vector3 = _aim_point() - (start + forward * FireSlash.RADIUS)
+		if aim.length() < 0.5:
+			aim = player.aim_direction()
+		slash.setup(dungeon, s, aim, maxf(1.0, reach + s.reach - SLASH_START), slash_damage, hit)
 		dungeon.effects.add_child(slash)
-		slash.global_position = player.global_position * Vector3(1, 0, 1) + forward * (SLASH_START - FireSlash.RADIUS)
+		slash.global_position = start
 	for shot: Node in get_tree().get_nodes_in_group(EnemyShot.GROUP):
 		var offset: Vector3 = ((shot as Node3D).global_position - player.global_position) * Vector3(1, 0, 1)
 		if offset.length() < reach + 0.3 and forward.angle_to(offset.normalized()) < arc / 2.0:

@@ -63,6 +63,15 @@ extends RefCounted
 ##   lava_fissure  stomps: a glowing crack races over the floor at the player, then fire shoots
 ##             up along it (FireFissure); in the rage three in a fan
 ##   fire_rain  a wing beat, burning rocks fall around the player (red circles first)
+## Greif (griffin, GriffinNest):
+##   claw_slash  a cut of its claws: an upright sickle of light races along a line on the floor
+##             through the player to the wall (BossSlash, look "crescent"; values "claw"). On the
+##             floor one cut, up in the air "count_air" cuts quickly one after the other.
+##   talon_dive  up into the air (wings), a red circle where the player stands, then it swoops
+##             down onto it, very fast, claws first ("talon" damage, a lot); a moment on the
+##             floor, then back up if it flies.
+## "airborne" {from_phase, height}: from that phase on it stays up in the air between attacks
+## (hits only when aimed up; it comes down for its dives).
 ## "orb_guard" {from_phase, …}: from that phase normal hits bounce off a shield (only its own orb
 ## gets through, then it is dazed: guard down, double damage). Values: enemies.json.
 ## "phase_sets" {"2": [...], "3": [...]}: the whole attack list for that phase (instead of one
@@ -124,6 +133,8 @@ var _from: Vector3 = Vector3.ZERO
 var _dust_wait: float = 0.0
 ## orb_guard: the orb that is out (one at a time); the hint was shown.
 var _orb: ReturnOrb = null
+## "airborne": how high it hovers right now (glides to _rest_height between attacks).
+var _air: float = 0.0
 var _hinted: bool = false
 const DIVE_JUMP: float = 0.6
 const DIVE_HEIGHT: float = 2.4
@@ -142,6 +153,8 @@ const FLIGHT_DAZED: float = 1.3
 ## spray with "spray_volleys": seconds between two fans.
 const VOLLEY_GAP: float = 0.35
 const BREATH_CHARGE: float = 1.1
+## "airborne": metres per second it climbs or sinks to its resting height.
+const AIR_CLIMB: float = 3.0
 const WIND := {"wave": "noise", "freq": 380, "slide": 0.8, "length": 0.6, "noise": 1.0, "vibrato": 0.2}
 
 
@@ -217,7 +230,10 @@ func _enter_phase(new_phase: int) -> void:
 	if phase - 1 < music.size():
 		AudioManager.set_music_intensity(float(music[phase - 1]))
 	boss.hidden_phase = false
-	boss.set_jump(0.0)
+	boss.set_jump(_air)
+	if airborne() and _air <= 0.0:
+		# Takes off: wing beats (it rises while it roars).
+		AudioManager.play_stream_at(SoundSynth.make(WIND, "cry"), boss.global_position, boss.dungeon.effects, 1.1, 0.0)
 	boss.roar(_transition_left)
 	boss.phase_entered.emit(phase)
 	if guarded() and not _hinted:
@@ -257,6 +273,7 @@ func orb_struck(stun: float) -> void:
 ## Movement of this frame.
 func update(delta: float, toward: Vector3, distance: float) -> Vector3:
 	if _transition_left > 0.0:
+		_hover(delta)
 		_transition_left -= delta
 		if _transition_left <= 0.0:
 			_wait = minf(_wait, 0.6)
@@ -292,6 +309,7 @@ func update(delta: float, toward: Vector3, distance: float) -> Vector3:
 		_start(toward)
 	if _attack.is_empty():
 		_underground(delta)
+		_hover(delta)
 		_wait -= delta
 		# The attack cry (data "cries" "attack") comes a moment before the attack.
 		if not _cued and _wait <= CUE_LEAD:
@@ -427,6 +445,56 @@ func _dragon_flight(delta: float) -> Vector3:
 	return Vector3.ZERO
 
 
+## talon_dive: up (following the player), the red circle locks where the player stands (a sharp
+## beep), it shivers up there, then swoops down onto it in a blink, claws first; a moment on the
+## floor (hittable), then back up if it flies. Values: "talon".
+func _talon_dive() -> Vector3:
+	var talon: Dictionary = boss.data.get("talon", {})
+	var rise: float = float(talon.get("rise", 0.45))
+	var mark: float = float(talon.get("mark", 0.55))
+	var fall: float = float(talon.get("fall", 0.2))
+	var recover: float = float(talon.get("recover", 0.7))
+	var height: float = float(talon.get("height", 4.5))
+	var spent: float = rise + mark + fall + recover - _left
+	var to_player: Vector3 = (boss.player.global_position - boss.global_position) * Vector3(1, 0, 1)
+	if spent < rise:
+		boss.set_jump(lerpf(_turn, height, spent / rise))
+		return to_player.normalized() * boss.speed() * 1.5 if to_player.length() > 1.0 else Vector3.ZERO
+	if _step == 0.0:
+		_step = 1.0
+		_target = boss.player.global_position
+		_from = boss.global_position
+		boss.mark(_target, float(talon.get("radius", 1.4)), mark + fall)
+		AudioManager.play_stream_at(SoundSynth.make(BossSlash.LOCK, "slash_lock"), boss.global_position + Vector3(0, height, 0), boss.dungeon.effects, 1.2, -2.0)
+	if spent < rise + mark:
+		boss.set_jump(height + sin(spent * 40.0) * 0.08)
+		return Vector3.ZERO
+	if spent < rise + mark + fall:
+		if _step == 1.0:
+			_step = 1.5
+			AudioManager.play_stream_at(SoundSynth.make(BossSlash.SWOOSH, "slash_swoosh"), boss.global_position + Vector3(0, height, 0), boss.dungeon.effects, 1.3, 2.0)
+		var t: float = (spent - rise - mark) / fall
+		boss.move_to(_from.lerp(_target, t))
+		boss.set_jump(height * (1.0 - t * t))
+		return Vector3.ZERO
+	if _step < 2.0:
+		_step = 2.0
+		_air = 0.0
+		boss.set_jump(0.0)
+		boss.shake(0.35)
+		boss.sound("boss_land", 1.1)
+		Fx.puff(boss.dungeon.effects, boss.global_position + Vector3(0, 0.3, 0), "dust", 1.6)
+		var offset: Vector3 = (boss.player.global_position - boss.global_position) * Vector3(1, 0, 1)
+		if offset.length() < float(talon.get("radius", 1.4)) + boss.player.hit_radius():
+			boss.player.take_hit(boss.hit_damage(int(talon.get("damage", 4))), "enemy:" + boss.id)
+	# On the floor a moment, then (flying) back up.
+	var back: float = clampf((spent - rise - mark - fall) / maxf(0.01, recover), 0.0, 1.0)
+	if airborne() and back > 0.5:
+		_air = _rest_height() * (back - 0.5) * 2.0
+		boss.set_jump(_air)
+	return Vector3.ZERO
+
+
 ## worm_dive: under the floor towards the player, the mark, a short rumble, then the jump.
 func _worm_dive(delta: float, toward: Vector3) -> Vector3:
 	if _left > DIVE_JUMP + MARK_TIME:
@@ -475,6 +543,26 @@ func _dust(delta: float) -> void:
 		Fx.puff(boss.dungeon.effects, boss.global_position + Vector3(boss.rng.randf_range(-0.4, 0.4), 0.15, boss.rng.randf_range(-0.4, 0.4)), "dust", 0.7)
 
 
+## Data "airborne": true once it flies (from its phase on).
+func airborne() -> bool:
+	var rules: Dictionary = boss.data.get("airborne", {})
+	return not rules.is_empty() and phase >= int(rules.get("from_phase", 2))
+
+
+## Where it hovers between attacks: "airborne" height up in the air, else on the floor.
+func _rest_height() -> float:
+	return float((boss.data.get("airborne", {}) as Dictionary).get("height", 4.0)) if airborne() else 0.0
+
+
+## Glides to its resting height; up there it bobs a little with its wing beats.
+func _hover(delta: float) -> void:
+	var rest: float = _rest_height()
+	if rest <= 0.0 and _air <= 0.0:
+		return
+	_air = move_toward(_air, rest, AIR_CLIMB * delta)
+	boss.set_jump(_air + (sin(boss.age() * 3.0) * 0.25 if _air > 1.0 else 0.0))
+
+
 ## Data "spray_volleys": how many fans one spray fires (at least 1).
 func _volleys() -> int:
 	return maxi(1, int(boss.data.get("spray_volleys", 1)))
@@ -483,7 +571,7 @@ func _volleys() -> int:
 func _finish() -> void:
 	boss.end_attack()
 	boss.hidden_phase = false
-	boss.set_jump(0.0)
+	boss.set_jump(_air)
 	boss.reflecting = false
 	boss.stun_left = 0.0 if _attack != "charge" else boss.stun_left
 	_quick = false
@@ -653,6 +741,24 @@ func _start(toward: Vector3) -> void:
 			chain.setup(boss, boss.data.get("chain", {}), angry())
 			boss.dungeon.effects.add_child(chain)
 			_left = chain.throw_time() + 0.35
+		"claw_slash":
+			var claw: Dictionary = boss.data.get("claw", {})
+			var cuts: int = maxi(1, int(claw.get("count_air" if airborne() else "count", 1)))
+			var gap: float = float(claw.get("gap", 0.3))
+			var strike: float = 0.0
+			for i in cuts:
+				var cut := BossSlash.new()
+				cut.setup(boss, claw, angry(), 0.0, i * gap)
+				boss.dungeon.effects.add_child(cut)
+				strike = cut.strike_time()
+			_left = strike + 0.4
+			boss.cry("attack")
+		"talon_dive":
+			var talon: Dictionary = boss.data.get("talon", {})
+			_left = float(talon.get("rise", 0.45)) + float(talon.get("mark", 0.55)) + float(talon.get("fall", 0.2)) + float(talon.get("recover", 0.7))
+			_turn = _air
+			boss.cry("attack")
+			AudioManager.play_stream_at(SoundSynth.make(WIND, "cry"), boss.global_position, boss.dungeon.effects, 1.2, -2.0)
 		"fire_breath":
 			var fire: float = float(boss.data.get("breath_time", 1.4))
 			_left = BREATH_CHARGE + fire
@@ -719,6 +825,8 @@ func _run(delta: float, toward: Vector3, distance: float) -> Vector3:
 			return Vector3.ZERO
 		"dragon_flight":
 			return _dragon_flight(delta)
+		"talon_dive":
+			return _talon_dive()
 		"lava_fissure":
 			if _left <= 0.9 and not _done_once:
 				_done_once = true
