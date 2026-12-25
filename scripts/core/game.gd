@@ -68,6 +68,8 @@ func start_new_run(character: String = "", dungeon: String = "") -> void:
 	fresh.top_up_start()
 	# The very first run: the guide shows walking, shooting, loot and the safe place.
 	fresh.guided = not MetaState.guide_done()
+	if Content.active_dungeon == Content.ENDLESS:
+		fresh.start_depth(EndlessDepth.start_plan(rng), EndlessDepth.chosen_start(), MetaState.depth_record())
 	# Egon's contract, if it is for this dungeon (after the relics worn: they are no finds).
 	fresh.contract = Contracts.tracker_for(Content.dungeon_id())
 	# The gold at home stays in the money box: the run starts without gold.
@@ -81,7 +83,13 @@ func travel(dungeon: String, floor_index: int) -> void:
 	if run == null:
 		return
 	Content.active_dungeon = Content.dungeon_id(dungeon)
-	run.floor_index = clampi(floor_index, 0, Content.floors().size() - 1)
+	if Content.active_dungeon == Content.ENDLESS:
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		run.start_depth(EndlessDepth.start_plan(rng), floor_index + 1, MetaState.depth_record())
+	else:
+		run.depth = {}
+		run.floor_index = clampi(floor_index, 0, Content.floors().size() - 1)
 	get_tree().paused = false
 	get_tree().change_scene_to_file.call_deferred(RUN_SCENE)
 
@@ -96,7 +104,7 @@ func next_floor() -> void:
 
 
 func is_last_floor() -> bool:
-	return run != null and run.floor_index >= Content.floors().size() - 1
+	return run != null and run.depth.is_empty() and run.floor_index >= Content.floors().size() - 1
 
 
 ## "Neues Spiel": the save slot starts over, then the intro (cave, Egon waves) leads to the shop.

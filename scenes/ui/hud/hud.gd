@@ -109,6 +109,7 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	_bombs.get_parent().get_parent().add_child(_dodge_icon)
 	_build_potion_row()
 	_build_contract_line()
+	_build_depth_line()
 	_stat_list = StatList.new()
 	_bombs.get_parent().get_parent().add_child(_stat_list)
 	_dps_meter = DpsMeter.new()
@@ -229,6 +230,22 @@ func _build_contract_line() -> void:
 		run.contract.changed.connect(_refresh_contract)
 		run.contract.decided.connect(_on_contract_decided)
 	_refresh_contract()
+
+
+## The endless dungeon: what is dangerous on this floor, red.
+func _build_depth_line() -> void:
+	var dangers: PackedStringArray = EndlessDepth.danger_texts(run.depth)
+	if dangers.is_empty():
+		return
+	var line := Label.new()
+	line.name = "DepthLine"
+	line.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.text = "\n".join(dangers)
+	line.add_theme_font_size_override("font_size", 11)
+	line.add_theme_constant_override("outline_size", 4)
+	line.add_theme_color_override("font_color", Color(1.0, 0.45, 0.4))
+	_bombs.get_parent().get_parent().add_child(line)
 
 
 func _refresh_contract() -> void:

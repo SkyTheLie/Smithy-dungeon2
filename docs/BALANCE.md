@@ -155,6 +155,18 @@ Der Bot hat dreimal dieselben Kämpfe gespielt (je 119 Räume, 68 Bosse; ein Sta
 
 Ohne Ausweichen messen: `BOT_DODGE=0 BOT_OUT=.godot/bot_nododge bash assets/_reference/balance/fight_bot.sh 1`.
 
+## Endlose Tiefe (2026-12-25)
+
+`bash assets/_reference/balance/depth_bot.sh 1`, dann `BOT_OUT=.godot/depth_bot py assets/_reference/balance/fight_report.py`. Der Bot hat je Ebene zwei Items und eine zufällige Gefahr. Erste Kurve (Gegner ×1,25, Bosse ×1,2 je Ebene): mit Gold-Ausrüstung bis Ebene 24 fast ohne Treffer, viel zu leicht. Jetzt ×1,32 und ×1,27, Schaden +0,2 je Ebene:
+
+| Ausrüstung | geht gut | schafft keinen Raum mehr |
+|---|---|---|
+| Kupfer (Anfang) | bis Ebene 7 | Ebene 10–13 |
+| Eisen (Moor) | bis Ebene 10 | ab Ebene 14 wird es zäh |
+| Gold (Glutschlund) | bis Ebene 20 | Ebene 25 |
+
+Ein Startwert, wenige Kämpfe: grobe Richtung. Zu schwer oder zu leicht? Zuerst `enemy_growth` in `data/endless.json`.
+
 ## Was im Spiel geprüft werden muss
 
 Die Zahlen sind gerechnet und seit 2026-12-25 mit einem Bot geprüft, nicht von Menschen gespielt. Beim Spielen auf diese Punkte achten und die Werte in `data/` drehen:

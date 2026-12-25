@@ -833,6 +833,15 @@ Jede Mechanik ist eine eigene Klasse, `BossBrain` ruft sie nur auf (Angriff in `
 - `MetaState.backpack_tour_due`: nach Egons Tour, ein Rucksack im Lager (`first_backpack_index`), noch keiner angebaut, noch Platz (`can_attach_backpack`), noch nicht gezeigt (`backpack_tour_done`). Start: `MerchantShop._ready` (nach Trank-Vorführung), `_check_backpack_tour` nach dem Lernen eines Skills und nach einem Tausch.
 - `EgonScenes.run_backpack_tour`: Reiter Inventar, Rucksack leuchtet (`backpack_new`), Lager und Inventar leuchten (`backpack_drag`), `_drag_backpack`: Hand (`icon_hand.png`, Fingerspitze `HAND_TIP`) kommt, packt (Teil im Lager blass, `faint_index`), zieht Bild und Hand zu `BagLayout.first_spot` (`BackpackBoard.global_rect_of`), `MetaState.attach_backpack`; dann `backpack_done`. Admin: `MetaState.admin_backpack_tour_due`. Test: `test_backpack_tour`.
 
+## Endlose Tiefe (EndlessDepth) – 2026-12-25, `feature/endlose-tiefe`
+
+- `data/endless.json` + `EndlessDepth` (`scripts/systems/endless_depth.gd`, nur Regeln). Id `Content.ENDLESS` („tiefe“): steht **nicht** in `Content.dungeons()`, damit Aufträge, Lexikon und Laden sie nicht mitzählen; `Content.dungeon("tiefe")` und `MetaState.is_dungeon_open` kennen sie.
+- **Plan** = eine Ebene: `{from, index, dangers, reward}` (Ebene `index` aus Dungeon `from`), im Run als `RunState.depth` (leer = normaler Dungeon). `EndlessDepth.floor_data` nimmt daraus Aussehen, Gegner, Bosse und Fallen und rechnet alle Zahlen aus der Tiefe (`curve`): das Leben wird auf den Durchschnitt der Gegend normiert, Bosse haben einen eigenen Faktor (`boss_hp_mult`).
+- **Nach dem Boss:** `Dungeon._open_depth_ways` baut zwei `Trapdoor` mit `sign_lines` (wer beim Öffnen darauf steht, fällt nicht hinein) und das Seil (`_escape_rope`, derselbe Weg wie das Seil aus dem Inventar). `is_last_floor()` ist nie wahr.
+- **Ankommen:** `Dungeon._arrive_in_depth` (Heilung, Schlüssel/Bomben, Geschenke beim tieferen Einstieg). „Nichts kann dich heilen“ setzt `RunState.heal_blocked` je Ebene neu.
+- **Rekord:** `MetaState.depth_record` / `note_depth` (in `RunScene._end_day`), Einstiege `EndlessDepth.starts`, gewählt auf dem Brett (`depth_start`). Egon: `barks.depth_new`, `depth_record`.
+- Admin (P) → Reise → „Endlose Tiefe“ + Ebene. Tests: `test_endless_depth`, `test_endless_depth_play`. Bot: `depth_bot.sh`.
+
 ## Ausweichen (Dodge) – 2026-12-25, `feature/ausweichen-auftraege`
 
 - `Dodge` (`scripts/systems/dodge.gd`) zählt nur die Schritte und die Wartezeit; `Player._update_dash` macht die Bewegung: Schritt in Laufrichtung (im Stand nach vorn), Schluss nach `dodge_range` Metern, unverwundbar bis `dodge_safe` Sekunden danach. Im Fangeisen und an der Kette geht es nicht.

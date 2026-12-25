@@ -50,6 +50,8 @@ static func enemy(id: String) -> Dictionary:
 	return enemies().get(id, {})
 
 
+## Id of the endless dungeon (data/endless.json, EndlessDepth): not in dungeons().
+const ENDLESS: String = "tiefe"
 ## The dungeon of the run (data/dungeons.json id); Game.start_new_run sets it. "" = the first.
 static var active_dungeon: String = ""
 
@@ -58,13 +60,14 @@ static var active_dungeon: String = ""
 static func dungeon_id(id: String = "") -> String:
 	if id.is_empty():
 		id = active_dungeon
-	if not dungeons().has(id):
+	if not dungeons().has(id) and id != ENDLESS:
 		id = String(dungeons().keys().front()) if not dungeons().is_empty() else ""
 	return id
 
 
 static func dungeon(id: String = "") -> Dictionary:
-	return dungeons().get(dungeon_id(id), {})
+	id = dungeon_id(id)
+	return get_file("endless").get("dungeon", {}) if id == ENDLESS else dungeons().get(id, {})
 
 
 ## The floors of a dungeon (dungeons.json "floors" = a list name in floors.json, default "floors").

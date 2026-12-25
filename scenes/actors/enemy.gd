@@ -244,13 +244,14 @@ func setup(enemy_id: String, the_dungeon: Dungeon, the_player: Player, rng_seed:
 	player = the_player
 	_rng.seed = rng_seed
 	# Deeper floors of a theme: more life (data/floors.json "hp_mult").
-	max_hp = float(data.get("hp", 3)) * float(dungeon.floor_data.get("hp_mult", 1.0))
+	_ai = String(data.get("ai", "chase"))
+	is_boss = _ai == "boss"
+	var life: float = float(dungeon.floor_data.get("hp_mult", 1.0))
+	max_hp = float(data.get("hp", 3)) * (float(dungeon.floor_data.get("boss_hp_mult", life)) if is_boss else life)
 	hp = max_hp
 	radius = float(data.get("radius", 0.4))
 	height = float(data.get("height", 1.2))
-	_ai = String(data.get("ai", "chase"))
-	_speed = float(data.get("speed", 2.0))
-	is_boss = _ai == "boss"
+	_speed = float(data.get("speed", 2.0)) * float(dungeon.floor_data.get("speed_mult", 1.0))
 	look = EnemyLook.new(self)
 	if is_boss:
 		_brain = BossBrain.new(self)

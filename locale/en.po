@@ -342,6 +342,9 @@ msgstr "Container for %s"
 msgid "Bei Egon"
 msgstr "At Egon's"
 
+msgid "Beim Boss steht eine goldene Truhe."
+msgstr "A golden chest stands by the boss."
+
 msgid "Beim Treffer zerplatzt der Schuss in vier Funken"
 msgstr "On a hit the shot bursts into four sparks"
 
@@ -585,6 +588,9 @@ msgstr "Cyan"
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "Back there is the way into the Dungeon of Embers. Some even come back out!"
 
+msgid "Da ist ein Loch unter meinem Laden, Partner. Ich hab vorgestern einen Stein reingeworfen, und er fällt noch."
+msgstr "There's a hole under my shop, partner. I threw a stone in the day before yesterday, and it's still falling."
+
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "There's no loot I could buy from you, partner. Sadly, sadly."
 
@@ -657,6 +663,9 @@ msgstr "The altar does not want this"
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "That? I'm not buying that. I want it as a gift! Er… as a quest."
 
+msgid "Dazu %d Items geschenkt."
+msgstr "Plus %d free items."
+
 msgid "Deckkraft"
 msgstr "Opacity"
 
@@ -668,6 +677,9 @@ msgstr "Your contract: %s"
 
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "Your gold. Safe in the money box at home; in the dungeon it is lost when you die, except in the safe slot."
+
+msgid "Dein Rekord: Ebene %d"
+msgstr "Your record: floor %d"
 
 msgid "Dein Relikt hat den Geist aufgegeben. Passiert. Ich hätte da zufällig ein neues… Freundschaftspreis!"
 msgstr "Your relic gave up the ghost. Happens. I just happen to have a new one… friendship price!"
@@ -729,6 +741,9 @@ msgstr "The bar above the lever shows what can come: grey is common, green solid
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "The boss had one, I know it! Bring it to me if you find one. I'll wait. Impatiently."
 
+msgid "Der Boss lässt ein Item mehr da."
+msgstr "The boss leaves one more item."
+
 msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
 msgstr "The boss, huh? Next time you'll beat him. Or you buy something proper first. From me, for example."
 
@@ -789,6 +804,9 @@ msgstr "The stone is in your stash!"
 msgid "Der Stein nimmt dein Opfer an"
 msgstr "The stone accepts your sacrifice"
 
+msgid "Der Stein von Egon kam gerade vorbei. Er fällt immer noch."
+msgstr "Egon's stone just came past. It's still falling."
+
 msgid "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon."
 msgstr "The volcano dragon in the Ember Maw has a heart of embers. Bring it to Egon."
 
@@ -830,6 +848,15 @@ msgstr "The torches flare up again."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "The window size only applies in window mode."
+
+msgid "Die Gegner halten viel mehr aus."
+msgstr "Enemies can take much more."
+
+msgid "Die Gegner sind schneller."
+msgstr "Enemies are faster."
+
+msgid "Die Gegner tragen dreimal so viel Gold."
+msgstr "Enemies carry three times as much gold."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "The mosquitoes here only bite honest folk. See? They leave me in pea… *slap* …peace."
@@ -1254,6 +1281,9 @@ msgstr "A peddler! He sells an item and supplies."
 msgid "Ein Licht für Egon"
 msgstr "A Light for Egon"
 
+msgid "Ein Loch ohne Boden. Nach jedem Boss suchst du dir aus, wohin du fällst, oder du kletterst am Seil nach Hause. Egon hält es fest. Sagt er."
+msgstr "A hole without a bottom. After every boss you choose where you fall, or you climb home on the rope. Egon is holding it. So he says."
+
 msgid "Ein Mysterium! Die Fackeln erlöschen …"
 msgstr "A mystery! The torches go out …"
 
@@ -1428,6 +1458,9 @@ msgstr "Stake:"
 msgid "Einstellungen"
 msgstr "Settings"
 
+msgid "Einstieg:"
+msgstr "Start at:"
+
 msgid "Eiselementar"
 msgstr "Ice Elemental"
 
@@ -1496,6 +1529,9 @@ msgstr "Ice Wolf"
 
 msgid "Elfenbrief"
 msgstr "Elven Letter"
+
+msgid "Endlose Tiefe"
+msgstr "Endless Depth"
 
 msgid "Entdecke %d Items (%d / %d)"
 msgstr "Discover %d items (%d / %d)"
@@ -1583,6 +1619,9 @@ msgstr "First Boss"
 
 msgid "Erstglut"
 msgstr "First Ember"
+
+msgid "Es ist stockdunkel."
+msgstr "It is pitch dark."
 
 msgid "Explosive Schüsse, langsamer schießen"
 msgstr "Explosive shots, slower fire rate"
@@ -2397,6 +2436,9 @@ msgstr "A whole company of knights fits in here. Almost."
 msgid "Hier war Gundolf. Gundolf war nicht lange hier."
 msgstr "Gundolf was here. Gundolf wasn't here for long."
 
+msgid "Hier war ich schon. Oder hier war ich noch nie. Eins von beiden."
+msgstr "I've been here before. Or I've never been here. One of the two."
+
 msgid "Hinausgeklettert!"
 msgstr "Climbed out!"
 
@@ -2496,6 +2538,9 @@ msgstr "I'll put it in for you. Free of charge! The putting in, I mean."
 msgid "Ich warte hier. Sicher ist sicher."
 msgstr "I'll wait here. Better safe than sorry."
 
+msgid "Ich zähle die Ebenen nicht mehr. Die Ebenen zählen mich."
+msgstr "I no longer count the floors. The floors count me."
+
 msgid "Im Dungeon drückst du %s. Gluck, gluck, und zwei Herzen sind wieder da."
 msgstr "In the dungeon you press %s. Glug, glug, and two hearts are back."
 
@@ -2522,6 +2567,9 @@ msgstr "At most %d gold in the safe slot (as much as fits in your money box)"
 
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "You don't take gold into the dungeon. Down there my colleague buys your loot, almost as honest as me."
+
+msgid "In jedem Raum warten mehr Gegner."
+msgstr "More enemies wait in every room."
 
 msgid "Inventar"
 msgstr "Inventory"
@@ -2589,11 +2637,17 @@ msgstr "Defeated every enemy of the Bog of the Wisps at least once."
 msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
 msgstr "Defeated every enemy of the Whispering Meadow at least once."
 
+msgid "Jeder Raum gibt mehr Beute her."
+msgstr "Every room gives more loot."
+
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "Every hit frightens enemies"
 
 msgid "Jeder Treffer macht dich auf dieser Ebene stärker"
 msgstr "Every hit you take makes you stronger on this floor"
+
+msgid "Jeder Treffer tut mehr weh."
+msgstr "Every hit hurts more."
 
 msgid "Jeder weitere Dreh heute: %d %% von R1 zu den selteneren Stufen (höchstens %d %%)."
 msgstr "Every further spin today: %d %% from R1 to the rarer tiers (at most %d %%)."
@@ -3234,6 +3288,9 @@ msgstr "Not during a fight"
 msgid "Nichts geschieht"
 msgstr "Nothing happens"
 
+msgid "Nichts kann dich heilen."
+msgstr "Nothing can heal you."
+
 msgid "Nimm %d Glutpakte"
 msgstr "Take %d ember pacts"
 
@@ -3245,6 +3302,9 @@ msgstr "Take an ember pact"
 
 msgid "Noch ein Glutmond kreist um dich"
 msgstr "Another Ember Moon circles you"
+
+msgid "Noch kein Rekord"
+msgstr "No record yet"
 
 msgid "Noch keine Items"
 msgstr "No items yet"
@@ -4173,6 +4233,9 @@ msgstr "Some magic thing. No idea, I'm a crook… uh, a salesman!"
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "So cold your fingers stick to it."
 
+msgid "So tief war noch keiner! Also … keiner, der's mir hinterher erzählt hat."
+msgstr "Nobody has ever been that deep! Well … nobody who told me about it afterwards."
+
 msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
 msgstr "You bet this much gold from the tin on yourself. Fail the contract and it is gone."
 
@@ -4415,6 +4478,9 @@ msgstr "Storm Staff"
 
 msgid "Stärketrank"
 msgstr "Strength Potion"
+
+msgid "Such dir ein Loch aus. Oder das Seil nach Hause."
+msgstr "Choose a hole. Or the rope home."
 
 msgid "Such dir eins aus. Nur eins!"
 msgstr "Pick one. Only one!"
@@ -4701,6 +4767,15 @@ msgstr "Down below is your stash. Everything you buy or bring from the dungeon g
 msgid "Unten ist deine Tasche. Da kommt alles rein, was du kaufst oder aus dem Dungeon mitbringst."
 msgstr "Down there is your bag. Everything you buy or bring back from the dungeon goes in there."
 
+msgid "Unten kannst du dich ausruhen: drei Herzen."
+msgstr "You can rest down there: three hearts."
+
+msgid "Unten liegen zwei Schlüssel und zwei Bomben."
+msgstr "Two keys and two bombs lie down there."
+
+msgid "Unter dem Laden"
+msgstr "Under the shop"
+
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Between us, partner: the final boss of the embers guards an ember ruby. Bring it to me and I'll show you the way to the moor. Honest!"
 
@@ -4922,6 +4997,9 @@ msgstr "Whoever reads this: never buy anything at a friendship price!"
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "Buy here and get a free icicle. The one off my nose. Honest!"
+
+msgid "Wer hält eigentlich das Seil, wenn Egon schläft?"
+msgstr "Who holds the rope when Egon is asleep?"
 
 msgid "Wer lässt es fallen"
 msgstr "Who drops it"
@@ -5294,6 +5372,9 @@ msgstr "Opens a door in the dungeon. Breaks as soon as you leave the dungeon."
 
 msgid "Über dem Limit: Egon schielt auf deine Dose!"
 msgstr "Over the limit: Egon is eyeing your money box!"
+
+msgid "Überall liegen Fallen."
+msgstr "There are traps everywhere."
 
 msgid "Überleben"
 msgstr "Survival"

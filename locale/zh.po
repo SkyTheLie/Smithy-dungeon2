@@ -342,6 +342,9 @@ msgstr "%s容器"
 msgid "Bei Egon"
 msgstr "在埃贡那里"
 
+msgid "Beim Boss steht eine goldene Truhe."
+msgstr "首领旁边有一个金宝箱。"
+
 msgid "Beim Treffer zerplatzt der Schuss in vier Funken"
 msgstr "命中时子弹炸成四颗火花"
 
@@ -585,6 +588,9 @@ msgstr "青色"
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "那边就是余烬地牢的入口。有些人甚至还能出来！"
 
+msgid "Da ist ein Loch unter meinem Laden, Partner. Ich hab vorgestern einen Stein reingeworfen, und er fällt noch."
+msgstr "我店底下有个洞，伙计。我前天扔了块石头进去，它现在还在往下掉。"
+
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "没有我能收购的战利品，伙伴。可惜，可惜。"
 
@@ -657,6 +663,9 @@ msgstr "祭坛不想要这个"
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "这个？我不买。我要你送我！呃……当任务交。"
 
+msgid "Dazu %d Items geschenkt."
+msgstr "另送 %d 件道具。"
+
 msgid "Deckkraft"
 msgstr "不透明度"
 
@@ -668,6 +677,9 @@ msgstr "你的委托：%s"
 
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "你的金币。在家放进罐子里很安全；在地牢中死亡会丢失，安全格中的除外。"
+
+msgid "Dein Rekord: Ebene %d"
+msgstr "你的纪录：第 %d 层"
 
 msgid "Dein Relikt hat den Geist aufgegeben. Passiert. Ich hätte da zufällig ein neues… Freundschaftspreis!"
 msgstr "你的圣物报废了。常有的事。我这儿碰巧有个新的…友情价！"
@@ -729,6 +741,9 @@ msgstr "拉杆上方的条显示可能出现什么：灰色普通，绿色结实
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "那个首领有一颗，我知道！找到了就带给我。我等着。急着等。"
 
+msgid "Der Boss lässt ein Item mehr da."
+msgstr "首领会多留下一件道具。"
+
 msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
 msgstr "是首领吧？下次你就能打赢它。或者先买点像样的东西。比如在我这儿买。"
 
@@ -789,6 +804,9 @@ msgstr "石头在你的仓库里！"
 msgid "Der Stein nimmt dein Opfer an"
 msgstr "石头接受了你的献祭"
 
+msgid "Der Stein von Egon kam gerade vorbei. Er fällt immer noch."
+msgstr "埃贡的石头刚刚从这儿过去。它还在往下掉。"
+
 msgid "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon."
 msgstr "炽焰喉的火山龙有一颗余烬之心。带给埃贡。"
 
@@ -830,6 +848,15 @@ msgstr "火把重新燃起。"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "窗口大小仅在窗口模式下生效。"
+
+msgid "Die Gegner halten viel mehr aus."
+msgstr "敌人耐打得多。"
+
+msgid "Die Gegner sind schneller."
+msgstr "敌人更快。"
+
+msgid "Die Gegner tragen dreimal so viel Gold."
+msgstr "敌人携带三倍的金币。"
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "这里的蚊子只叮老实人。看见没？它们从不打扰… *啪* …我。"
@@ -1254,6 +1281,9 @@ msgstr "小贩！他出售一件物品和补给。"
 msgid "Ein Licht für Egon"
 msgstr "给埃贡的光"
 
+msgid "Ein Loch ohne Boden. Nach jedem Boss suchst du dir aus, wohin du fällst, oder du kletterst am Seil nach Hause. Egon hält es fest. Sagt er."
+msgstr "一个无底洞。每打败一个首领，你可以选择往哪儿掉，或者顺着绳子爬回家。埃贡抓着绳子呢。他说的。"
+
 msgid "Ein Mysterium! Die Fackeln erlöschen …"
 msgstr "谜之房间！火把熄灭了……"
 
@@ -1428,6 +1458,9 @@ msgstr "赌注："
 msgid "Einstellungen"
 msgstr "设置"
 
+msgid "Einstieg:"
+msgstr "起始层："
+
 msgid "Eiselementar"
 msgstr "冰元素"
 
@@ -1496,6 +1529,9 @@ msgstr "冰狼"
 
 msgid "Elfenbrief"
 msgstr "精灵信笺"
+
+msgid "Endlose Tiefe"
+msgstr "无尽深渊"
 
 msgid "Entdecke %d Items (%d / %d)"
 msgstr "发现%d件物品（%d / %d）"
@@ -1583,6 +1619,9 @@ msgstr "第一个首领"
 
 msgid "Erstglut"
 msgstr "初始余烬"
+
+msgid "Es ist stockdunkel."
+msgstr "一片漆黑。"
 
 msgid "Explosive Schüsse, langsamer schießen"
 msgstr "爆炸射击，射速变慢"
@@ -2397,6 +2436,9 @@ msgstr "能装下一整队骑士。差不多吧。"
 msgid "Hier war Gundolf. Gundolf war nicht lange hier."
 msgstr "贡多夫到此一游。没游多久。"
 
+msgid "Hier war ich schon. Oder hier war ich noch nie. Eins von beiden."
+msgstr "我来过这儿。或者我从没来过这儿。二者之一。"
+
 msgid "Hinausgeklettert!"
 msgstr "爬出来了！"
 
@@ -2496,6 +2538,9 @@ msgstr "我帮你放进去。免费！我是说，放进去免费。"
 msgid "Ich warte hier. Sicher ist sicher."
 msgstr "我在这儿等着。小心驶得万年船。"
 
+msgid "Ich zähle die Ebenen nicht mehr. Die Ebenen zählen mich."
+msgstr "我不再数层数了。是楼层在数我。"
+
 msgid "Im Dungeon drückst du %s. Gluck, gluck, und zwei Herzen sind wieder da."
 msgstr "在地牢里按 %s。咕咚咕咚，两颗心就回来了。"
 
@@ -2522,6 +2567,9 @@ msgstr "安全位最多放%d金币（与你的存钱罐容量相同）"
 
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "进地牢可不带金币。下面我的同行会收你的战利品，差不多和我一样诚实。"
+
+msgid "In jedem Raum warten mehr Gegner."
+msgstr "每个房间都有更多敌人。"
 
 msgid "Inventar"
 msgstr "背包"
@@ -2589,11 +2637,17 @@ msgstr "鬼火沼泽的每种敌人都至少击败过一次。"
 msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
 msgstr "低语草原的每种敌人都至少击败过一次。"
 
+msgid "Jeder Raum gibt mehr Beute her."
+msgstr "每个房间掉落更多战利品。"
+
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "每次命中都让敌人恐惧"
 
 msgid "Jeder Treffer macht dich auf dieser Ebene stärker"
 msgstr "每次受击都会让你在本层变得更强"
+
+msgid "Jeder Treffer tut mehr weh."
+msgstr "每次受击都更痛。"
 
 msgid "Jeder weitere Dreh heute: %d %% von R1 zu den selteneren Stufen (höchstens %d %%)."
 msgstr "今天每多转一次：%d %%从R1移到更稀有的等级（最多%d %%）。"
@@ -3234,6 +3288,9 @@ msgstr "战斗中不可用"
 msgid "Nichts geschieht"
 msgstr "什么也没发生"
 
+msgid "Nichts kann dich heilen."
+msgstr "任何东西都无法治疗你。"
+
 msgid "Nimm %d Glutpakte"
 msgstr "缔结%d个余烬契约"
 
@@ -3245,6 +3302,9 @@ msgstr "缔结一个余烬契约"
 
 msgid "Noch ein Glutmond kreist um dich"
 msgstr "又一颗余烬之月环绕着你"
+
+msgid "Noch kein Rekord"
+msgstr "还没有纪录"
 
 msgid "Noch keine Items"
 msgstr "还没有物品"
@@ -4173,6 +4233,9 @@ msgstr "某种魔法玩意儿。我哪知道，我是个骗……呃，商人！
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "冷得手指都会粘住。"
 
+msgid "So tief war noch keiner! Also … keiner, der's mir hinterher erzählt hat."
+msgstr "还没人到过这么深！呃……是没人回来跟我讲过。"
+
 msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
 msgstr "你用罐子里的这些金币押自己赢。委托失败，金币就没了。"
 
@@ -4415,6 +4478,9 @@ msgstr "风暴之杖"
 
 msgid "Stärketrank"
 msgstr "力量药水"
+
+msgid "Such dir ein Loch aus. Oder das Seil nach Hause."
+msgstr "选一个洞。或者顺着绳子回家。"
 
 msgid "Such dir eins aus. Nur eins!"
 msgstr "选一件。只能一件！"
@@ -4701,6 +4767,15 @@ msgstr "下面是你的仓库。你买的或从地牢带回来的东西都放这
 msgid "Unten ist deine Tasche. Da kommt alles rein, was du kaufst oder aus dem Dungeon mitbringst."
 msgstr "下面是你的背包。买的东西和从地牢带回来的东西都放这儿。"
 
+msgid "Unten kannst du dich ausruhen: drei Herzen."
+msgstr "下面可以休息：三颗心。"
+
+msgid "Unten liegen zwei Schlüssel und zwei Bomben."
+msgstr "下面有两把钥匙和两颗炸弹。"
+
+msgid "Unter dem Laden"
+msgstr "店铺底下"
+
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "跟你说句悄悄话，伙计：余烬的最终首领守着一颗余烬红宝石。拿来给我，我就告诉你去沼泽的路。真的！"
 
@@ -4922,6 +4997,9 @@ msgstr "看到这行字的人：千万别买任何“友情价”的东西！"
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "在这儿买东西送冰柱一根。我鼻子上那根。真的！"
+
+msgid "Wer hält eigentlich das Seil, wenn Egon schläft?"
+msgstr "埃贡睡觉的时候，谁在抓着绳子？"
 
 msgid "Wer lässt es fallen"
 msgstr "谁会掉落"
@@ -5294,6 +5372,9 @@ msgstr "打开地牢里的一扇门。一离开地牢就会碎掉。"
 
 msgid "Über dem Limit: Egon schielt auf deine Dose!"
 msgstr "超过上限：埃贡正盯着你的罐子！"
+
+msgid "Überall liegen Fallen."
+msgstr "到处都是陷阱。"
 
 msgid "Überleben"
 msgstr "生存"

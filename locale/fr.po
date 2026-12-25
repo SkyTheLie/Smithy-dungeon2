@@ -342,6 +342,9 @@ msgstr "Conteneur pour %s"
 msgid "Bei Egon"
 msgstr "Chez Egon"
 
+msgid "Beim Boss steht eine goldene Truhe."
+msgstr "Un coffre doré attend près du boss."
+
 msgid "Beim Treffer zerplatzt der Schuss in vier Funken"
 msgstr "À l'impact, le tir éclate en quatre étincelles"
 
@@ -585,6 +588,9 @@ msgstr "Cyan"
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "Là-derrière, c'est l'entrée du Donjon des Braises. Certains en ressortent même !"
 
+msgid "Da ist ein Loch unter meinem Laden, Partner. Ich hab vorgestern einen Stein reingeworfen, und er fällt noch."
+msgstr "Il y a un trou sous ma boutique, partenaire. J'y ai jeté une pierre avant-hier, et elle tombe encore."
+
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "Il n'y a aucun butin que je pourrais t'acheter, partenaire. Hélas, hélas."
 
@@ -657,6 +663,9 @@ msgstr "L'autel n'en veut pas"
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "Ça ? Je ne l'achète pas. Je le veux en cadeau ! Euh… en quête."
 
+msgid "Dazu %d Items geschenkt."
+msgstr "Avec %d objets offerts."
+
 msgid "Deckkraft"
 msgstr "Opacité"
 
@@ -668,6 +677,9 @@ msgstr "Ton contrat : %s"
 
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "Ton or. À la maison, en sécurité dans la boîte ; au donjon, il est perdu à ta mort, sauf dans l'emplacement sûr."
+
+msgid "Dein Rekord: Ebene %d"
+msgstr "Ton record : étage %d"
 
 msgid "Dein Relikt hat den Geist aufgegeben. Passiert. Ich hätte da zufällig ein neues… Freundschaftspreis!"
 msgstr "Ta relique a rendu l'âme. Ça arrive. J'en aurais justement une neuve… prix d'ami !"
@@ -729,6 +741,9 @@ msgstr "La barre au-dessus du levier montre ce qui peut tomber : gris commun, ve
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "Le boss en avait un, je le sais ! Apporte-le-moi si tu en trouves un. J'attends. Avec impatience."
 
+msgid "Der Boss lässt ein Item mehr da."
+msgstr "Le boss laisse un objet de plus."
+
 msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
 msgstr "Le boss, hein ? La prochaine fois, tu l'auras. Ou tu achètes d'abord quelque chose de bien. Chez moi, par exemple."
 
@@ -789,6 +804,9 @@ msgstr "La pierre est dans ta réserve !"
 msgid "Der Stein nimmt dein Opfer an"
 msgstr "La pierre accepte ton sacrifice"
 
+msgid "Der Stein von Egon kam gerade vorbei. Er fällt immer noch."
+msgstr "La pierre d'Egon vient de passer. Elle tombe toujours."
+
 msgid "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon."
 msgstr "Le dragon du volcan dans la Gueule de Braise a un cœur de braise. Apporte-le à Egon."
 
@@ -830,6 +848,15 @@ msgstr "Les torches se rallument."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "La taille de la fenêtre ne s'applique qu'en mode fenêtré."
+
+msgid "Die Gegner halten viel mehr aus."
+msgstr "Les ennemis encaissent bien plus."
+
+msgid "Die Gegner sind schneller."
+msgstr "Les ennemis sont plus rapides."
+
+msgid "Die Gegner tragen dreimal so viel Gold."
+msgstr "Les ennemis portent trois fois plus d'or."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "Ici, les moustiques ne piquent que les honnêtes gens. Tu vois ? Moi, ils me laissent tran… *clac* …tranquille."
@@ -1254,6 +1281,9 @@ msgstr "Un colporteur ! Il vend un objet et des provisions."
 msgid "Ein Licht für Egon"
 msgstr "Une lumière pour Egon"
 
+msgid "Ein Loch ohne Boden. Nach jedem Boss suchst du dir aus, wohin du fällst, oder du kletterst am Seil nach Hause. Egon hält es fest. Sagt er."
+msgstr "Un trou sans fond. Après chaque boss, tu choisis où tomber, ou tu rentres par la corde. Egon la tient. Qu'il dit."
+
 msgid "Ein Mysterium! Die Fackeln erlöschen …"
 msgstr "Un mystère ! Les torches s'éteignent…"
 
@@ -1428,6 +1458,9 @@ msgstr "Mise :"
 msgid "Einstellungen"
 msgstr "Paramètres"
 
+msgid "Einstieg:"
+msgstr "Départ :"
+
 msgid "Eiselementar"
 msgstr "Élémentaire de glace"
 
@@ -1496,6 +1529,9 @@ msgstr "Loup des glaces"
 
 msgid "Elfenbrief"
 msgstr "Lettre elfique"
+
+msgid "Endlose Tiefe"
+msgstr "Profondeur sans fin"
 
 msgid "Entdecke %d Items (%d / %d)"
 msgstr "Découvre %d objets (%d / %d)"
@@ -1583,6 +1619,9 @@ msgstr "Premier boss"
 
 msgid "Erstglut"
 msgstr "Braise première"
+
+msgid "Es ist stockdunkel."
+msgstr "Il fait noir comme dans un four."
 
 msgid "Explosive Schüsse, langsamer schießen"
 msgstr "Tirs explosifs, cadence plus lente"
@@ -2397,6 +2436,9 @@ msgstr "Toute une compagnie de chevaliers tient là-dedans. Presque."
 msgid "Hier war Gundolf. Gundolf war nicht lange hier."
 msgstr "Gundolf était ici. Gundolf n'est pas resté longtemps."
 
+msgid "Hier war ich schon. Oder hier war ich noch nie. Eins von beiden."
+msgstr "Je suis déjà venu ici. Ou je ne suis jamais venu ici. L'un des deux."
+
 msgid "Hinausgeklettert!"
 msgstr "Sorti en grimpant !"
 
@@ -2496,6 +2538,9 @@ msgstr "Je te la range. Gratuitement ! Le rangement, je veux dire."
 msgid "Ich warte hier. Sicher ist sicher."
 msgstr "J'attends ici. Prudence est mère de sûreté."
 
+msgid "Ich zähle die Ebenen nicht mehr. Die Ebenen zählen mich."
+msgstr "Je ne compte plus les étages. Les étages me comptent."
+
 msgid "Im Dungeon drückst du %s. Gluck, gluck, und zwei Herzen sind wieder da."
 msgstr "Dans le donjon, tu appuies sur %s. Glou, glou, et deux cœurs reviennent."
 
@@ -2522,6 +2567,9 @@ msgstr "Au plus %d or dans l'emplacement sûr (autant que ta tirelire peut conte
 
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "Tu n'emportes pas d'or dans le donjon. En bas, mon collègue t'achète ton butin, presque aussi honnête que moi."
+
+msgid "In jedem Raum warten mehr Gegner."
+msgstr "Plus d'ennemis attendent dans chaque salle."
 
 msgid "Inventar"
 msgstr "Inventaire"
@@ -2589,11 +2637,17 @@ msgstr "Chaque ennemi du Marais des Feux Follets vaincu au moins une fois."
 msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
 msgstr "Chaque ennemi de la Prairie Murmurante vaincu au moins une fois."
 
+msgid "Jeder Raum gibt mehr Beute her."
+msgstr "Chaque salle donne plus de butin."
+
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "Chaque coup effraie les ennemis"
 
 msgid "Jeder Treffer macht dich auf dieser Ebene stärker"
 msgstr "Chaque coup reçu te rend plus fort à cet étage"
+
+msgid "Jeder Treffer tut mehr weh."
+msgstr "Chaque coup fait plus mal."
 
 msgid "Jeder weitere Dreh heute: %d %% von R1 zu den selteneren Stufen (höchstens %d %%)."
 msgstr "Chaque tour de plus aujourd'hui : %d %% de R1 vers les niveaux plus rares (au plus %d %%)."
@@ -3234,6 +3288,9 @@ msgstr "Pas pendant un combat"
 msgid "Nichts geschieht"
 msgstr "Rien ne se passe"
 
+msgid "Nichts kann dich heilen."
+msgstr "Rien ne peut te soigner."
+
 msgid "Nimm %d Glutpakte"
 msgstr "Accepte %d pactes de braise"
 
@@ -3245,6 +3302,9 @@ msgstr "Accepte un pacte de braise"
 
 msgid "Noch ein Glutmond kreist um dich"
 msgstr "Une autre lune de braise tourne autour de toi"
+
+msgid "Noch kein Rekord"
+msgstr "Pas encore de record"
 
 msgid "Noch keine Items"
 msgstr "Pas encore d'objets"
@@ -4173,6 +4233,9 @@ msgstr "Un truc magique. Aucune idée, je suis un escr… euh, un vendeur !"
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "Si froid que les doigts y collent."
 
+msgid "So tief war noch keiner! Also … keiner, der's mir hinterher erzählt hat."
+msgstr "Personne n'est jamais allé si profond ! Enfin … personne qui me l'ait raconté après."
+
 msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
 msgstr "Tu paries sur toi cette somme d'or de la boîte. Si tu rates le contrat, elle est perdue."
 
@@ -4415,6 +4478,9 @@ msgstr "Bâton de tempête"
 
 msgid "Stärketrank"
 msgstr "Potion de force"
+
+msgid "Such dir ein Loch aus. Oder das Seil nach Hause."
+msgstr "Choisis un trou. Ou la corde pour rentrer."
 
 msgid "Such dir eins aus. Nur eins!"
 msgstr "Choisis-en un. Un seul !"
@@ -4701,6 +4767,15 @@ msgstr "En bas, c'est ta réserve. Tout ce que tu achètes ou rapportes du donjo
 msgid "Unten ist deine Tasche. Da kommt alles rein, was du kaufst oder aus dem Dungeon mitbringst."
 msgstr "En bas, c'est ton sac. Tout ce que tu achètes ou rapportes du donjon va dedans."
 
+msgid "Unten kannst du dich ausruhen: drei Herzen."
+msgstr "En bas, tu peux te reposer : trois cœurs."
+
+msgid "Unten liegen zwei Schlüssel und zwei Bomben."
+msgstr "En bas, il y a deux clés et deux bombes."
+
+msgid "Unter dem Laden"
+msgstr "Sous la boutique"
+
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Entre nous, partenaire : le boss final des braises garde un rubis de braise. Apporte-le-moi et je te montre le chemin du marais. Promis !"
 
@@ -4922,6 +4997,9 @@ msgstr "Toi qui lis ceci : n'achète jamais rien à prix d'ami !"
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "Qui achète ici reçoit un glaçon gratuit. Celui de mon nez. Promis !"
+
+msgid "Wer hält eigentlich das Seil, wenn Egon schläft?"
+msgstr "Qui tient la corde quand Egon dort ?"
 
 msgid "Wer lässt es fallen"
 msgstr "Qui le lâche"
@@ -5294,6 +5372,9 @@ msgstr "Ouvre une porte du donjon. Se brise dès que tu quittes le donjon."
 
 msgid "Über dem Limit: Egon schielt auf deine Dose!"
 msgstr "Au-dessus de la limite : Egon lorgne ta boîte !"
+
+msgid "Überall liegen Fallen."
+msgstr "Il y a des pièges partout."
 
 msgid "Überleben"
 msgstr "Survie"

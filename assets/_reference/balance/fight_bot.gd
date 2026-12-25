@@ -4,6 +4,8 @@ extends SceneTree
 ## speed, keeps its distance, and dodges shots, marks on the floor and beams a moment after it saw
 ## them. It cannot die: the damage is only counted. Not a person: compare rooms, bosses and dungeons
 ## with each other, do not read the numbers as "a player loses exactly this much".
+## <dungeon> "tiefe_glut", "tiefe_vulkan" …: the endless dungeon with the gear of that dungeon (its
+## places up to that dungeon, one random danger per floor): depth_bot.sh.
 ## Start it with fight_bot.sh. Arguments: <dungeon> <"rooms" or "bosses"> <seed> [floor,floor…] [boss id]
 ## Prints lines "BOT;dungeon;floor;kind;name;enemies;seconds;half hearts;hits;life of the gear;damage;what hit".
 
@@ -14,6 +16,7 @@ const GEAR: Dictionary = {
 	"frost": ["silver", 2, 4], "vulkan": ["gold", 3, 5],
 }
 const PIECES: Dictionary = {"weapon": "staff", "gloves": "gloves", "helmet": "helmet", "chest": "chest", "legs": "legs", "boots": "boots"}
+const DEPTH: String = "tiefe_"
 const MAX_FIGHT: float = 90.0
 const MAX_BOSS_FIGHT: float = 150.0
 const ROOMS_PER_FLOOR: int = 4
@@ -53,7 +56,7 @@ func _run() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var dungeon_id: String = args[0]
 	content = load("res://scripts/core/content.gd")
-	content.set("active_dungeon", dungeon_id)
+	content.set("active_dungeon", "tiefe" if dungeon_id.begins_with(DEPTH) else dungeon_id)
 	await process_frame
 	var floors: Array = range(6)
 	if args.size() > 3:
@@ -63,6 +66,9 @@ func _run() -> void:
 			await _rooms(dungeon_id, index, int(args[2]))
 		else:
 			var bosses: Array = (content.call("floor_data", index) as Dictionary).get("bosses", [])
+			if dungeon_id.begins_with(DEPTH):
+				var plan: Dictionary = _depth_plan(dungeon_id, index, int(args[2]) + index * 100)
+				bosses = ((content.call("floor_data", plan["index"], plan["from"]) as Dictionary)["bosses"] as Array).slice(0, 1)
 			if args.size() > 4:
 				bosses = [args[4]]
 			for id: Variant in bosses:
@@ -80,7 +86,10 @@ func _open(dungeon_id: String, index: int, seed_value: int) -> void:
 	rng.seed = seed_value
 	run_state = (load("res://scripts/systems/run_state.gd") as Script).new(seed_value)
 	run_state.set("floor_index", index)
-	var model: Array = GEAR[dungeon_id]
+	if dungeon_id.begins_with(DEPTH):
+		run_state.call("start_depth", _depth_plan(dungeon_id, index, seed_value), index + 1, 0)
+		run_state.set("start_floor", 1)
+	var model: Array = GEAR[dungeon_id.trim_prefix(DEPTH)]
 	var worn: Dictionary = {}
 	for slot: String in PIECES:
 		worn[slot] = {"id": "%s_%s" % [model[0], PIECES[slot]], "rarity": model[1]}
@@ -105,6 +114,15 @@ func _open(dungeon_id: String, index: int, seed_value: int) -> void:
 	dungeon = scene.get_node("%Dungeon")
 	player = scene.get_node("%Player")
 	player.connect("hurt", _on_hurt)
+
+
+## A floor of the endless dungeon: a place of the dungeons up to the one of the gear, one danger.
+func _depth_plan(dungeon_id: String, index: int, seed_value: int) -> Dictionary:
+	var own := RandomNumberGenerator.new()
+	own.seed = hash([seed_value, "depth"])
+	var from: String = GEAR.keys()[own.randi_range(0, GEAR.keys().find(dungeon_id.trim_prefix(DEPTH)))]
+	var dangers: Array = ["schnell", "zaeh", "hart", "viele", "fallen"]
+	return {"from": from, "index": own.randi_range(0, 5), "dangers": [] if index == 0 else [dangers[own.randi() % dangers.size()]], "reward": ""}
 
 
 func _on_hurt() -> void:
@@ -151,6 +169,9 @@ func _fight(cell: Vector2i, dungeon_id: String, index: int, kind: String, label:
 	causes.clear()
 	target = null
 	var longest: float = MAX_BOSS_FIGHT if kind == "boss" else MAX_FIGHT
+	# Endless dungeon: only whether it still works matters, a hopeless fight ends sooner.
+	if dungeon_id.begins_with(DEPTH):
+		longest *= 0.5
 	seen.clear()
 	for i in 30:
 		await physics_frame

@@ -342,6 +342,9 @@ msgstr "%s用の入れ物"
 msgid "Bei Egon"
 msgstr "エゴンの店"
 
+msgid "Beim Boss steht eine goldene Truhe."
+msgstr "ボスのそばに金の宝箱がある。"
+
 msgid "Beim Treffer zerplatzt der Schuss in vier Funken"
 msgstr "命中すると4つの火花に弾ける"
 
@@ -585,6 +588,9 @@ msgstr "シアン"
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "あっちが残り火のダンジョンの入口だ。戻ってくる奴もいるんだぜ！"
 
+msgid "Da ist ein Loch unter meinem Laden, Partner. Ich hab vorgestern einen Stein reingeworfen, und er fällt noch."
+msgstr "うちの店の下に穴があるんだ、相棒。おととい石を投げ込んだが、まだ落ちてる。"
+
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "買い取れる戦利品がないな、相棒。残念、残念。"
 
@@ -657,6 +663,9 @@ msgstr "祭壇はそれを望んでいない"
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "それ？買わないよ。タダで欲しいんだ！ええと…クエストとしてね。"
 
+msgid "Dazu %d Items geschenkt."
+msgstr "さらにアイテム%d個を無料で。"
+
 msgid "Deckkraft"
 msgstr "不透明度"
 
@@ -668,6 +677,9 @@ msgstr "受けた依頼：%s"
 
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "君の金。家ではカンの中で安全。ダンジョンで死ぬと失う（安全枠は除く）。"
+
+msgid "Dein Rekord: Ebene %d"
+msgstr "自己記録：%d階"
 
 msgid "Dein Relikt hat den Geist aufgegeben. Passiert. Ich hätte da zufällig ein neues… Freundschaftspreis!"
 msgstr "レリックが壊れちまったな。よくあることだ。偶然新しいのがあるんだが…友達価格でな！"
@@ -729,6 +741,9 @@ msgstr "レバーの上のバーで何が出るか分かる：灰色は普通、
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "ボスが持ってたはずだ！見つけたら持ってきてくれ。待ってるぞ。じりじりとな。"
 
+msgid "Der Boss lässt ein Item mehr da."
+msgstr "ボスがアイテムをもう1つ落とす。"
+
 msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
 msgstr "ボスか？次は勝てるさ。それか先にまともな物を買うんだな。たとえば俺の店で。"
 
@@ -789,6 +804,9 @@ msgstr "石は君の倉庫にある！"
 msgid "Der Stein nimmt dein Opfer an"
 msgstr "石が生贄を受け入れた"
 
+msgid "Der Stein von Egon kam gerade vorbei. Er fällt immer noch."
+msgstr "エゴンの石がいま通り過ぎた。まだ落ちてる。"
+
 msgid "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon."
 msgstr "残り火の顎の火山竜は残り火の心臓を持っている。エゴンに届けよう。"
 
@@ -830,6 +848,15 @@ msgstr "松明が再び燃え上がった。"
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "ウィンドウサイズはウィンドウモードでのみ有効です。"
+
+msgid "Die Gegner halten viel mehr aus."
+msgstr "敵がずっとしぶとい。"
+
+msgid "Die Gegner sind schneller."
+msgstr "敵が速くなる。"
+
+msgid "Die Gegner tragen dreimal so viel Gold."
+msgstr "敵が3倍のゴールドを持っている。"
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "ここの蚊は正直者しか刺さないんだ。ほらな？俺は放って… *パチン* …おかれてる。"
@@ -1254,6 +1281,9 @@ msgstr "行商人だ！アイテムと物資を売っている。"
 msgid "Ein Licht für Egon"
 msgstr "エゴンに光を"
 
+msgid "Ein Loch ohne Boden. Nach jedem Boss suchst du dir aus, wohin du fällst, oder du kletterst am Seil nach Hause. Egon hält es fest. Sagt er."
+msgstr "底のない穴。ボスを倒すたびに落ちる先を選ぶか、ロープで家に帰る。エゴンが持っててくれる。本人いわく。"
+
 msgid "Ein Mysterium! Die Fackeln erlöschen …"
 msgstr "ミステリー！松明が消えていく…"
 
@@ -1428,6 +1458,9 @@ msgstr "賭け金："
 msgid "Einstellungen"
 msgstr "設定"
 
+msgid "Einstieg:"
+msgstr "開始階："
+
 msgid "Eiselementar"
 msgstr "氷の精霊"
 
@@ -1496,6 +1529,9 @@ msgstr "氷狼"
 
 msgid "Elfenbrief"
 msgstr "エルフの手紙"
+
+msgid "Endlose Tiefe"
+msgstr "果てなき深淵"
 
 msgid "Entdecke %d Items (%d / %d)"
 msgstr "アイテムを%d個発見（%d / %d）"
@@ -1583,6 +1619,9 @@ msgstr "初めてのボス"
 
 msgid "Erstglut"
 msgstr "始まりの残り火"
+
+msgid "Es ist stockdunkel."
+msgstr "真っ暗だ。"
 
 msgid "Explosive Schüsse, langsamer schießen"
 msgstr "爆発する弾、連射が遅い"
@@ -2397,6 +2436,9 @@ msgstr "騎士団まるごと入る。ほぼ。"
 msgid "Hier war Gundolf. Gundolf war nicht lange hier."
 msgstr "グンドルフ参上。長くはいなかった。"
 
+msgid "Hier war ich schon. Oder hier war ich noch nie. Eins von beiden."
+msgstr "ここには前にも来た。いや、来たことがない。どっちかだ。"
+
 msgid "Hinausgeklettert!"
 msgstr "脱出成功！"
 
@@ -2496,6 +2538,9 @@ msgstr "入れといてやる。無料だ！入れる手間がな。"
 msgid "Ich warte hier. Sicher ist sicher."
 msgstr "俺はここで待ってる。用心に越したことはない。"
 
+msgid "Ich zähle die Ebenen nicht mehr. Die Ebenen zählen mich."
+msgstr "もう階は数えていない。階が俺を数えている。"
+
 msgid "Im Dungeon drückst du %s. Gluck, gluck, und zwei Herzen sind wieder da."
 msgstr "ダンジョンで %s を押す。ゴクゴク、ハートが2つ戻る。"
 
@@ -2522,6 +2567,9 @@ msgstr "安全な場所には最大%dゴールド（貯金箱に入る分だけ�
 
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "ダンジョンに金は持っていけない。下ではオレの同業者が戦利品を買う。オレとほぼ同じくらい正直なヤツさ。"
+
+msgid "In jedem Raum warten mehr Gegner."
+msgstr "どの部屋にも敵が多い。"
 
 msgid "Inventar"
 msgstr "持ち物"
@@ -2589,11 +2637,17 @@ msgstr "鬼火の沼のすべての敵を一度は倒した。"
 msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
 msgstr "ささやく草原のすべての敵を一度は倒した。"
 
+msgid "Jeder Raum gibt mehr Beute her."
+msgstr "どの部屋も戦利品が増える。"
+
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "当たるたびに敵が怯える"
 
 msgid "Jeder Treffer macht dich auf dieser Ebene stärker"
 msgstr "被弾するたびにこの階で強くなる"
+
+msgid "Jeder Treffer tut mehr weh."
+msgstr "攻撃を受けるともっと痛い。"
 
 msgid "Jeder weitere Dreh heute: %d %% von R1 zu den selteneren Stufen (höchstens %d %%)."
 msgstr "今日さらに回すたびに：R1から%d %%がよりレアな段階へ（最大%d %%）。"
@@ -3234,6 +3288,9 @@ msgstr "戦闘中は不可"
 msgid "Nichts geschieht"
 msgstr "何も起こらない"
 
+msgid "Nichts kann dich heilen."
+msgstr "何をしても回復できない。"
+
 msgid "Nimm %d Glutpakte"
 msgstr "残り火の契約を%d回結ぶ"
 
@@ -3245,6 +3302,9 @@ msgstr "残り火の契約を結ぶ"
 
 msgid "Noch ein Glutmond kreist um dich"
 msgstr "残り火の月がもう1つ回る"
+
+msgid "Noch kein Rekord"
+msgstr "まだ記録なし"
 
 msgid "Noch keine Items"
 msgstr "まだアイテムがない"
@@ -4173,6 +4233,9 @@ msgstr "魔法の何かだ。知らんよ、俺はペテ…いや、商人だか
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "指がくっつくほど冷たい。"
 
+msgid "So tief war noch keiner! Also … keiner, der's mir hinterher erzählt hat."
+msgstr "こんなに深くまで行ったやつはいない！まあ…戻って話してくれたやつは、な。"
+
 msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
 msgstr "缶の中のこの金額を自分に賭ける。依頼に失敗すると失う。"
 
@@ -4415,6 +4478,9 @@ msgstr "嵐の杖"
 
 msgid "Stärketrank"
 msgstr "力の薬"
+
+msgid "Such dir ein Loch aus. Oder das Seil nach Hause."
+msgstr "穴を選べ。それともロープで帰るか。"
 
 msgid "Such dir eins aus. Nur eins!"
 msgstr "1つ選んで。1つだけ！"
@@ -4701,6 +4767,15 @@ msgstr "下が君の倉庫だ。買った物やダンジョンから持ち帰っ
 msgid "Unten ist deine Tasche. Da kommt alles rein, was du kaufst oder aus dem Dungeon mitbringst."
 msgstr "下がお前のカバンだ。買った物やダンジョンから持ち帰った物は全部ここに入る。"
 
+msgid "Unten kannst du dich ausruhen: drei Herzen."
+msgstr "下で休める：ハート3つ。"
+
+msgid "Unten liegen zwei Schlüssel und zwei Bomben."
+msgstr "下に鍵2本と爆弾2個がある。"
+
+msgid "Unter dem Laden"
+msgstr "店の下"
+
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "ここだけの話、相棒：残り火の最後のボスが残り火のルビーを守っている。持ってきたら沼への道を教えるよ。本当さ！"
 
@@ -4922,6 +4997,9 @@ msgstr "これを読んだ者へ：「友情価格」の物は絶対に買うな
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "ここで買えばつららを一本おまけだ。俺の鼻のやつな。本当だぞ！"
+
+msgid "Wer hält eigentlich das Seil, wenn Egon schläft?"
+msgstr "エゴンが寝ている間、誰がロープを持ってるんだ？"
 
 msgid "Wer lässt es fallen"
 msgstr "落とす敵"
@@ -5294,6 +5372,9 @@ msgstr "ダンジョンの扉を開ける。ダンジョンを出ると壊れる
 
 msgid "Über dem Limit: Egon schielt auf deine Dose!"
 msgstr "上限超え：エゴンがカンを狙ってる！"
+
+msgid "Überall liegen Fallen."
+msgstr "いたるところに罠がある。"
 
 msgid "Überleben"
 msgstr "生存"

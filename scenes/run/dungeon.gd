@@ -152,6 +152,8 @@ var merchant_kind: String = ""
 var merchant_relics: Array[Dictionary] = []
 ## The rope's place in the boss room (next to the trapdoor, which stays in the middle).
 const ROPE_SPOT := Vector3(-2.6, 0, 1.6)
+## The rope home in the endless dungeon: beside the holes.
+const DEPTH_ROPE_SPOT := Vector3(-5.0, 0, -2.4)
 ## true once the boss of this floor died in its room (only then the rope may come).
 var _boss_beaten: bool = false
 ## The escape rope the player let down from the bag (null = none yet).
@@ -171,6 +173,9 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	player = the_player
 	floor_index = index
 	floor_data = Content.floor_data(index)
+	if not run.depth.is_empty():
+		floor_data = EndlessDepth.floor_data(index + 1, run.depth, index + 1 == run.start_floor)
+	run.heal_blocked = bool(floor_data.get("no_heal", false))
 	boss_appeared.connect(func(_boss: Enemy) -> void: _hits_before_boss = run.hits)
 	_rng.seed = hash(run.seed_value + index * 7919)
 	# floors.json "shop_room": false = no shop on this floor (and no room for it).
@@ -190,7 +195,7 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	effects = Node3D.new()
 	effects.name = "Effects"
 	add_child(effects)
-	if bool(floor_data.get("night", false)):
+	if bool(floor_data.get("night", false)) or bool(floor_data.get("dark", false)):
 		_darken_sky()
 	_build_sky()
 	# Quiet sounds of the place (floors.json theme "ambience").
@@ -250,6 +255,7 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	_warm_voices()
 	player.global_position = RoomBuilder.cell_center(FloorLayout.START) + Vector3(0, 0, 1.0)
 	_enter_room(FloorLayout.START)
+	_arrive_in_depth()
 	run.blue_heart_lost.connect(_on_blue_heart_lost)
 	run.revived.connect(func(_id: String) -> void: message.emit("Ein zweites Leben!"))
 	run.item_added.connect(_on_item_added)
@@ -1213,7 +1219,7 @@ func _drop_from_normal(enemy: Enemy) -> void:
 func room_drops_left(room: DungeonRoom) -> int:
 	if room.drops_left < 0:
 		var rules: Dictionary = Content.get_file("loot").get("room_budget", {})
-		room.drops_left = maxi(0, int(rules.get("drops", 1)) + int(floorf(run.stats.luck * float(rules.get("luck_extra", 0.0)))))
+		room.drops_left = maxi(0, int(rules.get("drops", 1)) + int(floorf(run.stats.luck * float(rules.get("luck_extra", 0.0))))) + int(floor_data.get("extra_drops", 0))
 	return room.drops_left
 
 
@@ -1386,16 +1392,76 @@ func roll_drop() -> String:
 	return Content.pick_weighted(drops.get("table", [["heart", 1]]), _rng)
 
 
-## true on the last floor of the dungeon.
+## The endless dungeon: the reward promised over the hole (heal, things in the start room), and on
+## a deeper start the free items for the floors left out.
+func _arrive_in_depth() -> void:
+	if run.depth.is_empty():
+		return
+	run.heal(int(floor_data.get("heal", 0)))
+	var room: DungeonRoom = rooms[FloorLayout.START]
+	var give: Dictionary = floor_data.get("give", {})
+	for kind: String in give:
+		for i in int(give[kind]):
+			drop_pickup(room, room.position + Vector3((i - 0.5) * 0.9, 0, -1.6 if kind == "key" else -2.5), kind)
+	if floor_index + 1 != run.start_floor:
+		return
+	var pool: String = String((EndlessDepth.rules().get("start", {}) as Dictionary).get("pool", "boss"))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, "gifts"])
+	for i in EndlessDepth.gifts(run.start_floor):
+		# Left and right, before and behind the ways through the doors.
+		var at := Vector3((2.6 + 1.9 * (i / 4)) * (1.0 if i % 2 == 0 else -1.0), 0, -2.4 if i % 4 < 2 else 2.4)
+		add_item_pedestal(room, at, pool, 0, rng)
+
+
+## The endless dungeon after a boss: several holes, each with a place, dangers and a reward
+## (EndlessDepth.choices), and a rope home beside them.
+func _open_depth_ways(room: DungeonRoom, base: Vector3) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, floor_index, "ways"])
+	var plans: Array[Dictionary] = EndlessDepth.choices(floor_index + 1, run.depth, rng)
+	var gap: float = float(EndlessDepth.rules().get("way_gap", 4.8))
+	for i in plans.size():
+		var plan: Dictionary = plans[i]
+		var place: Dictionary = Content.floor_data(int(plan["index"]), String(plan["from"]))
+		var hole := Trapdoor.new()
+		hole.name = "Way%d" % i
+		hole.player = player
+		hole.sign_lines = [[Language.translate(String(place.get("name", ""))), Color(1.0, 0.95, 0.85)]]
+		for line: String in EndlessDepth.danger_texts(plan):
+			hole.sign_lines.append([line, Color(1.0, 0.45, 0.4)])
+		hole.sign_lines.append([EndlessDepth.reward_text(plan), Color(1.0, 0.86, 0.35)])
+		hole.entered.connect(func() -> void:
+			run.depth = plan
+			trapdoor_entered.emit(false))
+		room.add_child(hole)
+		hole.position = base + Vector3((i - (plans.size() - 1) / 2.0) * gap, 0, 0)
+		room.trapdoor = hole
+	AudioManager.play_sound_at("rock_fall", room.position + base, effects, 0.6)
+	player.shake(0.4)
+	# The way home (RunScene climbs it like the rope from the bag), out of the ways to the doors.
+	if _escape_rope == null:
+		_escape_rope = Rope.new()
+		_escape_rope.name = "EscapeRope"
+		_escape_rope.player = player
+		_escape_rope.grabbed.connect(escape_rope_grabbed.emit)
+		room.add_child(_escape_rope)
+		_escape_rope.position = DEPTH_ROPE_SPOT
+
+
+## true on the last floor of the dungeon (the endless one has none).
 func is_last_floor() -> bool:
-	return floor_index >= Content.floors().size() - 1
+	return run.depth.is_empty() and floor_index >= Content.floors().size() - 1
 
 
 ## After a boss, at `base` (local to `room`): the way on, the boss item behind it, a heart beside
 ## it. `way_down`: a trapdoor (the golden light on the last floor); else (the boss of the last
 ## floor of a dungeon with an end boss) the portal to the Boss-Altar.
 func _boss_rewards(room: DungeonRoom, base: Vector3, way_down: bool) -> void:
-	if way_down:
+	var endless: bool = not run.depth.is_empty()
+	if endless:
+		_open_depth_ways(room, base)
+	elif way_down:
 		var trapdoor := Trapdoor.new()
 		trapdoor.final = is_last_floor()
 		trapdoor.player = player
@@ -1416,12 +1482,18 @@ func _boss_rewards(room: DungeonRoom, base: Vector3, way_down: bool) -> void:
 		var second: Pedestal = add_item_pedestal(room, base + Vector3(1.2, 0, -2.8), "boss", 0)
 		if second:
 			link_choice([first, second])
-	drop_pickup(room, room.position + base + Vector3(2.0, 0, 0), "heart")
+	for i in int(floor_data.get("boss_items", 0)):
+		add_item_pedestal(room, base + Vector3(-3.1 - 1.9 * i, 0, -2.8), "boss", 0)
+	if not String(floor_data.get("boss_chest", "")).is_empty():
+		chests.add_chest(room, String(floor_data["boss_chest"]), base + Vector3(3.0, 0, -2.8))
+	drop_pickup(room, room.position + base + Vector3(4.6 if endless else 2.0, 0, 0), "heart")
 	if room == altar or room == chasm or room == hoard or (room == nest and nest != null):
 		message.emit("Du hast den Dungeon bezwungen!")
 		return
 	extra_rooms.open_special_room()
-	if not way_down:
+	if endless:
+		message.emit("Such dir ein Loch aus. Oder das Seil nach Hause.")
+	elif not way_down:
 		message.emit("Ein Portal öffnet sich!")
 	elif is_last_floor():
 		message.emit("Du hast den Dungeon bezwungen!")
@@ -1482,6 +1554,7 @@ func _drop_coins(enemy: Enemy) -> bool:
 		return false
 	var range_of: Array = rules.get("boss_amount" if enemy.is_boss else "amount", [1, 1])
 	var count: int = _rng.randi_range(int(range_of[0]), int(range_of[-1])) + int(rules.get("per_floor", 0)) * floor_index
+	count = roundi(count * float(floor_data.get("gold_mult", 1.0)))
 	var spot: Vector3 = enemy.global_position + Vector3(_rng.randf_range(-0.4, 0.4), 0, _rng.randf_range(-0.4, 0.4))
 	return drop_loot(rooms[current_cell], spot, Bag.GOLD, count, false) != null
 

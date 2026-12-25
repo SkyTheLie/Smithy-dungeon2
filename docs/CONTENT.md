@@ -104,6 +104,12 @@ Liste `floors` der Reihe nach: `name`, `floor_texture` (32×32), `wall_texture` 
 - `start` (Egons Ort am Anfang), `locations` (Ort → `name`, `background`), `quests` (der Reihe nach: `name`, `desc`, `dungeon` = Endboss dieses Dungeons lässt den Stein fallen, `item` = Stein aus `loot.json` mit `"quest": true`, `moves_to` = Egons neuer Ort, `gold` = Belohnung). Ein Dungeon öffnet sich mit `unlock` `{"quest": "<id>"}`. Egons Sätze: `story.json` `quest_<id>_intro` und `quest_<id>_done` (aus `docs/figuren/EGON_EHRLICH.md`).
 - `money_box`: `limit` (so viel ist in der Dose sicher), `steal_all_chance`, `steal_part_chance`, `steal_part_share` [min, max].
 
+## Endlose Tiefe (`data/endless.json`)
+
+- `curve`: wie stark Gegner und Bosse je Ebene werden (`enemy_growth` 1.32 = 32 % mehr Leben je Ebene). `floor`: Größe der Ebenen. `start`: Einstiege und geschenkte Items. `second_danger_from`: ab dieser Ebene zwei Gefahren je Loch.
+- Neue Gefahr oder neuer Lohn = eine Zeile in `dangers` / `rewards` mit `text` und Wirkung (die möglichen stehen in `_dangers_info` / `_rewards_info`). Danach übersetzen.
+- Gegenden braucht man nicht einzutragen: Jede Ebene eines offenen Dungeons kann kommen.
+
 ## Egons Aufträge (`data/contracts.json`)
 
 - Allgemein: `from_day` (ab diesem Tag), `per_day` (Zettel am Tag), `gold` (Grundlohn, mal `shop_mult` des Dungeons), `stakes` (Einsätze als Vielfaches davon), `newest_chance` (so oft geht es in den neuesten offenen Dungeon).

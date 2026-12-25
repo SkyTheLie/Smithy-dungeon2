@@ -238,6 +238,12 @@ func _ready() -> void:
 		_bark("contracts_new")
 		MetaState.write_value("contracts_told", true)
 		MetaState.save_game()
+	elif MetaState.is_dungeon_open(Content.ENDLESS) and not bool(MetaState.read_value("depth_told", false)):
+		_bark("depth_new")
+		MetaState.write_value("depth_told", true)
+		MetaState.save_game()
+	elif MetaState.take_depth_news():
+		_bark("depth_record")
 	elif not MetaState.last_death_cause().is_empty():
 		_dialog.bark(death_line(MetaState.last_death_cause()))
 	elif earned >= int(_day_earned_rules().get("greedy_from", 0)) and earned > 0:

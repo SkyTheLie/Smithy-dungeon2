@@ -156,13 +156,17 @@ func _build_travel() -> Control:
 		_dungeon_pick.set_item_metadata(_dungeon_pick.item_count - 1, id)
 		if id == Content.dungeon_id():
 			_dungeon_pick.select(_dungeon_pick.item_count - 1)
+	_dungeon_pick.add_item("Endlose Tiefe (%s)" % Content.ENDLESS)
+	_dungeon_pick.set_item_metadata(_dungeon_pick.item_count - 1, Content.ENDLESS)
+	if Content.dungeon_id() == Content.ENDLESS:
+		_dungeon_pick.select(_dungeon_pick.item_count - 1)
 	row.add_child(_dungeon_pick)
 	var floor_label := Label.new()
 	floor_label.text = "Ebene"
 	row.add_child(floor_label)
 	_floor_pick = SpinBox.new()
 	_floor_pick.min_value = 1
-	_floor_pick.max_value = 9
+	_floor_pick.max_value = 50
 	_floor_pick.value = run.floor_index + 1
 	row.add_child(_floor_pick)
 	_button(row, "Hinreisen", _on_travel)
@@ -384,7 +388,7 @@ func _on_travel() -> void:
 	var id: String = String(_dungeon_pick.get_item_metadata(_dungeon_pick.selected))
 	var index: int = int(_floor_pick.value) - 1
 	Content.active_dungeon = id
-	if index >= Content.floors().size():
+	if id != Content.ENDLESS and index >= Content.floors().size():
 		_note("Dieser Dungeon hat nur %d Ebenen" % Content.floors().size())
 		return
 	close()

@@ -31,6 +31,9 @@ var _facts_label: Label
 var _desc_label: Label
 ## The enemies of the chosen dungeon (Content.dungeon_enemies).
 var _enemies: HFlowContainer
+var _enemies_title: Label
+## Endless dungeon: where to start (1, 6, 11 …).
+var _starts: HFlowContainer
 var _enter_button: Button
 ## Egon's readiness warning (show_warning), red above "Betreten"; empty = hidden.
 var _warning_label: Label
@@ -93,7 +96,12 @@ func _ready() -> void:
 	_desc_label = _label("", Color.WHITE, FONT_SIZE)
 	_desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.add_child(_desc_label)
-	details.add_child(_label(Language.translate("Gegner:"), COLOR_HINT, 10))
+	_starts = HFlowContainer.new()
+	_starts.name = "Starts"
+	_starts.add_theme_constant_override("h_separation", 4)
+	details.add_child(_starts)
+	_enemies_title = _label(Language.translate("Gegner:"), COLOR_HINT, 10)
+	details.add_child(_enemies_title)
 	_enemies = HFlowContainer.new()
 	_enemies.name = "Enemies"
 	_enemies.add_theme_constant_override("h_separation", 2)
@@ -158,8 +166,11 @@ func _build_regions() -> void:
 		_regions.remove_child(child)
 		child.queue_free()
 	var lists: Dictionary = {}
-	for id: String in open_dungeons():
-		var data: Dictionary = Content.dungeons()[id]
+	var ids: Array[String] = open_dungeons()
+	if MetaState.is_dungeon_open(Content.ENDLESS):
+		ids.append(Content.ENDLESS)
+	for id: String in ids:
+		var data: Dictionary = Content.dungeon(id)
 		var region: String = String(data.get("region", ""))
 		if not lists.has(region):
 			var tab := _button(Language.translate(region))
@@ -195,7 +206,7 @@ func _build_regions() -> void:
 
 
 func _show_dungeon() -> void:
-	var data: Dictionary = Content.dungeons().get(_selected, {})
+	var data: Dictionary = Content.dungeon(_selected) if not _selected.is_empty() else {}
 	_enter_button.disabled = data.is_empty() or not MetaState.is_dungeon_open(_selected)
 	if data.is_empty():
 		_name_label.text = ""
@@ -205,6 +216,13 @@ func _show_dungeon() -> void:
 	_name_label.text = Language.translate(String(data.get("name", _selected)))
 	_facts_label.text = Language.translate("Stufe %d · %d Ebenen") % [int(data.get("level", 1)), Content.floors(_selected).size()] \
 			+ "\n" + Language.translate("Gebiete: %s") % ", ".join(_areas())
+	var endless: bool = _selected == Content.ENDLESS
+	if endless:
+		_facts_label.text = (Language.translate("Dein Rekord: Ebene %d") % MetaState.depth_record() if MetaState.depth_record() > 0 else Language.translate("Noch kein Rekord")) \
+				+ "\n" + Language.translate("Gebiete: %s") % ", ".join(EndlessDepth.area_names())
+	_starts.visible = endless
+	_enemies_title.visible = not endless
+	_enemies.visible = not endless
 	_desc_label.text = Language.translate(String(data.get("desc", "")))
 	if not MetaState.is_dungeon_open(_selected):
 		_desc_label.text += "\n\n" + lock_text(_selected)
@@ -214,7 +232,32 @@ func _show_dungeon() -> void:
 	var contract: Dictionary = Contracts.active()
 	if String(contract.get("dungeon", "")) == _selected:
 		_desc_label.text += "\n\n" + Language.translate("Dein Auftrag: %s") % Contracts.text(contract)
-	_show_enemies()
+	if endless:
+		_show_starts()
+	else:
+		_show_enemies()
+
+
+## The endless dungeon: the floors a run can start on (EndlessDepth.starts), the chosen one pressed.
+func _show_starts() -> void:
+	for child: Node in _starts.get_children():
+		_starts.remove_child(child)
+		child.queue_free()
+	_starts.add_child(_label(Language.translate("Einstieg:"), COLOR_HINT, FONT_SIZE))
+	var group := ButtonGroup.new()
+	for start: int in EndlessDepth.starts():
+		var button := _button(str(start))
+		button.name = "Start%d" % start
+		button.toggle_mode = true
+		button.button_group = group
+		button.button_pressed = start == EndlessDepth.chosen_start()
+		button.tooltip_text = Language.translate("Ebene %d") % start
+		if EndlessDepth.gifts(start) > 0:
+			button.tooltip_text += "\n" + Language.translate("Dazu %d Items geschenkt.") % EndlessDepth.gifts(start)
+		button.pressed.connect(func() -> void:
+				MetaState.write_value("depth_start", start)
+				MetaState.save_game())
+		_starts.add_child(button)
 
 
 ## The enemies of the chosen dungeon: known ones with picture and name (tooltip), others black.

@@ -454,7 +454,32 @@ static func meets(unlock: Dictionary) -> bool:
 
 ## Dungeon `id` can be entered (its dungeons.json "unlock" is met).
 static func is_dungeon_open(id: String) -> bool:
-	return Content.dungeons().has(id) and meets((Content.dungeons()[id] as Dictionary).get("unlock", {}))
+	return (Content.dungeons().has(id) or id == Content.ENDLESS) and meets(Content.dungeon(id).get("unlock", {}))
+
+
+## Deepest floor ever reached in the endless dungeon (0 = never there).
+static func depth_record() -> int:
+	return int(read_value("depth_record", 0))
+
+
+## A run in the endless dungeon ended on floor `reached`; true (and Egon talks about it,
+## take_depth_news) if that is a new record.
+static func note_depth(reached: int) -> bool:
+	if reached <= depth_record():
+		return false
+	write_value("depth_record", reached)
+	write_value("depth_news", reached > 1)
+	save_game()
+	return true
+
+
+## true once after a new record.
+static func take_depth_news() -> bool:
+	if not bool(read_value("depth_news", false)):
+		return false
+	write_value("depth_news", false)
+	save_game()
+	return true
 
 
 ## The stash (Egon's shop, data/meta.json "stash"): a grid of pieces (ItemGrid), every piece

@@ -100,7 +100,10 @@
 	"walls_frost": ["Warme Socken von Egon: eine Socke. Für dreißig Gold.", "Wenn du das lesen kannst, ist deine Nase noch dran."],
 	"walls_vulkan": ["Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?", "Heiß. Heiß. Heiß. Ich hätte Bäcker werden sollen.", "Der Goldberg atmet. Fass nichts an.", "Sein Auge ist grün. Mehr hab ich nicht gesehen."],
 	"death_lines": {"trap": "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens.", "bomb": "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig.", "lava": "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen.", "rock": "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast.", "boss": "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel.", "enemy": "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."},
+	"walls_tiefe": ["Ich zähle die Ebenen nicht mehr. Die Ebenen zählen mich.", "Der Stein von Egon kam gerade vorbei. Er fällt immer noch.", "Wer hält eigentlich das Seil, wenn Egon schläft?", "Hier war ich schon. Oder hier war ich noch nie. Eins von beiden."],
 	"barks": {
+		"depth_new": "Da ist ein Loch unter meinem Laden, Partner. Ich hab vorgestern einen Stein reingeworfen, und er fällt noch.",
+		"depth_record": "So tief war noch keiner! Also … keiner, der's mir hinterher erzählt hat.",
 		"contracts_new": "Siehst du die Zettel, Partner? Kleine Arbeit, kleiner Obolus, und wetten darfst du auch. Ganz legal!",
 		"contract_taken": "Abgemacht, Partner! Ich drück dir die Daumen. Beide. Fast.",
 		"contract_staked": "Eine Wette! Ich setze natürlich auf dich. Also … mit deinem Gold.",

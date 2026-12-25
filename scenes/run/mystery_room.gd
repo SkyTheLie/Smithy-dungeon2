@@ -182,7 +182,7 @@ func _apply_curse(on: bool) -> void:
 		return
 	match curse:
 		"no_heal":
-			dungeon.run.heal_blocked = on
+			dungeon.run.heal_blocked = on or bool(dungeon.floor_data.get("no_heal", false))
 		"double":
 			dungeon.curse_damage_mult = 2.0 if on else 1.0
 

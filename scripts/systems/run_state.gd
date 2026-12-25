@@ -106,6 +106,10 @@ var lost_gold: int = 0
 var time: float = 0.0
 ## Hits taken on this floor (fury) and whether red hearts were lost (special room chance).
 var hits_this_floor: int = 0
+## The endless dungeon: the plan of this floor (EndlessDepth); {} = a normal dungeon.
+var depth: Dictionary = {}
+## The floor this run started on (1 = the first; deeper only in the endless dungeon).
+var start_floor: int = 1
 ## Hits in the whole run (a boss beaten without one: Dungeon).
 var hits: int = 0
 ## Egon's contract for this dungeon (null = none); note() tells it what happens.
@@ -256,6 +260,14 @@ func new_floor_record() -> bool:
 	return floor_index + 1 > best_floor_before and floor_index > 0
 
 
+## A run in the endless dungeon: starts on floor `start` with `plan`; `record` = deepest so far.
+func start_depth(plan: Dictionary, start: int, record: int) -> void:
+	depth = plan
+	start_floor = maxi(1, start)
+	floor_index = start_floor - 1
+	best_floor_before = record
+
+
 ## Fell into the lava of the Drachenhort: dead at once, whatever shields or hearts are left (an
 ## item with "extra_life" still saves the player).
 func fall_to_death() -> void:
@@ -322,6 +334,8 @@ func next_floor() -> void:
 	lost_red_this_floor = false
 	floor_index += 1
 	note_best("floor", floor_index + 1)
+	if not depth.is_empty():
+		note_best("depth", floor_index + 1)
 	note("floor", "", floor_index + 1)
 	count("floors")
 	compute_stats()

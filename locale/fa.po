@@ -342,6 +342,9 @@ msgstr "ظرف برای %s"
 msgid "Bei Egon"
 msgstr "پیش اگون"
 
+msgid "Beim Boss steht eine goldene Truhe."
+msgstr "کنار رئیس یک صندوق طلایی هست."
+
 msgid "Beim Treffer zerplatzt der Schuss in vier Funken"
 msgstr "هنگام برخورد، گلوله به چهار جرقه تبدیل می‌شود"
 
@@ -585,6 +588,9 @@ msgstr "فیروزه‌ای"
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "اون پشت راه سیاه‌چال اخگره. بعضی‌ها حتی برمی‌گردن بیرون!"
 
+msgid "Da ist ein Loch unter meinem Laden, Partner. Ich hab vorgestern einen Stein reingeworfen, und er fällt noch."
+msgstr "زیر مغازه‌ام یک چاله هست، شریک. پریروز سنگی تویش انداختم و هنوز دارد می‌افتد."
+
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "غنیمتی نیست که بتوانم از تو بخرم، رفیق. حیف، حیف."
 
@@ -657,6 +663,9 @@ msgstr "محراب این را نمی‌خواهد"
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "این؟ این را نمی‌خرم. هدیه می‌خواهمش! اِ… به‌عنوان مأموریت."
 
+msgid "Dazu %d Items geschenkt."
+msgstr "به‌علاوهٔ %d آیتم رایگان."
+
 msgid "Deckkraft"
 msgstr "شفافیت"
 
@@ -668,6 +677,9 @@ msgstr "سفارش تو: %s"
 
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "طلای تو. در خانه داخل قوطی امن است؛ در سیاه‌چال با مرگ از دست می‌رود، مگر در خانه‌ی امن."
+
+msgid "Dein Rekord: Ebene %d"
+msgstr "رکورد تو: طبقهٔ %d"
 
 msgid "Dein Relikt hat den Geist aufgegeben. Passiert. Ich hätte da zufällig ein neues… Freundschaftspreis!"
 msgstr "یادگارت جان داد. پیش میاد. اتفاقاً یه دونه‌ی نو دارم… قیمت دوستانه!"
@@ -729,6 +741,9 @@ msgstr "نوار بالای اهرم نشان می‌دهد چه چیزی ممک
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "رئیس یکی داشت، می‌دانم! اگر پیدا کردی برایم بیاور. منتظرم. بی‌صبرانه."
 
+msgid "Der Boss lässt ein Item mehr da."
+msgstr "رئیس یک آیتم بیشتر به جا می‌گذارد."
+
 msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
 msgstr "غول مرحله، ها؟ دفعه بعد شکستش می‌دهی. یا اول یک چیز درست‌وحسابی می‌خری. مثلاً از من."
 
@@ -789,6 +804,9 @@ msgstr "سنگ در انبار توست!"
 msgid "Der Stein nimmt dein Opfer an"
 msgstr "سنگ قربانی تو را می‌پذیرد"
 
+msgid "Der Stein von Egon kam gerade vorbei. Er fällt immer noch."
+msgstr "سنگ اگون همین الان از اینجا رد شد. هنوز دارد می‌افتد."
+
 msgid "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon."
 msgstr "اژدهای آتشفشان در گلوگاه آتش قلبی از اخگر دارد. آن را برای اگون بیاور."
 
@@ -830,6 +848,15 @@ msgstr "مشعل‌ها دوباره شعله‌ور می‌شوند."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "اندازه‌ی پنجره فقط در حالت پنجره‌ای اعمال می‌شود."
+
+msgid "Die Gegner halten viel mehr aus."
+msgstr "دشمن‌ها خیلی بیشتر دوام می‌آورند."
+
+msgid "Die Gegner sind schneller."
+msgstr "دشمن‌ها سریع‌ترند."
+
+msgid "Die Gegner tragen dreimal so viel Gold."
+msgstr "دشمن‌ها سه برابر طلا دارند."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "پشه‌های اینجا فقط آدم‌های درستکار را نیش می‌زنند. دیدی؟ مرا به حال… *شَپ* …خودم می‌گذارند."
@@ -1254,6 +1281,9 @@ msgstr "یک دوره‌گرد! یک آیتم و آذوقه می‌فروشد."
 msgid "Ein Licht für Egon"
 msgstr "نوری برای اگون"
 
+msgid "Ein Loch ohne Boden. Nach jedem Boss suchst du dir aus, wohin du fällst, oder du kletterst am Seil nach Hause. Egon hält es fest. Sagt er."
+msgstr "چاله‌ای بی‌انتها. بعد از هر رئیس انتخاب می‌کنی کجا بیفتی، یا از طناب به خانه برمی‌گردی. اگون آن را نگه داشته. خودش می‌گوید."
+
 msgid "Ein Mysterium! Die Fackeln erlöschen …"
 msgstr "یک راز! مشعل‌ها خاموش می‌شوند…"
 
@@ -1428,6 +1458,9 @@ msgstr "شرط:"
 msgid "Einstellungen"
 msgstr "تنظیمات"
 
+msgid "Einstieg:"
+msgstr "شروع از:"
+
 msgid "Eiselementar"
 msgstr "عنصر یخ"
 
@@ -1496,6 +1529,9 @@ msgstr "گرگ یخی"
 
 msgid "Elfenbrief"
 msgstr "نامه الف"
+
+msgid "Endlose Tiefe"
+msgstr "ژرفای بی‌پایان"
 
 msgid "Entdecke %d Items (%d / %d)"
 msgstr "%d آیتم کشف کن (%d / %d)"
@@ -1583,6 +1619,9 @@ msgstr "اولین رئیس"
 
 msgid "Erstglut"
 msgstr "نخستین اخگر"
+
+msgid "Es ist stockdunkel."
+msgstr "همه‌جا تاریک تاریک است."
 
 msgid "Explosive Schüsse, langsamer schießen"
 msgstr "تیرهای انفجاری، شلیک کندتر"
@@ -2397,6 +2436,9 @@ msgstr "یک گروه کامل شوالیه اینجا جا می‌شود. تق�
 msgid "Hier war Gundolf. Gundolf war nicht lange hier."
 msgstr "گوندولف اینجا بود. گوندولف زیاد اینجا نماند."
 
+msgid "Hier war ich schon. Oder hier war ich noch nie. Eins von beiden."
+msgstr "قبلاً اینجا بوده‌ام. یا هیچ‌وقت اینجا نبوده‌ام. یکی از این دو."
+
 msgid "Hinausgeklettert!"
 msgstr "بیرون آمدی!"
 
@@ -2496,6 +2538,9 @@ msgstr "من برایت می‌گذارمش. مجانی! منظورم گذاشت
 msgid "Ich warte hier. Sicher ist sicher."
 msgstr "من همین‌جا منتظر می‌مانم. احتیاط شرط عقل است."
 
+msgid "Ich zähle die Ebenen nicht mehr. Die Ebenen zählen mich."
+msgstr "دیگر طبقه‌ها را نمی‌شمارم. طبقه‌ها مرا می‌شمارند."
+
 msgid "Im Dungeon drückst du %s. Gluck, gluck, und zwei Herzen sind wieder da."
 msgstr "در سیاه‌چال %s را فشار می‌دهی. قلپ، قلپ، و دو قلب برمی‌گردد."
 
@@ -2522,6 +2567,9 @@ msgstr "حداکثر %d طلا در جای امن (به اندازه گنجای�
 
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "به سیاه‌چال طلا نمی‌بری. آن پایین همکارم غنیمتت را می‌خرد، تقریباً به صداقت من."
+
+msgid "In jedem Raum warten mehr Gegner."
+msgstr "در هر اتاق دشمن‌های بیشتری منتظرند."
 
 msgid "Inventar"
 msgstr "کوله‌پشتی"
@@ -2589,11 +2637,17 @@ msgstr "هر دشمن مرداب ارواح سرگردان را دست‌کم ی
 msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
 msgstr "هر دشمن چمنزار نجواگر را دست‌کم یک بار شکست دادی."
 
+msgid "Jeder Raum gibt mehr Beute her."
+msgstr "هر اتاق غنیمت بیشتری می‌دهد."
+
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "هر ضربه دشمنان را می‌ترساند"
 
 msgid "Jeder Treffer macht dich auf dieser Ebene stärker"
 msgstr "هر ضربه‌ای که می‌خوری تو را در این طبقه قوی‌تر می‌کند"
+
+msgid "Jeder Treffer tut mehr weh."
+msgstr "هر ضربه دردناک‌تر است."
 
 msgid "Jeder weitere Dreh heute: %d %% von R1 zu den selteneren Stufen (höchstens %d %%)."
 msgstr "هر چرخش بیشتر امروز: %d %% از R1 به سطح‌های کمیاب‌تر (حداکثر %d %%)."
@@ -3234,6 +3288,9 @@ msgstr "نه در حین نبرد"
 msgid "Nichts geschieht"
 msgstr "اتفاقی نمی‌افتد"
 
+msgid "Nichts kann dich heilen."
+msgstr "هیچ‌چیز نمی‌تواند درمانت کند."
+
 msgid "Nimm %d Glutpakte"
 msgstr "%d پیمان اخگر ببند"
 
@@ -3245,6 +3302,9 @@ msgstr "یک پیمان اخگر ببند"
 
 msgid "Noch ein Glutmond kreist um dich"
 msgstr "یک ماه اخگر دیگر دورت می‌چرخد"
+
+msgid "Noch kein Rekord"
+msgstr "هنوز رکوردی نیست"
 
 msgid "Noch keine Items"
 msgstr "هنوز آیتمی نداری"
@@ -4173,6 +4233,9 @@ msgstr "یک چیز جادویی. نمی‌دانم، من یک کلاه‌بر�
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "آن‌قدر سرد که انگشت‌ها به آن می‌چسبند."
 
+msgid "So tief war noch keiner! Also … keiner, der's mir hinterher erzählt hat."
+msgstr "تا حالا هیچ‌کس این‌قدر پایین نرفته! یعنی … هیچ‌کس که بعدش برایم تعریف کرده باشد."
+
 msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
 msgstr "این مقدار طلا از قوطی را روی خودت شرط می‌بندی. اگر سفارش خراب شود، از دست می‌رود."
 
@@ -4415,6 +4478,9 @@ msgstr "عصای طوفان"
 
 msgid "Stärketrank"
 msgstr "معجون قدرت"
+
+msgid "Such dir ein Loch aus. Oder das Seil nach Hause."
+msgstr "یک چاله انتخاب کن. یا طنابِ خانه را."
 
 msgid "Such dir eins aus. Nur eins!"
 msgstr "یکی را انتخاب کن. فقط یکی!"
@@ -4701,6 +4767,15 @@ msgstr "پایین انبار توست. هرچه بخری یا از سیاه‌�
 msgid "Unten ist deine Tasche. Da kommt alles rein, was du kaufst oder aus dem Dungeon mitbringst."
 msgstr "پایین کیف توئه. هرچی بخری یا از سیاه‌چال بیاری میره اون تو."
 
+msgid "Unten kannst du dich ausruhen: drei Herzen."
+msgstr "آن پایین می‌توانی استراحت کنی: سه قلب."
+
+msgid "Unten liegen zwei Schlüssel und zwei Bomben."
+msgstr "آن پایین دو کلید و دو بمب هست."
+
+msgid "Unter dem Laden"
+msgstr "زیر مغازه"
+
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "بین خودمان باشد، رفیق: غول آخر اخگر از یک یاقوت اخگر نگهبانی می‌کند. برایم بیاورش تا راه مرداب را نشانت بدهم. راست می‌گویم!"
 
@@ -4922,6 +4997,9 @@ msgstr "هر کس این را می‌خواند: هرگز چیزی را با ق�
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "هر کی اینجا بخره یه قندیل یخ مجانی می‌گیره. همونی که از دماغم آویزونه. راست می‌گم!"
+
+msgid "Wer hält eigentlich das Seil, wenn Egon schläft?"
+msgstr "وقتی اگون خواب است، چه کسی طناب را نگه می‌دارد؟"
 
 msgid "Wer lässt es fallen"
 msgstr "چه کسی می‌اندازد"
@@ -5294,6 +5372,9 @@ msgstr "دری را در سیاه‌چال باز می‌کند. به محض خ�
 
 msgid "Über dem Limit: Egon schielt auf deine Dose!"
 msgstr "بیش از حد: اگون به قوطی‌ات چشم دوخته!"
+
+msgid "Überall liegen Fallen."
+msgstr "همه‌جا تله هست."
 
 msgid "Überleben"
 msgstr "بقا"

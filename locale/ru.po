@@ -342,6 +342,9 @@ msgstr "Хранилище для: %s"
 msgid "Bei Egon"
 msgstr "У Эгона"
 
+msgid "Beim Boss steht eine goldene Truhe."
+msgstr "Рядом с боссом стоит золотой сундук."
+
 msgid "Beim Treffer zerplatzt der Schuss in vier Funken"
 msgstr "При попадании снаряд распадается на четыре искры"
 
@@ -585,6 +588,9 @@ msgstr "Голубой"
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "Вон там вход в Подземелье углей. Некоторые даже возвращаются!"
 
+msgid "Da ist ein Loch unter meinem Laden, Partner. Ich hab vorgestern einen Stein reingeworfen, und er fällt noch."
+msgstr "Под моей лавкой дыра, партнёр. Позавчера я бросил туда камень, и он всё ещё падает."
+
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "Тут нет добычи, которую я мог бы купить, партнёр. Увы, увы."
 
@@ -657,6 +663,9 @@ msgstr "Алтарь этого не хочет"
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "Это? Это я не покупаю. Это я хочу в подарок! Э… как задание."
 
+msgid "Dazu %d Items geschenkt."
+msgstr "И ещё %d предмета в подарок."
+
 msgid "Deckkraft"
 msgstr "Непрозрачность"
 
@@ -668,6 +677,9 @@ msgstr "Твой заказ: %s"
 
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "Твоё золото. Дома — в банке в безопасности; в подземелье при смерти пропадает, кроме надёжной ячейки."
+
+msgid "Dein Rekord: Ebene %d"
+msgstr "Твой рекорд: этаж %d"
 
 msgid "Dein Relikt hat den Geist aufgegeben. Passiert. Ich hätte da zufällig ein neues… Freundschaftspreis!"
 msgstr "Твоя реликвия приказала долго жить. Бывает. У меня случайно есть новая… цена для друзей!"
@@ -729,6 +741,9 @@ msgstr "Полоска над рычагом показывает, что мож
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "У босса он был, я знаю! Принеси, если найдёшь. Я подожду. С нетерпением."
 
+msgid "Der Boss lässt ein Item mehr da."
+msgstr "Босс оставит на один предмет больше."
+
 msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
 msgstr "Босс, да? В следующий раз ты его побьёшь. Или сначала купишь что-нибудь приличное. У меня, например."
 
@@ -789,6 +804,9 @@ msgstr "Камень лежит на твоём складе!"
 msgid "Der Stein nimmt dein Opfer an"
 msgstr "Камень принимает твою жертву"
 
+msgid "Der Stein von Egon kam gerade vorbei. Er fällt immer noch."
+msgstr "Только что мимо пролетел камень Эгона. Он всё ещё падает."
+
 msgid "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon."
 msgstr "У вулканического дракона в Огненной пасти сердце из углей. Принеси его Эгону."
 
@@ -830,6 +848,15 @@ msgstr "Факелы снова вспыхивают."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "Размер окна действует только в оконном режиме."
+
+msgid "Die Gegner halten viel mehr aus."
+msgstr "Враги намного живучее."
+
+msgid "Die Gegner sind schneller."
+msgstr "Враги быстрее."
+
+msgid "Die Gegner tragen dreimal so viel Gold."
+msgstr "У врагов втрое больше золота."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "Комары тут кусают только честных. Видишь? Меня они не тро… *шлёп* …трогают."
@@ -1254,6 +1281,9 @@ msgstr "Лавочник! Продаёт предмет и припасы."
 msgid "Ein Licht für Egon"
 msgstr "Огонёк для Эгона"
 
+msgid "Ein Loch ohne Boden. Nach jedem Boss suchst du dir aus, wohin du fällst, oder du kletterst am Seil nach Hause. Egon hält es fest. Sagt er."
+msgstr "Дыра без дна. После каждого босса ты выбираешь, куда падать, или лезешь домой по верёвке. Эгон её держит. Так он говорит."
+
 msgid "Ein Mysterium! Die Fackeln erlöschen …"
 msgstr "Тайна! Факелы гаснут…"
 
@@ -1428,6 +1458,9 @@ msgstr "Ставка:"
 msgid "Einstellungen"
 msgstr "Настройки"
 
+msgid "Einstieg:"
+msgstr "Начать с:"
+
 msgid "Eiselementar"
 msgstr "Ледяной элементаль"
 
@@ -1496,6 +1529,9 @@ msgstr "Ледяной волк"
 
 msgid "Elfenbrief"
 msgstr "Эльфийское письмо"
+
+msgid "Endlose Tiefe"
+msgstr "Бесконечная глубина"
 
 msgid "Entdecke %d Items (%d / %d)"
 msgstr "Найди %d предметов (%d / %d)"
@@ -1583,6 +1619,9 @@ msgstr "Первый босс"
 
 msgid "Erstglut"
 msgstr "Первый жар"
+
+msgid "Es ist stockdunkel."
+msgstr "Темно, хоть глаз выколи."
 
 msgid "Explosive Schüsse, langsamer schießen"
 msgstr "Взрывные выстрелы, стрельба медленнее"
@@ -2397,6 +2436,9 @@ msgstr "Сюда влезет целая рота рыцарей. Почти."
 msgid "Hier war Gundolf. Gundolf war nicht lange hier."
 msgstr "Здесь был Гундольф. Недолго."
 
+msgid "Hier war ich schon. Oder hier war ich noch nie. Eins von beiden."
+msgstr "Я здесь уже был. Или я здесь никогда не был. Одно из двух."
+
 msgid "Hinausgeklettert!"
 msgstr "Выбрался!"
 
@@ -2496,6 +2538,9 @@ msgstr "Я её положу. Бесплатно! В смысле, положи�
 msgid "Ich warte hier. Sicher ist sicher."
 msgstr "Я подожду здесь. Береженого бог бережёт."
 
+msgid "Ich zähle die Ebenen nicht mehr. Die Ebenen zählen mich."
+msgstr "Я больше не считаю этажи. Этажи считают меня."
+
 msgid "Im Dungeon drückst du %s. Gluck, gluck, und zwei Herzen sind wieder da."
 msgstr "В подземелье жмёшь %s. Буль-буль — и два сердца снова на месте."
 
@@ -2522,6 +2567,9 @@ msgstr "В надёжном месте не больше %d золота (ско
 
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "В подземелье золото не берёшь. Внизу мой коллега купит у тебя добычу, почти такой же честный, как я."
+
+msgid "In jedem Raum warten mehr Gegner."
+msgstr "В каждой комнате ждёт больше врагов."
 
 msgid "Inventar"
 msgstr "Инвентарь"
@@ -2589,11 +2637,17 @@ msgstr "Каждый враг Болота огоньков побеждён х�
 msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
 msgstr "Каждый враг Шепчущего луга побеждён хотя бы раз."
 
+msgid "Jeder Raum gibt mehr Beute her."
+msgstr "Каждая комната даёт больше добычи."
+
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "Каждый удар пугает врагов"
 
 msgid "Jeder Treffer macht dich auf dieser Ebene stärker"
 msgstr "Каждый полученный удар усиливает тебя на этом уровне"
+
+msgid "Jeder Treffer tut mehr weh."
+msgstr "Каждый удар больнее."
 
 msgid "Jeder weitere Dreh heute: %d %% von R1 zu den selteneren Stufen (höchstens %d %%)."
 msgstr "Каждый следующий поворот сегодня: %d %% от R1 к более редким уровням (не больше %d %%)."
@@ -3234,6 +3288,9 @@ msgstr "Не во время боя"
 msgid "Nichts geschieht"
 msgstr "Ничего не происходит"
 
+msgid "Nichts kann dich heilen."
+msgstr "Ничто не может тебя исцелить."
+
 msgid "Nimm %d Glutpakte"
 msgstr "Заключи %d пактов углей"
 
@@ -3245,6 +3302,9 @@ msgstr "Заключи пакт углей"
 
 msgid "Noch ein Glutmond kreist um dich"
 msgstr "Ещё одна угольная луна кружит вокруг"
+
+msgid "Noch kein Rekord"
+msgstr "Рекорда пока нет"
 
 msgid "Noch keine Items"
 msgstr "Пока нет предметов"
@@ -4173,6 +4233,9 @@ msgstr "Какая-то магия. Понятия не имею, я же жу�
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "Такой холодный, что пальцы прилипают."
 
+msgid "So tief war noch keiner! Also … keiner, der's mir hinterher erzählt hat."
+msgstr "Так глубоко ещё никто не забирался! Ну … никто, кто потом об этом рассказал."
+
 msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
 msgstr "Столько золота из банки ты ставишь на себя. Провалишь заказ — оно пропало."
 
@@ -4415,6 +4478,9 @@ msgstr "Посох бури"
 
 msgid "Stärketrank"
 msgstr "Зелье силы"
+
+msgid "Such dir ein Loch aus. Oder das Seil nach Hause."
+msgstr "Выбери дыру. Или верёвку домой."
 
 msgid "Such dir eins aus. Nur eins!"
 msgstr "Выбери один. Только один!"
@@ -4701,6 +4767,15 @@ msgstr "Внизу твой склад. Туда попадает всё, что
 msgid "Unten ist deine Tasche. Da kommt alles rein, was du kaufst oder aus dem Dungeon mitbringst."
 msgstr "Внизу твоя сумка. Туда попадает всё, что купишь или принесёшь из подземелья."
 
+msgid "Unten kannst du dich ausruhen: drei Herzen."
+msgstr "Внизу можно отдохнуть: три сердца."
+
+msgid "Unten liegen zwei Schlüssel und zwei Bomben."
+msgstr "Внизу лежат два ключа и две бомбы."
+
+msgid "Unter dem Laden"
+msgstr "Под лавкой"
+
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Между нами, партнёр: финальный босс углей хранит угольный рубин. Принеси его мне, и я покажу дорогу к болоту. Честно!"
 
@@ -4922,6 +4997,9 @@ msgstr "Кто это читает: никогда не покупай ниче�
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "Кто тут купит — получит сосульку даром. С моего носа. Честно!"
+
+msgid "Wer hält eigentlich das Seil, wenn Egon schläft?"
+msgstr "А кто держит верёвку, когда Эгон спит?"
 
 msgid "Wer lässt es fallen"
 msgstr "Кто роняет"
@@ -5294,6 +5372,9 @@ msgstr "Открывает дверь в подземелье. Ломается,
 
 msgid "Über dem Limit: Egon schielt auf deine Dose!"
 msgstr "Сверх лимита: Эгон косится на твою банку!"
+
+msgid "Überall liegen Fallen."
+msgstr "Повсюду ловушки."
 
 msgid "Überleben"
 msgstr "Выживание"

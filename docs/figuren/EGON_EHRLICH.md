@@ -53,6 +53,8 @@
 
 15. **Die Zettel (2026-12-25, `story.json` `barks` `contract*`):** Ab dem dritten Tag hängen bei Egon jeden Tag drei Aufträge. Er nennt es „kleine Arbeit, kleiner Obolus“ und nimmt Wetten an, „ganz legal“. Er setzt angeblich immer auf den Spieler, „mit deinem Gold“. Gewinnt der Spieler, ist er kurz fassungslos und tut dann, als hätte er es gewusst. Verlorene Einsätze „haben's jetzt gut“ bei ihm.
 
+16. **Das Loch (2026-12-25, `barks.depth_*`):** Unter Egons Laden ist ein Loch ohne Boden (die Endlose Tiefe). Er hat einen Stein hineingeworfen, der noch immer fällt. Das Loch ist an jedem Ort da, an den er mit seinem Laden zieht; darüber redet er nicht gern. Er hält das Seil, an dem der Spieler heimklettert. Sagt er.
+
 ## Was andere über Egon schreiben (Wand-Schriften im Dungeon)
 
 Frühere Abenteurer kratzen Sätze an die Wände (`data/story.json` `walls`, `walls_<dungeon>`). Sie zeigen Egon von außen: Seine Kunden kommen selten gut weg, er selbst nie schlecht genug, um aufzuhören.

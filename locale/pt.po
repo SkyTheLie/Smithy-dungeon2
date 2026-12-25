@@ -342,6 +342,9 @@ msgstr "Recipiente para %s"
 msgid "Bei Egon"
 msgstr "No Egon"
 
+msgid "Beim Boss steht eine goldene Truhe."
+msgstr "Há um baú dourado junto ao chefe."
+
 msgid "Beim Treffer zerplatzt der Schuss in vier Funken"
 msgstr "Ao acertar, o tiro explode em quatro faíscas"
 
@@ -585,6 +588,9 @@ msgstr "Ciano"
 msgid "Da hinten geht's in den Dungeon der Glut. Manche kommen sogar wieder raus!"
 msgstr "Ali atrás fica a entrada da Masmorra das Brasas. Alguns até saem de volta!"
 
+msgid "Da ist ein Loch unter meinem Laden, Partner. Ich hab vorgestern einen Stein reingeworfen, und er fällt noch."
+msgstr "Há um buraco debaixo da minha loja, parceiro. Joguei uma pedra anteontem, e ela ainda está caindo."
+
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "Não há saque que eu possa comprar de você, parceiro. Que pena, que pena."
 
@@ -657,6 +663,9 @@ msgstr "O altar não quer isso"
 msgid "Das? Das kauf ich nicht. Das will ich geschenkt! Äh … als Quest."
 msgstr "Isso? Não compro. Quero de presente! Ah… como missão."
 
+msgid "Dazu %d Items geschenkt."
+msgstr "Mais %d itens grátis."
+
 msgid "Deckkraft"
 msgstr "Opacidade"
 
@@ -668,6 +677,9 @@ msgstr "Seu contrato: %s"
 
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "Seu ouro. Em casa, seguro na lata; na masmorra se perde ao morrer, exceto no espaço seguro."
+
+msgid "Dein Rekord: Ebene %d"
+msgstr "Seu recorde: andar %d"
 
 msgid "Dein Relikt hat den Geist aufgegeben. Passiert. Ich hätte da zufällig ein neues… Freundschaftspreis!"
 msgstr "Sua relíquia bateu as botas. Acontece. Por acaso eu tenho uma nova… preço de amigo!"
@@ -729,6 +741,9 @@ msgstr "A barra acima da alavanca mostra o que pode vir: cinza é comum, verde s
 msgid "Der Boss hatte einen, ich weiß es! Bring ihn mir, wenn du einen findest. Ich warte. Ungeduldig."
 msgstr "O chefe tinha um, eu sei! Traga para mim se achar um. Eu espero. Impaciente."
 
+msgid "Der Boss lässt ein Item mehr da."
+msgstr "O chefe deixa um item a mais."
+
 msgid "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel."
 msgstr "O chefe, hein? Da próxima vez você o vence. Ou compra antes algo decente. Comigo, por exemplo."
 
@@ -789,6 +804,9 @@ msgstr "A pedra está no seu depósito!"
 msgid "Der Stein nimmt dein Opfer an"
 msgstr "A pedra aceita seu sacrifício"
 
+msgid "Der Stein von Egon kam gerade vorbei. Er fällt immer noch."
+msgstr "A pedra do Egon acabou de passar. Ainda está caindo."
+
 msgid "Der Vulkandrache im Glutschlund hat ein Herz aus Glut. Bring es Egon."
 msgstr "O dragão vulcânico da Goela Ardente tem um coração de brasa. Leve a Egon."
 
@@ -830,6 +848,15 @@ msgstr "As tochas voltam a arder."
 
 msgid "Die Fenstergröße gilt nur im Fenster-Modus."
 msgstr "O tamanho da janela só vale no modo janela."
+
+msgid "Die Gegner halten viel mehr aus."
+msgstr "Os inimigos aguentam muito mais."
+
+msgid "Die Gegner sind schneller."
+msgstr "Os inimigos são mais rápidos."
+
+msgid "Die Gegner tragen dreimal so viel Gold."
+msgstr "Os inimigos carregam três vezes mais ouro."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "Aqui os mosquitos só picam gente honesta. Viu? Comigo eles me deixam em pa… *plaft* …paz."
@@ -1254,6 +1281,9 @@ msgstr "Um mascate! Ele vende um item e suprimentos."
 msgid "Ein Licht für Egon"
 msgstr "Uma luz para Egon"
 
+msgid "Ein Loch ohne Boden. Nach jedem Boss suchst du dir aus, wohin du fällst, oder du kletterst am Seil nach Hause. Egon hält es fest. Sagt er."
+msgstr "Um buraco sem fundo. Depois de cada chefe você escolhe onde cair, ou sobe pela corda para casa. O Egon está segurando. Diz ele."
+
 msgid "Ein Mysterium! Die Fackeln erlöschen …"
 msgstr "Um mistério! As tochas se apagam…"
 
@@ -1428,6 +1458,9 @@ msgstr "Aposta:"
 msgid "Einstellungen"
 msgstr "Configurações"
 
+msgid "Einstieg:"
+msgstr "Começar em:"
+
 msgid "Eiselementar"
 msgstr "Elemental de gelo"
 
@@ -1496,6 +1529,9 @@ msgstr "Lobo do gelo"
 
 msgid "Elfenbrief"
 msgstr "Carta élfica"
+
+msgid "Endlose Tiefe"
+msgstr "Profundeza sem fim"
 
 msgid "Entdecke %d Items (%d / %d)"
 msgstr "Descubra %d itens (%d / %d)"
@@ -1583,6 +1619,9 @@ msgstr "Primeiro chefe"
 
 msgid "Erstglut"
 msgstr "Brasa primeira"
+
+msgid "Es ist stockdunkel."
+msgstr "Está escuro como breu."
 
 msgid "Explosive Schüsse, langsamer schießen"
 msgstr "Tiros explosivos, atira mais devagar"
@@ -2397,6 +2436,9 @@ msgstr "Cabe uma companhia inteira de cavaleiros aqui. Quase."
 msgid "Hier war Gundolf. Gundolf war nicht lange hier."
 msgstr "O Gundolf esteve aqui. O Gundolf não ficou muito tempo."
 
+msgid "Hier war ich schon. Oder hier war ich noch nie. Eins von beiden."
+msgstr "Já estive aqui. Ou nunca estive aqui. Uma das duas."
+
 msgid "Hinausgeklettert!"
 msgstr "Escalou para fora!"
 
@@ -2496,6 +2538,9 @@ msgstr "Eu coloco para você. De graça! O colocar, quero dizer."
 msgid "Ich warte hier. Sicher ist sicher."
 msgstr "Eu espero aqui. Melhor prevenir."
 
+msgid "Ich zähle die Ebenen nicht mehr. Die Ebenen zählen mich."
+msgstr "Não conto mais os andares. Os andares me contam."
+
 msgid "Im Dungeon drückst du %s. Gluck, gluck, und zwei Herzen sind wieder da."
 msgstr "Na masmorra você aperta %s. Glub, glub, e dois corações voltam."
 
@@ -2522,6 +2567,9 @@ msgstr "No máximo %d de ouro no lugar seguro (o que cabe no seu cofrinho)"
 
 msgid "In den Dungeon nimmst du kein Gold mit. Unten kauft dir mein Kollege Beute ab, fast so ehrlich wie ich."
 msgstr "Você não leva ouro para a masmorra. Lá embaixo meu colega compra seu espólio, quase tão honesto quanto eu."
+
+msgid "In jedem Raum warten mehr Gegner."
+msgstr "Mais inimigos esperam em cada sala."
 
 msgid "Inventar"
 msgstr "Inventário"
@@ -2589,11 +2637,17 @@ msgstr "Derrotou cada inimigo do Pântano dos Fogos-fátuos pelo menos uma vez."
 msgid "Jeden Gegner in der Wispernden Wiese mindestens einmal besiegt."
 msgstr "Derrotou cada inimigo do Prado Sussurrante pelo menos uma vez."
 
+msgid "Jeder Raum gibt mehr Beute her."
+msgstr "Cada sala dá mais saque."
+
 msgid "Jeder Treffer jagt Gegnern Angst ein"
 msgstr "Cada golpe assusta os inimigos"
 
 msgid "Jeder Treffer macht dich auf dieser Ebene stärker"
 msgstr "Cada golpe recebido te deixa mais forte neste andar"
+
+msgid "Jeder Treffer tut mehr weh."
+msgstr "Cada golpe dói mais."
 
 msgid "Jeder weitere Dreh heute: %d %% von R1 zu den selteneren Stufen (höchstens %d %%)."
 msgstr "Cada giro a mais hoje: %d %% de R1 vai para os níveis mais raros (no máximo %d %%)."
@@ -3234,6 +3288,9 @@ msgstr "Não durante um combate"
 msgid "Nichts geschieht"
 msgstr "Nada acontece"
 
+msgid "Nichts kann dich heilen."
+msgstr "Nada pode curar você."
+
 msgid "Nimm %d Glutpakte"
 msgstr "Aceite %d pactos de brasa"
 
@@ -3245,6 +3302,9 @@ msgstr "Aceite um pacto de brasa"
 
 msgid "Noch ein Glutmond kreist um dich"
 msgstr "Mais uma lua de brasa gira ao seu redor"
+
+msgid "Noch kein Rekord"
+msgstr "Ainda sem recorde"
 
 msgid "Noch keine Items"
 msgstr "Ainda sem itens"
@@ -4173,6 +4233,9 @@ msgstr "Coisa de magia. Sei lá, eu sou um vigar… é, um vendedor!"
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "Tão frio que os dedos grudam."
 
+msgid "So tief war noch keiner! Also … keiner, der's mir hinterher erzählt hat."
+msgstr "Ninguém nunca foi tão fundo! Bem … ninguém que me contasse depois."
+
 msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
 msgstr "Você aposta em si essa quantia de ouro da lata. Se falhar no contrato, ela some."
 
@@ -4415,6 +4478,9 @@ msgstr "Cajado da tempestade"
 
 msgid "Stärketrank"
 msgstr "Poção de força"
+
+msgid "Such dir ein Loch aus. Oder das Seil nach Hause."
+msgstr "Escolha um buraco. Ou a corda para casa."
 
 msgid "Such dir eins aus. Nur eins!"
 msgstr "Escolha um. Só um!"
@@ -4701,6 +4767,15 @@ msgstr "Embaixo fica o seu depósito. Tudo o que você compra ou traz da masmorr
 msgid "Unten ist deine Tasche. Da kommt alles rein, was du kaufst oder aus dem Dungeon mitbringst."
 msgstr "Embaixo fica a sua bolsa. Tudo o que você compra ou traz da masmorra vai pra lá."
 
+msgid "Unten kannst du dich ausruhen: drei Herzen."
+msgstr "Lá embaixo você pode descansar: três corações."
+
+msgid "Unten liegen zwei Schlüssel und zwei Bomben."
+msgstr "Lá embaixo há duas chaves e duas bombas."
+
+msgid "Unter dem Laden"
+msgstr "Debaixo da loja"
+
 msgid "Unter uns, Partner: Der Endboss der Glut hütet einen Glutrubin. Bring ihn mir, und ich zeig dir den Weg ins Moor. Ehrlich!"
 msgstr "Cá entre nós, parceiro: o chefe final das brasas guarda um rubi de brasa. Traga para mim e eu te mostro o caminho do pântano. Sério!"
 
@@ -4922,6 +4997,9 @@ msgstr "Quem ler isto: nunca compre nada a preço de amigo!"
 
 msgid "Wer hier kauft, kriegt einen Eiszapfen gratis. Der von meiner Nase. Ehrlich!"
 msgstr "Quem compra aqui ganha um pingente de gelo grátis. O do meu nariz. Sério!"
+
+msgid "Wer hält eigentlich das Seil, wenn Egon schläft?"
+msgstr "Quem segura a corda quando o Egon dorme?"
 
 msgid "Wer lässt es fallen"
 msgstr "Quem deixa cair"
@@ -5294,6 +5372,9 @@ msgstr "Abre uma porta na masmorra. Quebra assim que você sai da masmorra."
 
 msgid "Über dem Limit: Egon schielt auf deine Dose!"
 msgstr "Acima do limite: o Egon está de olho na sua lata!"
+
+msgid "Überall liegen Fallen."
+msgstr "Há armadilhas por toda parte."
 
 msgid "Überleben"
 msgstr "Sobrevivência"

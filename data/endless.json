@@ -1,0 +1,43 @@
+{
+	"_info": "Endlose Tiefe (EndlessDepth, scripts/systems/endless_depth.gd): ein Dungeon ohne letzte Ebene. dungeon = Eintrag auf Egons Brett wie in dungeons.json. Jede Ebene ist eine Ebene aus einem offenen Dungeon (floors.json, nur Aussehen, Gegner, Bosse, Fallen); wie stark sie ist, kommt nur aus der Tiefe (curve). Nach jedem Boss gehen ways Löcher auf, jedes mit Gegend, Gefahr (dangers) und Lohn (rewards) für die nächste Ebene, daneben hängt ein Seil nach Hause.",
+	"dungeon": {
+		"name": "Endlose Tiefe",
+		"region": "Unter dem Laden",
+		"desc": "Ein Loch ohne Boden. Nach jedem Boss suchst du dir aus, wohin du fällst, oder du kletterst am Seil nach Hause. Egon hält es fest. Sagt er.",
+		"level": 5,
+		"unlock": {"dungeon": "glut"}
+	},
+	"_curve_info": "curve: enemy_hp und boss_hp = Leben eines durchschnittlichen Gegners / Bosses auf Ebene 1, je Ebene tiefer mal enemy_growth / boss_growth (die Gegend ist egal: aus einem Rattenkeller auf Ebene 12 kommen Ratten so stark wie Dämonen). damage = halbe Herzen eines durchschnittlichen Treffers auf Ebene 1, damage_step je Ebene dazu. exp_step, shop_step, gold_step = so viel mehr EXP / höhere Preise / mehr Gold je Ebene (0.1 = 10 %).",
+	"curve": {
+		"enemy_hp": 4.0, "enemy_growth": 1.32,
+		"boss_hp": 75.0, "boss_growth": 1.27,
+		"damage": 1.1, "damage_step": 0.2,
+		"exp_step": 0.3, "shop_step": 0.35, "gold_step": 0.12
+	},
+	"_floor_info": "floor: rooms = normale Räume auf Ebene 1, alle rooms_every Ebenen einer mehr bis rooms_max. enemy_count [min, max] je Raum, alle enemies_every Ebenen einer mehr bis enemies_max. key_doors = verschlossene Räume (auf der ersten Ebene eines Runs keine).",
+	"floor": {"rooms": 5, "rooms_every": 5, "rooms_max": 8, "enemy_count": [3, 6], "enemies_every": 4, "enemies_max": 9, "key_doors": ["shop", "item"]},
+	"_start_info": "start: alle every Ebenen gibt es einen Einstieg, sobald man so tief war (1, 6, 11 …). Wer tiefer einsteigt, bekommt je übersprungenem Abschnitt gifts Items aus dem Topf pool geschenkt, höchstens gifts_max.",
+	"start": {"every": 5, "gifts": 2, "gifts_max": 8, "pool": "boss"},
+	"ways": 2,
+	"way_gap": 4.8,
+	"second_danger_from": 10,
+	"_dangers_info": "dangers: text = steht rot über dem Loch und im HUD. Wirkung: speed = Tempo der Gegner mal, hp = Leben mal, damage = Schaden mal, enemies = so viele mehr je Raum, traps = so viele mehr von jeder Falle, dark = so viel Licht bleibt (0.3 = 30 %), no_heal = nichts heilt. weight = wie oft.",
+	"dangers": {
+		"schnell": {"text": "Die Gegner sind schneller.", "speed": 1.35, "weight": 3},
+		"zaeh": {"text": "Die Gegner halten viel mehr aus.", "hp": 1.5, "weight": 3},
+		"hart": {"text": "Jeder Treffer tut mehr weh.", "damage": 1.5, "weight": 3},
+		"viele": {"text": "In jedem Raum warten mehr Gegner.", "enemies": 2, "weight": 3},
+		"fallen": {"text": "Überall liegen Fallen.", "traps": 3, "weight": 2},
+		"dunkel": {"text": "Es ist stockdunkel.", "dark": 0.3, "weight": 2},
+		"trocken": {"text": "Nichts kann dich heilen.", "no_heal": true, "weight": 2}
+	},
+	"_rewards_info": "rewards: text = steht golden über dem Loch. Wirkung: gold = Gold der Gegner mal, drops = so viele Dinge mehr je Raum, boss_items = so viele Items mehr vom Boss, chest = Kiste (chests.json) beim Boss, heal = halbe Herzen beim Ankommen, give = {pickup: Anzahl} im Startraum. not_with = nicht zusammen mit diesen Gefahren.",
+	"rewards": {
+		"gold": {"text": "Die Gegner tragen dreimal so viel Gold.", "gold": 3.0, "weight": 3},
+		"beute": {"text": "Jeder Raum gibt mehr Beute her.", "drops": 1, "weight": 3},
+		"item": {"text": "Der Boss lässt ein Item mehr da.", "boss_items": 1, "weight": 3},
+		"truhe": {"text": "Beim Boss steht eine goldene Truhe.", "chest": "mystery", "weight": 3},
+		"rast": {"text": "Unten kannst du dich ausruhen: drei Herzen.", "heal": 6, "weight": 2, "not_with": ["trocken"]},
+		"werkzeug": {"text": "Unten liegen zwei Schlüssel und zwei Bomben.", "give": {"key": 2, "bomb": 2}, "weight": 2}
+	}
+}

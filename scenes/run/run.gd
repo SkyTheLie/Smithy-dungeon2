@@ -179,6 +179,8 @@ func _end_day(kept: Array[Dictionary]) -> void:
 	rng.randomize()
 	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
 	Game.run.contract_result = Contracts.settle(Game.run.contract, kept)
+	if not Game.run.depth.is_empty():
+		MetaState.note_depth(Game.run.floor_index + 1)
 	MetaState.end_run(0, kept, rng)
 
 
