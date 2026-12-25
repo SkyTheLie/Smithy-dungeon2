@@ -414,6 +414,12 @@ msgstr "Флакон крови"
 msgid "Blutrausch"
 msgstr "Жажда крови"
 
+msgid "Bogen und Feuerlanze: jedem Pfeil folgt ein Feuerstrahl"
+msgstr "Лук и огненное копьё: за каждой стрелой летит огненный луч"
+
+msgid "Bogen und Pulverhandschuh: Pfeile explodieren, wo sie treffen"
+msgstr "Лук и пороховая перчатка: стрелы взрываются там, куда попали"
+
 msgid "Bogenschütze"
 msgstr "Лучник"
 
@@ -1542,6 +1548,12 @@ msgstr "Огненная саламандра"
 msgid "Feuerstab"
 msgstr "Огненный посох"
 
+msgid "Feuerstab und Feuerlanze: Feuerbälle fliegen mit dem Strahl"
+msgstr "Огненный посох и огненное копьё: огненные шары летят вместе с лучом"
+
+msgid "Feuerstab und Pulverhandschuh: mit jeder Bombe fliegt ein Feuerball"
+msgstr "Огненный посох и пороховая перчатка: с каждой бомбой летит огненный шар"
+
 msgid "Feuerstrahl statt Feuerbällen: Maustaste halten"
 msgstr "Луч огня вместо шаров: держи кнопку мыши"
 
@@ -1562,6 +1574,9 @@ msgstr "Найди %d тайных комнат"
 
 msgid "Finde einen geheimen Raum"
 msgstr "Найди тайную комнату"
+
+msgid "Flammenklinge"
+msgstr "Огненный клинок"
 
 msgid "Flechtenleder"
 msgstr "Лишайниковая кожа"
@@ -1661,6 +1676,9 @@ msgstr "Ловец искр"
 
 msgid "Funkenstein"
 msgstr "Искровой камень"
+
+msgid "Funkenwurf"
+msgstr "Бросок искр"
 
 msgid "Fängt den einen oder anderen Kratzer ab."
 msgstr "Ловит царапину-другую."
@@ -1928,6 +1946,9 @@ msgstr "Клинок жара"
 
 msgid "Glutkobold"
 msgstr "Угольный бесёнок"
+
+msgid "Glutlanze"
+msgstr "Копьё углей"
 
 msgid "Glutmantel"
 msgstr "Плащ жара"
@@ -3798,8 +3819,14 @@ msgstr "Труднее попасть, и быстрее"
 msgid "Schwert statt Feuerbällen: der Schwung trifft alle vor dir, Gegner brennen"
 msgstr "Меч вместо огненных шаров: взмах бьёт всех впереди, враги горят"
 
+msgid "Schwert und Feuerlanze: nach jedem Schwung schießt ein Feuerstrahl aus der Klinge"
+msgstr "Меч и огненное копьё: после каждого взмаха из клинка бьёт огненный луч"
+
 msgid "Schwert und Feuerstab: jeder Schwung schickt einen Feuerschweif nach vorne"
 msgstr "Меч и огненный посох: каждый взмах посылает вперёд огненный след"
+
+msgid "Schwert und Pulverhandschuh: jeder Treffer explodiert"
+msgstr "Меч и пороховая перчатка: каждое попадание взрывается"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "Взмах меча: малая дальность, бьёт нескольких врагов"
@@ -4023,6 +4050,9 @@ msgstr "Особая комната"
 msgid "Sonnenblume"
 msgstr "Подсолнух"
 
+msgid "Sonnenpfeil"
+msgstr "Солнечная стрела"
+
 msgid "Sortieren: %s"
 msgstr "Сортировка: %s"
 
@@ -4059,11 +4089,17 @@ msgstr "Дробящийся рубин"
 msgid "Sprache"
 msgstr "Язык"
 
+msgid "Sprenghieb"
+msgstr "Взрывной удар"
+
 msgid "Sprengmeister"
 msgstr "Мастер-подрывник"
 
 msgid "Sprengmeisterhelm"
 msgstr "Шлем подрывника"
+
+msgid "Sprengpfeil"
+msgstr "Взрывная стрела"
 
 msgid "Sprengrune"
 msgstr "Руна взрыва"

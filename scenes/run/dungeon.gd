@@ -114,6 +114,8 @@ var traps := DungeonTraps.new(self)
 var chests := DungeonChests.new(self)
 ## Secret room, Blutaltar, Glutpakt/Schrein behind the boss: DungeonExtraRooms.
 var extra_rooms := DungeonExtraRooms.new(self)
+## Ways around the rocks for walking enemies: RoomPaths.
+var paths := RoomPaths.new(self)
 var _fighting: bool = false
 ## Metres the walls of the room moved in (the Torwächter's ClosingWalls), 0 = none.
 var squeeze: float = 0.0
@@ -187,6 +189,7 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	add_child(effects)
 	if bool(floor_data.get("night", false)):
 		_darken_sky()
+	_build_sky()
 	# Quiet sounds of the place (floors.json theme "ambience").
 	var sounds := RoomSounds.new()
 	sounds.name = "RoomSounds"
@@ -241,6 +244,7 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	var boss_cell: Vector2i = layout.cell_of(FloorLayout.BOSS)
 	if rooms.has(boss_cell):
 		_build_arena(rooms[boss_cell], boss_id)
+	_warm_voices()
 	player.global_position = RoomBuilder.cell_center(FloorLayout.START) + Vector3(0, 0, 1.0)
 	_enter_room(FloorLayout.START)
 	run.blue_heart_lost.connect(_on_blue_heart_lost)
@@ -299,7 +303,7 @@ func nearest_enemy(from: Vector3, max_distance: float, skip: Array) -> Enemy:
 	var best: Enemy = null
 	var best_distance: float = max_distance
 	for enemy: Enemy in enemies:
-		if skip.has(enemy) or enemy.hidden_phase or enemy.is_unseen():
+		if skip.has(enemy) or enemy.untouchable() or enemy.is_unseen():
 			continue
 		var distance: float = from.distance_to(enemy.aim_point())
 		if distance < best_distance:
@@ -535,7 +539,7 @@ func make_mystery(room: DungeonRoom, kind: String, seed_value: int) -> MysteryRo
 ## A wave of `count` enemies of the floor (floors.json "enemies") in `room` (Mysterium-Raum).
 func spawn_wave(room: DungeonRoom, count: int, rng: RandomNumberGenerator) -> void:
 	for i in mini(count, MAX_ENEMIES - enemies.size()):
-		spawn_enemy(Content.pick_weighted(floor_data.get("enemies", []), rng), room.position + _spawn_spot(room))
+		_announce(spawn_enemy(Content.pick_weighted(floor_data.get("enemies", []), rng), room.position + _spawn_spot(room)))
 
 
 ## An item (pool "item") on a pedestal at `at` in `room` (Mysterium-Raum rewards).
@@ -610,6 +614,40 @@ func _darken_sky() -> void:
 	holder.environment.ambient_light_color *= Color(float(tint[0]), float(tint[1]), float(tint[2]))
 
 
+## What is above the walls (floors.json theme "sky" -> "skies"), see DungeonSky.
+func _build_sky() -> void:
+	var look: Dictionary = (Content.floors_extra("skies") as Dictionary).get(String(floor_data.get("sky", "")), {})
+	if look.is_empty():
+		return
+	var sky := DungeonSky.new()
+	sky.name = "Sky"
+	sky.setup(look, get_parent().get_node_or_null("Environment") as WorldEnvironment)
+	add_child(sky)
+
+
+## Makes the voices of this floor's enemies now, while the screen is still black: making one takes
+## a few milliseconds, in a fight that would be a stutter (SoundSynth keeps them).
+func _warm_voices() -> void:
+	var ids: Dictionary[String, bool] = {boss_id: true, end_boss_id: true}
+	for key: String in ["enemies", "mini_bosses", "first_room_enemies"]:
+		for entry: Variant in floor_data.get(key, []):
+			ids[String((entry as Array)[0]) if entry is Array else String(entry)] = true
+	# What they call or turn into comes too.
+	for id: String in ids.keys():
+		var data: Dictionary = Content.enemy(id)
+		if data.has("summon"):
+			ids[String(data["summon"])] = true
+		if not (data.get("death_spawn", []) as Array).is_empty():
+			ids[String((data["death_spawn"] as Array)[0])] = true
+	var elements: Array[String] = []
+	for id: String in ids:
+		SoundSynth.warm(Content.enemy(id))
+		var element: String = String(Content.enemy(id).get("element", "physical"))
+		if not elements.has(element):
+			elements.append(element)
+	Vfx.warm(elements)
+
+
 ## The wall picture of the room at `cell` (room style or floor).
 func _wall_texture_of(cell: Vector2i) -> String:
 	var style: Dictionary = (Content.floors_extra("room_styles") as Dictionary).get(layout.get_type(cell), {})
@@ -636,14 +674,19 @@ func _build_doors() -> void:
 
 func _add_controls_hint(room: DungeonRoom) -> void:
 	var label := Label3D.new()
-	label.text = "%s\n%s" % [Language.translate("WASD: laufen · Maus: zielen · Linksklick: schießen"),
-			Language.translate("E: Bombe · Tab: Inventar · M: Karte · Esc: Pause")]
+	# Two hints a line: a whole sentence side by side is wider than the view.
+	var hints: PackedStringArray = []
+	for text: String in ["WASD: laufen · Maus: zielen · Linksklick: schießen", "E: Bombe · Tab: Inventar · M: Karte · Esc: Pause"]:
+		var parts: PackedStringArray = Language.translate(text).split(" · ")
+		for i: int in range(0, parts.size(), 2):
+			hints.append(" · ".join(parts.slice(i, i + 2)))
+	label.text = "\n".join(hints)
 	var theme: Theme = ThemeDB.get_project_theme()
 	if theme and theme.default_font:
 		label.font = theme.default_font
 	label.font_size = 48
 	label.outline_size = 10
-	label.pixel_size = 0.01
+	label.pixel_size = 0.0078
 	label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	label.modulate = Color(1, 0.86, 0.55)
 	label.rotation.x = -PI / 2.0
@@ -958,9 +1001,10 @@ func _enter_room(cell: Vector2i) -> void:
 				return
 			start_fight(room)
 			for id: String in room.spawn_list:
-				spawn_enemy(id, room.position + _spawn_spot(room))
+				_announce(spawn_enemy(id, room.position + _spawn_spot(room)))
 			if not room.leader.is_empty():
 				var leader := spawn_enemy(room.leader, room.position + _spawn_spot(room), true)
+				leader.arrive(Vfx.arrival("leader_time"))
 				leader_appeared.emit(leader)
 				message.emit("Ein Anführer!")
 			if room.mystery != null:
@@ -969,6 +1013,7 @@ func _enter_room(cell: Vector2i) -> void:
 			start_fight(room)
 			var toward_player: Vector3 = (player.global_position - room.position) * Vector3(1, 0, 1)
 			boss = spawn_enemy(boss_id, room.position - toward_player.normalized() * 3.5)
+			boss.look.materialise(Vfx.arrival("boss_grow"))
 			boss_appeared.emit(boss)
 			AudioManager.play_music(AudioManager.boss_music(boss_id, "boss"))
 		_:
@@ -1001,6 +1046,11 @@ func _spawn_spot(room: DungeonRoom) -> Vector3:
 	return Vector3(0, 0, -2.0)
 
 
+## A sign on the floor first (data/effects.json "arrival"), then the enemy; not all at once.
+func _announce(enemy: Enemy) -> void:
+	enemy.arrive(Vfx.arrival("time") + randf() * Vfx.arrival("stagger"))
+
+
 func spawn_enemy(id: String, at: Vector3, leader: bool = false) -> Enemy:
 	var enemy := Enemy.new()
 	enemy.setup(id, self, player, _rng.randi())
@@ -1022,7 +1072,7 @@ func summon(id: String, at: Vector3) -> void:
 		return
 	var rect: Rect2 = room_rect(0.8)
 	var spot := Vector3(clampf(at.x, rect.position.x, rect.end.x), 0, clampf(at.z, rect.position.y, rect.end.y))
-	spawn_enemy(id, spot)
+	spawn_enemy(id, spot).arrive(Vfx.arrival("summon_time"))
 
 
 ## How many helpers a boss may have alive at once (data/enemies.json "summon_max").

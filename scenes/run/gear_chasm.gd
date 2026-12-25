@@ -249,6 +249,7 @@ func _make_platform(ring: int, size: Vector2, key: String) -> Platform:
 	piece.half = size
 	piece.node = Node3D.new()
 	add_child(piece.node)
+	Fx.smooth(piece.node)
 	RoomBuilder.box(piece.node, Vector3(size.x * 2.0, PLATFORM_THICK, size.y * 2.0), Vector3(0, -PLATFORM_THICK / 2.0, 0), _material(key), 0)
 	RoomBuilder.box(piece.node, Vector3(size.x * 2.0 + 0.08, 0.1, size.y * 2.0 + 0.08), Vector3(0, -PLATFORM_THICK + 0.1, 0), RoomBuilder.color_material(_color(key), 1.2), 0)
 	platforms.append(piece)

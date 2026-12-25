@@ -213,6 +213,11 @@ func _init(the_boss: Enemy) -> void:
 	_attacks = boss.data.get("attacks", ["dash"])
 
 
+## The attack going on ("" = between attacks).
+func attack_now() -> String:
+	return _attack
+
+
 func angry() -> bool:
 	return phase >= 2
 
@@ -471,6 +476,7 @@ func update(delta: float, toward: Vector3, distance: float) -> Vector3:
 		if not _cued and _wait <= CUE_LEAD:
 			_cued = true
 			boss.cry("attack")
+			boss.show_attack(String(_attacks[_index % _attacks.size()]), maxf(0.0, _wait))
 		if _wait <= 0.0:
 			_cued = false
 			_attack = String(_attacks[_index % _attacks.size()])

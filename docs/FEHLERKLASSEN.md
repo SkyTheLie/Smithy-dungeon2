@@ -32,6 +32,15 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-12-25 · feature/besseres-spielgefuehl · Die Ansage ließ auch Wandwürmer warten, die gar nicht auf dem Boden stehen · neu: Regeln für „alle Gegner“ auch mit den Sonderfällen prüfen (Wand, Luft, eingegraben: `places_itself()`, `on_floor()`)
+- 2026-12-25 · feature/besseres-spielgefuehl · Tests trafen Gegner, die noch erschienen · 14 (nach dem Betreten eines Raums `wait_for_arrivals`)
+- 2026-12-25 · feature/besseres-spielgefuehl · Balance-Bot blieb in jedem Dungeon hängen, weil er den Bogen nur hielt und nie losließ; fast hätte ich danach Werte geändert · neu: Messwerte erst glauben, wenn die Ursache eines Ausreißers bekannt ist (Bot schreibt mit, was trifft); Änderungen ohne messbare Wirkung zurücknehmen
+- 2026-12-25 · feature/besseres-spielgefuehl · Pixel-Schrift in 8–10 px war verwaschen · neu: `micro5` nur in 11 px (oder Vielfachen) benutzen
+- 2026-12-25 · feature/besseres-spielgefuehl · Alles bewegte sich nur in den 60 Physik-Schritten, auf 143 Hz ruckelte es trotz voller Bildrate · neu: was sich in `_physics_process` bewegt, meldet sich mit `Fx.smooth` an, nach dem Versetzen `Fx.settle`
+- 2026-12-25 · feature/besseres-spielgefuehl · Gegner-Laute wurden beim ersten Abspielen erzeugt (bis 10 ms, mitten im Kampf) · 9 (teure Dinge beim Laden der Ebene vorbereiten)
+- 2026-12-25 · feature/besseres-spielgefuehl · Physik-Interpolation war am Wurzelknoten aus, die Kamera im Dungeon wurde trotzdem geglättet (Zielen hing nach), weil jeder `SubViewport` sie von selbst einschaltet · neu: Einstellungen, die sich vererben, am Ziel-Knoten prüfen (`is_physics_interpolated()`), Godots Warnungen im Versuchslauf lesen
+- 2026-12-25 · feature/besseres-spielgefuehl · Naht im Himmel: auf der Grafikkarte kann `mod(14.0, 14.0)` 14 statt 0 ergeben · neu: in Shadern Kachel-Nummern vor `mod` runden oder das Ende selbst abfangen (`lap()` in `dungeon_sky.gdshader`)
+
 - 2026-12-04 · fix/skill-tooltip · Godots Tooltip an Knöpfen in einer gezoomten `PanZoomView` kam manchmal nicht (Zeitgeber/Popup, im Versuch nur ab und zu nachstellbar) · neu: Infos zu Knöpfen in skalierten/verschiebbaren Ansichten über eine eigene Box an `mouse_entered`/`mouse_exited` zeigen, nicht über `tooltip_text`
 
 - 2026-12-04 · feature/blutaltar · Der Blutaltar würfelte seine Schwelle beim Bauen der Ebene mit `Dungeon.random()`: alle späteren Würfe (Gegner, Schüsse) verschoben sich, zwei Kampf-Tests schlugen fehl · neu: neue Systeme, die beim Bauen würfeln, bekommen einen eigenen Zufall mit festem Seed (`hash([run.seed_value, floor_index, "name"])`), nicht `Dungeon.random()`

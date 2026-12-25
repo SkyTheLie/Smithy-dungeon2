@@ -56,6 +56,12 @@ func wait_until(condition: Callable, max_seconds: float) -> bool:
 	return true
 
 
+## Enemies are announced on the floor first and cannot be hurt until they are there: waits for it.
+func wait_for_arrivals(dungeon: Node) -> bool:
+	return await wait_until(func() -> bool:
+		return (dungeon.call("get_enemies") as Array).all(func(enemy: Node) -> bool: return not enemy.call("arriving")), 6.0)
+
+
 ## Loads a script by path (game classes are not known as types while a test compiles).
 func script(path: String) -> Script:
 	return load(path) as Script

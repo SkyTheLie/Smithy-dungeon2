@@ -54,6 +54,7 @@ func _ready() -> void:
 			light.omni_range = 2.5
 			ball.add_child(light)
 		add_child(ball)
+		Fx.smooth(ball)
 		ball.set_meta("slot", i)
 		_balls.append(ball)
 	boss.wobble(_grow)

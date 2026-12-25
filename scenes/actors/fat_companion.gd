@@ -22,6 +22,7 @@ var blocked: int = 0
 
 func _ready() -> void:
 	top_level = true
+	Fx.smooth(self)
 	_sprite = Fx.billboard(PICTURE, PICTURE_HEIGHT)
 	add_child(_sprite)
 	_time = randf() * TAU

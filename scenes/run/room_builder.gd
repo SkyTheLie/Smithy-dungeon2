@@ -19,6 +19,11 @@ const LAYER_ROCKS: int = 2
 const LAYER_PLAYER: int = 4
 const LAYER_ENEMIES: int = 8
 
+## The pictures of the dungeon themes: bigger than one tile (32 px floor = 1.5 m, 32 px wall = 2 m),
+## so they repeat less often; `<name>_glow.png` beside a picture shines in the dark.
+const STYLE_FOLDER: String = "res://assets/sprites/rooms/dungeon/"
+const STYLE_GLOW: float = 0.8
+
 const TORCH_SHEET: String = "res://assets/sprites/props/torch_sheet.png"
 const TORCH_FRAMES: int = 7
 
@@ -48,14 +53,27 @@ static func inner_rect(cell: Vector2i, margin: float = 0.0) -> Rect2:
 	return Rect2(Vector2(center.x, center.z) - half, half * 2.0)
 
 
-## Material with a texture repeated by world position (`tile` = metres per picture).
+## Material with a texture repeated by world position (`tile` = metres per 32 pixels of width; for a
+## wall picture `tile.y` = metres of its whole height).
 static func tiled_material(texture_path: String, tile: Vector3, tint: Color = Color.WHITE) -> StandardMaterial3D:
 	var key: String = "%s|%s|%s" % [texture_path, tile, tint]
 	if _materials.has(key):
 		return _materials[key]
 	var material := StandardMaterial3D.new()
-	material.albedo_texture = load(texture_path) as Texture2D
+	var texture := load(texture_path) as Texture2D
+	material.albedo_texture = texture
 	material.albedo_color = tint
+	if texture and texture_path.begins_with(STYLE_FOLDER):
+		var wide: float = texture.get_width() / 32.0
+		var is_floor: bool = texture.get_width() == texture.get_height()
+		tile *= Vector3(wide, wide if is_floor else 1.0, wide)
+		var glow_path: String = texture_path.get_basename() + "_glow.png"
+		if ResourceLoader.exists(glow_path):
+			material.emission_enabled = true
+			material.emission_texture = load(glow_path) as Texture2D
+			material.emission_operator = BaseMaterial3D.EMISSION_OP_ADD
+			material.emission = Color.BLACK
+			material.emission_energy_multiplier = STYLE_GLOW
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 	material.uv1_triplanar = true
 	material.uv1_world_triplanar = true

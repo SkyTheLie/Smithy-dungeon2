@@ -105,6 +105,8 @@ static func _make_night(result: Dictionary) -> void:
 	result["light"] = [float(light[0]) * float(tint[0]) * mult, float(light[1]) * float(tint[1]) * mult, float(light[2]) * float(tint[2]) * mult]
 	if night.has("air"):
 		result["air"] = night["air"]
+	if night.has("sky"):
+		result["sky"] = night["sky"]
 	if result.has("night_enemies"):
 		result["enemies"] = result["night_enemies"]
 

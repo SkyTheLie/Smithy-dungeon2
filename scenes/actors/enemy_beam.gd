@@ -36,6 +36,12 @@ var _material: StandardMaterial3D
 var _from: Vector3 = Vector3.ZERO
 var _length: float = 1.0
 var _fired: bool = false
+## While firing: a wide see-through mantle around the white-hot core, sparks where it ends.
+var _mantle: MeshInstance3D
+var _mantle_box: BoxMesh
+var _mantle_material: StandardMaterial3D
+var _end_light: OmniLight3D
+var _impact_wait: float = 0.0
 
 
 func _ready() -> void:
@@ -78,8 +84,11 @@ func _physics_process(delta: float) -> void:
 		if sweep != 0.0:
 			direction = direction.rotated(Vector3.UP, sweep * delta)
 	_update_shape()
-	if flames and firing():
-		_pour_flames(delta)
+	if firing():
+		if flames:
+			_pour_flames(delta)
+		else:
+			_burn_end(delta)
 	if firing() and player and _touches(player.global_position, player.hit_radius()):
 		player.take_hit(damage, "enemy:" + source.id)
 
@@ -94,11 +103,16 @@ func _update_shape() -> void:
 	_length = maxf(0.2, (Vector3(hit["position"]).distance_to(_from) if not hit.is_empty() else MAX_LENGTH))
 	var thickness: float = AIM_WIDTH
 	if firing():
+		# It opens in a tenth of a second and gets thin again at the end; it hurts as wide as `width`.
+		var open: float = clampf((_time - aim_time) / 0.1, 0.2, 1.0) * clampf((aim_time + fire_time - _time) / 0.12, 0.2, 1.0)
 		thickness = width * (0.85 + 0.15 * sin(_time * 60.0))
-		_material.albedo_color = Color(lerpf(color.r, 1.0, 0.4), lerpf(color.g, 1.0, 0.4), lerpf(color.b, 1.0, 0.4), 0.85)
 		if flames:
 			# Only a faint hot core: the flames are the picture.
 			_material.albedo_color = Color(1.0, 0.75, 0.3, 0.12)
+		else:
+			_show_mantle(width * open * (0.95 + 0.12 * sin(_time * 47.0)))
+			thickness *= 0.42 * open
+			_material.albedo_color = Color(color.lerp(Color.WHITE, 0.8), 0.95)
 	else:
 		# The warning line blinks faster just before it fires.
 		var speed: float = 10.0 if aim_time - _time > 0.3 else 30.0
@@ -106,6 +120,40 @@ func _update_shape() -> void:
 	_box.size = Vector3(thickness, thickness, _length)
 	global_position = _from + direction * _length / 2.0
 	global_basis = Basis.looking_at(direction, Vector3.UP)
+
+
+func _show_mantle(thickness: float) -> void:
+	if _mantle == null:
+		_mantle_box = BoxMesh.new()
+		_mantle_material = StandardMaterial3D.new()
+		_mantle_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_mantle_material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		_mantle_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_mantle_material.albedo_color = Color(color, 0.55)
+		_mantle = MeshInstance3D.new()
+		_mantle.mesh = _mantle_box
+		_mantle.material_override = _mantle_material
+		_mantle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_mantle)
+		_end_light = OmniLight3D.new()
+		_end_light.light_color = color
+		_end_light.omni_range = 5.0
+		add_child(_end_light)
+	_mantle_box.size = Vector3(thickness, thickness, _length)
+	_end_light.light_energy = 2.0 + 0.7 * sin(_time * 53.0)
+
+
+## Where the beam meets the wall it burns: the hit of the enemy's element, again and again.
+func _burn_end(delta: float) -> void:
+	if _end_light:
+		_end_light.position = Vector3(0, 0, -maxf(0.0, _length / 2.0 - 0.4))
+	_impact_wait -= delta
+	var parent := get_parent() as Node3D
+	if _impact_wait > 0.0 or parent == null:
+		return
+	_impact_wait = 0.09
+	var at: Vector3 = _from + direction * maxf(0.2, _length - 0.15) + Vector3(randf_range(-0.1, 0.1), randf_range(-0.15, 0.15), randf_range(-0.1, 0.1))
+	Vfx.play(parent, String(Vfx.element(source.look.element).get("hit", "impact")), at, width * randf_range(1.5, 2.2))
 
 
 ## Flames pour out of the mouth and along the beam: from the mouth down to beam height in the

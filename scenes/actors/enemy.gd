@@ -73,6 +73,11 @@ const ATTACK_CUE_LEAD: float = 0.45
 const IDLE_GAP_MS: int = 700
 ## A hit this strong is the boss taking its helpers along (Dungeon): no death tricks then.
 const FORCED_DAMAGE: float = 9000.0
+## Snapping at the player: from this close (metres between the bodies), every so many seconds.
+const SNAP_REACH: float = 0.9
+const SNAP_EVERY: float = 1.1
+## The hum of the sign where it is about to appear.
+const ARRIVE_SOUND := {"wave": "sine", "freq": 150, "slide": 2.6, "length": 0.7, "noise": 0.12, "vibrato": 0.35, "rise": 0.7, "fade": 1.2}
 
 ## When the last idle cry of any enemy was played.
 static var _last_idle_ms: int = -IDLE_GAP_MS
@@ -211,6 +216,21 @@ var _ram_dir: Vector3 = Vector3.ZERO
 ## Burning, poison, slow, bleeding, frozen, dazed (hits of the player): EnemyStatus.
 var status := EnemyStatus.new()
 var _thorns_wait: float = 0.0
+## The soft dark spot on the floor under it.
+var _shadow: MeshInstance3D
+## Attack poses, arrival, auras … (only looks).
+var look: EnemyLook = null
+## Seconds until it is really there (arrive()): announced by a sign on the floor; it does nothing
+## and nothing touches it before.
+var _arrive_left: float = 0.0
+## Seconds until it may snap at the player again (only the picture).
+var _snap_wait: float = 0.0
+## Where to walk next when a rock stands in the way (RoomPaths), INF = straight at the player;
+## time until it looks again.
+var _way_point: Vector3 = Vector3.INF
+var _way_wait: float = 0.0
+const WAY_EVERY: float = 0.2
+const WAY_REACHED: float = 0.2
 ## "cries": time to the next idle cry, to the next near cry; shooter cry already played.
 var _idle_wait: float = 0.0
 var _near_wait: float = 0.0
@@ -231,6 +251,7 @@ func setup(enemy_id: String, the_dungeon: Dungeon, the_player: Player, rng_seed:
 	_ai = String(data.get("ai", "chase"))
 	_speed = float(data.get("speed", 2.0))
 	is_boss = _ai == "boss"
+	look = EnemyLook.new(self)
 	if is_boss:
 		_brain = BossBrain.new(self)
 	if EnemyMoves.KINDS.has(_ai):
@@ -267,6 +288,7 @@ func make_leader(rules: Dictionary) -> void:
 
 
 func _ready() -> void:
+	Fx.smooth(self)
 	collision_layer = RoomBuilder.LAYER_ENEMIES
 	collision_mask = RoomBuilder.LAYER_WORLD if _ai == "fly" else RoomBuilder.LAYER_WORLD | RoomBuilder.LAYER_ROCKS
 	if _moves and _moves.places_itself():
@@ -301,32 +323,128 @@ func _ready() -> void:
 	_tilt_max = clampf(float(air_tilt.get("max", 0.0)), 0.0, 1.0)
 	_tilt_full_at = maxf(0.1, float(air_tilt.get("full_at", 1.0)))
 	_sprite.material_override = _material
+	var attack_path: String = base + "_attack.png"
+	look.set_up(_sprite, _material, load(attack_path) as Texture2D if ResourceLoader.exists(attack_path) else null)
 	_set_sheet(_walk if _awake else _idle)
 	_sprite.position.y = height / 2.0 + (FLY_HEIGHT if _ai == "fly" else 0.0)
 	add_child(_sprite)
+	_shadow = Fx.shadow(self, radius * 1.3)
 	_ring = Fx.ring(self, radius, RING_COLOR)
 	_wedge = Fx.facing_wedge(self, radius, WEDGE_COLOR)
 	# High up on the wall: no ring on the floor.
 	_ring.visible = not (_moves and _moves.places_itself())
 	_wedge.visible = _ring.visible
+	_shadow.visible = _ring.visible
+	if _arrive_left > 0.0:
+		_hide_until_there()
 
 
-## A boss starts `attack`: its attack picture (data "attack_sheets") plays while it lasts.
-func show_attack(attack: String) -> void:
-	if alive and _attack_sheets.has(attack):
+## It is about to appear here: a sign lights up on the floor (hum), then it grows out of it. Until
+## then it does nothing and cannot be hurt. Call it right after spawning.
+func arrive(time: float) -> void:
+	if time <= 0.0 or not alive:
+		return
+	if places_itself():
+		# Worms in the wall and the like look out when they want to; nothing to announce.
+		look.materialise(minf(time, 0.5))
+		return
+	_arrive_left = time
+	collision_layer = 0
+	if _sprite:
+		_hide_until_there()
+	if dungeon:
+		Vfx.rune(dungeon.effects, global_position, maxf(0.55, radius * 1.7), look.color, time)
+	AudioManager.play_stream_at(SoundSynth.make(ARRIVE_SOUND, "arrive"), global_position, dungeon.effects if dungeon else null, randf_range(0.9, 1.1) * clampf(1.6 / height, 0.6, 1.4), -7.0)
+
+
+## Announced, but not there yet.
+func arriving() -> bool:
+	return _arrive_left > 0.0
+
+
+func _hide_until_there() -> void:
+	_ring.visible = false
+	_wedge.visible = false
+	_shadow.visible = false
+	_material.set_shader_parameter("appear", 0.0)
+
+
+func _update_arrival(delta: float) -> void:
+	var before: float = _arrive_left
+	_arrive_left = maxf(0.0, _arrive_left - delta)
+	var grow: float = Vfx.arrival("grow")
+	if before > grow and _arrive_left <= grow:
+		look.materialise(maxf(0.05, _arrive_left))
+		Fx.flash(dungeon.effects, aim_point(), look.color, 1.6, 2.5, grow)
+	elif before <= grow and look.appearing() <= 0.0 and _arrive_left > 0.0:
+		look.materialise(_arrive_left)
+	_animate(Vector3.ZERO)
+	_ring.visible = false
+	_wedge.visible = false
+	if _arrive_left <= 0.0:
+		collision_layer = RoomBuilder.LAYER_ENEMIES
+		_ring.visible = not places_itself()
+		_wedge.visible = _ring.visible
+		_shadow.visible = _ring.visible
+
+
+## Nothing can touch it now: hidden (underground, vanished) or not there yet.
+func untouchable() -> bool:
+	return hidden_phase or _arrive_left > 0.0
+
+
+## Lives on a wall (EnemyMoves), not on the floor.
+func places_itself() -> bool:
+	return _moves != null and _moves.places_itself()
+
+
+## Walks on the floor right now (not flying, jumping or hanging on a wall).
+func on_floor() -> bool:
+	return _ai != "fly" and _jump_y < 0.1 and not places_itself()
+
+
+## The boss attack going on ("" = none, or no boss).
+func current_attack() -> String:
+	return _brain.attack_now() if _brain else ""
+
+
+## A boss winds up for `attack` or starts it: its attack picture (data "attack_sheets", else
+## <sprite>_attack.png) plays; `early` = seconds before the attack starts.
+func show_attack(attack: String, early: float = 0.0) -> void:
+	if not alive:
+		return
+	# Already winding up for it (the cry before the attack).
+	if early <= 0.0 and look.attack() == attack:
+		return
+	var rules: Dictionary = Vfx.attack(attack)
+	look.strike(early + float(rules.get("lead", 0.0)), float(rules.get("hold", 0.2)), attack, _attack_sheets.get(attack))
+	if _attack_sheets.has(attack) and data.has("frame"):
 		_set_sheet(_attack_sheets[attack])
 		_anim_time = 0.0
 
 
 ## The attack is over: back to walking.
 func end_attack() -> void:
-	if alive and _sprite and _sprite.texture != _walk and _attack_sheets.values().has(_sprite.texture):
+	if not alive or _sprite == null:
+		return
+	if data.has("frame"):
+		look.stop()
+		back_to_walk()
+
+
+## EnemyLook: shows another picture sheet / the walking one again.
+func set_sheet(texture: Texture2D) -> void:
+	_set_sheet(texture)
+
+
+func back_to_walk() -> void:
+	if alive and _sprite and _sprite.texture != _walk and _awake:
 		_set_sheet(_walk)
 
 
 ## true if a ball at `point` with `ball_radius` touches this enemy.
 func hits(point: Vector3, ball_radius: float) -> bool:
-	if not alive or hidden_phase:
+	if not alive or untouchable():
 		return false
 	var offset := Vector2(point.x - global_position.x, point.z - global_position.z)
 	var bottom: float = global_position.y + _jump_y + (FLY_HEIGHT * 0.6 if _ai == "fly" else 0.0)
@@ -338,7 +456,7 @@ func hits(point: Vector3, ball_radius: float) -> bool:
 ## (radius, height, like hits()); the head is its top `head_part` of the height, and only within
 ## `head_width` × radius of the middle (the edges of the picture are shoulders, not the head).
 func ray_hit(from: Vector3, direction: Vector3, max_distance: float, head_part: float, head_width: float) -> Dictionary:
-	if not alive or hidden_phase:
+	if not alive or untouchable():
 		return {}
 	var bottom: float = global_position.y + _jump_y + (FLY_HEIGHT * 0.6 if _ai == "fly" else 0.0)
 	var top: float = bottom + height
@@ -385,7 +503,7 @@ func aim_point() -> Vector3:
 
 ## `push` = knockback (bosses barely move). `confuse` (bread): runs away for a while.
 func take_damage(amount: float, push: Vector3, confuse: bool) -> void:
-	if not alive or amount <= 0.0 or hidden_phase:
+	if not alive or amount <= 0.0 or hidden_phase or (_arrive_left > 0.0 and amount < FORCED_DAMAGE):
 		return
 	# Roaring between two phases: hits do nothing (sparks, a clank).
 	if _brain and _brain.in_transition() and amount < FORCED_DAMAGE:
@@ -425,6 +543,7 @@ func take_damage(amount: float, push: Vector3, confuse: bool) -> void:
 	hp -= amount
 	_flash = 0.12
 	_white_left = HIT_WHITE
+	look.hurt()
 	_material.set_shader_parameter("flash", 1.0)
 	_awake = true
 	_push += Vector3(push.x, 0, push.z) * (0.15 if is_boss else 1.0)
@@ -557,9 +676,12 @@ func _guard(delta: float, toward: Vector3, distance: float) -> Vector3:
 				_guard_step = 1
 				_guard_left = GUARD_WINDUP
 				cry("attack")
+				look.strike(GUARD_WINDUP, GUARD_RAM)
 			# Keep the distance and walk around the player, shield first.
 			var side: Vector3 = toward.cross(Vector3.UP) * (1.0 if sin(_anim_time * 0.6 + float(get_instance_id() % 7)) > 0.0 else -1.0)
 			var keep: Vector3 = toward * clampf(distance - GUARD_DISTANCE, -1.0, 1.0)
+			if distance > GUARD_DISTANCE:
+				keep = _way_to_player(delta, toward) * keep.length()
 			return (side * 0.6 + keep).normalized() * _speed * 0.6
 		1:
 			_flash = 0.05
@@ -599,6 +721,7 @@ func _burrowing(delta: float, distance: float) -> bool:
 			collision_layer = RoomBuilder.LAYER_ENEMIES
 			Fx.puff(dungeon.effects, global_position + Vector3(0, 0.3, 0), "spark", 1.0)
 			sound("boss_burrow", 1.3)
+			look.strike(0.0, 0.1)
 			hurt_player_near(0.9)
 			if burrow.has("shots"):
 				shoot_pattern(String(burrow["shots"]), {})
@@ -630,13 +753,11 @@ func _leaping(delta: float, distance: float) -> bool:
 		move_and_slide()
 		if _air_left <= 0.0:
 			_jump_y = 0.0
-			Fx.puff(dungeon.effects, global_position + Vector3(0, 0.2, 0), "spark", 0.6)
+			look.squash()
 		return true
 	if _crouch_left > 0.0:
 		_crouch_left -= delta
-		_sprite.scale = Vector3(1.15, 0.75, 1.0)
 		if _crouch_left <= 0.0:
-			_sprite.scale = Vector3.ONE
 			_leap_from = global_position
 			var target: Vector3 = player.global_position
 			var rect: Rect2 = room_rect(radius + 0.2)
@@ -650,6 +771,7 @@ func _leaping(delta: float, distance: float) -> bool:
 		_leap_wait = float(leap.get("every", 3.0)) * _rng.randf_range(0.8, 1.2)
 		_crouch_left = float(leap.get("windup", 0.35))
 		cry("attack")
+		look.strike(_crouch_left, 0.4)
 		return true
 	return false
 
@@ -880,6 +1002,7 @@ func _die() -> void:
 	if not _forced:
 		_death_tricks()
 	died.emit(self)
+	look.die()
 	_voice("die", randf_range(0.9, 1.05))
 	if dungeon and not _forced:
 		Fx.confetti(dungeon.effects, aim_point(), 22 if is_boss else 12)
@@ -887,6 +1010,7 @@ func _die() -> void:
 		queue_free()
 		return
 	_ring.visible = false
+	_shadow.visible = false
 	_set_sheet(_death)
 	_sprite.modulate = Color.WHITE
 	_anim_time = 0.0
@@ -901,6 +1025,8 @@ func _set_sheet(texture: Texture2D) -> void:
 	# the whole column would be squeezed into one picture.
 	_sprite.vframes = maxi(1, texture.get_height() / _frame_h)
 	_sprite.frame = 0
+	if _material:
+		_material.set_shader_parameter("grid", Vector2(_sprite.hframes, _sprite.vframes))
 
 
 func _physics_process(delta: float) -> void:
@@ -918,6 +1044,9 @@ func _physics_process(delta: float) -> void:
 			_sprite.modulate.a = 1.0 - float(frame) / _sprite.hframes * 0.5
 		return
 	if player == null:
+		return
+	if _arrive_left > 0.0:
+		_update_arrival(delta)
 		return
 	_flash = maxf(0.0, _flash - delta)
 	_confused = maxf(0.0, _confused - delta)
@@ -978,11 +1107,14 @@ func _physics_process(delta: float) -> void:
 	global_position.y = 0.0
 	_turn_facing(delta, toward)
 	_turn_look(delta, move, toward)
+	_snap_at_player(delta, distance)
 	_animate(move)
 	# "damage" 0 (the practice rat of the guide): touching does nothing.
 	if distance < radius + player.hit_radius() + 0.1 and status.freeze_left <= 0.0 and not hidden_phase and not invisible and _jump_y < 1.0 and int(data.get("damage", 1)) > 0:
 		var life_before: int = player.run.health + player.run.blue if player.run else 0
 		player.take_hit(hit_damage(int(data.get("damage", 1))), "enemy:" + id)
+		if player.run and player.run.health + player.run.blue < life_before:
+			_show_blow(toward)
 		# lifesteal: the boss heals when it hurts the player.
 		if player.run and (data.get("traits", []) as Array).has("lifesteal") and player.run.health + player.run.blue < life_before:
 			hp = minf(max_hp, hp + max_hp * 0.08)
@@ -990,6 +1122,38 @@ func _physics_process(delta: float) -> void:
 		if player.run and player.run.stats.has("thorns") and _thorns_wait <= 0.0:
 			_thorns_wait = 0.5
 			take_damage(float((Content.player().get("effects", {}) as Dictionary).get("thorns_damage", 3.0)), -toward * 3.0, false)
+
+
+## Close to the player it snaps at them: the attack picture (the hit itself is touching, below).
+func _snap_at_player(delta: float, distance: float) -> void:
+	_snap_wait -= delta
+	if _snap_wait > 0.0 or is_boss or not _awake or look.posing() or int(data.get("damage", 1)) <= 0:
+		return
+	if untouchable() or invisible or status.freeze_left > 0.0 or _confused > 0.0 or distance > radius + player.hit_radius() + SNAP_REACH:
+		return
+	_snap_wait = SNAP_EVERY
+	look.strike(0.16, 0.05)
+
+
+## It hurt the player by touching: a cut of its colour flashes in front of the player's eyes.
+func _show_blow(toward: Vector3) -> void:
+	if player.camera == null:
+		return
+	var at: Vector3 = player.camera.global_position - toward * 0.75 - Vector3(0, 0.12, 0)
+	Vfx.play(dungeon.effects, String((Vfx.data().get("player_hits", {}) as Dictionary).get("hurt", "")), at, 0.6, look.color)
+	if not look.posing():
+		look.strike(0.0, 0.05)
+
+
+## Direction to walk to get to the player: straight, or around the rocks in between (RoomPaths).
+func _way_to_player(delta: float, toward: Vector3) -> Vector3:
+	_way_wait -= delta
+	var offset: Vector3 = (_way_point - global_position) * Vector3(1, 0, 1) if _way_point.is_finite() else Vector3.ZERO
+	if _way_wait <= 0.0 or (_way_point.is_finite() and offset.length() < WAY_REACHED):
+		_way_wait = WAY_EVERY
+		_way_point = dungeon.paths.next_point(global_position, player.global_position, radius * 0.8, radius + player.hit_radius())
+		offset = (_way_point - global_position) * Vector3(1, 0, 1) if _way_point.is_finite() else Vector3.ZERO
+	return offset.normalized() if offset.length() > 0.05 else toward
 
 
 ## Velocity this frame, by "ai".
@@ -1014,7 +1178,7 @@ func _think(delta: float, toward: Vector3, distance: float) -> Vector3:
 		"hydra_head":
 			return hydra_head.update(delta, toward, distance)
 		"lurk", "chase":
-			return toward * _speed
+			return _way_to_player(delta, toward) * _speed
 		"fly":
 			var wobble := Vector3(sin(_anim_time * 3.1), 0, cos(_anim_time * 2.3)) * 1.5
 			return toward * _speed + wobble
@@ -1023,7 +1187,9 @@ func _think(delta: float, toward: Vector3, distance: float) -> Vector3:
 			if _timer <= 0.0:
 				_hop_phase = not _hop_phase
 				_timer = 0.45 if _hop_phase else 0.7
-			return toward * _speed if _hop_phase else Vector3.ZERO
+				if _hop_phase:
+					look.hop()
+			return _way_to_player(delta, toward) * _speed if _hop_phase else Vector3.ZERO
 		"guard":
 			return _guard(delta, toward, distance)
 		"shooter":
@@ -1031,6 +1197,7 @@ func _think(delta: float, toward: Vector3, distance: float) -> Vector3:
 			if not _cued and _timer <= ATTACK_CUE_LEAD:
 				_cued = true
 				cry("attack")
+				look.strike(maxf(0.0, _timer), 0.1)
 			if _timer <= 0.0:
 				_cued = false
 				_timer = float(data.get("fire_interval", 2.5))
@@ -1042,7 +1209,7 @@ func _think(delta: float, toward: Vector3, distance: float) -> Vector3:
 			if distance < keep - 1.0:
 				return -toward * _speed
 			if distance > keep + 1.0:
-				return toward * _speed
+				return _way_to_player(delta, toward) * _speed
 			return toward.cross(Vector3.UP) * _speed * 0.6 * (1.0 if sin(_anim_time * 0.7) > 0.0 else -1.0)
 		"boss":
 			return _brain.update(delta, toward, distance)
@@ -1086,6 +1253,7 @@ func shoot_from(at: Vector3, direction: Vector3, options: Dictionary) -> void:
 	shot.arrow = bool(options.get("arrow", false))
 	shot.damage = hit_damage(maxi(1, int(options.get("damage", 1))))
 	shot.cause = "enemy:" + id
+	shot.element = look.element
 	shot.harmless = bool(options.get("harmless", false))
 	if bool(options.get("returns", false)):
 		shot.returns_to = self
@@ -1163,11 +1331,15 @@ func fire_beam(direction: Vector3, options: Dictionary) -> EnemyBeam:
 ## Warning before an attack: the picture shakes for `time` seconds.
 func wobble(time: float) -> void:
 	_wobble_left = maxf(_wobble_left, time)
+	if not is_boss and time >= 0.2 and alive:
+		look.strike(time, 0.2)
 
 
 ## Warning before it lets something out: the picture swells for `time` seconds.
 func swell(time: float) -> void:
 	_swell_left = maxf(_swell_left, time)
+	if not is_boss and time >= 0.2 and alive:
+		look.strike(time, 0.1)
 
 
 ## A shot of the player flying at this enemy (within `reach` metres, coming closer), or null.
@@ -1241,6 +1413,7 @@ func room_rect(margin: float) -> Rect2:
 func move_to(at: Vector3) -> void:
 	var rect: Rect2 = room_rect(radius + 0.3)
 	global_position = Vector3(clampf(at.x, rect.position.x, rect.end.x), 0.0, clampf(at.z, rect.position.y, rect.end.y))
+	Fx.settle(self)
 
 
 ## true right after running into a wall or rock.
@@ -1255,6 +1428,7 @@ func mark(at: Vector3, size: float, time: float) -> void:
 
 func shake(time: float) -> void:
 	player.shake(time)
+	look.squash()
 	sound("explosion", 0.7)
 
 
@@ -1290,14 +1464,14 @@ func _animate(move: Vector3) -> void:
 	if _awake and _downed_left <= 0.0:
 		_sprite.frame = int(_anim_time * WALK_FPS) % _sprite.hframes
 	# Warnings: shaking, swelling; lying flat while downed; a closed shell is squat.
-	_sprite.position.x = randf_range(-0.05, 0.05) if _wobble_left > 0.0 else 0.0
+	_sprite.position.x = randf_range(-0.03, 0.03) if _wobble_left > 0.0 else 0.0
 	if _downed_left > 0.0:
 		_sprite.scale = Vector3(1.2, 0.35, 1.0)
 	elif _swell_left > 0.0:
 		_sprite.scale = Vector3.ONE * (1.0 + 0.3 * (1.0 - _swell_left / EnemyMoves.TELEGRAPH))
 	elif armored:
 		_sprite.scale = Vector3(1.1, 0.7, 1.0)
-	elif _crouch_left <= 0.0:
+	else:
 		_sprite.scale = Vector3.ONE
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera and move.length() > 0.1:
@@ -1306,6 +1480,7 @@ func _animate(move: Vector3) -> void:
 	# Underground / invisible: no ring either.
 	_ring.visible = not hidden_phase and not is_unseen()
 	_wedge.visible = _ring.visible
+	_shadow.visible = _ring.visible
 	if is_unseen() and not hidden_phase:
 		# Faded out: only a faint flicker in the air; just before it shows again it shimmers.
 		var alpha: float = 0.05 + 0.04 * sin(_anim_time * 9.0)
@@ -1313,14 +1488,14 @@ func _animate(move: Vector3) -> void:
 			alpha = 0.3 + 0.15 * sin(_anim_time * 40.0)
 		_sprite.modulate = Color(0.8, 0.85, 1.0, alpha)
 	elif hidden_phase:
-		_sprite.modulate = Color(0.6, 0.6, 0.8, 0.12 if is_boss else 0.0)
+		_sprite.modulate = Color(0.6, 0.6, 0.8, 0.0 if look.fully_gone() else 0.14)
 	elif reflecting:
 		_sprite.modulate = Color(0.75 + sin(_anim_time * 20.0) * 0.2, 0.75, 1.0)
 	elif stun_left > 0.0:
 		_sprite.modulate = Color(1.0, 1.0, 0.45)
 	elif raging:
 		_sprite.modulate = Color(1.0, 0.35 + sin(_anim_time * 16.0) * 0.1, 0.3)
-	elif _flash > 0.0:
+	elif _flash > 0.0 and not look.winding_up():
 		_sprite.modulate = Color(1, 0.35, 0.35)
 	elif _confused > 0.0:
 		_sprite.modulate = Color(1, 0.95, 0.5)
@@ -1344,6 +1519,7 @@ func _animate(move: Vector3) -> void:
 		_sprite.position.y = height / 2.0 + FLY_HEIGHT + sin(_anim_time * 6.0) * 0.12
 	else:
 		_sprite.position.y = height / 2.0 + _jump_y
+	look.update(get_physics_process_delta_time(), move)
 	_lean_in_air()
 
 

@@ -72,7 +72,7 @@ func _ready() -> void:
 	relic_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	relic_title.text = Language.translate("Relikte")
 	relic_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	relic_title.add_theme_font_size_override("font_size", 10)
+	relic_title.add_theme_font_size_override("font_size", 11)
 	relic_title.add_theme_color_override("font_color", Color(1, 0.86, 0.55))
 	column.add_child(relic_title)
 	_relic_row = HBoxContainer.new()
@@ -88,7 +88,7 @@ func _ready() -> void:
 	potion_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	potion_title.text = Language.translate("Trank")
 	potion_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	potion_title.add_theme_font_size_override("font_size", 9)
+	potion_title.add_theme_font_size_override("font_size", 11)
 	potion_title.add_theme_color_override("font_color", Color(1, 0.86, 0.55))
 	_potion_row.add_child(potion_title)
 	_potion_area = area
@@ -166,7 +166,7 @@ func _build_potion_places() -> void:
 			title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			title.text = Language.translate("Trank")
 			title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			title.add_theme_font_size_override("font_size", 9)
+			title.add_theme_font_size_override("font_size", 11)
 			title.add_theme_color_override("font_color", Color(1, 0.86, 0.55))
 			line.add_child(title)
 		var place := ShopSlot.new()

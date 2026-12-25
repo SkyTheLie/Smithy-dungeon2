@@ -414,6 +414,12 @@ msgstr "Fiole de sang"
 msgid "Blutrausch"
 msgstr "Soif de sang"
 
+msgid "Bogen und Feuerlanze: jedem Pfeil folgt ein Feuerstrahl"
+msgstr "Arc et lance de feu : un rayon de feu suit chaque flèche"
+
+msgid "Bogen und Pulverhandschuh: Pfeile explodieren, wo sie treffen"
+msgstr "Arc et gant à poudre : les flèches explosent là où elles touchent"
+
 msgid "Bogenschütze"
 msgstr "Archer"
 
@@ -1542,6 +1548,12 @@ msgstr "Salamandre de feu"
 msgid "Feuerstab"
 msgstr "Bâton de feu"
 
+msgid "Feuerstab und Feuerlanze: Feuerbälle fliegen mit dem Strahl"
+msgstr "Bâton de feu et lance de feu : des boules de feu volent avec le rayon"
+
+msgid "Feuerstab und Pulverhandschuh: mit jeder Bombe fliegt ein Feuerball"
+msgstr "Bâton de feu et gant à poudre : une boule de feu vole avec chaque bombe"
+
 msgid "Feuerstrahl statt Feuerbällen: Maustaste halten"
 msgstr "Rayon de feu au lieu de boules : maintiens le bouton"
 
@@ -1562,6 +1574,9 @@ msgstr "Trouve %d salles secrètes"
 
 msgid "Finde einen geheimen Raum"
 msgstr "Trouve une salle secrète"
+
+msgid "Flammenklinge"
+msgstr "Lame de flammes"
 
 msgid "Flechtenleder"
 msgstr "Cuir de lichen"
@@ -1661,6 +1676,9 @@ msgstr "Attrape-étincelles"
 
 msgid "Funkenstein"
 msgstr "Pierre d'étincelles"
+
+msgid "Funkenwurf"
+msgstr "Jet d'étincelles"
 
 msgid "Fängt den einen oder anderen Kratzer ab."
 msgstr "Arrête quelques égratignures."
@@ -1928,6 +1946,9 @@ msgstr "Lame de braise"
 
 msgid "Glutkobold"
 msgstr "Diablotin des braises"
+
+msgid "Glutlanze"
+msgstr "Lance de braise"
 
 msgid "Glutmantel"
 msgstr "Cape de braise"
@@ -3798,8 +3819,14 @@ msgstr "Plus difficile à toucher et plus rapide"
 msgid "Schwert statt Feuerbällen: der Schwung trifft alle vor dir, Gegner brennen"
 msgstr "Une épée au lieu de boules de feu : le coup touche tous ceux devant toi, les ennemis brûlent"
 
+msgid "Schwert und Feuerlanze: nach jedem Schwung schießt ein Feuerstrahl aus der Klinge"
+msgstr "Épée et lance de feu : après chaque coup, un rayon de feu jaillit de la lame"
+
 msgid "Schwert und Feuerstab: jeder Schwung schickt einen Feuerschweif nach vorne"
 msgstr "Épée et bâton de feu : chaque coup projette une traînée de feu vers l'avant"
+
+msgid "Schwert und Pulverhandschuh: jeder Treffer explodiert"
+msgstr "Épée et gant à poudre : chaque coup explose"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "Coup d'épée : courte portée, touche plusieurs ennemis"
@@ -4023,6 +4050,9 @@ msgstr "Salle spéciale"
 msgid "Sonnenblume"
 msgstr "Tournesol"
 
+msgid "Sonnenpfeil"
+msgstr "Flèche solaire"
+
 msgid "Sortieren: %s"
 msgstr "Trier : %s"
 
@@ -4059,11 +4089,17 @@ msgstr "Rubis éclaté"
 msgid "Sprache"
 msgstr "Langue"
 
+msgid "Sprenghieb"
+msgstr "Coup explosif"
+
 msgid "Sprengmeister"
 msgstr "Maître artificier"
 
 msgid "Sprengmeisterhelm"
 msgstr "Casque d'artificier"
+
+msgid "Sprengpfeil"
+msgstr "Flèche explosive"
 
 msgid "Sprengrune"
 msgstr "Rune explosive"

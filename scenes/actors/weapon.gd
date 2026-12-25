@@ -10,6 +10,9 @@ extends Node3D
 ## Also keeps the Glutmond fireballs circling the player and the helper sparks ("helpers") that
 ## follow the player and shoot at the nearest enemy. Flags here: back (one shot backwards),
 ## cross (chance: shots in all four directions), alternate (every second shot stronger).
+## Crossed weapons (synergies, player.json "effects" cross_*): lance_burst (sword or bow + Feuerlanze:
+## a short beam after every attack), powder (sword + Pulverhandschuh: the swing blows up what it
+## hits), beam_shots / bomb_shots (staff + lance / glove: fireballs fly along with the beam / bomb).
 ## rifle (AK-47, admin only): everything above is off, the child Rifle shoots by its own rules.
 
 signal charge_changed(amount: float)
@@ -28,8 +31,22 @@ const ORBIT_HIT_TIME: float = 0.3
 ## Melee: where the blade rests in the hand, how long the cut and the way back take.
 const BLADE_REST_POSITION: Vector3 = Vector3(0.28, -0.22, -0.5)
 const BLADE_REST_TILT: float = 0.6
+## Staff and bow (no swing): further out to the right and smaller, so the view stays free.
+const STAFF_REST_POSITION: Vector3 = Vector3(0.40, -0.25, -0.5)
+const STAFF_REST_TILT: float = 0.5
+const BLADE_SIZE: float = 0.4
+const STAFF_SIZE: float = 0.32
 const SWING_TIME: float = 0.14
 const SWING_BACK_TIME: float = 0.2
+## The hand: kick of a shot (metres back, radians up) and how fast it is gone, how far the weapon
+## stays behind when turning (metres per radian, at most), how far it is drawn back when charging.
+const KICK_BACK: float = 0.09
+const KICK_TILT: float = 0.35
+const KICK_TIME: float = 0.16
+const LAG: float = 0.5
+const LAG_MAX: float = 0.05
+const LAG_SPEED: float = 9.0
+const CHARGE_PULL: float = 0.08
 ## Picture in the hand if no melee item says otherwise.
 const BLADE_DEFAULT: String = "res://assets/sprites/items/sword.png"
 ## Feuerhieb: the fire band starts this far in front of the player.
@@ -49,6 +66,11 @@ var _tick: float = 0.0
 var _blast: float = 0.0
 var _beams: Array[MeshInstance3D] = []
 var _beam_lights: Array[OmniLight3D] = []
+## lance_burst: seconds the short beam still shines.
+var _lance_left: float = 0.0
+var _fire_stats: ShotStats = null
+var _fire_stats_of: ShotStats = null
+var _spark_wait: float = 0.0
 var _orbitals: Array[Sprite3D] = []
 var _orbit_angle: float = 0.0
 ## Enemy -> time until the Glutmond may hurt it again.
@@ -65,6 +87,15 @@ var _shot_count: int = 0
 var _blade: Sprite3D
 var _blade_path: String = ""
 var _swing_tween: Tween
+## Holds the weapon in the hand: it sways with walking and turning and jerks back at a shot
+## (_sway_hand); the blade's own pose (rest, swing) stays on _blade.
+var _hand: Node3D
+## true = a blade in the hand (melee), false = staff or bow.
+var _hand_melee: bool = true
+var _kick: float = 0.0
+var _hand_yaw: float = 0.0
+var _hand_pitch: float = 0.0
+var _hand_lag: Vector2 = Vector2.ZERO
 ## The AK-47 (rifle mode); `_rifle_on` = it is in use now.
 var rifle: Rifle
 var _rifle_on: bool = false
@@ -82,7 +113,14 @@ func setup(the_player: Player, run_state: RunState, the_dungeon: Dungeon) -> voi
 	_blade.position = BLADE_REST_POSITION
 	_blade.rotation.z = BLADE_REST_TILT
 	_blade.visible = false
-	player.camera.add_child(_blade)
+	_hand = Node3D.new()
+	_hand.name = "Hand"
+	player.camera.add_child(_hand)
+	_hand.add_child(_blade)
+	# Boss scenes: only the picture, no weapon in front of it (like the HUD).
+	dungeon.cutscene_changed.connect(func(active: bool) -> void: _hand.visible = not active)
+	# In front of shots and lights (see-through things are drawn by order here).
+	_blade.render_priority = 10
 	_update_blade_picture()
 	run.changed.connect(_update_blade_picture)
 	rifle = Rifle.new()
@@ -92,20 +130,31 @@ func setup(the_player: Player, run_state: RunState, the_dungeon: Dungeon) -> voi
 	rifle.reload_changed.connect(func(amount: float) -> void: charge_changed.emit(amount))
 
 
-## The picture in the hand: the newest melee item ("hand", else its icon). Only loads when it
-## changes (run.changed comes often).
+## The picture in the hand: with a melee weapon the newest melee item ("hand", else its icon), else
+## the weapon worn (Egon's staff or bow), without one the main weapon of the character. Only loads
+## when it changes (run.changed comes often).
 func _update_blade_picture() -> void:
-	var path: String = BLADE_DEFAULT
-	for i in range(run.items.size() - 1, -1, -1):
-		var data: Dictionary = Content.item(run.items[i])
-		if String(data.get("mode", "")) == ShotStats.MODE_MELEE:
-			path = String(data.get("hand", data.get("icon", BLADE_DEFAULT)))
-			break
-	if path == _blade_path:
+	var melee: bool = run.stats != null and run.stats.mode == ShotStats.MODE_MELEE
+	var path: String = BLADE_DEFAULT if melee else run.weapon_picture()
+	if melee:
+		for i in range(run.items.size() - 1, -1, -1):
+			var data: Dictionary = Content.item(run.items[i])
+			if String(data.get("mode", "")) == ShotStats.MODE_MELEE:
+				path = String(data.get("hand", data.get("icon", BLADE_DEFAULT)))
+				# The character's own weapon looks like the one worn (Egon's iron sword …).
+				if (Content.character(run.character).get("start_items", []) as Array).has(run.items[i]):
+					path = run.weapon_picture()
+				break
+	if path == _blade_path and melee == _hand_melee:
 		return
+	if _swing_tween:
+		_swing_tween.kill()
+	_hand_melee = melee
+	_blade.position = BLADE_REST_POSITION if melee else STAFF_REST_POSITION
+	_blade.rotation.z = BLADE_REST_TILT if melee else STAFF_REST_TILT
 	_blade_path = path
 	_blade.texture = load(path) as Texture2D if ResourceLoader.exists(path) else load(BLADE_DEFAULT) as Texture2D
-	_blade.pixel_size = 0.4 / float(maxi(1, _blade.texture.get_height() if _blade.texture else 1))
+	_blade.pixel_size = (BLADE_SIZE if melee else STAFF_SIZE) / float(maxi(1, _blade.texture.get_height() if _blade.texture else 1))
 
 
 func stats() -> ShotStats:
@@ -133,7 +182,7 @@ func _physics_process(delta: float) -> void:
 	if s.mode == ShotStats.MODE_BEAM:
 		_update_beam(delta, holding, s)
 	else:
-		_hide_beams(0)
+		_update_lance_burst(delta, s)
 		if s.has("charge"):
 			_update_charge(delta, holding, s)
 		elif holding and _cooldown <= 0.0:
@@ -142,7 +191,28 @@ func _physics_process(delta: float) -> void:
 	_update_helpers(delta, s)
 	_update_guardians(delta, s)
 	if _blade:
-		_blade.visible = s.mode == ShotStats.MODE_MELEE
+		_blade.visible = true
+
+
+func _process(delta: float) -> void:
+	if _hand and player:
+		_sway_hand(delta)
+
+
+## The weapon in the hand is alive: it swings with the steps, stays a little behind when turning
+## and jerks back at every shot. Only looks: shots start where they always did.
+func _sway_hand(delta: float) -> void:
+	_kick = maxf(0.0, _kick - delta / KICK_TIME)
+	var yaw: float = player.rotation.y
+	var pitch: float = player.camera.rotation.x
+	_hand_lag += Vector2(angle_difference(_hand_yaw, yaw), _hand_pitch - pitch) * LAG
+	_hand_yaw = yaw
+	_hand_pitch = pitch
+	_hand_lag = _hand_lag.limit_length(LAG_MAX).lerp(Vector2.ZERO, clampf(LAG_SPEED * delta, 0.0, 1.0))
+	var step: float = player.walk_cycle()
+	var kick: float = _kick * _kick
+	_hand.position = Vector3(_hand_lag.x + sin(step) * 0.012, _hand_lag.y - absf(cos(step)) * 0.010 - _charge * 0.03, kick * KICK_BACK + _charge * CHARGE_PULL)
+	_hand.rotation.x = kick * KICK_TILT
 
 
 ## Rifle mode: the Glutmond fireballs and helper sparks go away (they come back after it).
@@ -153,6 +223,15 @@ func _clear_extras() -> void:
 		_helpers.pop_back().queue_free()
 	while not _guardians.is_empty():
 		_guardians.pop_back().queue_free()
+
+
+## The picture in the hand and what holds it (tests).
+func get_blade() -> Sprite3D:
+	return _blade
+
+
+func get_hand() -> Node3D:
+	return _hand
 
 
 # --- fireballs / bombs ----------------------------------------------------------
@@ -174,6 +253,8 @@ func _update_charge(delta: float, holding: bool, s: ShotStats) -> void:
 ## Shoots `shots` fireballs (or bombs) at the crosshair, fanned out by `spread`.
 func _fire(s: ShotStats, charge: float) -> void:
 	_cooldown = s.fire_delay
+	if s.has("lance_burst"):
+		_lance_left = _effect("cross_lance_time", 0.22) * (1.0 + charge)
 	if s.mode == ShotStats.MODE_MELEE:
 		_swing(s, charge)
 		return
@@ -196,6 +277,10 @@ func _fire(s: ShotStats, charge: float) -> void:
 				angle += randf_range(-s.spread * 0.4, s.spread * 0.4)
 			var direction: Vector3 = aim.rotated(Vector3.UP, deg_to_rad(angle))
 			dungeon.spawn_projectile(origin, direction, s, charge, false, [], bonus)
+	# Funkenwurf: a fireball flies straight ahead with every thrown bomb.
+	if s.mode == ShotStats.MODE_BOMB and s.has("bomb_shots"):
+		dungeon.spawn_projectile(origin, aim, _as_fire(s), charge, false, [], _effect("cross_shot_damage", 0.7))
+	_kick = 1.0
 	AudioManager.play_sound("shoot", randf_range(0.9, 1.1) * (0.8 if charge > 0.5 else 1.0))
 
 
@@ -238,6 +323,39 @@ func _update_beam(delta: float, holding: bool, s: ShotStats) -> void:
 	if not firing:
 		_hide_beams(0)
 		return
+	# Glutlanze: fireballs fly along with the beam.
+	if s.has("beam_shots") and _cooldown <= 0.0:
+		_cooldown = s.fire_delay * _effect("cross_shot_every", 1.6)
+		var start: Vector3 = player.camera.global_position + player.aim_direction() * 0.45 - Vector3(0, MUZZLE_DROP, 0)
+		dungeon.spawn_projectile(start, (_aim_point() - start).normalized(), _as_fire(s), 0.0, false, [], _effect("cross_shot_damage", 0.7))
+		_kick = 1.0
+		AudioManager.play_sound("shoot", randf_range(0.85, 1.0))
+	_beam_now(delta, s, power, BEAM_BASE_LENGTH + s.reach * 1.5)
+
+
+## Sword or bow with the Feuerlanze: after an attack a short beam shoots out where the player looks.
+func _update_lance_burst(delta: float, s: ShotStats) -> void:
+	_lance_left = maxf(0.0, _lance_left - delta)
+	if _lance_left <= 0.0 or not s.has("lance_burst"):
+		_hide_beams(0)
+		return
+	_beam_now(delta, s, _effect("cross_lance_damage", 0.5), _effect("cross_lance_length", 7.0))
+
+
+func _effect(key: String, fallback: float) -> float:
+	return float((Content.player().get("effects", {}) as Dictionary).get(key, fallback))
+
+
+## The same values, but shooting fireballs (the beam or the bombs stay as they are).
+func _as_fire(s: ShotStats) -> ShotStats:
+	if _fire_stats_of != s:
+		_fire_stats_of = s
+		_fire_stats = s.copy_for(ShotStats.MODE_FIRE)
+	return _fire_stats
+
+
+## The beam this frame: `power` × the usual damage, `length` metres.
+func _beam_now(delta: float, s: ShotStats, power: float, length: float) -> void:
 	_tick -= delta
 	_blast -= delta
 	var hurt_now: bool = _tick <= 0.0
@@ -245,7 +363,6 @@ func _update_beam(delta: float, holding: bool, s: ShotStats) -> void:
 		_tick = BEAM_TICK
 	var camera: Camera3D = player.camera
 	var origin: Vector3 = camera.global_position + player.aim_direction() * 0.4 - Vector3(0, MUZZLE_DROP, 0)
-	var length: float = BEAM_BASE_LENGTH + s.reach * 1.5
 	var width: float = BEAM_WIDTH * s.size * (1.0 + power * 0.6 if s.has("charge") else 1.0)
 	var aim: Vector3 = (_aim_point() - origin).normalized()
 	for i in s.shots:
@@ -309,13 +426,24 @@ func _show_beam(index: int, from: Vector3, to: Vector3, width: float) -> void:
 		cylinder.top_radius = 1.0
 		cylinder.bottom_radius = 1.0
 		cylinder.height = 1.0
-		cylinder.radial_segments = 6
+		cylinder.radial_segments = 8
 		cylinder.rings = 1
 		mesh_instance.mesh = cylinder
 		var material := StandardMaterial3D.new()
 		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		material.albedo_color = Color(1.0, 0.55, 0.15)
+		material.albedo_color = Color(1.0, 0.9, 0.6)
 		mesh_instance.material_override = material
+		# A soft, wider mantle of fire round the bright core.
+		var mantle := MeshInstance3D.new()
+		mantle.mesh = cylinder
+		var glow := StandardMaterial3D.new()
+		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		glow.albedo_color = Color(1.0, 0.4, 0.08, 0.5)
+		mantle.material_override = glow
+		mantle.scale = Vector3(2.2, 1.0, 2.2)
+		mesh_instance.add_child(mantle)
 		mesh_instance.top_level = true
 		add_child(mesh_instance)
 		_beams.append(mesh_instance)
@@ -333,7 +461,12 @@ func _show_beam(index: int, from: Vector3, to: Vector3, width: float) -> void:
 	var x_axis: Vector3 = y_axis.cross(up).normalized()
 	var z_axis: Vector3 = x_axis.cross(y_axis).normalized()
 	# Flickers a little.
-	var w: float = width * randf_range(0.85, 1.15)
+	var w: float = width * randf_range(0.5, 0.75)
+	_spark_wait -= get_physics_process_delta_time()
+	if _spark_wait <= 0.0 and dungeon:
+		# It burns where it ends.
+		_spark_wait = 0.07
+		Vfx.play(dungeon.effects, "fire_hit", to - y_axis * 0.1, 0.6 + width * 1.5)
 	beam.global_transform = Transform3D(Basis(x_axis * w, y_axis * length, z_axis * w), (from + to) / 2.0)
 	beam.visible = true
 	_beam_lights[index].global_position = to - y_axis * 0.3
@@ -358,6 +491,7 @@ func _update_orbitals(delta: float, s: ShotStats) -> void:
 		light.omni_range = 2.0
 		sprite.add_child(light)
 		add_child(sprite)
+		Fx.smooth(sprite)
 		_orbitals.append(sprite)
 	# Fewer after the test room took the items away.
 	while _orbitals.size() > s.orbitals:
@@ -391,6 +525,7 @@ func _update_helpers(delta: float, s: ShotStats) -> void:
 		var sprite := Fx.billboard(Fx.ball_texture("spark"), 0.35)
 		sprite.top_level = true
 		add_child(sprite)
+		Fx.smooth(sprite)
 		_helpers.append(sprite)
 	while _helpers.size() > s.helpers:
 		_helpers.pop_back().queue_free()
@@ -474,7 +609,7 @@ func _swing(s: ShotStats, charge: float) -> void:
 	var amount: float = s.damage * (1.0 + 2.0 * charge)
 	var hit: Array[Node] = []
 	for enemy: Enemy in dungeon.get_enemies().duplicate():
-		if enemy.hidden_phase:
+		if enemy.untouchable():
 			continue
 		var offset: Vector3 = (enemy.global_position - player.global_position) * Vector3(1, 0, 1)
 		if offset.length() - enemy.radius > reach or forward.angle_to(offset.normalized()) > arc / 2.0:
@@ -482,8 +617,12 @@ func _swing(s: ShotStats, charge: float) -> void:
 		enemy.take_damage(amount, offset.normalized() * s.knockback * 2.0, s.has("bread"))
 		enemy.afflict(s.roll_flags(), amount)
 		hit.append(enemy)
+		_show_cut(enemy, offset, s)
 	# Soul candles, bats, cheese (ShotTarget) in reach are hit too.
 	ShotTarget.hit_arc(get_tree(), player.global_position, forward, reach, arc, amount)
+	# Sprenghieb (sword + Pulverhandschuh): the hit blows up.
+	if s.has("powder") and not hit.is_empty():
+		dungeon.explode((hit[0] as Node3D).global_position, _effect("cross_powder_radius", 1.5), amount * _effect("cross_powder_damage", 0.5), false)
 	# Looking down while chained (BossChain): the swing cuts at the chain.
 	BossChain.strike_down(player, amount)
 	# Feuerhieb (sword + fire staff): a band of fire flies on, as far as reach + fire range.
@@ -512,6 +651,13 @@ func _swing(s: ShotStats, charge: float) -> void:
 	AudioManager.play_sound("swing", randf_range(0.9, 1.1))
 	if not hit.is_empty():
 		AudioManager.play_sound("melee_hit", randf_range(0.9, 1.1))
+
+
+## The cut on an enemy: a blue crescent (sword) or an orange one (axe, burning blades).
+func _show_cut(enemy: Enemy, offset: Vector3, s: ShotStats) -> void:
+	var hits: Dictionary = Vfx.data().get("player_hits", {})
+	var id: String = String(hits.get("axe" if s.has("bleed") or s.has("burn") else "sword", ""))
+	Vfx.play(dungeon.effects, id, enemy.aim_point() - offset.normalized() * (enemy.radius + 0.1), clampf(enemy.height * 0.9, 0.9, 2.2))
 
 
 ## Blade pose during the cut, `t` from 0 (left, tilted left) to 1 (right, tilted right). The

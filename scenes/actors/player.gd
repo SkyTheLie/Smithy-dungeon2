@@ -67,6 +67,15 @@ var _crouch: float = 0.0
 var _stamina: float = 0.0
 var _punch_applied: Vector2 = Vector2.ZERO
 var _jump_buffer: float = 0.0
+## Smooth view on monitors faster than 60 Hz (_smooth_view): how far the last physics step moved the
+## body, where it ended, the eye height before and after it, and which step it was.
+var _step: Vector3 = Vector3.ZERO
+var _step_end: Vector3 = Vector3.INF
+var _eye_before: float = EYE_HEIGHT
+var _eye: float = EYE_HEIGHT
+var _step_frame: int = -10
+## A longer step than this (metres) is a teleport: nothing to smooth.
+const MAX_STEP: float = 1.0
 
 @onready var camera: Camera3D = $Camera
 @onready var weapon: Weapon = $Weapon
@@ -127,12 +136,49 @@ func is_crouching() -> bool:
 	return _crouch > 0.5
 
 
+## Where in the walking step the player is (radians), for the weapon in the hand.
+func walk_cycle() -> float:
+	return _bob_time
+
+
 ## Speed along the floor in m/s.
 func flat_speed() -> float:
 	return Vector2(velocity.x, velocity.z).length()
 
 
 func _physics_process(delta: float) -> void:
+	# The rules (aiming, shots) use the true place of the camera, not the smoothed one.
+	camera.position = Vector3(0.0, _eye, 0.0)
+	_ring.position = Vector3(0.0, _ring.position.y, 0.0)
+	var before: Vector3 = _step_end
+	_eye_before = _eye
+	_move(delta)
+	_eye = camera.position.y
+	_step_end = global_position
+	_step = _step_end - before if before.is_finite() else Vector3.ZERO
+	if _step.length() > MAX_STEP:
+		_step = Vector3.ZERO
+	_step_frame = Engine.get_physics_frames()
+
+
+func _process(_delta: float) -> void:
+	_smooth_view()
+
+
+## Between two physics steps the camera glides from the last place to the new one. Only the place:
+## turning follows the mouse at once, so aiming has no delay.
+func _smooth_view() -> void:
+	# Somebody else moved the player (teleport, scene, climbing): show it where it is.
+	if Engine.get_physics_frames() - _step_frame > 1 or not global_position.is_equal_approx(_step_end):
+		camera.position = Vector3(0.0, camera.position.y, 0.0)
+		return
+	var part: float = clampf(Engine.get_physics_interpolation_fraction(), 0.0, 1.0)
+	var behind: Vector3 = global_basis.inverse() * (_step * (part - 1.0))
+	camera.position = Vector3(behind.x, lerpf(_eye_before, _eye, part) + behind.y, behind.z)
+	_ring.position = Vector3(behind.x, _ring.position.y, behind.z)
+
+
+func _move(delta: float) -> void:
 	invulnerable = maxf(0.0, invulnerable - delta)
 	_blind_left = maxf(0.0, _blind_left - delta)
 	if is_rifle_mode():

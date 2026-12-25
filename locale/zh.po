@@ -414,6 +414,12 @@ msgstr "血之瓶"
 msgid "Blutrausch"
 msgstr "嗜血"
 
+msgid "Bogen und Feuerlanze: jedem Pfeil folgt ein Feuerstrahl"
+msgstr "弓与火焰长枪：每支箭后跟随一道火焰光束"
+
+msgid "Bogen und Pulverhandschuh: Pfeile explodieren, wo sie treffen"
+msgstr "弓与火药手套：箭矢在命中处爆炸"
+
 msgid "Bogenschütze"
 msgstr "弓箭手"
 
@@ -1542,6 +1548,12 @@ msgstr "火蜥蜴"
 msgid "Feuerstab"
 msgstr "火杖"
 
+msgid "Feuerstab und Feuerlanze: Feuerbälle fliegen mit dem Strahl"
+msgstr "火焰法杖与火焰长枪：火球随光束一同飞出"
+
+msgid "Feuerstab und Pulverhandschuh: mit jeder Bombe fliegt ein Feuerball"
+msgstr "火焰法杖与火药手套：每颗炸弹都伴随一颗火球"
+
 msgid "Feuerstrahl statt Feuerbällen: Maustaste halten"
 msgstr "火焰光束代替火球：按住鼠标键"
 
@@ -1562,6 +1574,9 @@ msgstr "找到%d个密室"
 
 msgid "Finde einen geheimen Raum"
 msgstr "找到一个密室"
+
+msgid "Flammenklinge"
+msgstr "烈焰之刃"
 
 msgid "Flechtenleder"
 msgstr "地衣皮革"
@@ -1661,6 +1676,9 @@ msgstr "火花捕手"
 
 msgid "Funkenstein"
 msgstr "火花石"
+
+msgid "Funkenwurf"
+msgstr "火花投掷"
 
 msgid "Fängt den einen oder anderen Kratzer ab."
 msgstr "能挡下几道擦伤。"
@@ -1928,6 +1946,9 @@ msgstr "余烬之刃"
 
 msgid "Glutkobold"
 msgstr "余烬小鬼"
+
+msgid "Glutlanze"
+msgstr "余烬长枪"
 
 msgid "Glutmantel"
 msgstr "余烬斗篷"
@@ -3798,8 +3819,14 @@ msgstr "更难被击中且更快"
 msgid "Schwert statt Feuerbällen: der Schwung trifft alle vor dir, Gegner brennen"
 msgstr "用剑代替火球：挥砍命中前方所有敌人，敌人燃烧"
 
+msgid "Schwert und Feuerlanze: nach jedem Schwung schießt ein Feuerstrahl aus der Klinge"
+msgstr "剑与火焰长枪：每次挥砍后，剑刃射出一道火焰光束"
+
 msgid "Schwert und Feuerstab: jeder Schwung schickt einen Feuerschweif nach vorne"
 msgstr "剑与火焰法杖：每次挥砍都会向前送出一道火焰"
+
+msgid "Schwert und Pulverhandschuh: jeder Treffer explodiert"
+msgstr "剑与火药手套：每次命中都会爆炸"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "挥剑：射程短，可击中多个敌人"
@@ -4023,6 +4050,9 @@ msgstr "特殊房间"
 msgid "Sonnenblume"
 msgstr "向日葵"
 
+msgid "Sonnenpfeil"
+msgstr "太阳箭"
+
 msgid "Sortieren: %s"
 msgstr "整理：%s"
 
@@ -4059,11 +4089,17 @@ msgstr "碎裂红宝石"
 msgid "Sprache"
 msgstr "语言"
 
+msgid "Sprenghieb"
+msgstr "爆破斩"
+
 msgid "Sprengmeister"
 msgstr "爆破大师"
 
 msgid "Sprengmeisterhelm"
 msgstr "爆破大师头盔"
+
+msgid "Sprengpfeil"
+msgstr "爆破箭"
 
 msgid "Sprengrune"
 msgstr "爆破符文"

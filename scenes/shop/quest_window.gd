@@ -39,7 +39,7 @@ func _ready() -> void:
 	var hint := Label.new()
 	hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	hint.text = Language.translate("Den Stein aus dem Lager auf den Quest-Platz oben rechts ziehen oder hier abgeben.")
-	hint.add_theme_font_size_override("font_size", 9)
+	hint.add_theme_font_size_override("font_size", 11)
 	hint.modulate = Color(0.7, 0.65, 0.6)
 	column.add_child(hint)
 	var close_button := Button.new()
@@ -97,13 +97,13 @@ func _row(id: String) -> Control:
 	var desc := Label.new()
 	desc.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	desc.text = Language.translate(String(data.get("desc", "")))
-	desc.add_theme_font_size_override("font_size", 9)
+	desc.add_theme_font_size_override("font_size", 11)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size = Vector2(250, 0)
 	text.add_child(desc)
 	var status := Label.new()
 	status.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	status.add_theme_font_size_override("font_size", 9)
+	status.add_theme_font_size_override("font_size", 11)
 	text.add_child(status)
 	var index: int = _stone_index(stone)
 	var bag_index: int = -1

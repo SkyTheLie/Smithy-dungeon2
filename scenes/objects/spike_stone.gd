@@ -34,6 +34,7 @@ const RUMBLE_EVERY: float = 0.55
 
 
 func _ready() -> void:
+	Fx.smooth(self)
 	if not points.is_empty():
 		position = points[0]
 	_body = Node3D.new()

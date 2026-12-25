@@ -62,6 +62,7 @@ func _ready() -> void:
 		_wedge.add_child(hole)
 	_from = boss.aim_point()
 	global_position = _from
+	Fx.smooth(self)
 	boss.mark(_to, 0.6, _throw)
 	boss.sound("swing", 0.8)
 

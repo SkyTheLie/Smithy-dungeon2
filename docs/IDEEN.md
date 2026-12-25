@@ -480,3 +480,26 @@ Viele Bosse haben nur Fächer/Ring/Spirale/Ansturm/Helfer. Je Boss 1–2 eigene 
 - **Schattenfürst:** *Dein Schatten* – dein Schatten wird lebendig und schießt deine Schüsse mit 1 s Verzögerung nach.
 - **Höllenwächter:** *Höllenkreis* – Feuerring am Rand, der schrumpft. *Ketten aus dem Boden* (Baustein Kette, aber aus dem Boden).
 - ✅ **Moormutter:** *Moorblasen* – Blasen steigen auf, platzen in Giftwolken (Blubbern vorher).
+
+## Durchsicht des ganzen Spiels: Vorschläge (2026-12-25, Claude) – ✅ = gebaut (`feature/besseres-spielgefuehl`)
+
+**Mechanik**
+- ✅ Gegner gehen um Steine herum.
+- **Ausweichen für alle:** kurzer Sprint zur Seite mit Abklingzeit, von Anfang an; der Dash aus Items macht ihn besser (heute nur mit Item).
+- **Schützen brauchen Sicht:** steht ein Stein dazwischen, laufen sie zur Seite, statt in den Stein zu schießen.
+- ✅ **Gegner erscheinen mit Ansage:** beim Betreten eines Raums kurz ein Zeichen am Boden, dann erst der Gegner.
+- ✅ **Feuerlanze und Pulverhandschuh** mit der Hauptwaffe kreuzen, statt sie zu ersetzen (`docs/SYNERGIEN.md`).
+- ✅ (Bot, `docs/BALANCE.md`) **Balance durch Spielen prüfen:** die Werte sind gerechnet; offen: echte Runs aufzeichnen (Tod in Raum, Zeit, Schaden) und danach stellen.
+
+**Optik**
+- ✅ Himmel, Waffe in der Hand, Schatten, Effekte und Angriffs-Bilder für alle Gegner.
+- ✅ **Werte-Liste im HUD** kleiner oder nur bei Tab: sie nimmt links viel Platz und liegt über Wand-Texten.
+- ✅ **Boden und Wände passend zum Thema:** z. B. Waldboden statt braunem Schachbrett im Wolfswald.
+- ✅ **Kleine Schrift im Laden** größer; Steuerungs-Hinweis am Boden ist an den Seiten abgeschnitten.
+- **Gegner von vorne:** zumindest für Bosse (heute nur Seitenansicht).
+
+**Technik**
+- ✅ Flüssig über 60 Hz, Gegner-Laute vorab.
+- **Gamepad.**
+- **Große Dateien teilen:** `shop.gd`, `dungeon.gd`, `meta_state.gd` (je rund 2000 Zeilen).
+- **Zeilenenden vereinheitlichen** mit `.gitattributes`.

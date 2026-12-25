@@ -18,6 +18,7 @@ static func lob_acid(boss: Enemy, at: Vector3, time: float) -> void:
 	var target := Vector3(at.x, 0.0, at.z)
 	boss.mark(target, 0.8, time)
 	var blob := Fx.billboard(EnemyShot.ball_for(1), 0.5)
+	blob.add_child(Fx.sparks(Vfx.element_color("poison"), 0.3))
 	dungeon.effects.add_child(blob)
 	var from: Vector3 = boss.aim_point()
 	blob.global_position = from
@@ -29,7 +30,8 @@ static func lob_acid(boss: Enemy, at: Vector3, time: float) -> void:
 		blob.queue_free()
 		if not is_instance_valid(boss) or not is_instance_valid(effects) or not effects.is_inside_tree():
 			return
-		Fx.puff(effects, target + Vector3(0, 0.2, 0), "shot_1", 1.0)
+		Vfx.play(effects, "area_poison", target, 1.6)
+		Vfx.shockwave(effects, target, 1.0, Vfx.element_color("poison"), 0.35)
 		AudioManager.play_sound_at("enemy_shoot", target, effects, 0.55)
 		var player: Player = boss.player
 		if player and not player.flying() and Vector2(player.global_position.x - target.x, player.global_position.z - target.z).length() < 0.9:
@@ -88,7 +90,7 @@ static func toss_to_walls(boss: Enemy, count: int, time: float) -> int:
 			worm.queue_free()
 			if not is_instance_valid(boss) or not is_instance_valid(effects) or not effects.is_inside_tree() or not is_instance_valid(dungeon):
 				return
-			Fx.puff(effects, target, "shot_1", 0.8)
+			Vfx.play(effects, "poison_hit", target, 1.0)
 			AudioManager.play_sound_at("prop_soft", target, effects, 0.7)
 			dungeon.summon(helper_id, Vector3(target.x, 0.0, target.z))
 		var tween := worm.create_tween()
@@ -108,6 +110,7 @@ static func drop_meteor(boss: Enemy, at: Vector3, time: float) -> void:
 	target = Vector3(clampf(target.x, rect.position.x, rect.end.x), 0.0, clampf(target.z, rect.position.y, rect.end.y))
 	boss.mark(target, 1.1, time)
 	var rock := Fx.billboard(Fx.ball_texture("fire"), 0.8)
+	rock.add_child(Fx.sparks(Vfx.element_color("fire"), 0.5))
 	dungeon.effects.add_child(rock)
 	var top: Vector3 = target + Vector3(0.8, 7.0, 0.4)
 	rock.global_position = top
@@ -119,6 +122,8 @@ static func drop_meteor(boss: Enemy, at: Vector3, time: float) -> void:
 		if not is_instance_valid(boss) or not is_instance_valid(effects) or not effects.is_inside_tree():
 			return
 		Fx.explosion(effects, target, 1.1)
+		Vfx.play(effects, "area_fire", target, 2.0)
+		Vfx.shockwave(effects, target, 1.5, Vfx.element_color("fire"))
 		AudioManager.play_sound_at("explosion", target, effects, randf_range(0.8, 0.95))
 		var player: Player = boss.player
 		if player and Vector2(player.global_position.x - target.x, player.global_position.z - target.z).length() < 1.1:

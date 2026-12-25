@@ -68,6 +68,7 @@ func _fight_room(layout: Object) -> void:
 	check(dungeon.call("is_fighting"), "fight started")
 	for door: Node in dungeon.call("doors_of", cell):
 		check(door.get("closed"), "door closed during the fight")
+	check(await wait_for_arrivals(dungeon), "every enemy has arrived")
 	# Real shot: stand in front of an enemy, look at it, hold the left mouse button.
 	var enemy: Node3D = (dungeon.call("get_enemies") as Array)[0]
 	var hp_before: float = enemy.get("hp")

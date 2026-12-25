@@ -86,6 +86,7 @@ func _ready() -> void:
 		bat.build(texture)
 		bat.speed = float(_rules.get("speed", 6.0)) * randf_range(0.85, 1.15)
 		add_child(bat)
+		Fx.smooth(bat)
 		bat.global_position = start + Vector3(randf_range(-0.5, 0.5), 1.4, randf_range(-0.5, 0.5))
 		bat.target = _wander_point()
 		_bats.append(bat)

@@ -414,6 +414,12 @@ msgstr "血の小瓶"
 msgid "Blutrausch"
 msgstr "血の渇き"
 
+msgid "Bogen und Feuerlanze: jedem Pfeil folgt ein Feuerstrahl"
+msgstr "弓と炎の槍：矢を放つたびに炎の光線が続く"
+
+msgid "Bogen und Pulverhandschuh: Pfeile explodieren, wo sie treffen"
+msgstr "弓と火薬の手袋：矢は当たった場所で爆発する"
+
 msgid "Bogenschütze"
 msgstr "弓使い"
 
@@ -1542,6 +1548,12 @@ msgstr "火サラマンダー"
 msgid "Feuerstab"
 msgstr "炎の杖"
 
+msgid "Feuerstab und Feuerlanze: Feuerbälle fliegen mit dem Strahl"
+msgstr "炎の杖と炎の槍：火の玉が光線と一緒に飛ぶ"
+
+msgid "Feuerstab und Pulverhandschuh: mit jeder Bombe fliegt ein Feuerball"
+msgstr "炎の杖と火薬の手袋：爆弾と一緒に火の玉が飛ぶ"
+
 msgid "Feuerstrahl statt Feuerbällen: Maustaste halten"
 msgstr "火の玉の代わりに火炎ビーム: ボタン長押し"
 
@@ -1562,6 +1574,9 @@ msgstr "隠し部屋を%d個見つける"
 
 msgid "Finde einen geheimen Raum"
 msgstr "隠し部屋を見つける"
+
+msgid "Flammenklinge"
+msgstr "炎の刃"
 
 msgid "Flechtenleder"
 msgstr "地衣の革"
@@ -1661,6 +1676,9 @@ msgstr "火花受け"
 
 msgid "Funkenstein"
 msgstr "火花石"
+
+msgid "Funkenwurf"
+msgstr "火花投げ"
 
 msgid "Fängt den einen oder anderen Kratzer ab."
 msgstr "かすり傷のひとつやふたつは防ぐ。"
@@ -1928,6 +1946,9 @@ msgstr "残り火の刃"
 
 msgid "Glutkobold"
 msgstr "残り火のインプ"
+
+msgid "Glutlanze"
+msgstr "残り火の槍"
 
 msgid "Glutmantel"
 msgstr "残り火のマント"
@@ -3798,8 +3819,14 @@ msgstr "当たりにくく、速くなる"
 msgid "Schwert statt Feuerbällen: der Schwung trifft alle vor dir, Gegner brennen"
 msgstr "火の玉の代わりに剣：前方すべてに当たり、敵は燃える"
 
+msgid "Schwert und Feuerlanze: nach jedem Schwung schießt ein Feuerstrahl aus der Klinge"
+msgstr "剣と炎の槍：振るたびに刃から炎の光線が放たれる"
+
 msgid "Schwert und Feuerstab: jeder Schwung schickt einen Feuerschweif nach vorne"
 msgstr "剣と炎の杖：振るたびに炎の軌跡が前へ飛ぶ"
+
+msgid "Schwert und Pulverhandschuh: jeder Treffer explodiert"
+msgstr "剣と火薬の手袋：当たるたびに爆発する"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "剣の一振り：射程は短いが複数の敵に当たる"
@@ -4023,6 +4050,9 @@ msgstr "特別な部屋"
 msgid "Sonnenblume"
 msgstr "ひまわり"
 
+msgid "Sonnenpfeil"
+msgstr "太陽の矢"
+
 msgid "Sortieren: %s"
 msgstr "整理：%s"
 
@@ -4059,11 +4089,17 @@ msgstr "砕けるルビー"
 msgid "Sprache"
 msgstr "言語"
 
+msgid "Sprenghieb"
+msgstr "爆裂斬り"
+
 msgid "Sprengmeister"
 msgstr "爆破名人"
 
 msgid "Sprengmeisterhelm"
 msgstr "爆破師の兜"
+
+msgid "Sprengpfeil"
+msgstr "爆裂の矢"
 
 msgid "Sprengrune"
 msgstr "爆破のルーン"

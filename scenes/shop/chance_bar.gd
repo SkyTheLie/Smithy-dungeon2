@@ -18,7 +18,7 @@ func _ready() -> void:
 	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_text = Label.new()
 	_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_text.add_theme_font_size_override("font_size", 8)
+	_text.add_theme_font_size_override("font_size", 11)
 	_text.add_theme_constant_override("outline_size", 4)
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text.position = Vector2(0, BAR_HEIGHT + 1.0)

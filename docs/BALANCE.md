@@ -87,7 +87,7 @@ Gold-Preise blieben: Sie liegen wie geplant bei etwa einem Run des Dungeons, in 
 
 Vorher stieg der Gegner-Schaden kaum (im Schnitt 1,4 halbe Kohlen in der Glut, 1,9 im Glutschlund), das Leben des Spielers mit Eisen/Silber/Gold-Rüstung aber stark: Spätere Dungeons waren gefährlicher zu laufen als zu kämpfen (Glut 7 Treffer bis zum Tod, Frost 12, Wiese 14). Jetzt:
 
-- **`damage_mult` je Dungeon** (`dungeons.json`, wirkt auf Berührung, Schüsse, Laser, Krallen, Säure, Meteoriten der Gegner; `Enemy.hit_damage`, gerundet, mindestens ½ Kohle): Glut 1,0 · Moor 1,3 · Wiese 1,7 · Frost 1,6 · Glutschlund 2,0. Ergebnis (Rechner, Abschnitt „Gegner-Schaden je Dungeon“): in jedem Dungeon **6–8 Treffer bis zum Tod** mit der Rüstung, die man beim Betreten erwarten kann. Weil die Schuss-Farbe am Schaden hängt, sieht man es auch: im Glutschlund sind normale Schüsse rot oder violett statt grün.
+- **`damage_mult` je Dungeon** (`dungeons.json`, wirkt auf Berührung, Schüsse, Laser, Krallen, Säure, Meteoriten der Gegner; `Enemy.hit_damage`, gerundet, mindestens ½ Kohle): Glut 1,0 · Moor 1,3 · Wiese 1,7 · Frost 1,6 · Glutschlund 2,0 (seit 2026-12-25: 1,7). Ergebnis (Rechner, Abschnitt „Gegner-Schaden je Dungeon“): in jedem Dungeon **6–8 Treffer bis zum Tod** mit der Rüstung, die man beim Betreten erwarten kann. Weil die Schuss-Farbe am Schaden hängt, sieht man es auch: im Glutschlund sind normale Schüsse rot oder violett statt grün.
 - **Mehr Leben:** Moor 2,0 → 2,3, Wiese 2,5 → 2,7. Frost und Glutschlund bleiben bei 3,0 und 4,2: Weil **Kraft jetzt +0,4 statt +0,5** Schaden je Stufe gibt, brauchen Gegner dort schon etwa 8 % mehr Schüsse und liegen am oberen Rand des Ziels.
 - Fallen (Gift, Lava, Pfeile, Stachelsteine) skalieren nicht mit; sie haben je Dungeon eigene Werte.
 
@@ -112,9 +112,24 @@ Der Rechner nimmt an, wie stark man beim Betreten ist (nur Waffe, Handschuhe und
 
 Ziel: Ebene 1 eines Dungeons mit 2,5–4 Schüssen, Ebene 6 mit 6–8, Boss etwa 40 Sekunden. Gegner-Schaden steigt mit: 1–2 halbe Herzen im ersten Dungeon, 2–3 im Vulkan (dafür gibt es mehr Schild-Herzen aus Eisen/Silber/Gold).
 
+## Der Kampf-Bot (2026-12-25)
+
+`bash assets/_reference/balance/fight_bot.sh 1` lässt einen Bot in jedem Dungeon echte Räume und Bosse kämpfen (etwa 4 Minuten, ohne Fenster, kein Spielstand wird angefasst), `py assets/_reference/balance/fight_report.py` macht die Tabelle. Er trägt die Ausrüstung aus dem Rechner und je Ebene zwei Items, zielt mit kleinem Fehler, hält Abstand, weicht Schüssen, Bodenzeichen, Strahlen und Anstürmen aus. Er stirbt nicht, der Schaden wird nur gezählt, mit Ursache.
+
+**Er ist kein Mensch.** Zahlen vergleichen (Boss gegen Boss, Dungeon gegen Dungeon), nicht als „so viel verliert ein Spieler“ lesen. Rätsel versteht er nicht: Torwächter (Kugel zurückschlagen), Totenbeschwörer (Kerzen), Sumpfhydra (Köpfe), Säurewurm und Greif sagen bei ihm nichts aus. Einzelne Kämpfe schwanken stark, darum mehrere Startwerte nehmen.
+
+| Befund | Vorher (halbe Herzen je Kampf) | Geändert | Nachher |
+|---|---|---|---|
+| Spinnenmutter, Glut Ebene 1–2 (Leben 9): 4-mal so teuer wie die anderen Bosse dort. Ihr Netz bremst auf 2,5 m/s, sie lief 2,6 | 37–65 | Tempo 2,2, ruft seltener Spinnen | 18–27 |
+| Vulkandrache, Glutschlund Ebene 3: doppelt so teuer wie der Drache dort | 61–106 | Leben 240 → 195 | 39 |
+| Glutschlund: jeder Treffer 4–6 halbe Herzen | Ebene-1-Bosse 36–44 | `damage_mult` 2,0 → 1,7 | 29–40 |
+| Schattenfürst, Höllenwächter: 80–95 Sekunden statt 40 | – | Leben −25 % | Ebene 5: 51 und 59 Sekunden; Ebene 6 weiter über 2 Minuten |
+
+Offen, selbst spielen: Der **Riesenkeiler** kostet den Bot 30–77 halbe Herzen (Leben 16), die Moormutter auf derselben Ebene 2–8. Langsamere Anstürme änderten beim Bot nichts Messbares, darum sind seine Werte unverändert.
+
 ## Was im Spiel geprüft werden muss
 
-Die Zahlen sind gerechnet, nicht gespielt. Beim Spielen auf diese Punkte achten und die Werte in `data/` drehen:
+Die Zahlen sind gerechnet und seit 2026-12-25 mit einem Bot geprüft, nicht von Menschen gespielt. Beim Spielen auf diese Punkte achten und die Werte in `data/` drehen:
 
 - Schafft ein neuer Spieler Ebene 2 des ersten Dungeons? Wenn nicht: `floors.json` `floors` `hp_mult` senken.
 - Wie viel Gold kommt wirklich heim (End-Bildschirm „Mit nach Hause“)? Liegt es weit unter 60 % der Tabelle, Beute-Werte (`loot.json` `value`) oder Taschen-Plätze (`meta.json` `bag`) anheben.

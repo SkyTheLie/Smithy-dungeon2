@@ -59,6 +59,7 @@ func run() -> void:
 	check(enemies.size() == 1 and (enemies[0] as Node).get("id") == "tutorial_rat", "only the practice rat")
 	if enemies.is_empty():
 		return
+	check(await wait_for_arrivals(dungeon), "the rat has arrived")
 	var rat: Node3D = enemies[0]
 	var health: int = run_state.get("health")
 	rat.global_position = player.global_position + Vector3(0.3, 0, 0)

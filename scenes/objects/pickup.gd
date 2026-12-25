@@ -78,6 +78,7 @@ func setup_loot(id: String, count: int, run_state: RunState, the_player: Node3D,
 
 
 func _ready() -> void:
+	Fx.smooth(self)
 	var texture: Texture2D = icon(kind)
 	var height: float = HEIGHT
 	if kind == LOOT:

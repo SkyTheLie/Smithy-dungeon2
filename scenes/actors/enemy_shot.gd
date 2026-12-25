@@ -34,6 +34,9 @@ var dungeon: Dungeon = null
 ## Looks like a real shot but does nothing (the false Irrlichtköniginnen in the dark): it just
 ## bursts into a pale puff on the player.
 var harmless: bool = false
+## The "element" of the enemy that shot it (data/effects.json): sparks behind it and its impact.
+## The ball itself keeps the colour of its damage.
+var element: String = ""
 
 var _age: float = 0.0
 var _returning: bool = false
@@ -48,6 +51,7 @@ const SMOKE_COLOR := Color(0.15, 0.13, 0.17)
 
 
 func _ready() -> void:
+	Fx.smooth(self)
 	add_to_group(GROUP)
 	_look = EnemyShot.look_for(damage)
 	if arrow:
@@ -63,6 +67,8 @@ func _ready() -> void:
 	_light.light_energy = 0.6
 	_light.omni_range = 1.8
 	add_child(_light)
+	if not element.is_empty() and element != "physical":
+		add_child(Fx.sparks(Vfx.element_color(element), 0.3 * scale_factor))
 
 
 ## The step of enemies.json shot_colors for `half_hearts` damage: the one with the largest
@@ -190,7 +196,7 @@ func _shimmer(delta: float) -> void:
 ## Arrow traps: the first enemy it touches takes enemy_damage. true if one was hit.
 func _hit_enemy() -> bool:
 	for enemy: Enemy in dungeon.get_enemies():
-		if not enemy.alive or enemy.hidden_phase:
+		if not enemy.alive or enemy.untouchable():
 			continue
 		var offset: Vector3 = enemy.global_position - global_position
 		offset.y = 0.0
@@ -233,12 +239,15 @@ func pop() -> void:
 	var parent := get_parent() as Node3D
 	EnemyShot.ball_for(damage)
 	Fx.puff(parent, global_position, EnemyShot.ball_kind(damage), 0.4 * size)
+	if not element.is_empty() and not arrow:
+		Vfx.play(parent, String(Vfx.element(element).get("hit", "")), global_position, 0.75 * size)
 	if burst > 0 and parent:
 		for i in burst:
 			var shot := EnemyShot.new()
 			shot.velocity = Vector3.FORWARD.rotated(Vector3.UP, TAU * i / burst) * maxf(3.5, velocity.length() * 1.6)
 			shot.player = player
 			shot.cause = cause
+			shot.element = element
 			parent.add_child(shot)
 			shot.global_position = Vector3(global_position.x, 0.9, global_position.z)
 	queue_free()

@@ -252,7 +252,7 @@ func covers(at: Vector3, reach: float) -> bool:
 ## once and stuns it for "hold" seconds. Returns true if it hurt the enemy. Flying enemies and
 ## enemies under the ground are not caught.
 func touch_enemy(enemy: Enemy) -> bool:
-	if not from_player or not is_dangerous() or enemy == null or not enemy.alive or enemy.hidden_phase:
+	if not from_player or not is_dangerous() or enemy == null or not enemy.alive or enemy.untouchable():
 		return false
 	if String(enemy.data.get("ai", "")) == "fly" or not covers(enemy.global_position, enemy.radius * 0.5):
 		return false

@@ -8,6 +8,8 @@ extends StaticBody3D
 var sprite: Sprite3D
 ## Sound id when it breaks (audio.json).
 var sound: String = ""
+## How wide its body is (metres), for shadows and ways around it (RoomPaths).
+var radius: float = 0.4
 
 
 ## `the_sprite`: the picture; `height` in metres (collision as tall as the picture, a bit narrower).
@@ -21,9 +23,11 @@ func setup(the_sprite: Sprite3D, height: float, break_sound: String) -> void:
 	var width: float = height
 	if sprite.texture:
 		width = height * float(sprite.texture.get_width()) / float(maxi(1, sprite.texture.get_height()))
-	cylinder.radius = clampf(width * 0.4, 0.2, 0.5)
+	radius = clampf(width * 0.4, 0.2, 0.5)
+	cylinder.radius = radius
 	cylinder.height = height
 	shape.shape = cylinder
 	shape.position.y = height / 2.0
 	add_child(shape)
 	add_child(sprite)
+	Fx.shadow(self, radius * 1.5)

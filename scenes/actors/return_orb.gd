@@ -63,6 +63,7 @@ func setup(the_boss: Enemy, rules: Dictionary, phase: int) -> void:
 
 
 func _ready() -> void:
+	Fx.smooth(self)
 	add_to_group(GROUP)
 	_sprite = Fx.billboard(Fx.colored_ball("return_orb_red", RED_CORE, RED), 0.9 * _size)
 	add_child(_sprite)
@@ -204,7 +205,7 @@ func _turn_gold() -> void:
 ## "minion_damage".
 func _hit_enemies() -> void:
 	for enemy: Enemy in dungeon.get_enemies():
-		if not enemy.alive or enemy.hidden_phase:
+		if not enemy.alive or enemy.untouchable():
 			continue
 		var offset: Vector3 = (enemy.global_position - global_position) * Vector3(1, 0, 1)
 		if offset.length() > enemy.radius + radius():

@@ -4,6 +4,7 @@ extends RefCounted
 ## assets/sprites/effects), balls made in code (enemy orbs, sparks, puffs), a flash of light. Textures are made once and kept
 ## (read-only cache, not game state).
 
+const MARK_GROUP: StringName = &"floor_marks"
 const FIRE_SIZE: int = 12
 ## The player's fireball: 8 pictures of 32 px in a 3 × 3 sheet; the ball fills about this part of
 ## a picture (the rest are sparks), so it looks as big as the old round ball.
@@ -25,6 +26,9 @@ const SHURIKEN_SPIN: float = 0.12
 const RING_WIDTH: float = 0.04
 
 static var _textures: Dictionary[String, Texture2D] = {}
+## One flat square for every ground shadow (shadow()).
+static var _shadow_mesh: PlaneMesh = null
+const SHADOW_COLOR := Color(0.0, 0.0, 0.0, 0.6)
 ## Colour -> halo material (read-only cache).
 static var _halo_materials: Dictionary[String, StandardMaterial3D] = {}
 
@@ -294,6 +298,49 @@ static func puff(parent: Node3D, at: Vector3, kind: String, size: float) -> void
 	tween.tween_callback(sprite.queue_free)
 
 
+## Little square sparks that stay behind something flying (child of it). One mesh and one material
+## per colour for all of them.
+static func sparks(color: Color, spread: float) -> CPUParticles3D:
+	if not _spark_meshes.has(color):
+		var mesh := QuadMesh.new()
+		mesh.size = Vector2(0.07, 0.07)
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		material.albedo_color = color
+		mesh.material = material
+		_spark_meshes[color] = mesh
+	var node := CPUParticles3D.new()
+	node.mesh = _spark_meshes[color]
+	node.amount = 7
+	node.lifetime = 0.45
+	node.local_coords = false
+	node.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	node.emission_sphere_radius = spread * 0.5
+	node.direction = Vector3.UP
+	node.spread = 60.0
+	node.gravity = Vector3(0, 0.4, 0)
+	node.initial_velocity_min = 0.1
+	node.initial_velocity_max = 0.5
+	node.scale_amount_min = 0.5
+	node.scale_amount_max = 1.2
+	node.scale_amount_curve = _shrinking()
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
+
+
+static var _spark_meshes: Dictionary = {}
+static var _shrink_curve: Curve = null
+
+
+static func _shrinking() -> Curve:
+	if _shrink_curve == null:
+		_shrink_curve = Curve.new()
+		_shrink_curve.add_point(Vector2(0.0, 1.0))
+		_shrink_curve.add_point(Vector2(1.0, 0.0))
+	return _shrink_curve
+
+
 ## Pieces of a broken crate, barrel …: the picture cut into 2×2 parts that fly apart and fall.
 ## `height`: the picture's height in metres (its feet stand at `at`).
 static func shards(parent: Node3D, at: Vector3, texture: Texture2D, height: float) -> void:
@@ -387,6 +434,46 @@ static func confetti(parent: Node3D, at: Vector3, amount: int = 14) -> void:
 	particles.finished.connect(particles.queue_free)
 
 
+## `node` moves in _physics_process: draw it (and its children) smoothly between two physics steps,
+## so it does not stutter on monitors faster than 60 Hz. Call it once in _ready (where it is put in
+## the same frame counts as its start). After a teleport later on call settle(), else it slides
+## there from its old place for one step.
+static func smooth(node: Node3D) -> void:
+	node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	settle.call_deferred(node)
+
+
+static func settle(node: Variant) -> void:
+	if is_instance_valid(node) and (node as Node3D).is_inside_tree():
+		node.reset_physics_interpolation()
+
+
+## A soft dark spot on the floor under something standing there (child of `parent`): it stands on
+## the floor instead of floating in front of it. `radius` in metres.
+static func shadow(parent: Node3D, radius: float) -> MeshInstance3D:
+	if _shadow_mesh == null:
+		_shadow_mesh = PlaneMesh.new()
+		_shadow_mesh.size = Vector2(2.0, 2.0)
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		material.albedo_texture = _halo_texture()
+		material.albedo_color = SHADOW_COLOR
+		# Under the rings, marks and traps.
+		material.render_priority = -1
+		_shadow_mesh.material = material
+	var spot := MeshInstance3D.new()
+	spot.name = "Shadow"
+	spot.mesh = _shadow_mesh
+	spot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	spot.scale = Vector3(radius, 1.0, radius)
+	spot.position.y = 0.012
+	parent.add_child(spot)
+	return spot
+
+
 ## A red disc on the floor for `time` seconds (where a boss will land).
 static func marker(parent: Node3D, at: Vector3, radius: float, time: float) -> void:
 	var disc := MeshInstance3D.new()
@@ -400,6 +487,9 @@ static func marker(parent: Node3D, at: Vector3, radius: float, time: float) -> v
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	disc.material_override = material
+	# Who wants to know where something is about to land (the balance bot) finds it here.
+	disc.add_to_group(MARK_GROUP)
+	disc.set_meta(&"radius", radius)
 	parent.add_child(disc)
 	disc.global_position = Vector3(at.x, 0.03, at.z)
 	var tween := disc.create_tween()

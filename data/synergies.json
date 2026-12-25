@@ -14,6 +14,12 @@
 		"frost_und_feuer": {"name": "Frost und Feuer", "desc": "Brennend und langsam: mehr Schaden", "requires": [["brandoel"], ["frostflechte"]], "stats": {"damage": 0.5}},
 		"kometenschweif": {"name": "Kometenschweif", "desc": "Lange Flugbahnen, gewaltiger Einschlag", "requires": [["kometenstein"], ["leichte_feder", "eisspiegel", "bumerang_haken"]], "stats": {"damage": 0.5}},
 		"feuerhieb": {"name": "Feuerhieb", "desc": "Schwert und Feuerstab: jeder Schwung schickt einen Feuerschweif nach vorne", "requires": [["kriegerschwert", "glutschwert", "kriegsaxt"], ["glutstab", "feuerstab", "hoellenstab"]], "flags": ["fire_slash"]},
+		"flammenklinge": {"name": "Flammenklinge", "desc": "Schwert und Feuerlanze: nach jedem Schwung schießt ein Feuerstrahl aus der Klinge", "requires": [["kriegerschwert", "glutschwert", "kriegsaxt"], ["feuerlanze"]], "flags": ["keep_weapon", "lance_burst"]},
+		"sprenghieb": {"name": "Sprenghieb", "desc": "Schwert und Pulverhandschuh: jeder Treffer explodiert", "requires": [["kriegerschwert", "glutschwert", "kriegsaxt"], ["pulverhand"]], "flags": ["keep_weapon", "powder"]},
+		"sonnenpfeil": {"name": "Sonnenpfeil", "desc": "Bogen und Feuerlanze: jedem Pfeil folgt ein Feuerstrahl", "requires": [["jagdbogen"], ["feuerlanze"]], "flags": ["keep_weapon", "lance_burst"]},
+		"sprengpfeil": {"name": "Sprengpfeil", "desc": "Bogen und Pulverhandschuh: Pfeile explodieren, wo sie treffen", "requires": [["jagdbogen"], ["pulverhand"]], "flags": ["keep_weapon", "explosive"]},
+		"glutlanze": {"name": "Glutlanze", "desc": "Feuerstab und Feuerlanze: Feuerbälle fliegen mit dem Strahl", "requires": [["glutstab", "feuerstab", "hoellenstab"], ["feuerlanze"]], "flags": ["beam_shots"]},
+		"funkenwurf": {"name": "Funkenwurf", "desc": "Feuerstab und Pulverhandschuh: mit jeder Bombe fliegt ein Feuerball", "requires": [["glutstab", "feuerstab", "hoellenstab"], ["pulverhand"]], "flags": ["bomb_shots"]},
 		"feuerfester_bomber": {"name": "Feuerfester Bomber", "desc": "Größere Bomben, und keine tut dir weh", "requires": [["schmiedeschuerze"], ["pulverhand"]], "stats": {"size": 0.3, "damage": 0.5}}
 	}
 }

@@ -46,7 +46,7 @@ func open(options: Array, at: Vector2) -> void:
 		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		button.focus_mode = Control.FOCUS_NONE
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.add_theme_font_size_override("font_size", 10)
+		button.add_theme_font_size_override("font_size", 11)
 		button.disabled = entry.size() > 3 and not bool(entry[3])
 		if entry.size() > 2 and bool(entry[2]):
 			button.add_theme_color_override("font_color", DANGER)

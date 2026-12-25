@@ -274,7 +274,7 @@ func _build() -> void:
 	_day.position = Vector2(10, 6)
 	_frame.add_child(_day)
 	# Under the day: where Egon's shop stands. The gold is shown only on the money box (Dose).
-	_location = _label("", 10, Color(0.8, 0.75, 0.7))
+	_location = _label("", 11, Color(0.8, 0.75, 0.7))
 	_location.name = "Location"
 	_location.position = Vector2(10, 26)
 	_frame.add_child(_location)
@@ -308,7 +308,7 @@ func _build() -> void:
 	var table_column := VBoxContainer.new()
 	table_column.add_theme_constant_override("separation", 2)
 	_table_panel.add_child(table_column)
-	var table_title := _label(Language.translate("Egons Tisch"), 10, Color(1, 0.86, 0.55))
+	var table_title := _label(Language.translate("Egons Tisch"), 11, Color(1, 0.86, 0.55))
 	table_title.add_theme_constant_override("outline_size", 0)
 	table_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	table_title.tooltip_text = Language.translate("Klick: kaufen · ins Lager ziehen: kaufen · aus dem Lager hierher ziehen: verkaufen")
@@ -364,13 +364,17 @@ func _build() -> void:
 	_achievements_button = _bar_button("AchievementsButton", "res://assets/ui/kit/icon_achievements.png", Language.translate("Erfolge"))
 	_achievements_button.pressed.connect(_open_achievements)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
-	_key_help = _label(Language.translate("Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"), 8, Color(0.75, 0.7, 0.65))
+	_key_help = _label(Language.translate("Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"), 11, Color(0.75, 0.7, 0.65))
 	_key_help.name = "KeyHelp"
 	_key_help.add_theme_constant_override("outline_size", 0)
 	_key_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# Left of the icon buttons, under the stash.
 	_key_help.position = Vector2(70, BUTTON_Y + 6)
 	_key_help.size = Vector2(420, 10)
+	# Some languages need more room than there is beside the icon buttons: smaller then.
+	var help_font: Font = _key_help.get_theme_default_font()
+	if help_font and help_font.get_string_size(_key_help.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x > _key_help.size.x:
+		_key_help.add_theme_font_size_override("font_size", 8)
 	_key_help.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_key_help.visible = BagWindow.key_help_on()
 	_frame.add_child(_key_help)
@@ -438,10 +442,10 @@ func _build_tabs() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 3)
 	_inventory_tab.add_child(column)
-	var title := _label(Language.translate("Inventar: das nimmst du mit in den Dungeon"), 10, Color(1, 0.86, 0.55))
+	var title := _label(Language.translate("Inventar: das nimmst du mit in den Dungeon"), 11, Color(1, 0.86, 0.55))
 	title.add_theme_constant_override("outline_size", 0)
 	column.add_child(title)
-	_backpack_count = _label("", 9, BOX_SAFE)
+	_backpack_count = _label("", 11, BOX_SAFE)
 	_backpack_count.name = "BackpackCount"
 	_backpack_count.add_theme_constant_override("outline_size", 0)
 	_backpack_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -456,7 +460,7 @@ func _build_tabs() -> void:
 	_backpack_board.quick_clicked.connect(quick_to_stash)
 	_backpack_board.clicked.connect(_on_bag_clicked)
 	column.add_child(_backpack_board)
-	var safe_title := _label(Language.translate("Sicherer Platz: bleibt, wenn du stirbst"), 8, Color(1.0, 0.78, 0.3))
+	var safe_title := _label(Language.translate("Sicherer Platz: bleibt, wenn du stirbst"), 11, Color(1.0, 0.78, 0.3))
 	safe_title.add_theme_constant_override("outline_size", 0)
 	column.add_child(safe_title)
 	_safe_board = ItemBoard.new()
@@ -490,7 +494,7 @@ func _build_tabs() -> void:
 	_store_all_button.text = Language.translate("Alles einlagern")
 	_store_all_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_store_all_button.focus_mode = Control.FOCUS_NONE
-	_store_all_button.add_theme_font_size_override("font_size", 9)
+	_store_all_button.add_theme_font_size_override("font_size", 11)
 	_store_all_button.tooltip_text = Language.translate("Legt alles aus dem Inventar ins Lager (den sicheren Platz nur mit Haken)")
 	_store_all_button.pressed.connect(store_all)
 	store_row.add_child(_store_all_button)
@@ -499,7 +503,7 @@ func _build_tabs() -> void:
 	_store_safe_box.text = Language.translate("auch sicherer Platz")
 	_store_safe_box.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_store_safe_box.focus_mode = Control.FOCUS_NONE
-	_store_safe_box.add_theme_font_size_override("font_size", 9)
+	_store_safe_box.add_theme_font_size_override("font_size", 11)
 	_store_safe_box.button_pressed = bool(WindowLayout.get_setting("shop", "store_safe", false))
 	_store_safe_box.toggled.connect(func(on: bool) -> void: WindowLayout.set_setting("shop", "store_safe", on))
 	store_row.add_child(_store_safe_box)
@@ -520,7 +524,7 @@ func _tab_button(text: String, tab: String) -> Button:
 	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	button.focus_mode = Control.FOCUS_NONE
 	button.toggle_mode = true
-	button.add_theme_font_size_override("font_size", 10)
+	button.add_theme_font_size_override("font_size", 11)
 	button.pressed.connect(_show_tab.bind(tab))
 	return button
 
@@ -622,7 +626,7 @@ func _build_stash() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 3)
 	column.add_child(header)
-	var title := _label(Language.translate("Lager"), 10, Color(1, 0.86, 0.55))
+	var title := _label(Language.translate("Lager"), 11, Color(1, 0.86, 0.55))
 	title.add_theme_constant_override("outline_size", 0)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -664,7 +668,7 @@ func _build_stash() -> void:
 	side.add_theme_constant_override("separation", 2)
 	column.add_child(side)
 	_overflow_column = side
-	var none := _label(Language.translate("Kein Platz"), 9, Color(1.0, 0.55, 0.45))
+	var none := _label(Language.translate("Kein Platz"), 11, Color(1.0, 0.55, 0.45))
 	none.add_theme_constant_override("outline_size", 0)
 	none.tooltip_text = Language.translate("Hier liegt, was nicht ins Lager passt. Mach Platz oder verkauf es.")
 	none.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -892,7 +896,7 @@ func _build_gear_sets() -> void:
 		button.text = Language.translate("Set %d") % number
 		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		button.focus_mode = Control.FOCUS_NONE
-		button.add_theme_font_size_override("font_size", 8)
+		button.add_theme_font_size_override("font_size", 11)
 		button.tooltip_text = Language.translate("Klick: dieses Set anlegen · Rechtsklick: Getragenes als Set speichern")
 		button.pressed.connect(wear_gear_set.bind(number))
 		button.gui_input.connect(func(event: InputEvent) -> void:
@@ -1071,7 +1075,7 @@ func _bar_button(button_name: String, icon_path: String, tip: String) -> Button:
 	var badge := Label.new()
 	badge.name = "Badge"
 	badge.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	badge.add_theme_font_size_override("font_size", 10)
+	badge.add_theme_font_size_override("font_size", 11)
 	badge.add_theme_color_override("font_color", Color(1, 0.92, 0.6))
 	badge.add_theme_color_override("font_outline_color", Color(0.45, 0.06, 0.05))
 	badge.add_theme_constant_override("outline_size", 4)
@@ -1420,14 +1424,14 @@ func _build_quest_place() -> void:
 	_quest_slot.clicked.connect(_open_quests)
 	_quest_slot.set_drag_forwarding(Callable(), _can_drop_on_quest, _drop_on_quest)
 	popup_column.add_child(_quest_slot)
-	_quest_label = _label("", 9, Color(0.85, 0.8, 0.75))
+	_quest_label = _label("", 11, Color(0.85, 0.8, 0.75))
 	_quest_label.add_theme_constant_override("outline_size", 0)
 	_quest_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_quest_label.custom_minimum_size = Vector2(110, 0)
 	popup_column.add_child(_quest_label)
 	# Buying back: the last sales of today, for the same price.
-	var back_title := _label(Language.translate("Zurückkaufen"), 9, GOLD_COLOR)
+	var back_title := _label(Language.translate("Zurückkaufen"), 11, GOLD_COLOR)
 	back_title.add_theme_constant_override("outline_size", 0)
 	back_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	back_title.tooltip_text = Language.translate("Heute Verkauftes zum gleichen Preis zurückkaufen")
@@ -1681,7 +1685,7 @@ func _build_money_box() -> void:
 	# Drag = gold out into the inventory (to take it along), a gold stack onto it = back in.
 	_box_slot.set_drag_forwarding(_box_drag, _box_can_drop, _box_drop)
 	column.add_child(_box_slot)
-	_box_warning = _label(Language.translate("Egon könnte klauen!"), 9, BOX_DANGER)
+	_box_warning = _label(Language.translate("Egon könnte klauen!"), 11, BOX_DANGER)
 	_box_warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_box_warning.tooltip_text = Language.translate("Über dem Limit: Egon schielt auf deine Dose!")
 	_box_warning.mouse_filter = Control.MOUSE_FILTER_STOP

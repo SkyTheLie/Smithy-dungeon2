@@ -2,7 +2,7 @@
 
 Stand 2026-11-26. Quelle: `data/synergies.json`. Eine Synergie gilt, wenn aus **jeder** Gruppe mindestens ein Item da ist („A oder B“ = eins davon reicht).
 
-## Alle 14 Synergien
+## Alle 20 Synergien
 
 | Synergie | Braucht | Wirkung |
 |---|---|---|
@@ -19,6 +19,12 @@ Stand 2026-11-26. Quelle: `data/synergies.json`. Eine Synergie gilt, wenn aus **
 | Frost und Feuer | Brandöl + Frostflechte | Brennend und langsam; Schaden +0,5 |
 | Kometenschweif | Kometenstein + (Leichte Feder oder Eisspiegel oder Bumerang-Haken) | Lange Flugbahn, großer Einschlag; Schaden +0,5 |
 | Feuerfester Bomber | Schmiedeschürze + Pulverhandschuh | Größere Bomben, keine tut dir weh |
+| **Flammenklinge** (2026-12-25) | Schwert + Feuerlanze | Nach jedem Schwung schießt ein Feuerstrahl aus der Klinge |
+| **Sprenghieb** (2026-12-25) | Schwert + Pulverhandschuh | Jeder Treffer explodiert |
+| **Sonnenpfeil** (2026-12-25) | Jagdbogen + Feuerlanze | Jedem Pfeil folgt ein Feuerstrahl |
+| **Sprengpfeil** (2026-12-25) | Jagdbogen + Pulverhandschuh | Pfeile explodieren, wo sie treffen |
+| **Glutlanze** (2026-12-25) | Feuerstab + Feuerlanze | Feuerbälle fliegen mit dem Strahl |
+| **Funkenwurf** (2026-12-25) | Feuerstab + Pulverhandschuh | Mit jeder Bombe fliegt ein Feuerball |
 | **Feuerhieb** (neu) | (Kriegerschwert oder Glutschwert oder Kriegsaxt) + (Glutstab oder Feuerstab oder Höllenstab) | Jeder Schwung schickt einen Feuerschweif nach vorne |
 
 Nur 25 von 203 Items stecken in einer Synergie.
@@ -34,7 +40,7 @@ Reine Werte-Items (Schaden +, Herzen +, Tempo + …, 94 Stück) brauchen keine S
 | Jagdbogen (Start Bogenschütze) | Bogen + Feuerstab = „Brandpfeile“ (Pfeile brennen, explodieren aufgeladen); Bogen + Schwert = „Klingenpfeil“ (aufgeladener Schwung wirft die Klinge) |
 | Glutschwert, Kriegsaxt, Kriegerschwert | Schwert + Pulverhandschuh = „Sprenghieb“; Schwert + Feuerlanze = „Flammenklinge“ (Klinge wird zum kurzen Strahl); Axt + Bumerang-Haken = Wurfaxt |
 | Wurfsterne, Klingenstern | + Suchender Funke = „Schwarm“; + Gegabelter Stab = Sternenfächer |
-| Feuerlanze + Schwert, Pulverhandschuh + Schwert | heute gewinnt Strahl/Bombe und das Schwert verschwindet (gleiches Problem wie Axt beim Magier). Lösung: Kreuzungen wie Feuerhieb |
+| Feuerlanze + Schwert, Pulverhandschuh + Schwert | ✅ gebaut 2026-12-25; vorher gewann Strahl/Bombe und das Schwert verschwand (gleiches Problem wie Axt beim Magier). Lösung: Kreuzungen wie Feuerhieb |
 
 ### 2. Zustände (Brennen, Gift, Frost, Furcht, Taumeln, Bluten)
 

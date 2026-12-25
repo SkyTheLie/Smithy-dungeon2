@@ -52,7 +52,7 @@ func _init() -> void:
 	column.add_child(head)
 	_title = Label.new()
 	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_title.add_theme_font_size_override("font_size", 10)
+	_title.add_theme_font_size_override("font_size", 11)
 	_title.add_theme_color_override("font_color", UiStyle.GOLD)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_title)
@@ -61,7 +61,7 @@ func _init() -> void:
 	close.text = "X"
 	close.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	close.focus_mode = Control.FOCUS_NONE
-	close.add_theme_font_size_override("font_size", 9)
+	close.add_theme_font_size_override("font_size", 11)
 	close.pressed.connect(close_box)
 	head.add_child(close)
 	_board = ItemBoard.new()

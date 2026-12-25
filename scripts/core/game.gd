@@ -31,6 +31,15 @@ func _ready() -> void:
 	Language.apply()
 	Controls.register()
 	DisplaySettings.apply()
+	# The world moves in 60 steps per second; on faster monitors everything that moves is drawn in
+	# between those steps. Off for the scene tree as a whole, moving things switch it on for
+	# themselves (Fx.smooth); the player's camera does it by hand (Player, so aiming has no delay).
+	get_tree().physics_interpolation = true
+	get_tree().root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	# Godot switches it on again for everything inside a SubViewport (the dungeon is in one).
+	get_tree().node_added.connect(func(node: Node) -> void:
+			if node is SubViewport:
+				node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF)
 	# Every button grows a little under the mouse and springs when pressed (UiJuice).
 	get_tree().node_added.connect(func(node: Node) -> void:
 			if node is BaseButton:

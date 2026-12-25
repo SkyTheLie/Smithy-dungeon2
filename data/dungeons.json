@@ -63,7 +63,7 @@
 			"unlock": {
 				"quest": "frostsaphir"
 			},
-			"hp_mult": 4.2, "damage_mult": 2.0, "altar_scale": 4.0,
+			"hp_mult": 4.2, "damage_mult": 1.7, "altar_scale": 4.0,
 			"exp_mult": 5.5,
 			"shop_mult": 9.0
 		}

@@ -1,14 +1,16 @@
 # Bekannte Probleme
 
 - Alle Zahlen (Schaden, Leben der Gegner, Preise, Drop-Chancen) sind ein erster Vorschlag, nicht ausbalanciert.
-- Gegner laufen geradeaus auf den Spieler zu, ohne Wegfindung; hinter Steinen können sie hängen bleiben.
+- Gegner gehen um Steine herum (`RoomPaths`, seit 2026-12-25), aber nicht um Fallen und Abgründe; Schützen schießen auch, wenn ein Stein dazwischen steht.
+- Beim Laden einer Ebene kam einmal ein einzelnes Bild mit 193 ms (Glutschlund, Ebene 6), Ursache offen.
 - Gegner-Bilder sind Seitenansichten aus Smithy (kein Bild von vorne/hinten).
 - Die Grafik wurde noch nicht im Spiel angesehen, nur headless getestet. Beim ersten Start auf Größen achten (Gegner, Fackeln, Sockel, Texte auf dem Boden).
 - Gegner-Kugeln, Funken und Puffs sind im Code gezeichnete Kreise (`Fx`), mit Absicht: Farbe/Form zeigen die Angriffsart.
 - Kein Gamepad.
 - Wer einen Run über Pause → Hauptmenü verlässt, verliert das Gold aus dem Dungeon-Shop (wie beim Tod); das Gold zu Hause bleibt in der Dose.
 - Das Repository hat gemischte Zeilenenden (LF/CRLF, von Dungeon Smithy geerbt). Geänderte Dateien behalten ihre Zeilenenden; eine `.gitattributes` zum Vereinheitlichen wäre ein eigener Schritt.
-- Waffen: Feuerlanze (Strahl) und Pulverhandschuh (Bomben) verdrängen noch die Hauptwaffe (z. B. das Schwert des Kriegers), weil der Modus Strahl > Bombe > Nahkampf > Feuer gilt. Abhilfe: weitere Waffen-Kreuzungen wie der Feuerhieb, Vorschläge in `docs/SYNERGIEN.md`.
+- Waffen: Glutschwert, Kriegsaxt und Kriegerschwert, Jagdbogen und die Feuerstäbe verbinden sich seit 2026-12-25 mit Feuerlanze und Pulverhandschuh; andere Waffen-Items (z. B. Brotkanone) werden vom Strahl weiter verdrängt.
+- Riesenkeiler (Moor, Ebene 1–2) ist nach dem Balance-Bot viel schwerer als die Moormutter; selbst prüfen (`docs/BALANCE.md`).
 
 ## Ideen (Backlog)
 

@@ -832,3 +832,23 @@ Jede Mechanik ist eine eigene Klasse, `BossBrain` ruft sie nur auf (Angriff in `
 
 - `MetaState.backpack_tour_due`: nach Egons Tour, ein Rucksack im Lager (`first_backpack_index`), noch keiner angebaut, noch Platz (`can_attach_backpack`), noch nicht gezeigt (`backpack_tour_done`). Start: `MerchantShop._ready` (nach Trank-Vorführung), `_check_backpack_tour` nach dem Lernen eines Skills und nach einem Tausch.
 - `EgonScenes.run_backpack_tour`: Reiter Inventar, Rucksack leuchtet (`backpack_new`), Lager und Inventar leuchten (`backpack_drag`), `_drag_backpack`: Hand (`icon_hand.png`, Fingerspitze `HAND_TIP`) kommt, packt (Teil im Lager blass, `faint_index`), zieht Bild und Hand zu `BagLayout.first_spot` (`BackpackBoard.global_rect_of`), `MetaState.attach_backpack`; dann `backpack_done`. Admin: `MetaState.admin_backpack_tour_due`. Test: `test_backpack_tour`.
+
+## Effekte, Ansage, Elemente, Kreuzungen, Balance-Bot – 2026-12-25, `feature/besseres-spielgefuehl`
+
+- **Effekte** (`Vfx`, `data/effects.json`): `Vfx.play(parent, id, ort, höhe)` zeigt eine Bild-Folge einmal, `loop` dauernd, `rune` das Zeichen am Boden, `shockwave` den Ring über den Boden. Höchstens `max_active` gleichzeitig; näher als 1,2 m an den Augen wird keiner gezeichnet. `elements` = Farbe und Effekte je Element, `attacks` = Aussehen je Boss-Angriff (`lead` ausholen, `hold` halten, `effect`, `front` = vor dem Maul).
+- **Aussehen eines Gegners** (`EnemyLook`, `Enemy.look`): Ausholen mit Rand, Zuschlagen, Landen, Zustands-Aura, Tod. Der Shader `enemy_sprite.gdshader` macht Rand, Neigung, Erscheinen und die Durchsicht aus der Nähe. `<sprite>_attack.png` wird von selbst benutzt, wenn es da ist.
+- **Ansage** (`Enemy.arrive(zeit)`, `Dungeon._announce`): bis `arriving()` falsch ist, tut der Gegner nichts und `untouchable()` ist wahr. Wand-Gegner sind sofort da.
+- **Böden und Wände:** Bilder in `assets/sprites/rooms/dungeon/`; `RoomBuilder.tiled_material` rechnet die Größe aus dem Bild aus (32 px = 1,5 m Boden, 2 m Wand) und nimmt `<name>_glow.png` als Leuchten dazu.
+- **Waffen-Kreuzungen:** Flag `keep_weapon` lässt Schwert oder Bogen die Hauptwaffe bleiben; `lance_burst`, `powder`, `beam_shots`, `bomb_shots` (`Weapon`), Werte `player.json` `effects.cross_*`.
+- **Balance-Bot:** `bash assets/_reference/balance/fight_bot.sh [seed]`, Tabelle mit `py assets/_reference/balance/fight_report.py`; Erklärung in `docs/BALANCE.md`.
+- Tests: `test_effects_play`, `test_crossed_weapons_play`; in Tests nach dem Betreten eines Raums `wait_for_arrivals(dungeon)` benutzen.
+
+## Flüssige Bewegung, Wege um Steine, Himmel, Hand – 2026-12-25, `feature/besseres-spielgefuehl`
+
+- **Flüssige Bewegung:** Die Physik rechnet 60-mal je Sekunde, der Monitor zeigt oft mehr Bilder. `Game` schaltet Godots Physik-Interpolation ein, der Wurzelknoten und jeder `SubViewport` stehen auf aus (Godot schaltet es in einem `SubViewport` sonst von selbst wieder ein); nur wer sich bewegt, meldet sich mit `Fx.smooth(node)` an (Gegner, Schüsse, Begleiter, Beute, Plattformen). Wer etwas **versetzt** (Teleport), ruft danach `Fx.settle(node)`, sonst gleitet das Bild von der alten Stelle herüber. Die Kamera des Spielers glättet nur ihren Ort (`Player._smooth_view`), das Drehen mit der Maus bleibt sofort.
+- **Wege** (`RoomPaths`, `Dungeon.paths`): `next_point(from, to, body, stop)` gibt den nächsten Wegpunkt oder `INF` = geradeaus laufen. Gesucht wird nur, wenn die gerade Linie blockiert ist (Steine, Zerbrechliches, Truhen des Raums; `AStarGrid2D`). Genutzt in `Enemy._way_to_player` (Laufen, Lauern, Hüpfen, Schützen und Wächter beim Näherkommen). Ansturm und Sprung gehen mit Absicht geradeaus.
+- **Himmel** (`DungeonSky`, `dungeon_sky.gdshader`): Kuppel um den Spieler, Werte in `floors.json` `skies`, Auswahl je Thema mit `sky`, nachts `night.sky`. Wird mit dem Raumlicht dunkler.
+- **Waffe in der Hand** (`Weapon._hand`): Bild aus Nahkampf-Item, angelegter Waffe (`RunState.weapon_picture`) oder Start-Waffe; in Szenen (Cutscenes) ausgeblendet.
+- **Schatten:** `Fx.shadow(parent, radius)` legt einen runden Schatten auf den Boden.
+- **Laute vorab:** `SoundSynth.warm(enemy)` erzeugt beim Laden alle Laute der Gegner dieser Ebene (`Dungeon._warm_voices`).
+- Tests: `test_room_paths_play` (Gegner kommt um Wand und U-Form herum), `test_view_play` (Himmel, Hand, Glättung).

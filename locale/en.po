@@ -414,6 +414,12 @@ msgstr "Blood Vial"
 msgid "Blutrausch"
 msgstr "Bloodlust"
 
+msgid "Bogen und Feuerlanze: jedem Pfeil folgt ein Feuerstrahl"
+msgstr "Bow and Fire Lance: a beam of fire follows every arrow"
+
+msgid "Bogen und Pulverhandschuh: Pfeile explodieren, wo sie treffen"
+msgstr "Bow and Powder Glove: arrows explode where they hit"
+
 msgid "Bogenschütze"
 msgstr "Archer"
 
@@ -1542,6 +1548,12 @@ msgstr "Fire Salamander"
 msgid "Feuerstab"
 msgstr "Fire Staff"
 
+msgid "Feuerstab und Feuerlanze: Feuerbälle fliegen mit dem Strahl"
+msgstr "Fire staff and Fire Lance: fireballs fly along with the beam"
+
+msgid "Feuerstab und Pulverhandschuh: mit jeder Bombe fliegt ein Feuerball"
+msgstr "Fire staff and Powder Glove: a fireball flies with every bomb"
+
 msgid "Feuerstrahl statt Feuerbällen: Maustaste halten"
 msgstr "Fire beam instead of fireballs: hold the mouse button"
 
@@ -1562,6 +1574,9 @@ msgstr "Find %d secret rooms"
 
 msgid "Finde einen geheimen Raum"
 msgstr "Find a secret room"
+
+msgid "Flammenklinge"
+msgstr "Flame Blade"
 
 msgid "Flechtenleder"
 msgstr "Lichen Leather"
@@ -1661,6 +1676,9 @@ msgstr "Spark Catcher"
 
 msgid "Funkenstein"
 msgstr "Spark Stone"
+
+msgid "Funkenwurf"
+msgstr "Spark Throw"
 
 msgid "Fängt den einen oder anderen Kratzer ab."
 msgstr "Catches the odd scratch."
@@ -1928,6 +1946,9 @@ msgstr "Ember Blade"
 
 msgid "Glutkobold"
 msgstr "Ember Imp"
+
+msgid "Glutlanze"
+msgstr "Ember Lance"
 
 msgid "Glutmantel"
 msgstr "Ember Cloak"
@@ -3798,8 +3819,14 @@ msgstr "Harder to hit and faster"
 msgid "Schwert statt Feuerbällen: der Schwung trifft alle vor dir, Gegner brennen"
 msgstr "A sword instead of fireballs: the swing hits everyone in front of you, enemies burn"
 
+msgid "Schwert und Feuerlanze: nach jedem Schwung schießt ein Feuerstrahl aus der Klinge"
+msgstr "Sword and Fire Lance: after every swing a beam of fire shoots from the blade"
+
 msgid "Schwert und Feuerstab: jeder Schwung schickt einen Feuerschweif nach vorne"
 msgstr "Sword and fire staff: every swing sends a trail of fire forward"
+
+msgid "Schwert und Pulverhandschuh: jeder Treffer explodiert"
+msgstr "Sword and Powder Glove: every hit explodes"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "Sword swing: short range, hits several enemies"
@@ -4023,6 +4050,9 @@ msgstr "Special room"
 msgid "Sonnenblume"
 msgstr "Sunflower"
 
+msgid "Sonnenpfeil"
+msgstr "Sun Arrow"
+
 msgid "Sortieren: %s"
 msgstr "Sort: %s"
 
@@ -4059,11 +4089,17 @@ msgstr "Shatter Ruby"
 msgid "Sprache"
 msgstr "Language"
 
+msgid "Sprenghieb"
+msgstr "Blast Strike"
+
 msgid "Sprengmeister"
 msgstr "Demolition master"
 
 msgid "Sprengmeisterhelm"
 msgstr "Blastmaster Helmet"
+
+msgid "Sprengpfeil"
+msgstr "Blast Arrow"
 
 msgid "Sprengrune"
 msgstr "Blast Rune"

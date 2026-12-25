@@ -54,6 +54,8 @@ var levels_gained: int = 0
 var sell_bonus: int = 0
 ## The stats of the equipment worn at the start (one source per piece, without shield_hearts).
 var gear_sources: Array[Dictionary] = []
+## Picture of the weapon worn at the start (gear.json), "" = none (weapon_picture).
+var _worn_weapon_icon: String = ""
 ## The gold of the run: what lies in the bag as "gold" (Bag.GOLD). Only counted here, so there is
 ## one source; change it with add_coins / spend / sell_from_bag. There is no gold to find in the
 ## dungeon: it only comes from selling loot in the dungeon shop (and the gold at home stays in
@@ -572,6 +574,7 @@ func add_item(id: String) -> void:
 func use_gear(worn: Dictionary) -> void:
 	gear_sources.clear()
 	potions.clear()
+	_worn_weapon_icon = ""
 	shield = 0
 	for slot: Variant in worn:
 		var piece: Dictionary = worn[slot]
@@ -584,6 +587,8 @@ func use_gear(worn: Dictionary) -> void:
 			add_item(String(piece.get("id", "")))
 			continue
 		# Gear with its Bauart (pros and cons, e.g. Sprint boots: fast, half a shield heart less).
+		if String(slot) == "weapon":
+			_worn_weapon_icon = String(Content.gear_item(String(piece.get("id", ""))).get("icon", ""))
 		var values: Dictionary = ShopGoods.piece_stats(piece)
 		shield += roundi(float(values.get("shield_hearts", 0.0)) * 2.0)
 		values.erase("shield_hearts")
@@ -593,6 +598,18 @@ func use_gear(worn: Dictionary) -> void:
 	shield = maxi(0, shield)
 	compute_stats()
 	changed.emit()
+
+
+## The picture of the weapon in the hand (staff, bow): the one worn, else the character's main
+## weapon ("start_items").
+func weapon_picture() -> String:
+	if not _worn_weapon_icon.is_empty():
+		return _worn_weapon_icon
+	for id: Variant in Content.character(character).get("start_items", []):
+		var data: Dictionary = Content.item(String(id))
+		if data.has("icon"):
+			return String(data.get("hand", data["icon"]))
+	return ""
 
 
 ## `amount` whole blue hearts; red and blue together stay within MAX_HEARTS_LIMIT.
@@ -746,6 +763,9 @@ func compute_stats() -> ShotStats:
 	if not rifle.is_empty():
 		result.mode = ShotStats.MODE_RIFLE
 		result.rifle = rifle
+	elif result.has("keep_weapon"):
+		# Crossed weapons (Flammenklinge, Sprengpfeil …): lance and glove add to sword or bow.
+		result.mode = ShotStats.MODE_MELEE if has_melee else ShotStats.MODE_FIRE
 	elif has_beam:
 		result.mode = ShotStats.MODE_BEAM
 	elif has_bomb:

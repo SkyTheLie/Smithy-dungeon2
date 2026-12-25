@@ -54,7 +54,7 @@ const PANEL_BORDER := Color(0.55, 0.38, 0.2)
 ## Width of the filter button and of the Tausch button left of the title (so it stays centred).
 const FILTER_WIDTH: float = 44.0
 ## Room of the offer list on the Tausch page (inside PANEL_SIZE).
-const TRADE_ROOM := Vector2(280, 198)
+const TRADE_ROOM := Vector2(280, 192)
 
 var run: RunState
 var dungeon: Dungeon

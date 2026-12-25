@@ -414,6 +414,12 @@ msgstr "شیشه خون"
 msgid "Blutrausch"
 msgstr "تشنه‌ی خون"
 
+msgid "Bogen und Feuerlanze: jedem Pfeil folgt ein Feuerstrahl"
+msgstr "کمان و نیزهٔ آتش: پشت هر تیر پرتوی آتش می‌آید"
+
+msgid "Bogen und Pulverhandschuh: Pfeile explodieren, wo sie treffen"
+msgstr "کمان و دستکش باروتی: تیرها هر جا بخورند منفجر می‌شوند"
+
 msgid "Bogenschütze"
 msgstr "کماندار"
 
@@ -1542,6 +1548,12 @@ msgstr "سمندر آتشین"
 msgid "Feuerstab"
 msgstr "عصای آتش"
 
+msgid "Feuerstab und Feuerlanze: Feuerbälle fliegen mit dem Strahl"
+msgstr "عصای آتش و نیزهٔ آتش: گلوله‌های آتش همراه پرتو پرواز می‌کنند"
+
+msgid "Feuerstab und Pulverhandschuh: mit jeder Bombe fliegt ein Feuerball"
+msgstr "عصای آتش و دستکش باروتی: با هر بمب یک گلولهٔ آتش پرواز می‌کند"
+
 msgid "Feuerstrahl statt Feuerbällen: Maustaste halten"
 msgstr "پرتو آتش به جای گوی آتش: دکمه را نگه دار"
 
@@ -1562,6 +1574,9 @@ msgstr "%d اتاق مخفی پیدا کن"
 
 msgid "Finde einen geheimen Raum"
 msgstr "یک اتاق مخفی پیدا کن"
+
+msgid "Flammenklinge"
+msgstr "تیغ آتشین"
 
 msgid "Flechtenleder"
 msgstr "چرم گلسنگ"
@@ -1661,6 +1676,9 @@ msgstr "شکارچی جرقه"
 
 msgid "Funkenstein"
 msgstr "سنگ جرقه"
+
+msgid "Funkenwurf"
+msgstr "پرتاب جرقه"
 
 msgid "Fängt den einen oder anderen Kratzer ab."
 msgstr "یکی دو تا خراش رو می‌گیره."
@@ -1928,6 +1946,9 @@ msgstr "تیغ اخگر"
 
 msgid "Glutkobold"
 msgstr "اجنه اخگر"
+
+msgid "Glutlanze"
+msgstr "نیزهٔ اخگر"
 
 msgid "Glutmantel"
 msgstr "ردای اخگر"
@@ -3798,8 +3819,14 @@ msgstr "سخت‌تر مورد اصابت و سریع‌تر"
 msgid "Schwert statt Feuerbällen: der Schwung trifft alle vor dir, Gegner brennen"
 msgstr "شمشیر به جای گلوله آتشین: ضربه به همه جلوی تو می‌خورد، دشمنان می‌سوزند"
 
+msgid "Schwert und Feuerlanze: nach jedem Schwung schießt ein Feuerstrahl aus der Klinge"
+msgstr "شمشیر و نیزهٔ آتش: پس از هر ضربه پرتوی آتش از تیغه شلیک می‌شود"
+
 msgid "Schwert und Feuerstab: jeder Schwung schickt einen Feuerschweif nach vorne"
 msgstr "شمشیر و عصای آتش: هر ضربه یک دنباله‌ی آتش به جلو می‌فرستد"
+
+msgid "Schwert und Pulverhandschuh: jeder Treffer explodiert"
+msgstr "شمشیر و دستکش باروتی: هر ضربه منفجر می‌شود"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "ضربه شمشیر: برد کوتاه، به چند دشمن می‌خورد"
@@ -4023,6 +4050,9 @@ msgstr "اتاق ویژه"
 msgid "Sonnenblume"
 msgstr "آفتابگردان"
 
+msgid "Sonnenpfeil"
+msgstr "تیر خورشید"
+
 msgid "Sortieren: %s"
 msgstr "مرتب‌سازی: %s"
 
@@ -4059,11 +4089,17 @@ msgstr "یاقوت ترکشی"
 msgid "Sprache"
 msgstr "زبان"
 
+msgid "Sprenghieb"
+msgstr "ضربهٔ انفجاری"
+
 msgid "Sprengmeister"
 msgstr "استاد انفجار"
 
 msgid "Sprengmeisterhelm"
 msgstr "کلاهخود استاد انفجار"
+
+msgid "Sprengpfeil"
+msgstr "تیر انفجاری"
 
 msgid "Sprengrune"
 msgstr "رون انفجار"

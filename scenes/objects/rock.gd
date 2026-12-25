@@ -23,6 +23,7 @@ func _ready() -> void:
 	shape.shape = cylinder
 	shape.position.y = HEIGHT / 2.0
 	add_child(shape)
+	Fx.shadow(self, RADIUS * 1.6)
 	var texture := load(texture_path) as Texture2D
 	if texture:
 		var sprite := Fx.billboard(texture, HEIGHT)

@@ -60,7 +60,7 @@ func _ready() -> void:
 	var hint := Label.new()
 	hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	hint.text = Language.translate("Ziehen: verschieben · Mausrad: zoomen · Goldener Rahmen: lernen")
-	hint.add_theme_font_size_override("font_size", 9)
+	hint.add_theme_font_size_override("font_size", 11)
 	hint.modulate = Color(0.7, 0.65, 0.6)
 	column.add_child(hint)
 	var close_button := Button.new()

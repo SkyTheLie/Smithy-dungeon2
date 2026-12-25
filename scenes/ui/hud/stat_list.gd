@@ -4,9 +4,14 @@ extends VBoxContainer
 ## Reichweite, Glück). Standing at a pedestal with an item (Dungeon.near_item_pedestal), every
 ## value the item would change gets a green (+) or red (−) difference behind it; hearts, blue
 ## hearts, shots, bombs and keys the item would give show as extra rows (RunState.preview_item).
+## In the way only when it says something: it comes up when a value changes and at a pedestal, and
+## fades out after SHOW_TIME (Tab shows the values at any time).
 ## Only shows; the rules stay in RunState.
 
 const FONT_SIZE: int = 12
+## Seconds it stays after a change, and seconds the fading takes.
+const SHOW_TIME: float = 5.0
+const FADE_TIME: float = 0.6
 const NAME_COLOR := Color(0.78, 0.74, 0.66)
 const VALUE_COLOR := Color(1, 0.95, 0.82)
 const UP_COLOR := Color(0.45, 1.0, 0.45)
@@ -32,6 +37,8 @@ const EXTRA_ROWS: Array[Array] = [
 var _rows: Dictionary[String, Array] = {}
 ## The item the differences are shown for ("" = none).
 var _preview_id: String = ""
+## Seconds until it is gone again.
+var _show_left: float = SHOW_TIME
 
 
 func _ready() -> void:
@@ -42,6 +49,12 @@ func _ready() -> void:
 		_add_row(String(entry[0]), String(entry[1]))
 	for entry: Array in EXTRA_ROWS:
 		(_rows[String(entry[0])][0] as Control).visible = false
+
+
+func _process(delta: float) -> void:
+	if _preview_id.is_empty():
+		_show_left = maxf(0.0, _show_left - delta)
+	modulate.a = clampf(_show_left / FADE_TIME, 0.0, 1.0)
 
 
 func _add_row(key: String, german: String) -> void:
@@ -85,6 +98,8 @@ func refresh(run: RunState, preview_id: String) -> void:
 	_set_value("shots", str(s.shots))
 	_set_value("bombs", str(run.bombs))
 	_set_value("keys", str(run.keys))
+	if not preview_id.is_empty() or preview_id != _preview_id:
+		_show_left = SHOW_TIME
 	_preview_id = preview_id
 	var changes: Dictionary[String, float] = {}
 	if not preview_id.is_empty():
@@ -107,7 +122,13 @@ static func _number(value: float) -> String:
 
 
 func _set_value(key: String, text: String) -> void:
-	(_rows[key][1] as Label).text = text
+	var label := _rows[key][1] as Label
+	if label.text == text:
+		return
+	label.text = text
+	# Bombs and keys have their own counters; their rows only show at a pedestal.
+	if key != "bombs" and key != "keys":
+		_show_left = SHOW_TIME
 
 
 ## The item whose differences are shown ("" = none; tests).

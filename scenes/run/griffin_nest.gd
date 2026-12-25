@@ -181,6 +181,7 @@ func _build_orbs() -> void:
 			light.light_energy = 0.9
 			light.omni_range = float(rules.get("light_range", 6.0))
 			orb.add_child(light)
+		Fx.smooth(orb)
 		_orbs.append({"node": orb, "base": base, "phase": _rng.randf() * TAU, "speed": _rng.randf_range(0.2, 0.5)})
 
 
@@ -189,6 +190,7 @@ func _build_scene_pieces() -> void:
 	_feather = Fx.billboard(load(String(settings.get("feather", ""))) as Texture2D, FEATHER_SIZE)
 	_feather.visible = false
 	add_child(_feather)
+	Fx.smooth(_feather)
 	var data: Dictionary = Content.enemy(_griffin_id())
 	_scene_griffin = Fx.billboard(Content.enemy_icon(_griffin_id()), float(data.get("height", 2.6)))
 	_scene_griffin.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y

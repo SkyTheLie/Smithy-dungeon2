@@ -9,7 +9,7 @@ extends PanelContainer
 
 signal trade_requested(id: String)
 
-const ROOM := Vector2(222, 252)
+const ROOM := Vector2(222, 226)
 const COST_ICON := Vector2(18, 18)
 const ENOUGH := Color(0.45, 0.9, 0.45)
 const MISSING := Color(1.0, 0.4, 0.35)
@@ -29,9 +29,9 @@ func _init() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 3)
 	add_child(column)
-	var title := _label(Language.translate("Tausch: Beute gegen Besonderes"), 10, Color(1, 0.86, 0.55))
+	var title := _label(Language.translate("Tausch: Beute gegen Besonderes"), 11, Color(1, 0.86, 0.55))
 	column.add_child(title)
-	_hint = _label(Language.translate("Gezählt wird alles zu Hause: Lager, Inventar und Behälter."), 8, Color(0.75, 0.7, 0.65))
+	_hint = _label(Language.translate("Gezählt wird alles zu Hause: Lager, Inventar und Behälter."), 11, Color(0.75, 0.7, 0.65))
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(ROOM.x, 0)
 	column.add_child(_hint)
@@ -104,7 +104,7 @@ func _row(offer: Dictionary, piece: Dictionary) -> Control:
 		icon.tooltip_text = ShopSlot.describe({"id": loot, "count": 1}, false)
 		icon.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		pair.add_child(icon)
-		pair.add_child(_label("%d/%d" % [mini(have, 999), need], 9, ENOUGH if have >= need else MISSING))
+		pair.add_child(_label("%d/%d" % [mini(have, 999), need], 11, ENOUGH if have >= need else MISSING))
 		costs.add_child(pair)
 	line.add_child(_label("→", 12, Color(1, 0.86, 0.55)))
 	line.add_child(_reward(offer, piece))
@@ -118,7 +118,7 @@ func _row(offer: Dictionary, piece: Dictionary) -> Control:
 		button.text = Language.translate("Tauschen")
 		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		button.focus_mode = Control.FOCUS_NONE
-		button.add_theme_font_size_override("font_size", 9)
+		button.add_theme_font_size_override("font_size", 11)
 		button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		button.disabled = not Trades.can_trade(id)
 		button.pressed.connect(func() -> void: trade_requested.emit(id))
@@ -126,7 +126,7 @@ func _row(offer: Dictionary, piece: Dictionary) -> Control:
 		_buttons[id] = button
 	else:
 		frame.modulate = Color(0.6, 0.6, 0.6)
-		var reason := _label(Trades.lock_reason(offer), 8, Color(0.85, 0.8, 0.75))
+		var reason := _label(Trades.lock_reason(offer), 11, Color(0.85, 0.8, 0.75))
 		reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		reason.custom_minimum_size = Vector2(60, 0)
 		reason.size_flags_horizontal = Control.SIZE_EXPAND_FILL

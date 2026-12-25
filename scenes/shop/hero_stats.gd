@@ -10,7 +10,7 @@ const TITLE_COLOR := Color(1, 0.86, 0.55)
 const NAME_COLOR := Color(0.8, 0.74, 0.66)
 const VALUE_COLOR := Color(1.0, 0.95, 0.85)
 const HELP_COLOR := Color(0.55, 0.85, 1.0)
-const FONT_SIZE: int = 9
+const FONT_SIZE: int = 11
 
 var _grid: GridContainer
 ## The "(?)" next to Glück (its tooltip is the luck help).

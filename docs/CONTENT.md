@@ -41,6 +41,14 @@ Alles in `data/`. Nach jeder Änderung: `bash assets/_reference/run_tests.sh tes
 
 `name`, `desc`, `icon`, `hearts`, dazu `stats`/`flags`/`mode` wie bei Items und optional `weapon` (Bild in der Hand) und `unlock`.
 
+## Effekte (`data/effects.json`)
+
+- **Gegner:** `element` in `enemies.json` (`physical`, `fire`, `ice`, `poison`, `shadow`, `storm`, `wind`, `earth`, `light`, `water`) bestimmt Farbe und Effekte. Fehlt es, gilt `physical`.
+- **Neuer Boss-Angriff:** eine Zeile in `attacks`: `lead` (Sekunden ausholen, 0 = der Angriff holt selbst aus), `hold` (so lange bleibt das Angriffs-Bild), `effect` (`cast`, `slam`, `charge`, `glow`, `shriek` oder ein Bild aus `sheets`), `front` (vor dem Maul). Ohne Zeile schlägt `test_effects_play` an.
+- **Neues Effekt-Bild:** in `sheets` mit `texture`, `frame` [Breite, Höhe], `frames`, `fps`, `height` (Meter), `pivot` (wo der Mittelpunkt sitzt, 1 = unten), `tint` (weiße Bilder nehmen die Element-Farbe an).
+- **Ansage:** `arrival` (Zeiten in Sekunden).
+- **Böden und Wände:** `py assets/_reference/dungeon_styles/make_styles.py` zeichnet die Bilder neu; ausgewählt werden sie in `floors.json` (`floor_texture`, `wall_texture`).
+
 ## Gegner-Extras (`data/enemies.json`)
 
 `leap` {every, range, height}, `burrow` {every, time}, `front_guard` true, `voice` {wave, freq, slide, length, noise, vibrato}. `cries` {idle, wake, near, attack}: je eine Stimme wie `voice`, dazu `noise_end` (Rauschen am Ende, „Wa-chhh“), `rough` (1 = Zischen, 6 = Knurren), `rise` (Anschwellen), `fade`, `tremolo` (Klicken/Rattern), `repeat`/`gap`/`repeat_pitch` („fiep fiep“), `volume` in dB; `idle.every` [min, max], `near.range`/`near.cooldown`. `leap.windup` = Ducken vor dem Sprung. Bosse: `attacks` (siehe `boss_brain.gd`), `traits` (regen, lifesteal).
@@ -48,6 +56,8 @@ Alles in `data/`. Nach jeder Änderung: `bash assets/_reference/run_tests.sh tes
 ## Thema und Ebene (`data/floors.json`)
 
 Ein neues Thema in `themes` (mit 2–4 `bosses`, `rock_texture`), dann zwei Einträge in `floors` mit diesem `theme` (eigene `rock_patterns`, gern eigene Texturen). Neue Gegner in `data/enemies.json`.
+
+Himmel: `sky` im Thema nennt einen Eintrag aus `skies` (Farben, `shape` 1 = Tropfsteine, 2 = Tannen, 3 = Berge, dazu Sterne, Mond, Wolken, Nordlicht, Glitzern). `night.sky` = Himmel in der Nacht der Wiese.
 
 ## Synergie (`data/synergies.json`)
 

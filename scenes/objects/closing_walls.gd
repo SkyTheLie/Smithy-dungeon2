@@ -46,7 +46,7 @@ func _ready() -> void:
 	var material: Material = RoomBuilder.color_material(Color(0.32, 0.28, 0.3))
 	var wall_texture: String = String(dungeon.floor_data.get("wall_texture", ""))
 	if ResourceLoader.exists(wall_texture):
-		material = RoomBuilder.tiled_material(wall_texture, Vector3(2, 2, 2), Color(0.85, 0.75, 0.75))
+		material = RoomBuilder.tiled_material(wall_texture, Vector3(2, 3, 2), Color(0.85, 0.75, 0.75))
 	var height: float = RoomBuilder.WALL_H
 	# x walls (left/right) span the depth, z walls (front/back) the width; long enough to overlap.
 	var sizes: Array[Vector3] = [
@@ -55,6 +55,7 @@ func _ready() -> void:
 	for i in 4:
 		var holder := Node3D.new()
 		add_child(holder)
+		Fx.smooth(holder)
 		RoomBuilder.box(holder, sizes[i], Vector3(0, height / 2.0, 0), material, RoomBuilder.LAYER_WORLD)
 		# A row of iron spikes on its inner face.
 		var spikes: Material = RoomBuilder.color_material(Color(0.55, 0.5, 0.48))

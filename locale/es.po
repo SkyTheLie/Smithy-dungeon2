@@ -414,6 +414,12 @@ msgstr "Vial de sangre"
 msgid "Blutrausch"
 msgstr "Sed de sangre"
 
+msgid "Bogen und Feuerlanze: jedem Pfeil folgt ein Feuerstrahl"
+msgstr "Arco y lanza de fuego: un rayo de fuego sigue a cada flecha"
+
+msgid "Bogen und Pulverhandschuh: Pfeile explodieren, wo sie treffen"
+msgstr "Arco y guante de pólvora: las flechas explotan donde impactan"
+
 msgid "Bogenschütze"
 msgstr "Arquero"
 
@@ -1542,6 +1548,12 @@ msgstr "Salamandra de fuego"
 msgid "Feuerstab"
 msgstr "Bastón de fuego"
 
+msgid "Feuerstab und Feuerlanze: Feuerbälle fliegen mit dem Strahl"
+msgstr "Bastón de fuego y lanza de fuego: bolas de fuego vuelan junto al rayo"
+
+msgid "Feuerstab und Pulverhandschuh: mit jeder Bombe fliegt ein Feuerball"
+msgstr "Bastón de fuego y guante de pólvora: con cada bomba vuela una bola de fuego"
+
 msgid "Feuerstrahl statt Feuerbällen: Maustaste halten"
 msgstr "Rayo de fuego en vez de bolas: mantén el botón"
 
@@ -1562,6 +1574,9 @@ msgstr "Encuentra %d salas secretas"
 
 msgid "Finde einen geheimen Raum"
 msgstr "Encuentra una sala secreta"
+
+msgid "Flammenklinge"
+msgstr "Hoja de llamas"
 
 msgid "Flechtenleder"
 msgstr "Cuero de liquen"
@@ -1661,6 +1676,9 @@ msgstr "Atrapachispas"
 
 msgid "Funkenstein"
 msgstr "Piedra de chispas"
+
+msgid "Funkenwurf"
+msgstr "Lanzamiento de chispas"
 
 msgid "Fängt den einen oder anderen Kratzer ab."
 msgstr "Detiene algún que otro rasguño."
@@ -1928,6 +1946,9 @@ msgstr "Hoja de brasa"
 
 msgid "Glutkobold"
 msgstr "Diablillo de brasa"
+
+msgid "Glutlanze"
+msgstr "Lanza de brasas"
 
 msgid "Glutmantel"
 msgstr "Manto de brasas"
@@ -3798,8 +3819,14 @@ msgstr "Más difícil de alcanzar y más rápido"
 msgid "Schwert statt Feuerbällen: der Schwung trifft alle vor dir, Gegner brennen"
 msgstr "Una espada en vez de bolas de fuego: el golpe alcanza a todos delante, los enemigos arden"
 
+msgid "Schwert und Feuerlanze: nach jedem Schwung schießt ein Feuerstrahl aus der Klinge"
+msgstr "Espada y lanza de fuego: tras cada tajo sale un rayo de fuego de la hoja"
+
 msgid "Schwert und Feuerstab: jeder Schwung schickt einen Feuerschweif nach vorne"
 msgstr "Espada y bastón de fuego: cada tajo lanza una estela de fuego hacia delante"
+
+msgid "Schwert und Pulverhandschuh: jeder Treffer explodiert"
+msgstr "Espada y guante de pólvora: cada golpe explota"
 
 msgid "Schwertschwung: kurze Reichweite, trifft mehrere Gegner"
 msgstr "Golpe de espada: poco alcance, golpea a varios enemigos"
@@ -4023,6 +4050,9 @@ msgstr "Sala especial"
 msgid "Sonnenblume"
 msgstr "Girasol"
 
+msgid "Sonnenpfeil"
+msgstr "Flecha solar"
+
 msgid "Sortieren: %s"
 msgstr "Ordenar: %s"
 
@@ -4059,11 +4089,17 @@ msgstr "Rubí astillado"
 msgid "Sprache"
 msgstr "Idioma"
 
+msgid "Sprenghieb"
+msgstr "Tajo explosivo"
+
 msgid "Sprengmeister"
 msgstr "Maestro artificiero"
 
 msgid "Sprengmeisterhelm"
 msgstr "Yelmo del dinamitero"
+
+msgid "Sprengpfeil"
+msgstr "Flecha explosiva"
 
 msgid "Sprengrune"
 msgstr "Runa explosiva"

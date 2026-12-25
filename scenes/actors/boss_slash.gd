@@ -108,6 +108,7 @@ func _ready() -> void:
 	_blade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_blade.visible = false
 	add_child(_blade)
+	Fx.smooth(_blade)
 	if _delay <= 0.0:
 		boss.wobble(_charge)
 		boss.swell(_charge)

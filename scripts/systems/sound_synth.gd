@@ -55,6 +55,18 @@ static func make(voice: Dictionary, kind: String) -> AudioStreamWAV:
 	return stream
 
 
+## Makes every sound of an enemy (enemies.json entry: "voice" and "cries") ahead of time, so it does
+## not have to be made in the middle of a fight.
+static func warm(enemy: Dictionary) -> void:
+	var voice: Dictionary = enemy.get("voice", {})
+	if not voice.is_empty():
+		make(voice, "hit")
+		make(voice, "die")
+	var cries: Dictionary = enemy.get("cries", {})
+	for kind: String in cries:
+		make(cries[kind], "cry")
+
+
 ## One sound of `length` seconds as 16 bit samples.
 static func _chirp(voice: Dictionary, freq: float, slide: float, length: float, rng: RandomNumberGenerator) -> PackedByteArray:
 	var wave: String = String(voice.get("wave", "square"))

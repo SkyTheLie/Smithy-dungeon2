@@ -126,6 +126,7 @@ func _ready() -> void:
 	_hook = Fx.billboard(Fx.colored_shape("chain_hook", "diamond", Color(0.95, 0.95, 1.0), Color(0.45, 0.45, 0.55)), 0.32)
 	_hook.visible = false
 	add_child(_hook)
+	Fx.smooth(_hook)
 	if _aim_time > 0.0:
 		boss.wobble(_aim_time)
 	else:
@@ -320,6 +321,7 @@ func _draw_chain(from: Vector3, to: Vector3, sag: float) -> void:
 		link.material_override = _material
 		link.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(link)
+		Fx.smooth(link)
 		_links.append(link)
 	_material.albedo_color = Color(1.0, 0.85, 0.6) if _hit_flash > 0.0 else Color(0.55, 0.55, 0.6)
 	var along: Vector3 = (to - from).normalized()

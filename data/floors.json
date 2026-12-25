@@ -3,7 +3,8 @@
 	"themes": {
 		"rattenkeller": {
 			"name": "Rattenkeller",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_sandstone.png",
+			"sky": "keller",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_cellar.png",
 			"wall_texture": "res://assets/sprites/rooms/styles/wall_red_brick.png",
 			"music": "cellar",
 			"light": [
@@ -104,8 +105,9 @@
 		},
 		"goblinstollen": {
 			"name": "Goblinstollen",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_obsidian.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_obsidian.png",
+			"sky": "mine",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_mine.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_mine.png",
 			"music": "deep",
 			"light": [
 				1.0,
@@ -230,8 +232,9 @@
 		},
 		"totengruft": {
 			"name": "Totengruft",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_tourney_iron.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_tourney_iron.png",
+			"sky": "gruft",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_crypt.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_crypt.png",
 			"music": "crypt",
 			"light": [
 				0.6,
@@ -357,8 +360,9 @@
 		},
 		"sumpfufer": {
 			"name": "Sumpfufer",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_elfwood.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_elf_vines.png",
+			"sky": "moor",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_swamp.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_swamp.png",
 			"music": "swamp",
 			"light": [
 				0.7,
@@ -466,8 +470,9 @@
 		},
 		"banditenlager": {
 			"name": "Banditenlager",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_oak_planks.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_wood_panel.png",
+			"sky": "waldnacht",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_camp.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_camp.png",
 			"music": "den",
 			"light": [
 				1.0,
@@ -584,8 +589,9 @@
 		},
 		"tiefes_moor": {
 			"name": "Tiefes Moor",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_tourney_bronze.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_elf_vines.png",
+			"sky": "moor_tief",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_bog.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_bog.png",
 			"music": "swamp",
 			"light": [
 				0.55,
@@ -694,8 +700,9 @@
 		},
 		"wolfswald": {
 			"name": "Wolfswald",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_tourney_copper.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_elf_vines.png",
+			"sky": "mondwald",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_wolfwood.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_wolfwood.png",
 			"music": "forest",
 			"light": [
 				0.85,
@@ -807,8 +814,9 @@
 		},
 		"eishoehle": {
 			"name": "Eishöhle",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_tourney_silver.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_tourney_silver.png",
+			"sky": "eishoehle",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_ice.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_ice.png",
 			"music": "ice",
 			"light": [
 				0.65,
@@ -928,8 +936,9 @@
 		},
 		"sturmgipfel": {
 			"name": "Sturmgipfel",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_tourney_platinum.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_tourney_platinum.png",
+			"sky": "gipfel",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_summit.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_summit.png",
 			"music": "storm",
 			"light": [
 				0.8,
@@ -1059,8 +1068,9 @@
 		},
 		"glutstollen": {
 			"name": "Glutstollen",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_obsidian.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_red_brick.png",
+			"sky": "glut",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_ember.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_ember.png",
 			"music": "volcano",
 			"light": [
 				1.0,
@@ -1171,8 +1181,9 @@
 		},
 		"magmakammer": {
 			"name": "Magmakammer",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_tourney_gold.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_obsidian.png",
+			"sky": "magma",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_magma.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_magma.png",
 			"music": "volcano",
 			"light": [
 				1.0,
@@ -1283,8 +1294,9 @@
 		},
 		"hoellentor": {
 			"name": "Höllentor",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_tourney_palladium.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_obsidian.png",
+			"sky": "hoelle",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_hell.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_hell.png",
 			"music": "altar",
 			"light": [
 				1.0,
@@ -1408,6 +1420,7 @@
 		},
 		"hohes_gras": {
 			"name": "Hohes Gras",
+			"sky": "tag",
 			"floor_texture": "res://assets/sprites/rooms/styles/floor_meadow.png",
 			"wall_texture": "res://assets/sprites/rooms/styles/wall_elf_vines.png",
 			"music": "forest",
@@ -1542,7 +1555,8 @@
 		},
 		"kristallwiese": {
 			"name": "Kristallwiese",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_meadow.png",
+			"sky": "tag_kristall",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_crystal.png",
 			"wall_texture": "res://assets/sprites/rooms/styles/wall_tourney_silver.png",
 			"music": "forest",
 			"light": [
@@ -1665,8 +1679,9 @@
 		},
 		"jagdgrund": {
 			"name": "Jagdgrund",
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_meadow.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_wood_panel.png",
+			"sky": "abend",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_hunt.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_hunt.png",
 			"music": "den",
 			"light": [
 				1.0,
@@ -1914,8 +1929,8 @@
 					1
 				]
 			],
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_tourney_bronze.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_tourney_bronze.png",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_mine.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_mine.png",
 			"rock_texture": "res://assets/sprites/rocks/gold_rock.png"
 		},
 		{
@@ -1971,8 +1986,8 @@
 					1
 				]
 			],
-			"floor_texture": "res://assets/sprites/rooms/styles/floor_obsidian.png",
-			"wall_texture": "res://assets/sprites/rooms/styles/wall_plaster.png",
+			"floor_texture": "res://assets/sprites/rooms/dungeon/floor_crypt.png",
+			"wall_texture": "res://assets/sprites/rooms/dungeon/wall_crypt.png",
 			"rock_texture": "res://assets/sprites/rocks/platinum_rock.png",
 			"light": [
 				0.75,
@@ -2316,7 +2331,27 @@
 			0.7,
 			1.1
 		],
-		"air": "fireflies"
+		"air": "fireflies",
+		"sky": "nacht"
+	},
+	"skies": {
+		"_info": "Was man über den Wänden sieht (es gibt absichtlich keine Decken; scenes/run/dungeon_sky.gd). Ein Thema nennt seinen Himmel mit sky, Nacht-Ebenen nehmen night.sky. horizon / zenith = Farbe unten / oben, shape = Umriss (0 nichts, 1 Höhle mit Tropfsteinen, 2 Tannen, 3 Berge) in shape_color, stars / moon / clouds / aurora = wie stark (0 = keine), cloud_color, glints = funkelnde Punkte (Erz, Glut) in glint_color. Farben [r, g, b] von 0 bis 1. Wird die Sicht dunkler, wird der Himmel es auch.",
+		"keller": {"horizon": [0.1, 0.06, 0.04], "zenith": [0.015, 0.01, 0.01], "shape": 1, "shape_color": [0.17, 0.11, 0.08], "glints": 0.5, "glint_color": [0.9, 0.55, 0.25]},
+		"mine": {"horizon": [0.13, 0.06, 0.03], "zenith": [0.02, 0.01, 0.01], "shape": 1, "shape_color": [0.19, 0.11, 0.07], "glints": 2.0, "glint_color": [1.0, 0.7, 0.25]},
+		"gruft": {"horizon": [0.09, 0.07, 0.16], "zenith": [0.01, 0.01, 0.03], "shape": 1, "shape_color": [0.13, 0.11, 0.2], "glints": 1.0, "glint_color": [0.45, 0.6, 1.0]},
+		"moor": {"horizon": [0.17, 0.26, 0.17], "zenith": [0.03, 0.06, 0.07], "shape": 2, "shape_color": [0.05, 0.1, 0.07], "stars": 0.5, "clouds": 0.55, "cloud_color": [0.13, 0.19, 0.15]},
+		"waldnacht": {"horizon": [0.2, 0.14, 0.14], "zenith": [0.02, 0.03, 0.08], "shape": 2, "shape_color": [0.06, 0.07, 0.07], "stars": 1.0, "moon": 0.8, "clouds": 0.3, "cloud_color": [0.14, 0.12, 0.16]},
+		"moor_tief": {"horizon": [0.1, 0.19, 0.13], "zenith": [0.015, 0.03, 0.03], "shape": 2, "shape_color": [0.03, 0.07, 0.05], "clouds": 0.75, "cloud_color": [0.08, 0.13, 0.1], "glints": 0.4, "glint_color": [0.4, 1.0, 0.6]},
+		"mondwald": {"horizon": [0.16, 0.22, 0.3], "zenith": [0.02, 0.03, 0.09], "shape": 2, "shape_color": [0.05, 0.09, 0.09], "stars": 1.2, "moon": 1.0, "clouds": 0.25, "cloud_color": [0.2, 0.24, 0.32]},
+		"eishoehle": {"horizon": [0.13, 0.22, 0.32], "zenith": [0.02, 0.04, 0.08], "shape": 1, "shape_color": [0.2, 0.32, 0.45], "glints": 2.0, "glint_color": [0.6, 0.9, 1.0]},
+		"gipfel": {"horizon": [0.22, 0.28, 0.4], "zenith": [0.02, 0.03, 0.09], "shape": 3, "shape_color": [0.14, 0.18, 0.28], "stars": 1.2, "clouds": 0.3, "cloud_color": [0.26, 0.3, 0.4], "aurora": 0.8},
+		"glut": {"horizon": [0.3, 0.09, 0.04], "zenith": [0.03, 0.01, 0.01], "shape": 1, "shape_color": [0.2, 0.08, 0.06], "glints": 1.2, "glint_color": [1.0, 0.4, 0.1]},
+		"magma": {"horizon": [0.42, 0.15, 0.04], "zenith": [0.04, 0.01, 0.01], "shape": 1, "shape_color": [0.17, 0.08, 0.07], "glints": 2.0, "glint_color": [1.0, 0.55, 0.15]},
+		"hoelle": {"horizon": [0.45, 0.08, 0.05], "zenith": [0.05, 0.0, 0.02], "shape": 3, "shape_color": [0.12, 0.03, 0.04], "clouds": 0.65, "cloud_color": [0.25, 0.05, 0.05], "glints": 2.5, "glint_color": [1.0, 0.45, 0.1]},
+		"tag": {"horizon": [0.55, 0.7, 0.62], "zenith": [0.16, 0.36, 0.55], "shape": 2, "shape_color": [0.12, 0.27, 0.16], "clouds": 0.5, "cloud_color": [0.72, 0.8, 0.78]},
+		"tag_kristall": {"horizon": [0.5, 0.68, 0.75], "zenith": [0.14, 0.28, 0.52], "shape": 3, "shape_color": [0.24, 0.38, 0.5], "clouds": 0.4, "cloud_color": [0.72, 0.8, 0.88]},
+		"abend": {"horizon": [0.8, 0.45, 0.2], "zenith": [0.16, 0.13, 0.32], "shape": 2, "shape_color": [0.14, 0.11, 0.1], "clouds": 0.5, "cloud_color": [0.62, 0.34, 0.26]},
+		"nacht": {"horizon": [0.09, 0.13, 0.24], "zenith": [0.01, 0.015, 0.05], "shape": 2, "shape_color": [0.03, 0.05, 0.07], "stars": 2.0, "moon": 1.0, "clouds": 0.15, "cloud_color": [0.12, 0.15, 0.24]}
 	},
 	"air_types": {
 		"_info": "Was in der Luft schwebt (scenes/run/room_air.gd), gewählt mit air im Thema: color [r, g, b, Deckkraft], amount = Teilchen je Raum, size in Metern, glow = leuchtet (addiert sich, ohne Nebel), gravity [x, y, z] (y > 0 steigt, < 0 fällt), speed [min, max] Startgeschwindigkeit in alle Richtungen, damping = Bremsen, lifetime in Sekunden (jedes Teilchen blendet ein und aus).",

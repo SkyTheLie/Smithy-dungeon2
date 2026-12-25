@@ -48,6 +48,7 @@ func setup(the_dungeon: Dungeon, the_stats: ShotStats, forward: Vector3, way: fl
 
 
 func _ready() -> void:
+	Fx.smooth(self)
 	# -Z of this node looks along the flight direction (tilted with it; straight up or down the
 	# band keeps lying across).
 	var up: Vector3 = Vector3.UP if absf(_forward.y) < 0.98 else Vector3.FORWARD
@@ -164,7 +165,7 @@ func _touches_enemy(points: PackedVector3Array, enemy: Enemy) -> bool:
 func _hurt_enemies() -> void:
 	var points: PackedVector3Array = _arc_points()
 	for enemy: Enemy in dungeon.get_enemies().duplicate():
-		if _hit.has(enemy) or enemy.hidden_phase or not _touches_enemy(points, enemy):
+		if _hit.has(enemy) or enemy.untouchable() or not _touches_enemy(points, enemy):
 			continue
 		_hit.append(enemy)
 		enemy.take_damage(damage, _forward * stats.knockback, _flags.has("bread"))

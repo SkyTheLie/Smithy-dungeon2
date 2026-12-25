@@ -195,3 +195,13 @@ func clamp_to(limits: Dictionary) -> void:
 	bomb_size = maxf(bomb_size, 0.5)
 	body = clampf(body, float(limits.get("body_min", 0.5)), float(limits.get("body_max", 1.7)))
 	shots = maxi(shots, 1)
+
+
+## A copy that shoots in another `new_mode` (crossed weapons, Weapon).
+func copy_for(new_mode: String) -> ShotStats:
+	var result := ShotStats.new()
+	for property: Dictionary in get_property_list():
+		if int(property["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			result.set(String(property["name"]), get(String(property["name"])))
+	result.mode = new_mode
+	return result

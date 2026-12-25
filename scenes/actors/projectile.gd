@@ -99,6 +99,7 @@ func ignore(enemies: Array) -> void:
 
 
 func _ready() -> void:
+	Fx.smooth(self)
 	# Enemies that dodge (BossBrain trait "evade") look for these.
 	add_to_group(GROUP)
 	# player.json "shot_look": how see-through the shots are, so many fast shots never hide the
@@ -313,6 +314,19 @@ func use_up() -> void:
 	_end(false)
 
 
+## Where it ends: the impact of its kind (data/effects.json "player_hits"); small sparks only puff.
+func _show_hit() -> void:
+	if small:
+		Fx.puff(dungeon.effects, global_position, "fire", radius * 2.0)
+		return
+	var kind: String = "fire"
+	for flag: String in ["arrow", "shuriken", "bread", "freeze", "slow", "poison"]:
+		if _has(flag):
+			kind = flag
+			break
+	Vfx.play(dungeon.effects, String((Vfx.data().get("player_hits", {}) as Dictionary).get(kind, "")), global_position, radius * 5.0)
+
+
 ## Four sparks flying apart (left, right, back-left, back-right).
 func _split() -> void:
 	var forward: Vector3 = Vector3(velocity.x, 0, velocity.z).normalized()
@@ -339,7 +353,7 @@ func _end(on_ground: bool) -> void:
 		for angle: float in [45.0, 135.0, 225.0, 315.0]:
 			dungeon.spawn_projectile(global_position + Vector3(0, 0.4, 0), forward.rotated(Vector3.UP, deg_to_rad(angle)), stats, 0.0, true, [])
 	else:
-		Fx.puff(dungeon.effects, global_position, "fire", radius * 2.0)
+		_show_hit()
 	# Traps from items and relics (ShotStats.traps) lie where the shot ended (not the small sparks).
 	if not small and not stats.traps.is_empty():
 		dungeon.traps.shot_ended(Vector3(global_position.x, 0.0, global_position.z), stats)
