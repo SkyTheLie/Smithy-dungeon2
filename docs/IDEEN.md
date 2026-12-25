@@ -122,7 +122,7 @@ Was gebaut wird, steht in `docs/ROADMAP.md`. Woher die Logik kommt: `docs/SMITHY
 
 ## 8. Später / vielleicht
 
-- **Koop** (LAN wie in `smithy_lan`) – großer Umbau, erst wenn das Einzelspiel steht.
+- ~~Koop~~: gestrichen (2026-12-25), siehe `docs/ENTSCHEIDUNGEN.md`.
 - Schmieden mit den Smithy-Minispielen.
 - Item-Raum und Shop-Raum im Dungeon wieder freischalten.
 
@@ -485,7 +485,7 @@ Viele Bosse haben nur Fächer/Ring/Spirale/Ansturm/Helfer. Je Boss 1–2 eigene 
 
 **Mechanik**
 - ✅ Gegner gehen um Steine herum.
-- **Ausweichen für alle:** kurzer Sprint zur Seite mit Abklingzeit, von Anfang an; der Dash aus Items macht ihn besser (heute nur mit Item).
+- ✅ **Ausweichen für alle** (`feature/ausweichen-auftraege`): kurzer Schritt zur Seite mit Abklingzeit, von Anfang an; Skills, Ausrüstung und Items machen ihn besser.
 - **Schützen brauchen Sicht:** steht ein Stein dazwischen, laufen sie zur Seite, statt in den Stein zu schießen.
 - ✅ **Gegner erscheinen mit Ansage:** beim Betreten eines Raums kurz ein Zeichen am Boden, dann erst der Gegner.
 - ✅ **Feuerlanze und Pulverhandschuh** mit der Hauptwaffe kreuzen, statt sie zu ersetzen (`docs/SYNERGIEN.md`).
@@ -503,3 +503,17 @@ Viele Bosse haben nur Fächer/Ring/Spirale/Ansturm/Helfer. Je Boss 1–2 eigene 
 - **Gamepad.**
 - **Große Dateien teilen:** `shop.gd`, `dungeon.gd`, `meta_state.gd` (je rund 2000 Zeilen).
 - **Zeilenenden vereinheitlichen** mit `.gitattributes`.
+
+## Mehr Tiefe: viele Stunden im selben Spiel (Nachricht vom 2026-12-25)
+
+Ziel: „noch ein Run“. Richtschnur: 50 % Können, 30 % Glück, 20 % Grind (`docs/ENTSCHEIDUNGEN.md`).
+
+- ✅ **Ausweichen für alle** (`feature/ausweichen-auftraege`).
+- ✅ **Aufträge und Wetten bei Egon** (`feature/ausweichen-auftraege`).
+- ✅ **Mehr Auswahl im Item-Raum** als Skill „Zweite Wahl“ (`feature/ausweichen-auftraege`).
+- ✅ **Items wachsen mit der Ausrüstung mit** (`feature/ausweichen-auftraege`).
+- **Endlose Tiefe** (gewünscht, als Nächstes): ein Dungeon ohne Ende. Jede Ebene etwas schwerer, alle Gegner und Bosse gemischt, der Rekord steht auf Egons Brett. Offen: ab wann (Vorschlag: nach dem ersten bezwungenen Dungeon), wie oft man heimgehen darf, ob man nach jedem Boss eine Regel wählt („Gegner schneller, dafür doppelte Beute“).
+- **Egons Geheimnis** (gewünscht, danach): eine Geschichte in Stücken, die man in den Dungeons findet, mit eigenem Ende. Baut auf Egons Charakter (`docs/figuren/EGON_EHRLICH.md`), den Wand-Schriften und den fünf Quest-Steinen auf. Erst die Geschichte schreiben und absprechen, dann bauen.
+- **Klassen mit eigenem Skillbaum** (gewünscht, Frage zu den Items offen). Vorschlag: Die Klasse bleibt die der angelegten Waffe, **die Items bleiben für alle gleich**. Der Klassenbaum ändert, was sie in deiner Hand tun, z. B. „Durchschlag“: Magier = Feuerball fliegt weiter, Bogenschütze = Pfeil trifft alle in einer Reihe, Krieger = Hieb trifft auch hinter dem Schild. Kein eigener Item-Topf je Klasse, sonst wird die Auswahl kleiner. Vorher zu tun: alle Items durchgehen, die einer Klasse heute nichts bringen (z. B. Schussgeschwindigkeit für das Schwert), und ihnen dort eine eigene Wirkung geben.
+- **Glut-Stufen** je Dungeon (1–10, jede eine neue Regel, bessere Beute). Das Ausweichen dafür ist jetzt da.
+- **Schmieden:** Beute wird Material, seltene Teile bekommen Eigenschaften, die das Spielen verändern.

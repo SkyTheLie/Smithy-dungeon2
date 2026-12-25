@@ -32,6 +32,8 @@ Aus Smithy übernommen, was hier gilt (Smithy: `docs/FEHLERKLASSEN.md`). Kurz ha
 
 Format: `Datum · Branch · Ursache · Regel-Nummer (oder „neu“)`
 
+- 2026-12-25 · feature/ausweichen-auftraege · Der Schritt zur Seite rutschte 5 m statt 2 m, weil die Geschwindigkeit nach dem Ende stehen blieb (beim alten Sprint schon immer so) · neu: wer dem Spieler kurz ein eigenes Tempo gibt, nimmt es am Ende wieder weg; Test misst die Strecke
+- 2026-12-25 · feature/ausweichen-auftraege · Der Auftrag „Bring mir Beute“ war mit Beute zu gewinnen, die man von zu Hause mitnahm · neu: Ziele zählen, was im Run passiert ist, nicht was am Ende in der Tasche liegt
 - 2026-12-25 · feature/besseres-spielgefuehl · Die Ansage ließ auch Wandwürmer warten, die gar nicht auf dem Boden stehen · neu: Regeln für „alle Gegner“ auch mit den Sonderfällen prüfen (Wand, Luft, eingegraben: `places_itself()`, `on_floor()`)
 - 2026-12-25 · feature/besseres-spielgefuehl · Tests trafen Gegner, die noch erschienen · 14 (nach dem Betreten eines Raums `wait_for_arrivals`)
 - 2026-12-25 · feature/besseres-spielgefuehl · Balance-Bot blieb in jedem Dungeon hängen, weil er den Bogen nur hielt und nie losließ; fast hätte ich danach Werte geändert · neu: Messwerte erst glauben, wenn die Ursache eines Ausreißers bekannt ist (Bot schreibt mit, was trifft); Änderungen ohne messbare Wirkung zurücknehmen

@@ -11,7 +11,7 @@ Texts it finds by itself:
     "name"/"region"/"desc" in data/dungeons.json, gear, slot and Bauart names in data/gear.json,
     every line in data/story.json, skill names in data/skills.json, potions in data/potions.json,
     quests and Egon's places in data/quests.json, backpacks in data/backpacks.json, containers in data/containers.json,
-    achievements in data/achievements.json
+    achievements in data/achievements.json, "name"/"text" of Egon's notes in data/contracts.json
 """
 import json
 import os
@@ -66,6 +66,10 @@ def find_texts():
         for field in ("name", "desc"):
             if entry.get(field):
                 texts.add(entry[field])
+    contracts = json.load(open(os.path.join(data, "contracts.json"), encoding="utf-8"))
+    for entry in contracts["contracts"].values():
+        for field in ("name", "text"):
+            texts.add(entry[field])
     achievements = json.load(open(os.path.join(data, "achievements.json"), encoding="utf-8"))
     for name in achievements.get("groups", {}).values():
         texts.add(name)

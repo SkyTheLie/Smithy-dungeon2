@@ -49,6 +49,7 @@ func refresh() -> void:
 	_row(Language.translate("Angriffstempo"), "%s/s" % PauseMenu.format_number(1.0 / s.fire_delay))
 	_row(Language.translate("Tempo"), PauseMenu.format_number(s.move_speed))
 	_row(Language.translate("Reichweite"), "%s m" % PauseMenu.format_number(s.reach))
+	_row(Language.translate("Ausweichen"), Language.translate("alle %s s") % PauseMenu.format_number(s.dodge_wait))
 	# Glück with its "(?)".
 	var name_box := HBoxContainer.new()
 	name_box.add_theme_constant_override("separation", 2)

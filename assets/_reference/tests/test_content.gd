@@ -6,10 +6,10 @@ const KNOWN_FLAGS: Array[String] = ["homing", "pierce", "bounce", "boomerang", "
 		"poison", "freeze", "fear", "daze", "spectral", "back", "cross", "shrink", "burst", "overkill", "alternate",
 		"bomb_ring", "blast_heal", "damage_cap", "dodge", "thorns", "still_guard", "regen", "kill_heal", "double_heal",
 		"desperate", "fury", "small", "stomp", "extra_life", "blue_burst", "discount", "magnet", "choice",
-		"bleed", "shuriken", "arrow", "dash", "blink", "fire_slash", "fly", "ghost",
+		"bleed", "shuriken", "arrow", "blink", "fire_slash", "fly", "ghost",
 		"keep_weapon", "lance_burst", "powder", "beam_shots", "bomb_shots"]
 const KNOWN_STATS: Array[String] = ["damage", "fire_delay", "reach", "shot_speed", "size", "spread", "move_speed", "knockback", "shots", "orbitals", "hearts", "blue_hearts",
-		"bomb_size", "luck", "guard_time", "helpers", "body", "guardians"]
+		"bomb_size", "luck", "guard_time", "helpers", "body", "guardians", "dodge_wait", "dodge_range", "dodge_charges", "counter"]
 
 
 func run() -> void:

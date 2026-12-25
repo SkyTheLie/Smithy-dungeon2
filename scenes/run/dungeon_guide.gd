@@ -2,7 +2,7 @@ class_name DungeonGuide
 extends Node
 ## The guide of the very first run (MetaState.guide_done false, first floor). Step by step, one
 ## line at a time in the HUD (Hud.show_guide):
-##   1. walk with W A S D,   2. look around with the mouse,   3. shoot (left click);
+##   1. walk with W A S D,   2. look around with the mouse,   3. shoot (left click),   dodge (Shift);
 ##   then the door to the practice room opens (Dungeon.open_guide_door):
 ##   4. go through the door, 5. shoot the practice rat (it does no harm and drops a rat fur),
 ##   6. pick the fur up (walk over it), 7. open the bag with Tab,
@@ -13,7 +13,7 @@ extends Node
 
 signal finished
 
-enum Step { MOVE, LOOK, SHOOT, ENTER, RAT, PICK, OPEN, SAFE, DONE }
+enum Step { MOVE, LOOK, SHOOT, DODGE, ENTER, RAT, PICK, OPEN, SAFE, DONE }
 
 ## Metres to walk and radians to turn before the next step.
 const WALK_NEEDED: float = 3.0
@@ -59,6 +59,8 @@ func text() -> String:
 			return "Schau dich mit der Maus um."
 		Step.SHOOT:
 			return "Linksklick: schießen. Probier es!"
+		Step.DODGE:
+			return "Umschalt (Shift): ausweichen. Dabei trifft dich kurz nichts!"
 		Step.ENTER:
 			return "Die Tür ist offen. Geh in den nächsten Raum."
 		Step.RAT:
@@ -101,6 +103,9 @@ func _process(delta: float) -> void:
 				_advance(Step.SHOOT)
 		Step.SHOOT:
 			if not get_tree().paused and player.controls_enabled and Input.is_action_pressed(Controls.SHOOT):
+				_advance(Step.DODGE)
+		Step.DODGE:
+			if not get_tree().paused and player.is_dodging():
 				dungeon.open_guide_door()
 				if dungeon.guide_cell == Vector2i(-1, -1):
 					_finish()

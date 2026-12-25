@@ -68,6 +68,8 @@ func start_new_run(character: String = "", dungeon: String = "") -> void:
 	fresh.top_up_start()
 	# The very first run: the guide shows walking, shooting, loot and the safe place.
 	fresh.guided = not MetaState.guide_done()
+	# Egon's contract, if it is for this dungeon (after the relics worn: they are no finds).
+	fresh.contract = Contracts.tracker_for(Content.dungeon_id())
 	# The gold at home stays in the money box: the run starts without gold.
 	# The new run counts from the moment the scene changes (the old one may still show).
 	_fade_to(RUN_SCENE, func() -> void: run = fresh)
@@ -116,6 +118,9 @@ func _forget_run() -> void:
 ## nothing to show (no tour, no errand, no new quest) and the dungeon is still open.
 func can_go_straight_back() -> bool:
 	if not MetaState.tutorial_done() or not MetaState.guide_done():
+		return false
+	# A contract settled just now: Egon wants to talk about it.
+	if not (MetaState.read_value("contract_result", {}) as Dictionary).is_empty():
 		return false
 	if MetaState.ruby_due() or MetaState.potion_tour_due() or not MetaState.broken_relic().is_empty():
 		return false

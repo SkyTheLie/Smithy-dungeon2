@@ -155,9 +155,6 @@ func _on_died() -> void:
 	if bag_window.visible:
 		bag_window.close()
 	# Dead: the coins and everything outside the safe places are lost.
-	var rng := RandomNumberGenerator.new()
-	rng.randomize()
-	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
 	# Counted: after the second death Egon shows the potions (data/potions.json unlock_deaths).
 	MetaState.add_death()
 	# Unlocks by dying (not shown here: the shop shows them, Progress.take_fresh).
@@ -170,9 +167,19 @@ func _on_died() -> void:
 	# For the death summary: what is lost (everything outside the safe place) and what killed.
 	_count_losses(Game.run)
 	MetaState.set_last_death_cause(Game.run.last_hit_cause)
-	MetaState.end_run(0, Game.run.bag.lose_unsafe(), rng)
+	_end_day(Game.run.bag.lose_unsafe())
 	await get_tree().create_timer(DEATH_DELAY, false).timeout
 	end_screen.open(Game.run, false)
+
+
+## The run is over and a new day begins: EXP, Egon's contract (Contracts.settle), then `kept` (bag
+## places) comes home (MetaState.end_run).
+func _end_day(kept: Array[Dictionary]) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
+	Game.run.contract_result = Contracts.settle(Game.run.contract, kept)
+	MetaState.end_run(0, kept, rng)
 
 
 ## Counts what the player loses at death: loot pieces and gold outside the safe place.
@@ -218,10 +225,7 @@ func _on_flee_canceled() -> void:
 func _flee() -> void:
 	_leaving = true
 	player.controls_enabled = false
-	var rng := RandomNumberGenerator.new()
-	rng.randomize()
-	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
-	MetaState.end_run(0, Game.run.bag.contents(), rng)
+	_end_day(Game.run.bag.contents())
 	end_screen.open(Game.run, false, true)
 
 
@@ -236,10 +240,7 @@ func _on_escape_read() -> void:
 		bag_window.close()
 	AudioManager.play_sound("portal", 1.3)
 	AudioManager.play_sound("crystal_chime", 0.8)
-	var rng := RandomNumberGenerator.new()
-	rng.randomize()
-	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
-	MetaState.end_run(0, Game.run.bag.contents(), rng)
+	_end_day(Game.run.bag.contents())
 	end_screen.open(Game.run, false, true)
 
 
@@ -255,10 +256,7 @@ func _on_escape_rope_grabbed() -> void:
 	if not is_inside_tree():
 		return
 	await hud.fade_out(0.6)
-	var rng := RandomNumberGenerator.new()
-	rng.randomize()
-	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
-	MetaState.end_run(0, Game.run.bag.contents(), rng)
+	_end_day(Game.run.bag.contents())
 	end_screen.open(Game.run, false, false, true)
 
 
@@ -281,10 +279,7 @@ func _on_rope_grabbed() -> void:
 	if not is_inside_tree():
 		return
 	await hud.fade_out(0.6)
-	var rng := RandomNumberGenerator.new()
-	rng.randomize()
-	Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
-	MetaState.end_run(0, Game.run.bag.contents(), rng)
+	_end_day(Game.run.bag.contents())
 	end_screen.open(Game.run, false, false, true)
 
 
@@ -298,10 +293,10 @@ func _on_trapdoor_entered(final: bool) -> void:
 			Game.run.announce(Progress.add_win(Game.run.time))
 			MetaState.win_dungeon(Content.dungeon_id())
 		# Made it out: the coins and the whole bag come home.
-		var rng := RandomNumberGenerator.new()
-		rng.randomize()
-		Game.run.levels_gained = MetaState.add_exp(Game.run.exp_earned)
-		MetaState.end_run(0, Game.run.bag.contents(), rng)
+		Game.run.note("win")
+		if Game.run.hits_this_floor == 0:
+			Game.run.note("floor_clean")
+		_end_day(Game.run.bag.contents())
 		end_screen.open(Game.run, true)
 		return
 	AudioManager.play_sound("door", 0.6)

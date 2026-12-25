@@ -11,7 +11,10 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 | 3 | Ausrüstung wirkt im Run, Tränke | Schild-Herzen, Waffen-Schaden, Relikte: erledigt (2026-11-26); Trank-Platz, Q trinkt, Egons Trank-Vorführung nach dem 2. Tod: erledigt (2026-11-27); Trank-Skills und Schutztrank: erledigt (2026-11-28) |
 | 4 | Fortschritt: Materialien, Gussformen, neue Ware, mehrere Dungeons | offen |
 | 5 | Schmieden (Smithy-Minispiele), Zauberstab-Relikte | später |
-| 6 | Koop (LAN) | später |
+| 6 | Tiefe: Ausweichen, Aufträge, Auswahl im Item-Raum, mitwachsende Items | erledigt (2026-12-25), im Spiel prüfen |
+| 7 | Endlose Tiefe | als Nächstes |
+| 8 | Egons Geheimnis (Geschichte in Stücken, eigenes Ende) | danach, Geschichte zuerst absprechen |
+| 9 | Klassen mit eigenem Skillbaum, Glut-Stufen je Dungeon | offen (`docs/IDEEN.md`, „Mehr Tiefe“) |
 
 ## Phase 1 – Spielstand und Laden
 
@@ -213,3 +216,4 @@ Reihenfolge (klein zuerst): Schuss-Farben → Untote stehen auf → Geister unsi
 - ✅ Festes Dungeon-Brett, Behälter in eigenen verschiebbaren Fenstern (mehrere gleichzeitig), Gold als Item zum Mitnehmen (Dose ↔ Inventar), Stapel teilen mit Shift (2026-12-02, `feature/brett-behaelter-fenster`).
 - ✅ Effekte und Ansagen (2026-12-25, `feature/besseres-spielgefuehl`): Gegner kündigen sich am Boden an, Effekte und Angriffs-Bilder passend zum Element, Böden und Wände je Gegend, Feuerlanze/Pulverhandschuh kreuzen sich mit der Hauptwaffe, Balance-Bot. Offen: Riesenkeiler selbst spielen, Bosse von vorne (braucht neue Bilder).
 - ✅ Spielgefühl (2026-12-25, `feature/besseres-spielgefuehl`): flüssig auf schnellen Monitoren, Gegner gehen um Steine herum, Himmel/Höhlendecke, Waffe in der Hand, Schatten, Laute vorab. Weitere Vorschläge: `docs/IDEEN.md`, „Durchsicht des ganzen Spiels“.
+- ✅ Mehr Tiefe (2026-12-25, `feature/ausweichen-auftraege`): Ausweichen für alle (Shift) mit Skills, Hosen, Stiefeln und Windläufer, Aufträge und Wetten bei Egon, Auswahl im Item-Raum (Skill „Zweite Wahl“), Items wachsen mit der Ausrüstung mit. Koop gestrichen.

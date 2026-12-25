@@ -120,6 +120,9 @@ msgstr "ولی توی انبار هیچ فایده‌ای برایت ندارد�
 msgid "Abgeben"
 msgstr "تحویل"
 
+msgid "Abgemacht, Partner! Ich drück dir die Daumen. Beide. Fast."
+msgstr "معامله شد، شریک! برایت دعا می‌کنم. با همهٔ دل. تقریباً."
+
 msgid "Abschließbar. Theoretisch."
 msgstr "قفل‌شدنی. در تئوری."
 
@@ -174,6 +177,9 @@ msgstr "همه چیز کسب شد!"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "همه چیز در مغازه نصف قیمت است"
 
+msgid "Alles oder nichts"
+msgstr "همه یا هیچ"
+
 msgid "Alles zusammen: %d Gold"
 msgstr "همه با هم: %d سکه"
 
@@ -222,11 +228,17 @@ msgstr "سرکرده: %s"
 msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
 msgstr "به زنجیر بسته شدی! پایین را نگاه کن و زنجیر را با شلیک بشکن!"
 
+msgid "Angenommen"
+msgstr "پذیرفته شد"
+
 msgid "Angriffstempo"
 msgstr "سرعت حمله"
 
 msgid "Ankauf"
 msgstr "خرید"
+
+msgid "Annehmen"
+msgstr "پذیرفتن"
 
 msgid "Ans Licht"
 msgstr "به سوی نور"
@@ -267,6 +279,24 @@ msgstr "شارژ کن، رها کن: یک پرتو آتش عظیم"
 msgid "Aufräumer"
 msgstr "پاک‌کننده"
 
+msgid "Auftrag erfüllt!"
+msgstr "سفارش انجام شد!"
+
+msgid "Auftrag erfüllt: %s, +%d Gold"
+msgstr "سفارش انجام شد: %s، +%d طلا"
+
+msgid "Auftrag verpatzt!"
+msgstr "سفارش خراب شد!"
+
+msgid "Auftrag verpatzt: %s"
+msgstr "سفارش خراب شد: %s"
+
+msgid "Auftrag verpatzt: %s, -%d Gold"
+msgstr "سفارش خراب شد: %s، -%d طلا"
+
+msgid "Aufträge"
+msgstr "سفارش‌ها"
+
 msgid "Aufwind"
 msgstr "باد بالارونده"
 
@@ -284,6 +314,9 @@ msgstr "خروجی"
 
 msgid "Ausrüstung"
 msgstr "تجهیزات"
+
+msgid "Ausweich-Weite"
+msgstr "مسافت جاخالی"
 
 msgid "Ausweichen"
 msgstr "جاخالی"
@@ -345,11 +378,20 @@ msgstr "در یک دور %d دشمن را شکست بده"
 msgid "Besiege %d verschiedene Gegner"
 msgstr "%d دشمن مختلف را شکست بده"
 
+msgid "Besiege %d-mal: %s."
+msgstr "%d بار شکست بده: %s."
+
 msgid "Besiege %s %d-mal"
 msgstr "%s را %d بار شکست بده"
 
+msgid "Besiege einen Anführer. Das ist der Große, Goldene."
+msgstr "یک سردسته را شکست بده. همان بزرگِ طلایی."
+
 msgid "Besiege einen Boss"
 msgstr "یک غول مرحله را شکست بده"
+
+msgid "Besiege einen Boss, ohne dass er dich trifft."
+msgstr "یک باس را بدون ضربه خوردن شکست بده."
 
 msgid "Besiege jeden Gegner aus allen Dungeons"
 msgstr "همه دشمنان همه سیاه‌چال‌ها را شکست بده"
@@ -380,6 +422,9 @@ msgstr "غنیمتت را می‌خرم: فقط بکشش روی میزم. قیم
 
 msgid "Beute: %s"
 msgstr "غنیمت: %s"
+
+msgid "Bezwinge den ganzen Dungeon."
+msgstr "تمام سیاه‌چال را فتح کن."
 
 msgid "Bezwinger"
 msgstr "فاتح"
@@ -453,6 +498,9 @@ msgstr "شکارچی غول"
 msgid "Bossschreck"
 msgstr "کابوس غول‌ها"
 
+msgid "Botengang"
+msgstr "پیغام‌بری"
+
 msgid "Brakk der Brecher"
 msgstr "براک درهم‌شکن"
 
@@ -479,6 +527,9 @@ msgstr "در هر کوره‌ای خوب می‌سوزد."
 
 msgid "Bring Egon den Stein vom Endboss (Quests), dann öffnet sich der nächste Dungeon."
 msgstr "سنگ غول آخر را برای اگون بیاور (مأموریت‌ها) تا سیاه‌چال بعدی باز شود."
+
+msgid "Bring mir %d-mal mit nach Hause: %s."
+msgstr "%d تا برایم به خانه بیاور: %s."
 
 msgid "Bronze"
 msgstr "برنز"
@@ -612,6 +663,9 @@ msgstr "شفافیت"
 msgid "Defensiv"
 msgstr "دفاعی"
 
+msgid "Dein Auftrag: %s"
+msgstr "سفارش تو: %s"
+
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "طلای تو. در خانه داخل قوطی امن است؛ در سیاه‌چال با مرگ از دست می‌رود، مگر در خانه‌ی امن."
 
@@ -701,6 +755,9 @@ msgstr "یاقوت اخگر! واقعی! خب… من هیچ‌وقت شک نک�
 
 msgid "Der Goldberg atmet. Fass nichts an."
 msgstr "کوه طلا نفس می‌کشد. به هیچ چیز دست نزن."
+
+msgid "Der Goldene"
+msgstr "آن طلایی"
 
 msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
 msgstr "اژدهای گنج در دهانه اخگر روی کوهی از طلا خوابیده و قلبی از اخگر دارد. آن را برای اگون بیاور."
@@ -810,6 +867,9 @@ msgstr "کلاغ خارزار"
 msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
 msgstr "دوبار کلیک در کوله (Tab): طنابی از بالا جلوی تو پایین می‌افتد. آن را بگیر و با هر چه داری بالا می‌روی و بیرون می‌آیی."
 
+msgid "Doppelschritt"
+msgstr "گام دوگانه"
+
 msgid "Doppelschuss"
 msgstr "شلیک دوتایی"
 
@@ -900,6 +960,9 @@ msgstr "پرواز می‌کنی و سریع‌تر شلیک می‌کنی"
 msgid "Du fliegst über Fallen und Abgründe, Schaden +1"
 msgstr "از روی تله‌ها و پرتگاه‌ها پرواز می‌کنی، آسیب +۱"
 
+msgid "Du fliegst über Fallen und Abgründe, viel mehr Schaden"
+msgstr "از روی تله‌ها و پرتگاه‌ها پرواز می‌کنی، آسیب خیلی بیشتر"
+
 msgid "Du fliegst über Fallen und Abgründe, zwei blaue Herzen"
 msgstr "از روی تله‌ها و پرتگاه‌ها پرواز می‌کنی، دو قلب آبی"
 
@@ -912,8 +975,17 @@ msgstr "پرواز می‌کنی، سرعت بیشتر، تیرها دشمنان
 msgid "Du hast den Dungeon bezwungen!"
 msgstr "سیاه‌چال را فتح کردی!"
 
+msgid "Du hast es geschafft?! Äh, ich meine: Natürlich hast du es geschafft! Dein Lohn liegt in der Dose. Ehrlich!"
+msgstr "موفق شدی؟! اِ، یعنی: معلوم است که موفق شدی! مزدت توی قوطی است. راست می‌گویم!"
+
 msgid "Du hast nicht genug Leben"
 msgstr "زندگی کافی نداری"
+
+msgid "Du kannst einmal mehr hintereinander ausweichen."
+msgstr "می‌توانی یک بار بیشتر پشت سر هم جاخالی بدهی."
+
+msgid "Du kannst schneller wieder ausweichen."
+msgstr "زودتر می‌توانی دوباره جاخالی بدهی."
 
 msgid "Du läufst schneller"
 msgstr "سریع‌تر می‌دوی"
@@ -932,6 +1004,9 @@ msgstr "سریع‌تر شلیک می‌کنی"
 
 msgid "Du schneidest dich, Blut tropft in die Schale"
 msgstr "خودت را می‌بری، خون در کاسه می‌چکد"
+
+msgid "Du weichst zweimal hintereinander aus, und weiter"
+msgstr "دو بار پشت سر هم جاخالی می‌دهی، و دورتر"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "به جای گوی آتش بمب پرتاب می‌کنی"
@@ -962,6 +1037,9 @@ msgstr "به شبح تبدیل می‌شوی: از میان سنگ‌ها شنا
 
 msgid "Ducken"
 msgstr "خم شدن"
+
+msgid "Dungeon"
+msgstr "سیاه‌چال"
 
 msgid "Dungeon der Glut"
 msgstr "سیاه‌چال اخگر"
@@ -1082,6 +1160,9 @@ msgstr "گل به خودی"
 
 msgid "Eilbote"
 msgstr "پیک تیزرو"
+
+msgid "Eilige Sache"
+msgstr "کار فوری"
 
 msgid "Ein Anführer!"
 msgstr "یک سرکرده!"
@@ -1314,6 +1395,9 @@ msgstr "کیفی با ۲×۲ خانه. پیش اگون به کیفت وصلش ک
 msgid "Eine Truhe mit Schloss. Den Schlüssel hat Egon. Sagt er."
 msgstr "صندوقی با قفل. کلیدش دست اگون است. خودش می‌گوید."
 
+msgid "Eine Wette! Ich setze natürlich auf dich. Also … mit deinem Gold."
+msgstr "شرط! معلوم است که روی تو می‌بندم. خب … با طلای تو."
+
 msgid "Eine Wiese, so hoch wie ein Zwerg. Im Gras raschelt es, und ein Jäger stellt Fallen. Egon verkauft Sensen. Leider keine."
 msgstr "چمنزاری به بلندی یک کوتوله. در علف‌ها خش‌خش است و شکارچی‌ای تله می‌گذارد. اِگون داس می‌فروشد. متأسفانه تمام شده."
 
@@ -1329,11 +1413,17 @@ msgstr "یک موش تمرینی! به تو آسیبی نمی‌زند. به آ�
 msgid "Einen Dungeon in unter 15 Minuten bezwungen."
 msgstr "یک سیاه‌چال را در کمتر از ۱۵ دقیقه فتح کردی."
 
+msgid "Einen Zettel darfst du annehmen. Er gilt für den nächsten Run in diesem Dungeon."
+msgstr "یک برگه را می‌توانی بپذیری. برای دور بعدی در همان سیاه‌چال است."
+
 msgid "Einen ganzen Dungeon bezwungen."
 msgstr "یک سیاه‌چال کامل را فتح کردی."
 
 msgid "Einmal am Tag dreh ich den Tisch umsonst. Danach gibt's einen Freundschaftspreis. Wird jedes Mal ein bisschen freundschaftlicher."
 msgstr "روزی یه بار میز رو مجانی می‌چرخونم. بعدش قیمت دوستانه‌ست. هر بار یه کم دوستانه‌تر."
+
+msgid "Einsatz:"
+msgstr "شرط:"
 
 msgid "Einstellungen"
 msgstr "تنظیمات"
@@ -1451,6 +1541,18 @@ msgstr "%d دستاورد کسب کن"
 
 msgid "Erreiche Ebene %d"
 msgstr "به طبقه %d برس"
+
+msgid "Erreiche Ebene %d in höchstens %d Minuten."
+msgstr "به طبقهٔ %d در حداکثر %d دقیقه برس."
+
+msgid "Erreiche Ebene %d mit höchstens %d gefundenen Items."
+msgstr "به طبقهٔ %d با حداکثر %d آیتم پیداشده برس."
+
+msgid "Erreiche Ebene %d, ohne einen Trank zu trinken."
+msgstr "بدون نوشیدن معجون به طبقهٔ %d برس."
+
+msgid "Erreiche Ebene %d."
+msgstr "به طبقهٔ %d برس."
 
 msgid "Erreiche alle anderen Erfolge"
 msgstr "همه دستاوردهای دیگر را کسب کن"
@@ -2406,6 +2508,9 @@ msgstr "در دهانه اخگر اژدهایی روی کوهی از طلا خو
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "در گلوگاه آتش اژدهایی زندگی می‌کند. قلبش می‌درخشد. برایم بیاورش و من… خیلی خیلی ممنون می‌شوم. راست می‌گویم!"
 
+msgid "Im Item-Raum steht ein Item mehr zur Auswahl. Nehmen darfst du nur eins."
+msgstr "در اتاق آیتم یک آیتم بیشتر برای انتخاب هست. فقط یکی را می‌توانی برداری."
+
 msgid "Im Moor trägt der Endboss einen Irrlicht-Opal. Hübsch. Sehr hübsch. Bring ihn mir, ich … verwahre ihn. Ganz legal!"
 msgstr "در مرداب، غول آخر یک عقیق شبتاب دارد. قشنگ. خیلی قشنگ. برایم بیاورش، من… نگهش می‌دارم. کاملاً قانونی!"
 
@@ -2501,6 +2606,9 @@ msgstr "حالا برویم گلوگاه آتش، رفیق. لااقل آنجا 
 
 msgid "Kalt! Kalt! Aber schön. Wie meine Preise."
 msgstr "سرد! سرد! ولی قشنگ. مثل قیمت‌های من."
+
+msgid "Kalte Füße? Versteh ich. Ich geh da ja auch nie runter."
+msgstr "ترسیدی؟ می‌فهمم. من هم هیچ‌وقت آن پایین نمی‌روم."
 
 msgid "Kamille"
 msgstr "بابونه"
@@ -2652,8 +2760,14 @@ msgstr "سنگ دنباله‌دار"
 msgid "Kompassnadel"
 msgstr "عقربه قطب‌نما"
 
+msgid "Konter"
+msgstr "ضدحمله"
+
 msgid "Kopf"
 msgstr "سر"
+
+msgid "Kopfgeld"
+msgstr "جایزهٔ سر"
 
 msgid "Kostet: %s"
 msgstr "هزینه: %s"
@@ -2844,6 +2958,9 @@ msgstr "پَر سبک"
 msgid "Leichte Sohlen, schnelle Schritte."
 msgstr "کفی سبک، قدم‌های تند."
 
+msgid "Leichtes Gepäck"
+msgstr "بار سبک"
+
 msgid "Leichtfuß"
 msgstr "سبک‌پا"
 
@@ -2864,6 +2981,9 @@ msgstr "چپ"
 
 msgid "Linksklick: schießen. Probier es!"
 msgstr "کلیک چپ: شلیک. امتحانش کن!"
+
+msgid "Lohn: %d Gold"
+msgstr "مزد: %d طلا"
 
 msgid "Länge"
 msgstr "طول"
@@ -3102,6 +3222,9 @@ msgstr "لیس نزن."
 msgid "Nicht angebaut"
 msgstr "وصل‌نشده"
 
+msgid "Nicht geklappt? Macht nichts. Der nächste Zettel hängt schon."
+msgstr "نشد؟ عیبی ندارد. برگهٔ بعدی از حالا آویزان است."
+
 msgid "Nicht nach unten schauen. Nach oben auch nicht."
 msgstr "پایین را نگاه نکن. بالا را هم نه."
 
@@ -3177,6 +3300,9 @@ msgstr "غول‌پیکر"
 msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
 msgstr "اوه! یک کوله‌پشتی! بهترین چرم، تقریباً بدون سوراخ. راست می‌گویم!"
 
+msgid "Ohne Kratzer"
+msgstr "بدون خراش"
+
 msgid "Onyx"
 msgstr "عقیق سیاه"
 
@@ -3239,6 +3365,9 @@ msgstr "ببین، یک بار نشانت می‌دهم. مجانی! منظور�
 
 msgid "Pause"
 msgstr "توقف"
+
+msgid "Pause beim Ausweichen"
+msgstr "مکث بین جاخالی‌ها"
 
 msgid "Pause zwischen Schüssen"
 msgstr "فاصله بین شلیک‌ها"
@@ -3558,6 +3687,9 @@ msgstr "یاقوت کبود"
 msgid "Saphirjuwel"
 msgstr "جواهر یاقوت کبود"
 
+msgid "Schade um den Auftrag, Partner. Der Einsatz? Der hat's jetzt gut bei mir."
+msgstr "حیف از سفارش، شریک. شرط؟ حالا جایش پیش من خوب است."
+
 msgid "Schaden"
 msgstr "آسیب"
 
@@ -3626,6 +3758,9 @@ msgstr "آسیب: %s"
 
 msgid "Schaffe %d Ebenen nacheinander ohne Treffer"
 msgstr "%d طبقه پشت سر هم بدون ضربه رد شو"
+
+msgid "Schaffe eine ganze Ebene ohne einen Treffer."
+msgstr "یک طبقهٔ کامل را بدون ضربه خوردن رد کن."
 
 msgid "Schaffe einen Dungeon, dann öffnet sich der nächste."
 msgstr "یک سیاه‌چال را تمام کن تا بعدی باز شود."
@@ -3948,6 +4083,9 @@ msgstr "چیزی انداخت. از رویش رد شو تا برداری‌اش.
 msgid "Siegerring"
 msgstr "انگشتر پیروز"
 
+msgid "Siehst du die Zettel, Partner? Kleine Arbeit, kleiner Obolus, und wetten darfst du auch. Ganz legal!"
+msgstr "آن برگه‌ها را می‌بینی، شریک؟ کار کوچک، مزد کوچک، شرط هم می‌توانی ببندی. کاملاً قانونی!"
+
 msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
 msgstr "دیدی؟ جای بیشتر برای غنیمت! و غنیمت بیشتر یعنی خرید بیشتر. برای مَ… اِ، برای ما!"
 
@@ -4034,6 +4172,9 @@ msgstr "یک چیز جادویی. نمی‌دانم، من یک کلاه‌بر�
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "آن‌قدر سرد که انگشت‌ها به آن می‌چسبند."
+
+msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
+msgstr "این مقدار طلا از قوطی را روی خودت شرط می‌بندی. اگر سفارش خراب شود، از دست می‌رود."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
 msgstr "این تعداد کوله می‌توانی وصل کنی. با مهارت جای کوله بیشتر (حداکثر ۳)."
@@ -4275,6 +4416,9 @@ msgstr "عصای طوفان"
 msgid "Stärketrank"
 msgstr "معجون قدرت"
 
+msgid "Such dir eins aus. Nur eins!"
+msgstr "یکی را انتخاب کن. فقط یکی!"
+
 msgid "Suchende Bumerangs finden immer ein Ziel"
 msgstr "بومرنگ‌های جوینده همیشه هدفی پیدا می‌کنند"
 
@@ -4356,6 +4500,9 @@ msgstr "روز %d · %d طلا"
 msgid "Tag drei. Die Ratten haben mein Brot. Und meine Stiefel."
 msgstr "روز سوم. موش‌ها نانم را بردند. و چکمه‌هایم را."
 
+msgid "Tanzstunde"
+msgstr "کلاس رقص"
+
 msgid "Taste …"
 msgstr "کلید …"
 
@@ -4416,6 +4563,9 @@ msgstr "اتاق آزمایش · P: منوی مدیر"
 msgid "Testraum · P: zurück"
 msgstr "اتاق آزمایش · P: بازگشت"
 
+msgid "Tief hinunter"
+msgstr "تا آن پایین"
+
 msgid "Tiefes Moor"
 msgstr "مرداب ژرف"
 
@@ -4470,6 +4620,9 @@ msgstr "%d معجون بنوش"
 msgid "Trinke einen Trank"
 msgstr "یک معجون بنوش"
 
+msgid "Trockene Kehle"
+msgstr "گلوی خشک"
+
 msgid "Trollblut"
 msgstr "خون ترول"
 
@@ -4502,6 +4655,9 @@ msgstr "حاشیه"
 
 msgid "Umriss-Dicke"
 msgstr "ضخامت حاشیه"
+
+msgid "Umschalt (Shift): ausweichen. Dabei trifft dich kurz nichts!"
+msgstr "Shift: جاخالی. برای لحظه‌ای هیچ چیز به تو نمی‌خورد!"
 
 msgid "Unaufhaltsam"
 msgstr "توقف‌ناپذیر"
@@ -4713,11 +4869,20 @@ msgstr "دور انداختن"
 msgid "Wegwerfen …"
 msgstr "دور انداختن …"
 
+msgid "Weiche %d-mal im letzten Moment aus."
+msgstr "%d بار در آخرین لحظه جاخالی بده."
+
+msgid "Weichst du im letzten Moment aus, machst du 2,5 Sekunden lang 25 % mehr Schaden."
+msgstr "اگر در آخرین لحظه جاخالی بدهی، ۲٫۵ ثانیه ۲۵ % آسیب بیشتر می‌زنی."
+
 msgid "Weitblick"
 msgstr "دوربینی"
 
 msgid "Weiter"
 msgstr "ادامه"
+
+msgid "Weiter Schritt"
+msgstr "گام بلند"
 
 msgid "Weiter zum Frostgipfel! Zieh dich warm an. Ich hab da zufällig Mäntel."
 msgstr "به‌سوی قلهٔ یخ! گرم بپوش. اتفاقاً پالتو دارم."
@@ -4731,11 +4896,20 @@ msgstr "دوربرد"
 msgid "Weiße Flügel"
 msgstr "بال‌های سفید"
 
+msgid "Weiße Weste"
+msgstr "دامن پاک"
+
 msgid "Welle %d/%d"
 msgstr "موج %d/%d"
 
 msgid "Weltenstab"
 msgstr "عصای جهان"
+
+msgid "Wendig"
+msgstr "چابک"
+
+msgid "Wendigkeit"
+msgstr "چابکی"
 
 msgid "Wenn du das lesen kannst, ist deine Nase noch dran."
 msgstr "اگر می‌توانی این را بخوانی، هنوز دماغت سر جایش است."
@@ -4977,6 +5151,9 @@ msgstr "جعبه آتش‌زنه"
 msgid "Zurück? Na gut. Kein Aufschlag. Diesmal. Ehrlich!"
 msgstr "پسش می‌خواهی؟ باشه. بدون اضافه. این بار. راست می‌گم!"
 
+msgid "Zurückgeben"
+msgstr "پس دادن"
+
 msgid "Zurückkaufen"
 msgstr "بازخرید"
 
@@ -5031,6 +5208,9 @@ msgstr "دو قلب آبی، بعد از ضربه مدت امن بیشتر"
 msgid "Zwei blaue Herzen; geht eins verloren, trifft es alle Gegner"
 msgstr "دو قلب آبی؛ از دست دادن یکی به همه دشمنان ضربه می‌زند"
 
+msgid "Zweite Wahl"
+msgstr "انتخاب دوم"
+
 msgid "Zwillingshandschuhe"
 msgstr "دستکش‌های دوقلو"
 
@@ -5045,6 +5225,9 @@ msgstr "%d بمب روشن کن"
 
 msgid "Zünde eine Bombe"
 msgstr "یک بمب روشن کن"
+
+msgid "alle %s s"
+msgstr "هر %s ثانیه"
 
 msgid "auch sicherer Platz"
 msgstr "جای امن هم"
@@ -5073,6 +5256,9 @@ msgstr "سنگی از سقف"
 msgid "eine Falle"
 msgstr "یک تله"
 
+msgid "geschafft"
+msgstr "انجام شد"
+
 msgid "hält %d Runs"
 msgstr "%d دور دوام می‌آورد"
 
@@ -5087,6 +5273,9 @@ msgstr "یا با کلیک راست غنیمت بده"
 
 msgid "oder Leertaste"
 msgstr "یا کلید فاصله"
+
+msgid "verpatzt"
+msgstr "خراب شد"
 
 msgid "Öffne %d Kisten"
 msgstr "%d صندوق باز کن"

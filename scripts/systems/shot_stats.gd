@@ -19,7 +19,8 @@ const MODE_RIFLE: String = "rifle"
 
 ## Numbers that items may change with "<name>" (add) or "<name>_mult" (multiply).
 const NUMBERS: Array[String] = ["damage", "fire_delay", "reach", "shot_speed", "size", "spread",
-		"move_speed", "knockback", "bomb_size", "luck", "guard_time", "body"]
+		"move_speed", "knockback", "bomb_size", "luck", "guard_time", "body", "dodge_wait", "dodge_range",
+		"counter"]
 
 var damage: float = 1.0
 ## Seconds between two shots.
@@ -43,6 +44,12 @@ var guard_time: float = 0.0
 ## Size of the player (1 = normal): bigger = easier to hit but sees from higher up; items with
 ## "body_mult" multiply, so they combine.
 var body: float = 1.0
+## The dodge (Shift, Dodge): seconds until a step is ready again, metres of a step, steps in a row.
+var dodge_wait: float = 1.8
+var dodge_range: float = 2.0
+var dodge_charges: int = 1
+## After a hit dodged at the last moment: this much more damage for a while (0.25 = +25 %).
+var counter: float = 0.0
 ## Fireballs circling the player (Glutmond).
 var orbitals: int = 0
 ## Little sparks circling the player that shoot at enemies (their bodies stop enemy shots).
@@ -147,13 +154,22 @@ static func from_base(base: Dictionary) -> ShotStats:
 	stats.orbitals = int(base.get("orbitals", 0))
 	stats.helpers = int(base.get("helpers", 0))
 	stats.guardians = int(base.get("guardians", 0))
+	stats.dodge_charges = int(base.get("dodge_charges", 1))
 	return stats
 
 
+## How much stronger the fixed damage of items ("damage": 0.5) counts for a hero who brings `home`
+## damage (character, gear, skills): as written at the start (home 1), and growing with it, so an
+## item is still worth something in the last dungeon (player.json effects.item_growth per point).
+static func item_growth(home: float) -> float:
+	return 1.0 + maxf(0.0, home - 1.0) * float((Content.player().get("effects", {}) as Dictionary).get("item_growth", 0.0))
+
+
 ## Adds the "stats" of an item or synergy (additions only; multiplications come in apply_mults).
-func apply_adds(changes: Dictionary) -> void:
+## `growth` = times this for damage (item_growth).
+func apply_adds(changes: Dictionary, growth: float = 1.0) -> void:
 	for key: String in changes:
-		var value: float = float(changes[key])
+		var value: float = float(changes[key]) * (growth if key == "damage" else 1.0)
 		if key == "spread":
 			spread = maxf(spread, value)
 		elif key == "shots":
@@ -164,6 +180,8 @@ func apply_adds(changes: Dictionary) -> void:
 			helpers += int(value)
 		elif key == "guardians":
 			guardians += int(value)
+		elif key == "dodge_charges":
+			dodge_charges += int(value)
 		elif NUMBERS.has(key):
 			set(key, float(get(key)) + value)
 
@@ -195,6 +213,9 @@ func clamp_to(limits: Dictionary) -> void:
 	bomb_size = maxf(bomb_size, 0.5)
 	body = clampf(body, float(limits.get("body_min", 0.5)), float(limits.get("body_max", 1.7)))
 	shots = maxi(shots, 1)
+	dodge_wait = maxf(dodge_wait, float(limits.get("dodge_wait_min", 0.5)))
+	dodge_range = clampf(dodge_range, float(limits.get("dodge_range_min", 1.0)), float(limits.get("dodge_range_max", 5.0)))
+	dodge_charges = clampi(dodge_charges, 1, int(limits.get("dodge_charges_max", 3)))
 
 
 ## A copy that shoots in another `new_mode` (crossed weapons, Weapon).

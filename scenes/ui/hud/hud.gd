@@ -33,6 +33,10 @@ var _guide_label: Label
 var _potion_row: HBoxContainer
 var _potion_icon: TextureRect
 var _potion_key: Label
+## Egon's contract of this run, one line (hidden without one).
+var _contract_line: Label
+## The dodge (Shift) and whether it is ready.
+var _dodge_icon: DodgeIcon
 ## Values of the run under the counters; at an item pedestal what the item would change.
 var _stat_list: StatList
 ## Damage per second, top middle (coloured by tier).
@@ -100,7 +104,11 @@ func setup(run_state: RunState, the_dungeon: Dungeon, the_player: Player) -> voi
 	dungeon.message.connect(show_message)
 	player.hurt.connect(_on_hurt)
 	player.potion_tried.connect(_on_potion_tried)
+	_dodge_icon = DodgeIcon.new()
+	_dodge_icon.player = player
+	_bombs.get_parent().get_parent().add_child(_dodge_icon)
 	_build_potion_row()
+	_build_contract_line()
 	_stat_list = StatList.new()
 	_bombs.get_parent().get_parent().add_child(_stat_list)
 	_dps_meter = DpsMeter.new()
@@ -181,6 +189,8 @@ func _update_counters() -> void:
 	_bombs.text = "%02d" % run.bombs
 	_keys.text = "%02d" % run.keys
 	_refresh_potion()
+	if _dodge_icon:
+		_dodge_icon.refresh()
 	if _stat_list:
 		_stat_list.refresh(run, _preview_id)
 	_refresh_low_life()
@@ -204,6 +214,42 @@ func _build_potion_row() -> void:
 	_potion_row.add_child(_potion_key)
 	_bombs.get_parent().get_parent().add_child(_potion_row)
 	_refresh_potion()
+
+
+## Egon's contract: name and how far it is, gold; green when done, red when failed.
+func _build_contract_line() -> void:
+	_contract_line = Label.new()
+	_contract_line.name = "ContractLine"
+	_contract_line.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_contract_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_contract_line.add_theme_font_size_override("font_size", 11)
+	_contract_line.add_theme_constant_override("outline_size", 4)
+	_bombs.get_parent().get_parent().add_child(_contract_line)
+	if run.contract:
+		run.contract.changed.connect(_refresh_contract)
+		run.contract.decided.connect(_on_contract_decided)
+	_refresh_contract()
+
+
+func _refresh_contract() -> void:
+	_contract_line.visible = run.contract != null
+	if run.contract == null:
+		return
+	_contract_line.text = run.contract.line()
+	var color := Color(1.0, 0.86, 0.45)
+	if run.contract.state == ContractTracker.State.WON:
+		color = Color(0.5, 1.0, 0.45)
+	elif run.contract.state == ContractTracker.State.FAILED:
+		color = Color(1.0, 0.45, 0.4)
+	_contract_line.add_theme_color_override("font_color", color)
+
+
+func _on_contract_decided(won: bool) -> void:
+	if won:
+		show_message("Auftrag erfüllt!")
+	else:
+		show_message("Auftrag verpatzt!")
+	AudioManager.play_sound("quest_done" if won else "denied")
 
 
 func _build_loot_popups() -> void:

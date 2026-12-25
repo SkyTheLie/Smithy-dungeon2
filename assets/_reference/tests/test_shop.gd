@@ -164,8 +164,8 @@ func _types() -> void:
 					minus = minus or float(data["mult"][key]) < 1.0
 				for key: String in (data.get("stats", {}) as Dictionary):
 					var value: float = float(data["stats"][key])
-					# A shorter pause between shots (fire_delay_mult < 1) is a pro.
-					var good: bool = value < 1.0 if key == "fire_delay_mult" else value > 0.0
+					# A shorter pause (between shots, until the next dodge) is a pro.
+					var good: bool = value < 1.0 if key in ["fire_delay_mult", "dodge_wait_mult"] else value > 0.0
 					plus = plus or good
 					minus = minus or not good
 				check(plus and minus, "%s/%s has a pro and a con" % [slot, type])

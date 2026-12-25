@@ -2043,6 +2043,7 @@
 		},
 		"relic_price_mult": 1.0
 	},
+	"item_room": {"_info": "Item-Raum: gap = Meter zwischen den Podesten, wenn mehrere zur Auswahl stehen (Skill Zweite Wahl).", "gap": 2.2},
 	"room_drops": {
 		"chance": 0.25,
 		"table": [

@@ -45,7 +45,7 @@ Erzeugt aus `data/items.json` (`unlock`), wie bei The Binding of Isaac: ein gesp
 | Schreckensbrief | Getroffene Gegner fliehen vor dir | Besiege Geist 30-mal |
 | Windrose | Manchmal Schüsse in alle vier Richtungen | Besiege Harpyie 25-mal |
 | Eisspiegel | Schüsse prallen von Wänden ab | Besiege Eiselementar 15-mal |
-| Windläufer-Stiefel | Shift: ein schneller Sprint, kurz unverwundbar | Besiege Schakal 30-mal |
+| Windläufer-Stiefel | Du weichst zweimal hintereinander aus, und weiter | Besiege Schakal 30-mal |
 | Feuerstab | Gegner brennen, Schaden hoch | Besiege Magmaschleim 25-mal |
 | Schwere Glut | Riesige, langsame Feuerbälle mit viel Schaden | Besiege Oger 15-mal |
 | Giftzahn | Getroffene Gegner werden vergiftet | Besiege Giftratte 40-mal |

@@ -101,6 +101,13 @@
 	"walls_vulkan": ["Egon war nie hier, sagt er. Von wem sind dann die angesengten Stiefelspuren?", "Heiß. Heiß. Heiß. Ich hätte Bäcker werden sollen.", "Der Goldberg atmet. Fass nichts an.", "Sein Auge ist grün. Mehr hab ich nicht gesehen."],
 	"death_lines": {"trap": "Schon wieder eine Falle? Ich verkauf dir Stiefel. Teure. Aber gute. Meistens.", "bomb": "Die eigene Bombe, Partner? Man wirft sie weg. Von sich. Kleiner Tipp, kostenlos. Einmalig.", "lava": "Lava ist heiß, Partner. Steht nirgends dran, ich weiß. Ich hätte da ein Schild … zu verkaufen.", "rock": "Ein Stein von der Decke? Helme hätte ich. Mit Rabatt. Fast.", "boss": "Der Boss, hm? Nächstes Mal haust du ihn. Oder du kaufst vorher was Ordentliches. Bei mir zum Beispiel.", "enemy": "%s hat dich erwischt? Peinlich. Ich erzähl's keinem. Für ein kleines Trinkgeld."},
 	"barks": {
+		"contracts_new": "Siehst du die Zettel, Partner? Kleine Arbeit, kleiner Obolus, und wetten darfst du auch. Ganz legal!",
+		"contract_taken": "Abgemacht, Partner! Ich drück dir die Daumen. Beide. Fast.",
+		"contract_staked": "Eine Wette! Ich setze natürlich auf dich. Also … mit deinem Gold.",
+		"contract_back": "Kalte Füße? Versteh ich. Ich geh da ja auch nie runter.",
+		"contract_won": "Du hast es geschafft?! Äh, ich meine: Natürlich hast du es geschafft! Dein Lohn liegt in der Dose. Ehrlich!",
+		"contract_lost": "Schade um den Auftrag, Partner. Der Einsatz? Der hat's jetzt gut bei mir.",
+		"contract_failed": "Nicht geklappt? Macht nichts. Der nächste Zettel hängt schon.",
 		"too_poor": "Dafür reicht dein Gold nicht, Partner. Leider, leider.",
 		"bought": "Gute Wahl! Ein Sammlerstück. Ehrlich!",
 		"rolled": "Hereinspaziert! Frische Ware!",

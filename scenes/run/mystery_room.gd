@@ -77,8 +77,7 @@ func on_enter() -> void:
 			var left: Pedestal = dungeon.mystery_item(room, Vector3(-1.5, 0, 0))
 			var right: Pedestal = dungeon.mystery_item(room, Vector3(1.5, 0, 0))
 			if left and right:
-				left.taken.connect(func(_p: Pedestal) -> void: _sink(right))
-				right.taken.connect(func(_p: Pedestal) -> void: _sink(left))
+				dungeon.link_choice([left, right])
 
 
 ## The fight began and the first enemies stand in the room.
@@ -250,18 +249,6 @@ func _clear_ghost() -> void:
 		_ghost.queue_free()
 		_ghost = null
 		_countdown = null
-
-
-func _sink(pedestal: Pedestal) -> void:
-	if not is_instance_valid(pedestal):
-		return
-	# Can no longer be taken; sinks into the floor, then it is gone.
-	pedestal.process_mode = Node.PROCESS_MODE_DISABLED
-	AudioManager.play_sound_at("rock_fall", pedestal.global_position, dungeon.effects, 0.7)
-	Fx.puff(dungeon.effects, pedestal.global_position + Vector3(0, 0.4, 0), "enemy", 0.6)
-	var tween := create_tween()
-	tween.tween_property(pedestal, "position:y", -1.2, 0.8)
-	tween.tween_callback(pedestal.show_item.bind(""))
 
 
 ## dark: the room light and its torches (RoomBuilder group "room_light") go out, the whole view

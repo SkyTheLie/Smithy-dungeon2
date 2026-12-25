@@ -141,11 +141,11 @@ Die Tests laufen gleichzeitig (Standard: halb so viele wie CPU-Kerne, `-j N` än
 - Das Bild in der Hand ist das neueste Nahkampf-Item (`hand`, sonst `icon`; `Weapon._update_blade_picture`).
 - Freischalten über dieselben Bedingungen wie Items (`Progress.meets`).
 
-## Nahkampf, Wurfsterne, Dash
+## Nahkampf, Wurfsterne, Ausweichen
 
 - `mode: melee` (`Weapon._swing`): ein Schnitt von links nach rechts (die Klinge fährt durchs Bild), trifft alle Gegner im Halbkreis vor dem Spieler (`melee_arc` 180°, mehr Schüsse machen ihn nicht breiter), schlägt Gegner-Schüsse weg. Keine Funken und keine Explosionen (auch nicht mit `explosive`). Reihenfolge: Strahl > Bomben > Nahkampf > Feuerball.
 - `bleed`: Blutung stapelt sich (bis 5). `shuriken`/`arrow`: nur das Bild des Schusses.
-- Shift: `dash` (Sprint, kurz unverwundbar) oder `blink` (Teleport zum Fadenkreuz). Zahlen in `player.json effects`.
+- Shift: Ausweichen (jeder, siehe „Ausweichen“ unten) oder mit dem Flag `blink` ein Teleport zum Fadenkreuz. Zahlen in `player.json`.
 - `body` (Größe): Trefferfläche, Augenhöhe; `body_mult` mehrerer Items multipliziert sich (0,5–1,7).
 
 ## Räume
@@ -832,6 +832,30 @@ Jede Mechanik ist eine eigene Klasse, `BossBrain` ruft sie nur auf (Angriff in `
 
 - `MetaState.backpack_tour_due`: nach Egons Tour, ein Rucksack im Lager (`first_backpack_index`), noch keiner angebaut, noch Platz (`can_attach_backpack`), noch nicht gezeigt (`backpack_tour_done`). Start: `MerchantShop._ready` (nach Trank-Vorführung), `_check_backpack_tour` nach dem Lernen eines Skills und nach einem Tausch.
 - `EgonScenes.run_backpack_tour`: Reiter Inventar, Rucksack leuchtet (`backpack_new`), Lager und Inventar leuchten (`backpack_drag`), `_drag_backpack`: Hand (`icon_hand.png`, Fingerspitze `HAND_TIP`) kommt, packt (Teil im Lager blass, `faint_index`), zieht Bild und Hand zu `BagLayout.first_spot` (`BackpackBoard.global_rect_of`), `MetaState.attach_backpack`; dann `backpack_done`. Admin: `MetaState.admin_backpack_tour_due`. Test: `test_backpack_tour`.
+
+## Ausweichen (Dodge) – 2026-12-25, `feature/ausweichen-auftraege`
+
+- `Dodge` (`scripts/systems/dodge.gd`) zählt nur die Schritte und die Wartezeit; `Player._update_dash` macht die Bewegung: Schritt in Laufrichtung (im Stand nach vorn), Schluss nach `dodge_range` Metern, unverwundbar bis `dodge_safe` Sekunden danach. Im Fangeisen und an der Kette geht es nicht.
+- Werte aus `ShotStats`: `dodge_wait` (Sekunden bis zum nächsten), `dodge_range`, `dodge_charges`, `counter`. Quellen: `player.json`, Skills Wendigkeit / Konter / Doppelschritt, Bauarten „Weiter Schritt“ (Hose) und „Wendig“ (Stiefel), Item Windläufer. Kleiner ist bei `dodge_wait` besser (`ShopGoods` `LOWER_IS_BETTER`).
+- **Im letzten Moment:** Trifft während des Schritts etwas, das sonst wehgetan hätte, kommt `narrowly_dodged`: Klingen, Funken, mit dem Skill Konter für `counter_time` Sekunden mehr Schaden, und es zählt für Aufträge (`run.note("narrow")`).
+- HUD: `DodgeIcon` füllt sich, während es lädt. Der Rundgang im ersten Run erklärt es (`DungeonGuide`, Schritt `DODGE`).
+- Tests: `test_dodge_play`.
+
+## Items wachsen mit (item_growth) – 2026-12-25, `feature/ausweichen-auftraege`
+
+- `ShotStats.item_growth(home)` = 1 + `effects.item_growth` × (Schaden von zu Hause − 1), nie unter 1. „Von zu Hause“ = Charakter, Ausrüstung, Skills. Damit wird jeder feste Schaden aus Items und Synergien malgenommen (`apply_adds`), nicht aber `per_coin` und nicht die `_mult`-Werte. Die Vorschau im HUD (+/- am Sockel) zeigt, was es wirklich bringt.
+
+## Auswahl im Item-Raum – 2026-12-25, `feature/ausweichen-auftraege`
+
+- Skill „Zweite Wahl“ (`item_choice`) → `RunState.item_choices()` = 1 bis 3 Sockel nebeneinander (`floors.json` `item_room.gap`). `Dungeon.link_choice` verbindet sie: Wer eins nimmt, dem versinken die anderen. Der Altar der Wahl im Mysterium-Raum benutzt dasselbe. Die liegen gelassenen Items gelten als gesehen und kommen im selben Run nicht wieder.
+
+## Egons Aufträge (Contracts, ContractTracker, ContractWindow) – 2026-12-25, `feature/ausweichen-auftraege`
+
+- `Contracts` = Regeln (statisch): `today` würfelt die drei Zettel einmal am Tag und speichert sie, `take` nimmt einen an und zieht den Einsatz aus der Dose, `give_back` gibt ihn zurück, `settle` rechnet am Ende des Runs ab. Im Spielstand: `contracts_today`, `contract`, `contract_result`, `contracts_told`.
+- `ContractTracker` läuft im Run mit (`RunState.contract`). Das Spiel meldet, was passiert, nur über `RunState.note(was, id, menge)`; der Zähler entscheidet offen / gewonnen / verpatzt. Beute-Aufträge zählen nur Beute aus diesem Run, und sie muss mit heim.
+- `RunScene._end_day` ist die einzige Stelle, die einen Tag beendet (Tod, Heimweg, Sieg) und den Auftrag abrechnet.
+- Anzeige: Fenster „Aufträge“ im Laden (Icon unten rechts, „!“ bei neuen Zetteln), Zeile auf dem Dungeon-Brett, Zeile im HUD, Ergebnis auf dem End-Bildschirm, danach Egons Kommentar.
+- Neuer Zettel: Zeile in `data/contracts.json` (`docs/CONTENT.md`). Tests: `test_contracts`.
 
 ## Effekte, Ansage, Elemente, Kreuzungen, Balance-Bot – 2026-12-25, `feature/besseres-spielgefuehl`
 

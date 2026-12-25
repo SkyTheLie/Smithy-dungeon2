@@ -177,6 +177,14 @@ func open(run: RunState, won: bool, fled: bool = false, climbed: bool = false) -
 		lines.append(Language.translate("Gerettet (sicherer Platz): %d Gold, %d Beute") % [_gold(run.bag.safe_contents()), _count(run.bag.safe_contents())])
 		if run.lost_loot > 0 or run.lost_gold > 0:
 			lines.append(Language.translate("Verloren: %d Gold, %d Beute") % [run.lost_gold, run.lost_loot])
+	if not run.contract_result.is_empty():
+		var contract_line: String = Contracts.title(run.contract.note)
+		if bool(run.contract_result["won"]):
+			lines.append(Language.translate("Auftrag erfüllt: %s, +%d Gold") % [contract_line, int(run.contract_result["gold"])])
+		elif int(run.contract_result["stake"]) > 0:
+			lines.append(Language.translate("Auftrag verpatzt: %s, -%d Gold") % [contract_line, int(run.contract_result["stake"])])
+		else:
+			lines.append(Language.translate("Auftrag verpatzt: %s") % contract_line)
 	lines.append(Language.translate("Zeit: %d:%02d") % [int(run.time) / 60, int(run.time) % 60])
 	if run.new_floor_record():
 		lines.append(Language.translate("Neuer Rekord: Ebene %d!") % (run.floor_index + 1))

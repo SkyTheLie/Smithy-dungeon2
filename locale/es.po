@@ -120,6 +120,9 @@ msgstr "Pero en el almacén no te sirve de nada, socio. Tiene que ir al inventar
 msgid "Abgeben"
 msgstr "Entregar"
 
+msgid "Abgemacht, Partner! Ich drück dir die Daumen. Beide. Fast."
+msgstr "¡Trato hecho, socio! Cruzo los dedos por ti. Todos. Casi."
+
 msgid "Abschließbar. Theoretisch."
 msgstr "Con cerradura. En teoría."
 
@@ -174,6 +177,9 @@ msgstr "¡Todo conseguido!"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Todo en la tienda cuesta la mitad"
 
+msgid "Alles oder nichts"
+msgstr "Todo o nada"
+
 msgid "Alles zusammen: %d Gold"
 msgstr "Todo junto: %d de oro"
 
@@ -222,11 +228,17 @@ msgstr "Cabecilla: %s"
 msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
 msgstr "¡Encadenado! ¡Mira hacia abajo y rompe la cadena a disparos!"
 
+msgid "Angenommen"
+msgstr "Aceptado"
+
 msgid "Angriffstempo"
 msgstr "Velocidad de ataque"
 
 msgid "Ankauf"
 msgstr "Compra"
+
+msgid "Annehmen"
+msgstr "Aceptar"
 
 msgid "Ans Licht"
 msgstr "Hacia la luz"
@@ -267,6 +279,24 @@ msgstr "Carga, suelta: un rayo de fuego enorme"
 msgid "Aufräumer"
 msgstr "Limpiador"
 
+msgid "Auftrag erfüllt!"
+msgstr "¡Encargo cumplido!"
+
+msgid "Auftrag erfüllt: %s, +%d Gold"
+msgstr "Encargo cumplido: %s, +%d de oro"
+
+msgid "Auftrag verpatzt!"
+msgstr "¡Encargo fallido!"
+
+msgid "Auftrag verpatzt: %s"
+msgstr "Encargo fallido: %s"
+
+msgid "Auftrag verpatzt: %s, -%d Gold"
+msgstr "Encargo fallido: %s, -%d de oro"
+
+msgid "Aufträge"
+msgstr "Encargos"
+
 msgid "Aufwind"
 msgstr "Corriente ascendente"
 
@@ -284,6 +314,9 @@ msgstr "Salida"
 
 msgid "Ausrüstung"
 msgstr "Equipo"
+
+msgid "Ausweich-Weite"
+msgstr "Distancia al esquivar"
 
 msgid "Ausweichen"
 msgstr "Esquivar"
@@ -345,11 +378,20 @@ msgstr "Derrota a %d enemigos en una partida"
 msgid "Besiege %d verschiedene Gegner"
 msgstr "Derrota a %d enemigos distintos"
 
+msgid "Besiege %d-mal: %s."
+msgstr "Derrota %d veces: %s."
+
 msgid "Besiege %s %d-mal"
 msgstr "Derrota a %s %d veces"
 
+msgid "Besiege einen Anführer. Das ist der Große, Goldene."
+msgstr "Derrota a un líder. Es el grande y dorado."
+
 msgid "Besiege einen Boss"
 msgstr "Derrota a un jefe"
+
+msgid "Besiege einen Boss, ohne dass er dich trifft."
+msgstr "Derrota a un jefe sin que te golpee."
 
 msgid "Besiege jeden Gegner aus allen Dungeons"
 msgstr "Derrota a todos los enemigos de todas las mazmorras"
@@ -380,6 +422,9 @@ msgstr "Te compro el botín: arrástralo a mi mesa. Precios justos. ¡En serio!"
 
 msgid "Beute: %s"
 msgstr "Botín: %s"
+
+msgid "Bezwinge den ganzen Dungeon."
+msgstr "Conquista toda la mazmorra."
 
 msgid "Bezwinger"
 msgstr "Conquistador"
@@ -453,6 +498,9 @@ msgstr "Cazajefes"
 msgid "Bossschreck"
 msgstr "Terror de jefes"
 
+msgid "Botengang"
+msgstr "Recado"
+
 msgid "Brakk der Brecher"
 msgstr "Brakk el Rompedor"
 
@@ -479,6 +527,9 @@ msgstr "Arde bien en cualquier fragua."
 
 msgid "Bring Egon den Stein vom Endboss (Quests), dann öffnet sich der nächste Dungeon."
 msgstr "Lleva a Egon la piedra del jefe final (Misiones) y se abrirá la siguiente mazmorra."
+
+msgid "Bring mir %d-mal mit nach Hause: %s."
+msgstr "Tráeme a casa %d veces: %s."
 
 msgid "Bronze"
 msgstr "Bronce"
@@ -612,6 +663,9 @@ msgstr "Opacidad"
 msgid "Defensiv"
 msgstr "Defensivo"
 
+msgid "Dein Auftrag: %s"
+msgstr "Tu encargo: %s"
+
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "Tu oro. En casa, seguro en la lata; en la mazmorra se pierde al morir, salvo en el espacio seguro."
 
@@ -701,6 +755,9 @@ msgstr "¡El rubí de brasa! ¡De verdad! Bueno… nunca lo dudé."
 
 msgid "Der Goldberg atmet. Fass nichts an."
 msgstr "La montaña de oro respira. No toques nada."
+
+msgid "Der Goldene"
+msgstr "El dorado"
 
 msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
 msgstr "El dragón del tesoro de las Fauces de Brasa duerme sobre una montaña de oro y tiene un corazón de brasas. Llévaselo a Egon."
@@ -810,6 +867,9 @@ msgstr "Cuervo Cardo"
 msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
 msgstr "Doble clic en el inventario (Tab): una cuerda cae delante de ti. Agárrala y sales trepando con todo lo que llevas."
 
+msgid "Doppelschritt"
+msgstr "Doble paso"
+
 msgid "Doppelschuss"
 msgstr "Disparo doble"
 
@@ -900,6 +960,9 @@ msgstr "Vuelas y disparas más rápido"
 msgid "Du fliegst über Fallen und Abgründe, Schaden +1"
 msgstr "Vuelas sobre trampas y abismos, daño +1"
 
+msgid "Du fliegst über Fallen und Abgründe, viel mehr Schaden"
+msgstr "Vuelas sobre trampas y abismos, mucho más daño"
+
 msgid "Du fliegst über Fallen und Abgründe, zwei blaue Herzen"
 msgstr "Vuelas sobre trampas y abismos, dos corazones azules"
 
@@ -912,8 +975,17 @@ msgstr "Vuelas, más velocidad, los disparos empujan a los enemigos"
 msgid "Du hast den Dungeon bezwungen!"
 msgstr "¡Has conquistado la mazmorra!"
 
+msgid "Du hast es geschafft?! Äh, ich meine: Natürlich hast du es geschafft! Dein Lohn liegt in der Dose. Ehrlich!"
+msgstr "¿¡Lo has logrado!? Eh, quiero decir: ¡claro que lo has logrado! Tu paga está en la lata. ¡De verdad!"
+
 msgid "Du hast nicht genug Leben"
 msgstr "No tienes suficiente vida"
+
+msgid "Du kannst einmal mehr hintereinander ausweichen."
+msgstr "Puedes esquivar una vez más seguida."
+
+msgid "Du kannst schneller wieder ausweichen."
+msgstr "Puedes volver a esquivar antes."
 
 msgid "Du läufst schneller"
 msgstr "Corres más rápido"
@@ -932,6 +1004,9 @@ msgstr "Disparas más rápido"
 
 msgid "Du schneidest dich, Blut tropft in die Schale"
 msgstr "Te cortas y la sangre gotea en el cuenco"
+
+msgid "Du weichst zweimal hintereinander aus, und weiter"
+msgstr "Esquivas dos veces seguidas, y más lejos"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "Lanzas bombas en vez de bolas de fuego"
@@ -962,6 +1037,9 @@ msgstr "Te conviertes en fantasma: atraviesas rocas flotando, y tus disparos tam
 
 msgid "Ducken"
 msgstr "Agacharse"
+
+msgid "Dungeon"
+msgstr "Mazmorra"
 
 msgid "Dungeon der Glut"
 msgstr "Mazmorra de las Brasas"
@@ -1082,6 +1160,9 @@ msgstr "Gol en propia"
 
 msgid "Eilbote"
 msgstr "Mensajero veloz"
+
+msgid "Eilige Sache"
+msgstr "Asunto urgente"
 
 msgid "Ein Anführer!"
 msgstr "¡Un cabecilla!"
@@ -1314,6 +1395,9 @@ msgstr "Una bolsa de 2×2 casillas. Acóplala a tu inventario con Egon."
 msgid "Eine Truhe mit Schloss. Den Schlüssel hat Egon. Sagt er."
 msgstr "Un cofre con cerradura. Egon tiene la llave. Dice él."
 
+msgid "Eine Wette! Ich setze natürlich auf dich. Also … mit deinem Gold."
+msgstr "¡Una apuesta! Yo apuesto por ti, claro. Bueno … con tu oro."
+
 msgid "Eine Wiese, so hoch wie ein Zwerg. Im Gras raschelt es, und ein Jäger stellt Fallen. Egon verkauft Sensen. Leider keine."
 msgstr "Una pradera tan alta como un enano. Algo cruje en la hierba y un cazador pone trampas. Egon vende guadañas. Por desgracia, no le quedan."
 
@@ -1329,11 +1413,17 @@ msgstr "¡Una rata de práctica! No te hará daño. Dispárale."
 msgid "Einen Dungeon in unter 15 Minuten bezwungen."
 msgstr "Conquistaste una mazmorra en menos de 15 minutos."
 
+msgid "Einen Zettel darfst du annehmen. Er gilt für den nächsten Run in diesem Dungeon."
+msgstr "Puedes aceptar una nota. Vale para la próxima partida en esa mazmorra."
+
 msgid "Einen ganzen Dungeon bezwungen."
 msgstr "Conquistaste una mazmorra entera."
 
 msgid "Einmal am Tag dreh ich den Tisch umsonst. Danach gibt's einen Freundschaftspreis. Wird jedes Mal ein bisschen freundschaftlicher."
 msgstr "Una vez al día giro la mesa gratis. Después hay precio de amigo. Cada vez un poco más amistoso."
+
+msgid "Einsatz:"
+msgstr "Apuesta:"
 
 msgid "Einstellungen"
 msgstr "Ajustes"
@@ -1451,6 +1541,18 @@ msgstr "Consigue %d logros"
 
 msgid "Erreiche Ebene %d"
 msgstr "Llega al piso %d"
+
+msgid "Erreiche Ebene %d in höchstens %d Minuten."
+msgstr "Llega al piso %d en %d minutos como máximo."
+
+msgid "Erreiche Ebene %d mit höchstens %d gefundenen Items."
+msgstr "Llega al piso %d con %d objetos encontrados como máximo."
+
+msgid "Erreiche Ebene %d, ohne einen Trank zu trinken."
+msgstr "Llega al piso %d sin beber una poción."
+
+msgid "Erreiche Ebene %d."
+msgstr "Llega al piso %d."
 
 msgid "Erreiche alle anderen Erfolge"
 msgstr "Consigue todos los demás logros"
@@ -2406,6 +2508,9 @@ msgstr "En las Fauces de Brasa duerme un dragón sobre una montaña de oro. Su c
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "En las Fauces de Brasa vive un dragón. Su corazón brilla. Tráemelo y yo… te estaré muy, muy agradecido. ¡En serio!"
 
+msgid "Im Item-Raum steht ein Item mehr zur Auswahl. Nehmen darfst du nur eins."
+msgstr "La sala de objetos ofrece un objeto más para elegir. Solo puedes llevarte uno."
+
 msgid "Im Moor trägt der Endboss einen Irrlicht-Opal. Hübsch. Sehr hübsch. Bring ihn mir, ich … verwahre ihn. Ganz legal!"
 msgstr "En el pantano el jefe final lleva un ópalo fatuo. Bonito. Muy bonito. Tráemelo, yo… lo guardo. ¡Totalmente legal!"
 
@@ -2501,6 +2606,9 @@ msgstr "Ahora a las Fauces de Brasa, socio. Al menos allí hace calor."
 
 msgid "Kalt! Kalt! Aber schön. Wie meine Preise."
 msgstr "¡Frío! ¡Frío! Pero bonito. Como mis precios."
+
+msgid "Kalte Füße? Versteh ich. Ich geh da ja auch nie runter."
+msgstr "¿Te da miedo? Lo entiendo. Yo tampoco bajo nunca."
 
 msgid "Kamille"
 msgstr "Manzanilla"
@@ -2652,8 +2760,14 @@ msgstr "Piedra cometa"
 msgid "Kompassnadel"
 msgstr "Aguja de brújula"
 
+msgid "Konter"
+msgstr "Contraataque"
+
 msgid "Kopf"
 msgstr "Cabeza"
+
+msgid "Kopfgeld"
+msgstr "Recompensa"
 
 msgid "Kostet: %s"
 msgstr "Cuesta: %s"
@@ -2844,6 +2958,9 @@ msgstr "Pluma ligera"
 msgid "Leichte Sohlen, schnelle Schritte."
 msgstr "Suelas ligeras, pasos rápidos."
 
+msgid "Leichtes Gepäck"
+msgstr "Equipaje ligero"
+
 msgid "Leichtfuß"
 msgstr "Pies ligeros"
 
@@ -2864,6 +2981,9 @@ msgstr "Izquierda"
 
 msgid "Linksklick: schießen. Probier es!"
 msgstr "Clic izquierdo: disparar. ¡Pruébalo!"
+
+msgid "Lohn: %d Gold"
+msgstr "Paga: %d de oro"
 
 msgid "Länge"
 msgstr "Longitud"
@@ -3102,6 +3222,9 @@ msgstr "No lo lamas."
 msgid "Nicht angebaut"
 msgstr "Sin acoplar"
 
+msgid "Nicht geklappt? Macht nichts. Der nächste Zettel hängt schon."
+msgstr "¿No ha salido? No importa. La próxima nota ya está colgada."
+
 msgid "Nicht nach unten schauen. Nach oben auch nicht."
 msgstr "No mires abajo. Arriba tampoco."
 
@@ -3177,6 +3300,9 @@ msgstr "Ogro"
 msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
 msgstr "¡Oh! ¡Una mochila! Cuero finísimo, casi sin agujeros. ¡De verdad!"
 
+msgid "Ohne Kratzer"
+msgstr "Sin un rasguño"
+
 msgid "Onyx"
 msgstr "Ónice"
 
@@ -3239,6 +3365,9 @@ msgstr "Mira, te lo enseño una vez. ¡Gratis! Lo de enseñar, digo."
 
 msgid "Pause"
 msgstr "Pausa"
+
+msgid "Pause beim Ausweichen"
+msgstr "Pausa entre esquivas"
 
 msgid "Pause zwischen Schüssen"
 msgstr "Pausa entre disparos"
@@ -3558,6 +3687,9 @@ msgstr "Zafiro"
 msgid "Saphirjuwel"
 msgstr "Joya de zafiro"
 
+msgid "Schade um den Auftrag, Partner. Der Einsatz? Der hat's jetzt gut bei mir."
+msgstr "Lástima de encargo, socio. ¿La apuesta? Ahora está muy bien conmigo."
+
 msgid "Schaden"
 msgstr "Daño"
 
@@ -3626,6 +3758,9 @@ msgstr "Daño: %s"
 
 msgid "Schaffe %d Ebenen nacheinander ohne Treffer"
 msgstr "Supera %d pisos seguidos sin recibir golpes"
+
+msgid "Schaffe eine ganze Ebene ohne einen Treffer."
+msgstr "Supera un piso entero sin recibir un golpe."
 
 msgid "Schaffe einen Dungeon, dann öffnet sich der nächste."
 msgstr "Supera una mazmorra y se abrirá la siguiente."
@@ -3948,6 +4083,9 @@ msgstr "Ha soltado algo. Pasa por encima para recogerlo."
 msgid "Siegerring"
 msgstr "Anillo del vencedor"
 
+msgid "Siehst du die Zettel, Partner? Kleine Arbeit, kleiner Obolus, und wetten darfst du auch. Ganz legal!"
+msgstr "¿Ves esas notas, socio? Trabajito, pequeño óbolo, y también puedes apostar. ¡Totalmente legal!"
+
 msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
 msgstr "¿Ves? ¡Más sitio para el botín! Y más botín significa más compras. Para m… eh, ¡para nosotros!"
 
@@ -4034,6 +4172,9 @@ msgstr "Cosa de magia. Ni idea, soy un estaf… eh, ¡un vendedor!"
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "Tan frío que se te pegan los dedos."
+
+msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
+msgstr "Apuestas por ti esta cantidad de oro de la lata. Si fallas el encargo, lo pierdes."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
 msgstr "Puedes añadir tantas mochilas. Más con la habilidad Espacio de mochila (máximo 3)."
@@ -4275,6 +4416,9 @@ msgstr "Bastón de tormenta"
 msgid "Stärketrank"
 msgstr "Poción de fuerza"
 
+msgid "Such dir eins aus. Nur eins!"
+msgstr "Elige uno. ¡Solo uno!"
+
 msgid "Suchende Bumerangs finden immer ein Ziel"
 msgstr "Los bumeranes rastreadores siempre encuentran objetivo"
 
@@ -4356,6 +4500,9 @@ msgstr "Día %d · %d de oro"
 msgid "Tag drei. Die Ratten haben mein Brot. Und meine Stiefel."
 msgstr "Día tres. Las ratas tienen mi pan. Y mis botas."
 
+msgid "Tanzstunde"
+msgstr "Clase de baile"
+
 msgid "Taste …"
 msgstr "Tecla …"
 
@@ -4416,6 +4563,9 @@ msgstr "Sala de pruebas · P: menú de administrador"
 msgid "Testraum · P: zurück"
 msgstr "Sala de pruebas · P: volver"
 
+msgid "Tief hinunter"
+msgstr "Hasta el fondo"
+
 msgid "Tiefes Moor"
 msgstr "Pantano profundo"
 
@@ -4470,6 +4620,9 @@ msgstr "Bebe %d pociones"
 msgid "Trinke einen Trank"
 msgstr "Bebe una poción"
 
+msgid "Trockene Kehle"
+msgstr "Garganta seca"
+
 msgid "Trollblut"
 msgstr "Sangre de trol"
 
@@ -4502,6 +4655,9 @@ msgstr "Contorno"
 
 msgid "Umriss-Dicke"
 msgstr "Grosor del contorno"
+
+msgid "Umschalt (Shift): ausweichen. Dabei trifft dich kurz nichts!"
+msgstr "Shift (Mayús): esquivar. ¡Por un momento nada te alcanza!"
 
 msgid "Unaufhaltsam"
 msgstr "Imparable"
@@ -4713,11 +4869,20 @@ msgstr "Tirar"
 msgid "Wegwerfen …"
 msgstr "Tirando …"
 
+msgid "Weiche %d-mal im letzten Moment aus."
+msgstr "Esquiva %d veces en el último momento."
+
+msgid "Weichst du im letzten Moment aus, machst du 2,5 Sekunden lang 25 % mehr Schaden."
+msgstr "Si esquivas en el último momento, haces un 25 % más de daño durante 2,5 segundos."
+
 msgid "Weitblick"
 msgstr "Vista lejana"
 
 msgid "Weiter"
 msgstr "Continuar"
+
+msgid "Weiter Schritt"
+msgstr "Paso largo"
 
 msgid "Weiter zum Frostgipfel! Zieh dich warm an. Ich hab da zufällig Mäntel."
 msgstr "¡Al Pico Helado! Abrígate. Casualmente tengo abrigos."
@@ -4731,11 +4896,20 @@ msgstr "De largo alcance"
 msgid "Weiße Flügel"
 msgstr "Alas blancas"
 
+msgid "Weiße Weste"
+msgstr "Hoja limpia"
+
 msgid "Welle %d/%d"
 msgstr "Oleada %d/%d"
 
 msgid "Weltenstab"
 msgstr "Bastón del mundo"
+
+msgid "Wendig"
+msgstr "Ágil"
+
+msgid "Wendigkeit"
+msgstr "Agilidad"
 
 msgid "Wenn du das lesen kannst, ist deine Nase noch dran."
 msgstr "Si puedes leer esto, todavía tienes nariz."
@@ -4977,6 +5151,9 @@ msgstr "Yesquero"
 msgid "Zurück? Na gut. Kein Aufschlag. Diesmal. Ehrlich!"
 msgstr "¿De vuelta? Bueno. Sin recargo. Esta vez. ¡De verdad!"
 
+msgid "Zurückgeben"
+msgstr "Devolver"
+
 msgid "Zurückkaufen"
 msgstr "Recomprar"
 
@@ -5031,6 +5208,9 @@ msgstr "Dos corazones azules, más tiempo a salvo tras golpes"
 msgid "Zwei blaue Herzen; geht eins verloren, trifft es alle Gegner"
 msgstr "Dos corazones azules; perder uno golpea a todos los enemigos"
 
+msgid "Zweite Wahl"
+msgstr "Segunda opción"
+
 msgid "Zwillingshandschuhe"
 msgstr "Guantes gemelos"
 
@@ -5045,6 +5225,9 @@ msgstr "Enciende %d bombas"
 
 msgid "Zünde eine Bombe"
 msgstr "Enciende una bomba"
+
+msgid "alle %s s"
+msgstr "cada %s s"
 
 msgid "auch sicherer Platz"
 msgstr "también el lugar seguro"
@@ -5073,6 +5256,9 @@ msgstr "una piedra del techo"
 msgid "eine Falle"
 msgstr "una trampa"
 
+msgid "geschafft"
+msgstr "logrado"
+
 msgid "hält %d Runs"
 msgstr "dura %d partidas"
 
@@ -5087,6 +5273,9 @@ msgstr "o da botín con clic derecho"
 
 msgid "oder Leertaste"
 msgstr "o pulsa Espacio"
+
+msgid "verpatzt"
+msgstr "fallido"
 
 msgid "Öffne %d Kisten"
 msgstr "Abre %d cofres"

@@ -14,7 +14,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 part = sys.argv[1] if len(sys.argv) > 1 else ""
 rooms, bosses = collections.OrderedDict(), collections.OrderedDict()
 enemies = collections.defaultdict(lambda: [0, 0.0])
-for path in sorted(glob.glob(os.path.join(ROOT, ".godot", "fight_bot", "*%s*.log" % part))):
+for path in sorted(glob.glob(os.path.join(ROOT, os.environ.get("BOT_OUT", ".godot/fight_bot"), "*%s*.log" % part))):
     with io.open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             if not line.startswith("BOT;"):

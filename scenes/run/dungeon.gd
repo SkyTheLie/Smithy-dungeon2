@@ -161,6 +161,8 @@ var _scroll_rolled: bool = false
 ## The guide of the first run is on (see above); its practice room (-1, -1 = none).
 var guide: bool = false
 var guide_cell := Vector2i(-1, -1)
+## RunState.hits when the boss came (beaten without a new one: contract "boss_clean").
+var _hits_before_boss: int = -1
 const GUIDE_ENEMY: String = "tutorial_rat"
 
 
@@ -169,6 +171,7 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	player = the_player
 	floor_index = index
 	floor_data = Content.floor_data(index)
+	boss_appeared.connect(func(_boss: Enemy) -> void: _hits_before_boss = run.hits)
 	_rng.seed = hash(run.seed_value + index * 7919)
 	# floors.json "shop_room": false = no shop on this floor (and no room for it).
 	var dead_ends: Array[String] = [FloorLayout.ITEM]
@@ -376,7 +379,7 @@ func _build_room(cell: Vector2i) -> void:
 				traps.maybe_add_ceiling_trap(room)
 			_add_wisp(room)
 		FloorLayout.ITEM:
-			add_item_pedestal(room, Vector3.ZERO, "item", 0)
+			_build_item_room(room)
 		FloorLayout.SHOP:
 			_build_shop(room)
 		FloorLayout.SECRET:
@@ -780,8 +783,46 @@ func _roll_enemies(room: DungeonRoom) -> void:
 		room.spawn_list.append(Content.pick_weighted(floor_data.get("enemies", []), _rng))
 
 
-func add_item_pedestal(room: DungeonRoom, at: Vector3, pool_name: String, price: int) -> Pedestal:
-	var item_id: String = run.pick_item(pool_name, _rng)
+## The item room: one item, with the skill Zweite Wahl more of them side by side, but only one may
+## be taken (RunState.item_choices). The others roll with their own random numbers, so the rest of
+## the floor stays the same for a seed.
+func _build_item_room(room: DungeonRoom) -> void:
+	var choices: Array[Pedestal] = []
+	var gap: float = float((Content.floors_extra("item_room") as Dictionary).get("gap", 2.0))
+	var extra_rng := RandomNumberGenerator.new()
+	extra_rng.seed = hash([run.seed_value, floor_index, "item_choice"])
+	for i in run.item_choices:
+		var at := Vector3((i - (run.item_choices - 1) / 2.0) * gap, 0, 0)
+		if i > 0 and run.pool_left("item") <= 0:
+			break
+		var pedestal: Pedestal = add_item_pedestal(room, at, "item", 0, _rng if i == 0 else extra_rng)
+		if pedestal:
+			choices.append(pedestal)
+	link_choice(choices)
+
+
+## Only one of these: when one is taken the others sink into the floor.
+func link_choice(choices: Array[Pedestal]) -> void:
+	for pedestal: Pedestal in choices:
+		pedestal.taken.connect(func(_taken: Pedestal) -> void:
+			for other: Pedestal in choices:
+				if is_instance_valid(other) and other != pedestal:
+					_sink_pedestal(other))
+
+
+## Can no longer be taken; sinks into the floor with a rumble, then it is gone.
+func _sink_pedestal(pedestal: Pedestal) -> void:
+	pedestal.process_mode = Node.PROCESS_MODE_DISABLED
+	AudioManager.play_sound_at("rock_fall", pedestal.global_position, effects, 0.7)
+	Fx.puff(effects, pedestal.global_position + Vector3(0, 0.4, 0), "enemy", 0.6)
+	var tween := create_tween()
+	tween.tween_property(pedestal, "position:y", -1.2, 0.8)
+	tween.tween_callback(pedestal.show_item.bind(""))
+
+
+## `rng`: own random numbers for the roll (null = those of the floor).
+func add_item_pedestal(room: DungeonRoom, at: Vector3, pool_name: String, price: int, rng: RandomNumberGenerator = null) -> Pedestal:
+	var item_id: String = run.pick_item(pool_name, rng if rng else _rng)
 	if item_id.is_empty():
 		drop_pickup(room, room.position + at, "heart")
 		return null
@@ -987,6 +1028,8 @@ func _enter_room(cell: Vector2i) -> void:
 				message.emit("Ein Ankäufer! Er kauft deine Beute.")
 			_:
 				message.emit("Der Stand ist verlassen. Heute ist kein Händler da.")
+	if room.type == FloorLayout.ITEM and not room.visited and run.item_choices > 1:
+		message.emit("Such dir eins aus. Nur eins!")
 	room.visited = true
 	room_entered.emit(cell)
 	if room.mystery != null:
@@ -1103,6 +1146,11 @@ func _on_enemy_died(enemy: Enemy) -> void:
 	var leader_rules: Dictionary = Content.floors_extra("mini_boss")
 	run.add_kill_exp(enemy.is_boss or enemy.is_leader, float(floor_data.get("exp_mult", 1.0)) * (float(leader_rules.get("exp_share", 0.5)) if enemy.is_leader else 1.0))
 	run.on_kill()
+	run.note("kill", enemy.id)
+	if enemy.is_leader:
+		run.note("leader")
+	if enemy.is_boss and run.hits == _hits_before_boss:
+		run.note("boss_clean")
 	run.note_best("kills_run", run.kills)
 	if run.record_progress:
 		run.announce(Progress.add_enemy_kill(enemy.id))
@@ -1367,8 +1415,7 @@ func _boss_rewards(room: DungeonRoom, base: Vector3, way_down: bool) -> void:
 		first.position.x = -1.2
 		var second: Pedestal = add_item_pedestal(room, base + Vector3(1.2, 0, -2.8), "boss", 0)
 		if second:
-			first.taken.connect(func(_p: Pedestal) -> void: second.show_item(""))
-			second.taken.connect(func(_p: Pedestal) -> void: first.show_item(""))
+			link_choice([first, second])
 	drop_pickup(room, room.position + base + Vector3(2.0, 0, 0), "heart")
 	if room == altar or room == chasm or room == hoard or (room == nest and nest != null):
 		message.emit("Du hast den Dungeon bezwungen!")

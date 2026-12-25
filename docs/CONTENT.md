@@ -35,7 +35,9 @@ Alles in `data/`. Nach jeder Änderung: `bash assets/_reference/run_tests.sh tes
 - `unlock` `{"type": "kill", "id": "rat", "count": 150}` (diesen Gegner so oft besiegen) und `{"type": "count", "key": "deaths", "count": 10}` (so oft getan, alle Runs zusammen; Schlüssel: `Progress.COUNT_KEYS`: deaths, deaths_trap, deaths_bomb, secret_rooms, sacrifices (Herzen am Opferstein), bombs_used, chests, potions, rerolls (Egons Hebel), egon_buys, rare_buys (ab R3), trades, undead (liegende Untote erledigt), pacts, floors, boss_kills, shop_buys (im Dungeon gekauft), rocks). Neuer Schlüssel: in `COUNT_KEYS`, an der passenden Stelle zählen, Text in `LexiconWindow.count_text`. Übersicht aller Freischaltungen: `docs/FREISCHALTUNGEN.md`.
 
 - `category`: offensiv, defensiv oder utility (Pflicht). `docs/ITEMLISTE.md` wird daraus erzeugt.
-- Neue Werte/Flags: `body` (Größe, mit `body_mult`), `bleed`, `shuriken`, `dash`, `blink`, `mode: melee`.
+- Neue Werte/Flags: `body` (Größe, mit `body_mult`), `bleed`, `shuriken`, `blink`, `mode: melee`.
+- Ausweichen: `dodge_wait` (Sekunden bis zum nächsten Schritt, `dodge_wait_mult` unter 1 = öfter), `dodge_range` (Meter), `dodge_charges` (Schritte hintereinander), `counter` (0,25 = 25 % mehr Schaden nach dem Ausweichen im letzten Moment). Grenzen: `player.json` `limits`.
+- `damage` ist der Wert am Anfang des Spiels. Mit besserer Ausrüstung wächst er mit (`player.json` `effects.item_growth`); neue Items also für den ersten Dungeon auslegen.
 
 ## Charakter (`data/characters.json`)
 
@@ -102,6 +104,14 @@ Liste `floors` der Reihe nach: `name`, `floor_texture` (32×32), `wall_texture` 
 - `start` (Egons Ort am Anfang), `locations` (Ort → `name`, `background`), `quests` (der Reihe nach: `name`, `desc`, `dungeon` = Endboss dieses Dungeons lässt den Stein fallen, `item` = Stein aus `loot.json` mit `"quest": true`, `moves_to` = Egons neuer Ort, `gold` = Belohnung). Ein Dungeon öffnet sich mit `unlock` `{"quest": "<id>"}`. Egons Sätze: `story.json` `quest_<id>_intro` und `quest_<id>_done` (aus `docs/figuren/EGON_EHRLICH.md`).
 - `money_box`: `limit` (so viel ist in der Dose sicher), `steal_all_chance`, `steal_part_chance`, `steal_part_share` [min, max].
 
+## Egons Aufträge (`data/contracts.json`)
+
+- Allgemein: `from_day` (ab diesem Tag), `per_day` (Zettel am Tag), `gold` (Grundlohn, mal `shop_mult` des Dungeons), `stakes` (Einsätze als Vielfaches davon), `newest_chance` (so oft geht es in den neuesten offenen Dungeon).
+- Je Zettel: `name`, `text` (`%d` = Anzahl, `%s` = Gegner oder Beute), `goal` = was zählt: `kill`, `loot`, `leader`, `boss_clean`, `floor`, `floor_clean`, `narrow`, `win`. `n` [von, bis], `worth` (Lohn × so viel), `odds` (Einsatz × so viel zurück), `weight` (wie oft).
+- Dazu möglich: `limit` {"potions": 0} oder {"items": 1} (mehr = verpatzt), `minutes_per_floor` (Zeitgrenze), `needs` "potions" (erst, wenn Egon Tränke verkauft).
+- Ein neues `goal` braucht eine Meldung im Spiel: `run.note("name", id, menge)`.
+- Danach übersetzen (`build_po.py` findet `name` und `text` selbst).
+
 ## Dungeon auf Egons Brett (`data/dungeons.json`)
 
 - `"id": {"name", "region", "desc", "level"}`: `name`/`desc` = Text auf dem Brett, `region` = Reiter (z. B. „Umgebung“), `level` = empfohlene Stufe. Reihenfolge = Reihenfolge auf dem Brett.
@@ -140,6 +150,7 @@ Liste `floors` der Reihe nach: `name`, `floor_texture` (32×32), `wall_texture` 
 ## Stufen (`data/levels.json`) und Skills (`data/skills.json`)
 
 - `levels.json`: `exp_per_kill`, `exp_per_boss`, `first_level_exp`, `growth`, `max_level`, `points_per_level`, `start_points`.
+- Skill-Wirkung `item_choice`: so viele Items mehr zur Auswahl im Item-Raum.
 - `skills.json` je Skill: `name`, `desc`, `icon`, `pos` [Spalte, Zeile], `requires`, `max_level`, `gold` [je Stufe], `points` [je Stufe], `min_level` [Spielerstufe je Stufe], `effect` (`stats`, `shield_halves`, `hearts`, `backpack` (Id aus backpacks.json), `safe_slots` (sicherer Platz eine Spalte breiter), `relic_slots`, `relic_runs`, `sell_bonus`, `goods_extra` (mehr Ware auf Egons Tisch), `rarity` (`{"2": 5}` = 5 % von R1 zu R2 je Stufe)). Neuer Skill = neuer Eintrag; Texte danach übersetzen.
 
 ## Dungeons, Fallen, Materialien (2026-11-27)

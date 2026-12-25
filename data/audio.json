@@ -112,6 +112,7 @@
 		"swing": "res://assets/audio/sfx/kenney/chop.ogg",
 		"melee_hit": "res://assets/audio/sfx/axe_hit.wav",
 		"dash": "res://assets/audio/sfx/step.wav",
+		"quest_done": "res://assets/audio/sfx/achievement.wav",
 		"boss_burrow": "res://assets/audio/sfx/stone_grind.wav",
 		"boss_teleport": "res://assets/audio/sfx/window_open.wav",
 		"boss_mirror": "res://assets/audio/sfx/pillar_chime.wav",

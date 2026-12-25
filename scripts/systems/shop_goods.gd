@@ -751,7 +751,7 @@ static func better_than_worn(piece: Dictionary, worn: Dictionary, character: Str
 
 
 ## Values where less is better (a shorter pause between shots = faster).
-const LOWER_IS_BETTER: Array[String] = ["fire_delay_mult"]
+const LOWER_IS_BETTER: Array[String] = ["fire_delay_mult", "dodge_wait_mult"]
 
 
 ## `piece` (gear) against what is worn in its slot, value by value: [{key, from, to, better}, …]

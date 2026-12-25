@@ -222,6 +222,7 @@ func run_backpack_tour() -> void:
 	shop._skill_window.hide()
 	shop._board.hide()
 	shop._quest_window.hide()
+	shop._contract_window.hide()
 	shop._show_tab("inventory")
 	await get_tree().create_timer(MerchantShop.FADE_TIME, false).timeout
 	var index: int = MetaState.first_backpack_index()

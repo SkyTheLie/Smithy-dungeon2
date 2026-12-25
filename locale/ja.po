@@ -120,6 +120,9 @@ msgstr "でも倉庫にあっても何の役にも立たないぞ、相棒。イ
 msgid "Abgeben"
 msgstr "渡す"
 
+msgid "Abgemacht, Partner! Ich drück dir die Daumen. Beide. Fast."
+msgstr "決まりだ、相棒！指を十字にして祈ってるよ。全部。だいたい。"
+
 msgid "Abschließbar. Theoretisch."
 msgstr "鍵付き。理論上は。"
 
@@ -174,6 +177,9 @@ msgstr "すべて達成！"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "店の品が半額"
 
+msgid "Alles oder nichts"
+msgstr "一か八か"
+
 msgid "Alles zusammen: %d Gold"
 msgstr "全部で: %dゴールド"
 
@@ -222,11 +228,17 @@ msgstr "リーダー：%s"
 msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
 msgstr "鎖につながれた！下を見て鎖を撃ち落とせ！"
 
+msgid "Angenommen"
+msgstr "受注済み"
+
 msgid "Angriffstempo"
 msgstr "攻撃速度"
 
 msgid "Ankauf"
 msgstr "買い取り"
+
+msgid "Annehmen"
+msgstr "受ける"
 
 msgid "Ans Licht"
 msgstr "光の下へ"
@@ -267,6 +279,24 @@ msgstr "溜めて放つ: 強大な火炎ビーム"
 msgid "Aufräumer"
 msgstr "掃除屋"
 
+msgid "Auftrag erfüllt!"
+msgstr "依頼達成！"
+
+msgid "Auftrag erfüllt: %s, +%d Gold"
+msgstr "依頼達成：%s、+%dゴールド"
+
+msgid "Auftrag verpatzt!"
+msgstr "依頼失敗！"
+
+msgid "Auftrag verpatzt: %s"
+msgstr "依頼失敗：%s"
+
+msgid "Auftrag verpatzt: %s, -%d Gold"
+msgstr "依頼失敗：%s、-%dゴールド"
+
+msgid "Aufträge"
+msgstr "依頼"
+
 msgid "Aufwind"
 msgstr "上昇気流"
 
@@ -284,6 +314,9 @@ msgstr "出口"
 
 msgid "Ausrüstung"
 msgstr "装備"
+
+msgid "Ausweich-Weite"
+msgstr "回避距離"
 
 msgid "Ausweichen"
 msgstr "回避"
@@ -345,11 +378,20 @@ msgstr "1回の冒険で敵を%d体倒す"
 msgid "Besiege %d verschiedene Gegner"
 msgstr "%d種類の敵を倒す"
 
+msgid "Besiege %d-mal: %s."
+msgstr "%d回倒せ：%s。"
+
 msgid "Besiege %s %d-mal"
 msgstr "%sを%d回倒す"
 
+msgid "Besiege einen Anführer. Das ist der Große, Goldene."
+msgstr "リーダーを倒せ。大きくて金色のヤツだ。"
+
 msgid "Besiege einen Boss"
 msgstr "ボスを倒す"
+
+msgid "Besiege einen Boss, ohne dass er dich trifft."
+msgstr "攻撃を受けずにボスを倒せ。"
 
 msgid "Besiege jeden Gegner aus allen Dungeons"
 msgstr "すべてのダンジョンの敵をすべて倒す"
@@ -380,6 +422,9 @@ msgstr "戦利品は買い取るよ。机にドラッグするだけ。適正価
 
 msgid "Beute: %s"
 msgstr "戦利品: %s"
+
+msgid "Bezwinge den ganzen Dungeon."
+msgstr "ダンジョンを完全に制覇しろ。"
 
 msgid "Bezwinger"
 msgstr "征服者"
@@ -453,6 +498,9 @@ msgstr "ボスハンター"
 msgid "Bossschreck"
 msgstr "ボスの恐怖"
 
+msgid "Botengang"
+msgstr "おつかい"
+
 msgid "Brakk der Brecher"
 msgstr "破壊者ブラック"
 
@@ -479,6 +527,9 @@ msgstr "どの炉でもよく燃える。"
 
 msgid "Bring Egon den Stein vom Endboss (Quests), dann öffnet sich der nächste Dungeon."
 msgstr "最後のボスの石をエゴンに渡すと（クエスト）、次のダンジョンが開く。"
+
+msgid "Bring mir %d-mal mit nach Hause: %s."
+msgstr "%d個持ち帰ってくれ：%s。"
 
 msgid "Bronze"
 msgstr "青銅"
@@ -612,6 +663,9 @@ msgstr "不透明度"
 msgid "Defensiv"
 msgstr "防御"
 
+msgid "Dein Auftrag: %s"
+msgstr "受けた依頼：%s"
+
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "君の金。家ではカンの中で安全。ダンジョンで死ぬと失う（安全枠は除く）。"
 
@@ -701,6 +755,9 @@ msgstr "残り火のルビー！本物だ！いや…疑ってなんかいなか
 
 msgid "Der Goldberg atmet. Fass nichts an."
 msgstr "金の山が息をしている。何も触るな。"
+
+msgid "Der Goldene"
+msgstr "黄金のヤツ"
 
 msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
 msgstr "残り火の顎の財宝竜は金の山の上で眠り、残り火の心臓を持つ。エゴンに届けろ。"
@@ -810,6 +867,9 @@ msgstr "アザミガラス"
 msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
 msgstr "インベントリ（Tab）でダブルクリック：目の前に上からロープが下りてくる。つかめば持ち物すべてと一緒に外へ登れる。"
 
+msgid "Doppelschritt"
+msgstr "ダブルステップ"
+
 msgid "Doppelschuss"
 msgstr "ダブルショット"
 
@@ -900,6 +960,9 @@ msgstr "飛べて、連射が速くなる"
 msgid "Du fliegst über Fallen und Abgründe, Schaden +1"
 msgstr "罠や奈落の上を飛ぶ、ダメージ+1"
 
+msgid "Du fliegst über Fallen und Abgründe, viel mehr Schaden"
+msgstr "罠や奈落の上を飛び、ダメージが大きく上がる"
+
 msgid "Du fliegst über Fallen und Abgründe, zwei blaue Herzen"
 msgstr "罠や奈落の上を飛ぶ、青いハート2つ"
 
@@ -912,8 +975,17 @@ msgstr "飛べる、速度アップ、弾が敵を押し返す"
 msgid "Du hast den Dungeon bezwungen!"
 msgstr "ダンジョンを制覇した！"
 
+msgid "Du hast es geschafft?! Äh, ich meine: Natürlich hast du es geschafft! Dein Lohn liegt in der Dose. Ehrlich!"
+msgstr "やったのか！？いや、つまり、もちろんやると思ってたさ！報酬は缶の中だ。正直だろ！"
+
 msgid "Du hast nicht genug Leben"
 msgstr "体力が足りない"
+
+msgid "Du kannst einmal mehr hintereinander ausweichen."
+msgstr "続けて回避できる回数が1回増える。"
+
+msgid "Du kannst schneller wieder ausweichen."
+msgstr "次の回避が早くできるようになる。"
 
 msgid "Du läufst schneller"
 msgstr "移動速度アップ"
@@ -932,6 +1004,9 @@ msgstr "連射速度アップ"
 
 msgid "Du schneidest dich, Blut tropft in die Schale"
 msgstr "自らを切りつけ、血が器に滴る"
+
+msgid "Du weichst zweimal hintereinander aus, und weiter"
+msgstr "続けて2回、より遠くへ回避できる"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "火の玉の代わりに爆弾を投げる"
@@ -962,6 +1037,9 @@ msgstr "幽霊になる：岩をすり抜けて漂い、弾もすり抜ける"
 
 msgid "Ducken"
 msgstr "しゃがむ"
+
+msgid "Dungeon"
+msgstr "ダンジョン"
 
 msgid "Dungeon der Glut"
 msgstr "残り火のダンジョン"
@@ -1082,6 +1160,9 @@ msgstr "オウンゴール"
 
 msgid "Eilbote"
 msgstr "早飛脚"
+
+msgid "Eilige Sache"
+msgstr "急ぎの用"
 
 msgid "Ein Anführer!"
 msgstr "リーダーだ！"
@@ -1314,6 +1395,9 @@ msgstr "2×2マスのポーチ。エゴンの店で持ち物に取り付けよ�
 msgid "Eine Truhe mit Schloss. Den Schlüssel hat Egon. Sagt er."
 msgstr "鍵付きの箱。鍵はエゴンが持ってる。本人いわく。"
 
+msgid "Eine Wette! Ich setze natürlich auf dich. Also … mit deinem Gold."
+msgstr "賭けか！もちろんお前に賭けるさ。まあ……お前の金でな。"
+
 msgid "Eine Wiese, so hoch wie ein Zwerg. Im Gras raschelt es, und ein Jäger stellt Fallen. Egon verkauft Sensen. Leider keine."
 msgstr "ドワーフほどの高さの草原。草がざわめき、狩人が罠を仕掛ける。エゴンは鎌を売っている。あいにく品切れ。"
 
@@ -1329,11 +1413,17 @@ msgstr "練習用ネズミだ！ 攻撃してこない。撃ってみよう。"
 msgid "Einen Dungeon in unter 15 Minuten bezwungen."
 msgstr "15分以内にダンジョンを制覇した。"
 
+msgid "Einen Zettel darfst du annehmen. Er gilt für den nächsten Run in diesem Dungeon."
+msgstr "受けられる依頼は1枚だけ。そのダンジョンの次の挑戦に有効。"
+
 msgid "Einen ganzen Dungeon bezwungen."
 msgstr "ダンジョンをまるごと制覇した。"
 
 msgid "Einmal am Tag dreh ich den Tisch umsonst. Danach gibt's einen Freundschaftspreis. Wird jedes Mal ein bisschen freundschaftlicher."
 msgstr "一日一回はテーブルをタダで回してやる。その後は友達価格だ。毎回ちょっとずつ友好的になる。"
+
+msgid "Einsatz:"
+msgstr "賭け金："
 
 msgid "Einstellungen"
 msgstr "設定"
@@ -1451,6 +1541,18 @@ msgstr "実績を%d個達成する"
 
 msgid "Erreiche Ebene %d"
 msgstr "%d階に到達する"
+
+msgid "Erreiche Ebene %d in höchstens %d Minuten."
+msgstr "%d階層へ%d分以内に到達しろ。"
+
+msgid "Erreiche Ebene %d mit höchstens %d gefundenen Items."
+msgstr "%d階層へ、拾ったアイテム%d個以内で到達しろ。"
+
+msgid "Erreiche Ebene %d, ohne einen Trank zu trinken."
+msgstr "ポーションを飲まずに%d階層へ到達しろ。"
+
+msgid "Erreiche Ebene %d."
+msgstr "%d階層へ到達しろ。"
 
 msgid "Erreiche alle anderen Erfolge"
 msgstr "他のすべての実績を達成する"
@@ -2406,6 +2508,9 @@ msgstr "残り火の顎で竜が金の山の上に眠っている。その心臓
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "残り火の顎には竜が住んでいる。その心臓は燃えている。持ってきてくれたら…すごく、すごく感謝するよ。本当さ！"
 
+msgid "Im Item-Raum steht ein Item mehr zur Auswahl. Nehmen darfst du nur eins."
+msgstr "アイテム部屋の選択肢が1つ増える。取れるのは1つだけ。"
+
 msgid "Im Moor trägt der Endboss einen Irrlicht-Opal. Hübsch. Sehr hübsch. Bring ihn mir, ich … verwahre ihn. Ganz legal!"
 msgstr "沼では最後のボスが鬼火のオパールを持っている。きれいだ。とてもきれいだ。持ってきてくれ、俺が…預かっておく。完全に合法さ！"
 
@@ -2501,6 +2606,9 @@ msgstr "次は残り火の顎だ、相棒。少なくとも暖かい。"
 
 msgid "Kalt! Kalt! Aber schön. Wie meine Preise."
 msgstr "冷たい！冷たい！でもきれいだ。俺の値段みたいに。"
+
+msgid "Kalte Füße? Versteh ich. Ich geh da ja auch nie runter."
+msgstr "怖気づいたか？わかるよ。俺だって絶対に下りないからな。"
 
 msgid "Kamille"
 msgstr "カモミール"
@@ -2652,8 +2760,14 @@ msgstr "彗星石"
 msgid "Kompassnadel"
 msgstr "羅針盤の針"
 
+msgid "Konter"
+msgstr "カウンター"
+
 msgid "Kopf"
 msgstr "頭"
+
+msgid "Kopfgeld"
+msgstr "賞金首"
 
 msgid "Kostet: %s"
 msgstr "コスト: %s"
@@ -2844,6 +2958,9 @@ msgstr "軽い羽根"
 msgid "Leichte Sohlen, schnelle Schritte."
 msgstr "軽い靴底、速い足取り。"
 
+msgid "Leichtes Gepäck"
+msgstr "身軽な旅"
+
 msgid "Leichtfuß"
 msgstr "軽い足取り"
 
@@ -2864,6 +2981,9 @@ msgstr "左"
 
 msgid "Linksklick: schießen. Probier es!"
 msgstr "左クリックで撃つ。やってみよう！"
+
+msgid "Lohn: %d Gold"
+msgstr "報酬：%dゴールド"
 
 msgid "Länge"
 msgstr "長さ"
@@ -3102,6 +3222,9 @@ msgstr "なめないこと。"
 msgid "Nicht angebaut"
 msgstr "未取り付け"
 
+msgid "Nicht geklappt? Macht nichts. Der nächste Zettel hängt schon."
+msgstr "だめだったか？気にするな。次の紙はもう貼ってある。"
+
 msgid "Nicht nach unten schauen. Nach oben auch nicht."
 msgstr "下を見るな。上も見るな。"
 
@@ -3177,6 +3300,9 @@ msgstr "オーガ"
 msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
 msgstr "おっ！リュックだ！極上の革、穴もほとんどない。本当だぞ！"
 
+msgid "Ohne Kratzer"
+msgstr "無傷"
+
 msgid "Onyx"
 msgstr "オニキス"
 
@@ -3239,6 +3365,9 @@ msgstr "見てな、一度だけ見せてやる。タダで！見せるのが、
 
 msgid "Pause"
 msgstr "ポーズ"
+
+msgid "Pause beim Ausweichen"
+msgstr "回避の間隔"
 
 msgid "Pause zwischen Schüssen"
 msgstr "射撃間隔"
@@ -3558,6 +3687,9 @@ msgstr "サファイア"
 msgid "Saphirjuwel"
 msgstr "サファイアの宝石"
 
+msgid "Schade um den Auftrag, Partner. Der Einsatz? Der hat's jetzt gut bei mir."
+msgstr "依頼は残念だったな、相棒。賭け金？俺のところで元気にしてるよ。"
+
 msgid "Schaden"
 msgstr "ダメージ"
 
@@ -3626,6 +3758,9 @@ msgstr "ダメージ: %s"
 
 msgid "Schaffe %d Ebenen nacheinander ohne Treffer"
 msgstr "%d階連続で被弾せずに進む"
+
+msgid "Schaffe eine ganze Ebene ohne einen Treffer."
+msgstr "攻撃を受けずに1階層を突破しろ。"
 
 msgid "Schaffe einen Dungeon, dann öffnet sich der nächste."
 msgstr "ダンジョンを攻略すると次が開く。"
@@ -3948,6 +4083,9 @@ msgstr "何か落とした。上を歩いて拾おう。"
 msgid "Siegerring"
 msgstr "勝者の指輪"
 
+msgid "Siehst du die Zettel, Partner? Kleine Arbeit, kleiner Obolus, und wetten darfst du auch. Ganz legal!"
+msgstr "あの紙が見えるか、相棒？小さな仕事に小さな報酬、賭けだってできる。まったくの合法さ！"
+
 msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
 msgstr "ほらな？戦利品の置き場が増えた！戦利品が増えれば買い取りも増える。俺の…いや、俺たちのためにな！"
 
@@ -4034,6 +4172,9 @@ msgstr "魔法の何かだ。知らんよ、俺はペテ…いや、商人だか
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "指がくっつくほど冷たい。"
+
+msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
+msgstr "缶の中のこの金額を自分に賭ける。依頼に失敗すると失う。"
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
 msgstr "付けられるリュックの数。スキル「リュック枠」で増える（最大3つ）。"
@@ -4275,6 +4416,9 @@ msgstr "嵐の杖"
 msgid "Stärketrank"
 msgstr "力の薬"
 
+msgid "Such dir eins aus. Nur eins!"
+msgstr "1つ選んで。1つだけ！"
+
 msgid "Suchende Bumerangs finden immer ein Ziel"
 msgstr "追尾ブーメランは必ず標的を見つける"
 
@@ -4356,6 +4500,9 @@ msgstr "%d日目 · %dゴールド"
 msgid "Tag drei. Die Ratten haben mein Brot. Und meine Stiefel."
 msgstr "三日目。ネズミにパンを取られた。ブーツも。"
 
+msgid "Tanzstunde"
+msgstr "ダンスのレッスン"
+
 msgid "Taste …"
 msgstr "キー…"
 
@@ -4416,6 +4563,9 @@ msgstr "テスト部屋 · P: 管理メニュー"
 msgid "Testraum · P: zurück"
 msgstr "テスト部屋 · P: 戻る"
 
+msgid "Tief hinunter"
+msgstr "奥深くへ"
+
 msgid "Tiefes Moor"
 msgstr "深い沼"
 
@@ -4470,6 +4620,9 @@ msgstr "薬を%d本飲む"
 msgid "Trinke einen Trank"
 msgstr "薬を飲む"
 
+msgid "Trockene Kehle"
+msgstr "からからの喉"
+
 msgid "Trollblut"
 msgstr "トロールの血"
 
@@ -4502,6 +4655,9 @@ msgstr "アウトライン"
 
 msgid "Umriss-Dicke"
 msgstr "アウトラインの太さ"
+
+msgid "Umschalt (Shift): ausweichen. Dabei trifft dich kurz nichts!"
+msgstr "Shift：回避。その一瞬は何も当たらない！"
 
 msgid "Unaufhaltsam"
 msgstr "止められない者"
@@ -4713,11 +4869,20 @@ msgstr "捨てる"
 msgid "Wegwerfen …"
 msgstr "捨てる…"
 
+msgid "Weiche %d-mal im letzten Moment aus."
+msgstr "ギリギリの回避を%d回決めろ。"
+
+msgid "Weichst du im letzten Moment aus, machst du 2,5 Sekunden lang 25 % mehr Schaden."
+msgstr "ギリギリで回避すると、2.5秒間ダメージが25 %上がる。"
+
 msgid "Weitblick"
 msgstr "遠見"
 
 msgid "Weiter"
 msgstr "再開"
+
+msgid "Weiter Schritt"
+msgstr "大きな一歩"
 
 msgid "Weiter zum Frostgipfel! Zieh dich warm an. Ich hab da zufällig Mäntel."
 msgstr "霜の峰へ！暖かくしていけ。たまたまコートがあるんだ。"
@@ -4731,11 +4896,20 @@ msgstr "長射程"
 msgid "Weiße Flügel"
 msgstr "白い翼"
 
+msgid "Weiße Weste"
+msgstr "潔白"
+
 msgid "Welle %d/%d"
 msgstr "ウェーブ %d/%d"
 
 msgid "Weltenstab"
 msgstr "世界の杖"
+
+msgid "Wendig"
+msgstr "身軽"
+
+msgid "Wendigkeit"
+msgstr "身のこなし"
 
 msgid "Wenn du das lesen kannst, ist deine Nase noch dran."
 msgstr "これが読めるなら、まだ鼻はついている。"
@@ -4977,6 +5151,9 @@ msgstr "火口箱"
 msgid "Zurück? Na gut. Kein Aufschlag. Diesmal. Ehrlich!"
 msgstr "返せって？いいだろう。上乗せなしだ。今回はな。本当だぞ！"
 
+msgid "Zurückgeben"
+msgstr "返す"
+
 msgid "Zurückkaufen"
 msgstr "買い戻し"
 
@@ -5031,6 +5208,9 @@ msgstr "青いハート2つ、被弾後の無敵が長い"
 msgid "Zwei blaue Herzen; geht eins verloren, trifft es alle Gegner"
 msgstr "青いハート2つ。1つ失うと敵全体に攻撃"
 
+msgid "Zweite Wahl"
+msgstr "二択"
+
 msgid "Zwillingshandschuhe"
 msgstr "双子の手袋"
 
@@ -5045,6 +5225,9 @@ msgstr "爆弾を%d個使う"
 
 msgid "Zünde eine Bombe"
 msgstr "爆弾を使う"
+
+msgid "alle %s s"
+msgstr "%s秒ごと"
 
 msgid "auch sicherer Platz"
 msgstr "安全な場所も"
@@ -5073,6 +5256,9 @@ msgstr "天井からの石"
 msgid "eine Falle"
 msgstr "罠"
 
+msgid "geschafft"
+msgstr "達成"
+
 msgid "hält %d Runs"
 msgstr "%d 回の探索で持つ"
 
@@ -5087,6 +5273,9 @@ msgstr "または右クリックで戦利品を捧げる"
 
 msgid "oder Leertaste"
 msgstr "またはスペースキー"
+
+msgid "verpatzt"
+msgstr "失敗"
 
 msgid "Öffne %d Kisten"
 msgstr "宝箱を%d個開ける"

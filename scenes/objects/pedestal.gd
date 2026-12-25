@@ -253,6 +253,7 @@ func _take() -> void:
 	if not item_id.is_empty():
 		AudioManager.play_sound("item")
 		run.add_item(item_id)
+		run.note("items")
 	else:
 		match goods:
 			"heart":

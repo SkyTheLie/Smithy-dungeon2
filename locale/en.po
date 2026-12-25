@@ -120,6 +120,9 @@ msgstr "But in the stash it's no use to you at all, partner. It has to go on the
 msgid "Abgeben"
 msgstr "Hand in"
 
+msgid "Abgemacht, Partner! Ich drück dir die Daumen. Beide. Fast."
+msgstr "Deal, partner! I'll keep my fingers crossed. All of them. Almost."
+
 msgid "Abschließbar. Theoretisch."
 msgstr "Lockable. In theory."
 
@@ -174,6 +177,9 @@ msgstr "Everything reached!"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Everything in the shop costs half"
 
+msgid "Alles oder nichts"
+msgstr "All or Nothing"
+
 msgid "Alles zusammen: %d Gold"
 msgstr "All together: %d gold"
 
@@ -222,11 +228,17 @@ msgstr "Leader: %s"
 msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
 msgstr "Chained! Look down and shoot the chain off!"
 
+msgid "Angenommen"
+msgstr "Accepted"
+
 msgid "Angriffstempo"
 msgstr "Attack speed"
 
 msgid "Ankauf"
 msgstr "Buying"
+
+msgid "Annehmen"
+msgstr "Accept"
 
 msgid "Ans Licht"
 msgstr "Into the Light"
@@ -267,6 +279,24 @@ msgstr "Charge, release: a mighty fire beam"
 msgid "Aufräumer"
 msgstr "Clean-up crew"
 
+msgid "Auftrag erfüllt!"
+msgstr "Contract done!"
+
+msgid "Auftrag erfüllt: %s, +%d Gold"
+msgstr "Contract done: %s, +%d gold"
+
+msgid "Auftrag verpatzt!"
+msgstr "Contract failed!"
+
+msgid "Auftrag verpatzt: %s"
+msgstr "Contract failed: %s"
+
+msgid "Auftrag verpatzt: %s, -%d Gold"
+msgstr "Contract failed: %s, -%d gold"
+
+msgid "Aufträge"
+msgstr "Contracts"
+
 msgid "Aufwind"
 msgstr "Updraft"
 
@@ -284,6 +314,9 @@ msgstr "Exit"
 
 msgid "Ausrüstung"
 msgstr "Equipment"
+
+msgid "Ausweich-Weite"
+msgstr "Dodge distance"
 
 msgid "Ausweichen"
 msgstr "Dodge"
@@ -345,11 +378,20 @@ msgstr "Defeat %d enemies in one run"
 msgid "Besiege %d verschiedene Gegner"
 msgstr "Defeat %d different enemies"
 
+msgid "Besiege %d-mal: %s."
+msgstr "Defeat %d times: %s."
+
 msgid "Besiege %s %d-mal"
 msgstr "Defeat %s %d times"
 
+msgid "Besiege einen Anführer. Das ist der Große, Goldene."
+msgstr "Defeat a leader. That is the big golden one."
+
 msgid "Besiege einen Boss"
 msgstr "Defeat a boss"
+
+msgid "Besiege einen Boss, ohne dass er dich trifft."
+msgstr "Defeat a boss without getting hit."
 
 msgid "Besiege jeden Gegner aus allen Dungeons"
 msgstr "Defeat every enemy of every dungeon"
@@ -380,6 +422,9 @@ msgstr "I'll buy your loot: just drag it onto my table. Fair prices. Honest!"
 
 msgid "Beute: %s"
 msgstr "Loot: %s"
+
+msgid "Bezwinge den ganzen Dungeon."
+msgstr "Conquer the whole dungeon."
 
 msgid "Bezwinger"
 msgstr "Conqueror"
@@ -453,6 +498,9 @@ msgstr "Boss hunter"
 msgid "Bossschreck"
 msgstr "Boss terror"
 
+msgid "Botengang"
+msgstr "Errand"
+
 msgid "Brakk der Brecher"
 msgstr "Brakk the Breaker"
 
@@ -479,6 +527,9 @@ msgstr "Burns well in any forge."
 
 msgid "Bring Egon den Stein vom Endboss (Quests), dann öffnet sich der nächste Dungeon."
 msgstr "Bring Egon the stone from the final boss (Quests) to open the next dungeon."
+
+msgid "Bring mir %d-mal mit nach Hause: %s."
+msgstr "Bring me home %d times: %s."
 
 msgid "Bronze"
 msgstr "Bronze"
@@ -612,6 +663,9 @@ msgstr "Opacity"
 msgid "Defensiv"
 msgstr "Defensive"
 
+msgid "Dein Auftrag: %s"
+msgstr "Your contract: %s"
+
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "Your gold. Safe in the money box at home; in the dungeon it is lost when you die, except in the safe slot."
 
@@ -701,6 +755,9 @@ msgstr "The ember ruby! For real! Well… I never doubted you."
 
 msgid "Der Goldberg atmet. Fass nichts an."
 msgstr "The gold mountain breathes. Touch nothing."
+
+msgid "Der Goldene"
+msgstr "The Golden One"
 
 msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
 msgstr "The hoard dragon in the Ember Maw sleeps on a mountain of gold and has a heart of embers. Bring it to Egon."
@@ -810,6 +867,9 @@ msgstr "Thistle Crow"
 msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
 msgstr "Double click in the inventory (Tab): a rope drops down in front of you. Grab it and you climb out with everything you carry."
 
+msgid "Doppelschritt"
+msgstr "Double Step"
+
 msgid "Doppelschuss"
 msgstr "Double shot"
 
@@ -900,6 +960,9 @@ msgstr "You fly and shoot faster"
 msgid "Du fliegst über Fallen und Abgründe, Schaden +1"
 msgstr "You fly over traps and chasms, damage +1"
 
+msgid "Du fliegst über Fallen und Abgründe, viel mehr Schaden"
+msgstr "You fly over traps and chasms, much more damage"
+
 msgid "Du fliegst über Fallen und Abgründe, zwei blaue Herzen"
 msgstr "You fly over traps and chasms, two blue hearts"
 
@@ -912,8 +975,17 @@ msgstr "You fly, speed up, shots push enemies away"
 msgid "Du hast den Dungeon bezwungen!"
 msgstr "You have conquered the dungeon!"
 
+msgid "Du hast es geschafft?! Äh, ich meine: Natürlich hast du es geschafft! Dein Lohn liegt in der Dose. Ehrlich!"
+msgstr "You did it?! Er, I mean: of course you did it! Your pay is in the tin. Honest!"
+
 msgid "Du hast nicht genug Leben"
 msgstr "You don't have enough life"
+
+msgid "Du kannst einmal mehr hintereinander ausweichen."
+msgstr "You can dodge one more time in a row."
+
+msgid "Du kannst schneller wieder ausweichen."
+msgstr "You can dodge again sooner."
 
 msgid "Du läufst schneller"
 msgstr "You run faster"
@@ -932,6 +1004,9 @@ msgstr "You shoot faster"
 
 msgid "Du schneidest dich, Blut tropft in die Schale"
 msgstr "You cut yourself, blood drips into the bowl"
+
+msgid "Du weichst zweimal hintereinander aus, und weiter"
+msgstr "You dodge twice in a row, and farther"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "You throw bombs instead of fireballs"
@@ -962,6 +1037,9 @@ msgstr "You become a ghost: you float through rocks, and so do your shots"
 
 msgid "Ducken"
 msgstr "Crouch"
+
+msgid "Dungeon"
+msgstr "Dungeon"
 
 msgid "Dungeon der Glut"
 msgstr "Dungeon of Embers"
@@ -1082,6 +1160,9 @@ msgstr "Own goal"
 
 msgid "Eilbote"
 msgstr "Express courier"
+
+msgid "Eilige Sache"
+msgstr "Urgent Matter"
 
 msgid "Ein Anführer!"
 msgstr "A leader!"
@@ -1314,6 +1395,9 @@ msgstr "A pouch with 2×2 cells. Attach it to your inventory at Egon's."
 msgid "Eine Truhe mit Schloss. Den Schlüssel hat Egon. Sagt er."
 msgstr "A chest with a lock. Egon has the key. Says he."
 
+msgid "Eine Wette! Ich setze natürlich auf dich. Also … mit deinem Gold."
+msgstr "A bet! I'm betting on you, of course. Well … with your gold."
+
 msgid "Eine Wiese, so hoch wie ein Zwerg. Im Gras raschelt es, und ein Jäger stellt Fallen. Egon verkauft Sensen. Leider keine."
 msgstr "A meadow as tall as a dwarf. Something rustles in the grass, and a hunter sets traps. Egon sells scythes. Sadly, none in stock."
 
@@ -1329,11 +1413,17 @@ msgstr "A practice rat! It can't hurt you. Shoot it."
 msgid "Einen Dungeon in unter 15 Minuten bezwungen."
 msgstr "Conquered a dungeon in under 15 minutes."
 
+msgid "Einen Zettel darfst du annehmen. Er gilt für den nächsten Run in diesem Dungeon."
+msgstr "You may accept one note. It counts for the next run in that dungeon."
+
 msgid "Einen ganzen Dungeon bezwungen."
 msgstr "Conquered a whole dungeon."
 
 msgid "Einmal am Tag dreh ich den Tisch umsonst. Danach gibt's einen Freundschaftspreis. Wird jedes Mal ein bisschen freundschaftlicher."
 msgstr "Once a day I spin the table for free. After that there's a friendship price. It gets a little friendlier every time."
+
+msgid "Einsatz:"
+msgstr "Stake:"
 
 msgid "Einstellungen"
 msgstr "Settings"
@@ -1451,6 +1541,18 @@ msgstr "Reach %d achievements"
 
 msgid "Erreiche Ebene %d"
 msgstr "Reach floor %d"
+
+msgid "Erreiche Ebene %d in höchstens %d Minuten."
+msgstr "Reach floor %d in at most %d minutes."
+
+msgid "Erreiche Ebene %d mit höchstens %d gefundenen Items."
+msgstr "Reach floor %d with at most %d items found."
+
+msgid "Erreiche Ebene %d, ohne einen Trank zu trinken."
+msgstr "Reach floor %d without drinking a potion."
+
+msgid "Erreiche Ebene %d."
+msgstr "Reach floor %d."
 
 msgid "Erreiche alle anderen Erfolge"
 msgstr "Reach every other achievement"
@@ -2406,6 +2508,9 @@ msgstr "In the Ember Maw a dragon sleeps on a mountain of gold. Its heart glows.
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "A dragon lives in the Ember Maw. Its heart glows. Bring it to me, and I'll… I'll be very, very grateful. Honest!"
 
+msgid "Im Item-Raum steht ein Item mehr zur Auswahl. Nehmen darfst du nur eins."
+msgstr "The item room offers one more item to choose from. You may only take one."
+
 msgid "Im Moor trägt der Endboss einen Irrlicht-Opal. Hübsch. Sehr hübsch. Bring ihn mir, ich … verwahre ihn. Ganz legal!"
 msgstr "In the moor the final boss carries a wisp opal. Pretty. Very pretty. Bring it to me, I'll… keep it safe. Totally legal!"
 
@@ -2501,6 +2606,9 @@ msgstr "Now to the Ember Maw, partner. At least it's warm there."
 
 msgid "Kalt! Kalt! Aber schön. Wie meine Preise."
 msgstr "Cold! Cold! But beautiful. Like my prices."
+
+msgid "Kalte Füße? Versteh ich. Ich geh da ja auch nie runter."
+msgstr "Cold feet? I get it. I never go down there either."
 
 msgid "Kamille"
 msgstr "Chamomile"
@@ -2652,8 +2760,14 @@ msgstr "Comet Stone"
 msgid "Kompassnadel"
 msgstr "Compass Needle"
 
+msgid "Konter"
+msgstr "Counter"
+
 msgid "Kopf"
 msgstr "Head"
+
+msgid "Kopfgeld"
+msgstr "Bounty"
 
 msgid "Kostet: %s"
 msgstr "Costs: %s"
@@ -2844,6 +2958,9 @@ msgstr "Light Feather"
 msgid "Leichte Sohlen, schnelle Schritte."
 msgstr "Light soles, quick steps."
 
+msgid "Leichtes Gepäck"
+msgstr "Travelling Light"
+
 msgid "Leichtfuß"
 msgstr "Light feet"
 
@@ -2864,6 +2981,9 @@ msgstr "Left"
 
 msgid "Linksklick: schießen. Probier es!"
 msgstr "Left click: shoot. Try it!"
+
+msgid "Lohn: %d Gold"
+msgstr "Pay: %d gold"
 
 msgid "Länge"
 msgstr "Length"
@@ -3102,6 +3222,9 @@ msgstr "Do not lick."
 msgid "Nicht angebaut"
 msgstr "Not attached"
 
+msgid "Nicht geklappt? Macht nichts. Der nächste Zettel hängt schon."
+msgstr "Didn't work out? Never mind. The next note is already up."
+
 msgid "Nicht nach unten schauen. Nach oben auch nicht."
 msgstr "Don't look down. Don't look up either."
 
@@ -3177,6 +3300,9 @@ msgstr "Ogre"
 msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
 msgstr "Oh! A backpack! Finest leather, almost no holes. Honest!"
 
+msgid "Ohne Kratzer"
+msgstr "Not a Scratch"
+
 msgid "Onyx"
 msgstr "Onyx"
 
@@ -3239,6 +3365,9 @@ msgstr "Watch, I'll show you once. For free! The showing, I mean."
 
 msgid "Pause"
 msgstr "Paused"
+
+msgid "Pause beim Ausweichen"
+msgstr "Pause between dodges"
 
 msgid "Pause zwischen Schüssen"
 msgstr "Delay between shots"
@@ -3558,6 +3687,9 @@ msgstr "Sapphire"
 msgid "Saphirjuwel"
 msgstr "Sapphire Jewel"
 
+msgid "Schade um den Auftrag, Partner. Der Einsatz? Der hat's jetzt gut bei mir."
+msgstr "Pity about the contract, partner. The stake? It has a good home with me now."
+
 msgid "Schaden"
 msgstr "Damage"
 
@@ -3626,6 +3758,9 @@ msgstr "Damage: %s"
 
 msgid "Schaffe %d Ebenen nacheinander ohne Treffer"
 msgstr "Clear %d floors in a row without a hit"
+
+msgid "Schaffe eine ganze Ebene ohne einen Treffer."
+msgstr "Clear a whole floor without getting hit."
 
 msgid "Schaffe einen Dungeon, dann öffnet sich der nächste."
 msgstr "Beat a dungeon and the next one opens."
@@ -3948,6 +4083,9 @@ msgstr "It dropped something. Walk over it to pick it up."
 msgid "Siegerring"
 msgstr "Victor's Ring"
 
+msgid "Siehst du die Zettel, Partner? Kleine Arbeit, kleiner Obolus, und wetten darfst du auch. Ganz legal!"
+msgstr "See those notes, partner? Small jobs, small fee, and you may bet too. Perfectly legal!"
+
 msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
 msgstr "See? More room for loot! And more loot means more buying. For m… uh, for us!"
 
@@ -4034,6 +4172,9 @@ msgstr "Some magic thing. No idea, I'm a crook… uh, a salesman!"
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "So cold your fingers stick to it."
+
+msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
+msgstr "You bet this much gold from the tin on yourself. Fail the contract and it is gone."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
 msgstr "This many backpacks can be attached. More with the skill Backpack slot (at most 3)."
@@ -4275,6 +4416,9 @@ msgstr "Storm Staff"
 msgid "Stärketrank"
 msgstr "Strength Potion"
 
+msgid "Such dir eins aus. Nur eins!"
+msgstr "Pick one. Only one!"
+
 msgid "Suchende Bumerangs finden immer ein Ziel"
 msgstr "Seeking boomerangs always find a target"
 
@@ -4356,6 +4500,9 @@ msgstr "Day %d · %d gold"
 msgid "Tag drei. Die Ratten haben mein Brot. Und meine Stiefel."
 msgstr "Day three. The rats have my bread. And my boots."
 
+msgid "Tanzstunde"
+msgstr "Dance Lesson"
+
 msgid "Taste …"
 msgstr "Key …"
 
@@ -4416,6 +4563,9 @@ msgstr "Test room · P: admin menu"
 msgid "Testraum · P: zurück"
 msgstr "Test room · P: back"
 
+msgid "Tief hinunter"
+msgstr "Way Down"
+
 msgid "Tiefes Moor"
 msgstr "Deep Bog"
 
@@ -4470,6 +4620,9 @@ msgstr "Drink %d potions"
 msgid "Trinke einen Trank"
 msgstr "Drink a potion"
 
+msgid "Trockene Kehle"
+msgstr "Dry Throat"
+
 msgid "Trollblut"
 msgstr "Troll Blood"
 
@@ -4502,6 +4655,9 @@ msgstr "Outline"
 
 msgid "Umriss-Dicke"
 msgstr "Outline thickness"
+
+msgid "Umschalt (Shift): ausweichen. Dabei trifft dich kurz nichts!"
+msgstr "Shift: dodge. Nothing can hit you for a moment!"
 
 msgid "Unaufhaltsam"
 msgstr "Unstoppable"
@@ -4713,11 +4869,20 @@ msgstr "Throw away"
 msgid "Wegwerfen …"
 msgstr "Dropping …"
 
+msgid "Weiche %d-mal im letzten Moment aus."
+msgstr "Dodge %d times at the last moment."
+
+msgid "Weichst du im letzten Moment aus, machst du 2,5 Sekunden lang 25 % mehr Schaden."
+msgstr "Dodge at the last moment and you deal 25 % more damage for 2.5 seconds."
+
 msgid "Weitblick"
 msgstr "Far sight"
 
 msgid "Weiter"
 msgstr "Resume"
+
+msgid "Weiter Schritt"
+msgstr "Long Step"
 
 msgid "Weiter zum Frostgipfel! Zieh dich warm an. Ich hab da zufällig Mäntel."
 msgstr "On to Frost Peak! Dress warmly. I happen to have coats."
@@ -4731,11 +4896,20 @@ msgstr "Long-range"
 msgid "Weiße Flügel"
 msgstr "White Wings"
 
+msgid "Weiße Weste"
+msgstr "Clean Slate"
+
 msgid "Welle %d/%d"
 msgstr "Wave %d/%d"
 
 msgid "Weltenstab"
 msgstr "World Staff"
+
+msgid "Wendig"
+msgstr "Nimble"
+
+msgid "Wendigkeit"
+msgstr "Nimbleness"
 
 msgid "Wenn du das lesen kannst, ist deine Nase noch dran."
 msgstr "If you can read this, your nose is still attached."
@@ -4977,6 +5151,9 @@ msgstr "Tinderbox"
 msgid "Zurück? Na gut. Kein Aufschlag. Diesmal. Ehrlich!"
 msgstr "Back? Fine. No mark-up. This time. Honest!"
 
+msgid "Zurückgeben"
+msgstr "Give back"
+
 msgid "Zurückkaufen"
 msgstr "Buy back"
 
@@ -5031,6 +5208,9 @@ msgstr "Two blue hearts, safe longer after hits"
 msgid "Zwei blaue Herzen; geht eins verloren, trifft es alle Gegner"
 msgstr "Two blue hearts; losing one hits all enemies"
 
+msgid "Zweite Wahl"
+msgstr "Second Choice"
+
 msgid "Zwillingshandschuhe"
 msgstr "Twin Gloves"
 
@@ -5045,6 +5225,9 @@ msgstr "Light %d bombs"
 
 msgid "Zünde eine Bombe"
 msgstr "Light a bomb"
+
+msgid "alle %s s"
+msgstr "every %s s"
 
 msgid "auch sicherer Platz"
 msgstr "safe slot too"
@@ -5073,6 +5256,9 @@ msgstr "a rock from the ceiling"
 msgid "eine Falle"
 msgstr "a trap"
 
+msgid "geschafft"
+msgstr "done"
+
 msgid "hält %d Runs"
 msgstr "lasts %d runs"
 
@@ -5087,6 +5273,9 @@ msgstr "or right-click to give loot"
 
 msgid "oder Leertaste"
 msgstr "or press Space"
+
+msgid "verpatzt"
+msgstr "failed"
 
 msgid "Öffne %d Kisten"
 msgstr "Open %d chests"

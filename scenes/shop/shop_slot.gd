@@ -358,6 +358,8 @@ static func stat_name(key: String) -> String:
 		"knockback": return Language.translate("Rückstoß")
 		"move_speed": return Language.translate("Tempo")
 		"reach": return Language.translate("Reichweite")
+		"dodge_wait": return Language.translate("Pause beim Ausweichen")
+		"dodge_range": return Language.translate("Ausweich-Weite")
 	return key
 
 

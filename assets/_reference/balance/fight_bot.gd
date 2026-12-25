@@ -21,6 +21,8 @@ const REACTION: float = 0.22
 const TURN_SPEED: float = 7.0
 const AIM_ERROR: float = 0.055
 const PURSE: int = 1000000
+## This much danger on the best way (_danger) and it dodges.
+const DODGE_DANGER: float = 4.0
 
 var content: Script
 var dungeon: Node
@@ -36,6 +38,8 @@ var wander: float = 0.0
 var wander_dir := Vector3.ZERO
 ## Seconds the bot has known a shot / mark / beam (instance id -> seconds).
 var seen: Dictionary = {}
+## BOT_DODGE=0: never dodges (to see how much the dodge is worth).
+var dodges: bool = OS.get_environment("BOT_DODGE") != "0"
 var hits: int = 0
 ## What hit (RunState.last_hit_cause, and how: a shot or a touch) -> how often.
 var causes: Dictionary = {}
@@ -247,6 +251,11 @@ func _walk(delta: float) -> void:
 		wander -= delta
 		if _danger(wander_dir, speed) < best + 4.0:
 			choice = wander_dir
+	# Nothing that way is safe in time: dodge (Shift), as a person would.
+	if dodges and best > DODGE_DANGER and (player.get("dodge") as Object).call("can_dodge"):
+		Input.action_press(&"dash")
+	else:
+		Input.action_release(&"dash")
 	last_dir = choice
 	var local: Vector3 = choice.rotated(Vector3.UP, -player.rotation.y)
 	_press(&"move_right", local.x)

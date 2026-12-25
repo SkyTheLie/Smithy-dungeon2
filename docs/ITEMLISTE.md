@@ -15,7 +15,7 @@ Erzeugt aus `data/items.json` (Feld `category`). Jedes Item außer den geheimen 
 | Bumerang-Haken | Schüsse fliegen zu dir zurück | Item-Raum |
 | Drachenhaut | Jeder Treffer macht dich auf dieser Ebene stärker | Item-Raum |
 | Dreizack-Rune | Dreifachschuss | Item-Raum |
-| Dunkle Flügel | Du fliegst über Fallen und Abgründe, Schaden +1 | Laden |
+| Dunkle Flügel | Du fliegst über Fallen und Abgründe, viel mehr Schaden | Laden |
 | Dunkler Zauberstab | Zwei Schüsse mehr, etwas schwächer | Glutpakt |
 | Eisspiegel | Schüsse prallen von Wänden ab | Laden |
 | Eisstab | Gegner werden langsamer, Reichweite hoch | Item-Raum |
@@ -227,5 +227,5 @@ Erzeugt aus `data/items.json` (Feld `category`). Jedes Item außer den geheimen 
 | Truhenschlüssel | Ein Herz, eine Münze, eine Bombe und ein Schlüssel | Laden |
 | Wanderbündel | Fünf Münzen, drei Bomben, drei Schlüssel | Laden |
 | Wettkampfstiefel | Viel schneller laufen | Boss |
-| Windläufer-Stiefel | Shift: ein schneller Sprint, kurz unverwundbar | Laden |
+| Windläufer-Stiefel | Du weichst zweimal hintereinander aus, und weiter | Laden |
 | Wirbelwind | Du fliegst, Tempo hoch, Schüsse stoßen Gegner weg | Item-Raum |

@@ -2,6 +2,7 @@ class_name Player
 extends CharacterBody3D
 ## The player in first person: W A S D walk (relative to where the camera looks), the mouse turns
 ## the camera (Run passes the mouse movement to look()), E (Controls.BOMB) drops a bomb,
+## Shift dodges (Dodge: a quick step, nothing hits you meanwhile),
 ## Q drinks the potion from the potion place (RunState.drink_potion).
 ## Shooting is done by the child Weapon. After a hit the player cannot be hurt for a moment
 ## (longer with "guard_time"). Item flags here: dodge (chance to dodge a hit), still_guard
@@ -14,6 +15,8 @@ extends CharacterBody3D
 signal hurt
 ## Q was pressed: `drunk` = a potion was drunk (false: none taken along, or full life already).
 signal potion_tried(drunk: bool)
+## A hit came while dodging (Shift): dodged at the last moment.
+signal narrowly_dodged
 
 const RADIUS: float = 0.35
 const EYE_HEIGHT: float = 1.5
@@ -52,10 +55,17 @@ var _pull: Vector3 = Vector3.ZERO
 var _tether: Node3D = null
 var _tether_length: float = 0.0
 const TETHER_PULL: float = 9.0
-## Dash (Shift with "dash"): direction and time left; cooldown of dash and blink.
+## The dodge (Shift): which steps are ready; direction and time left of the step going on; time left
+## in which a hit counts as dodged at the last moment (once per step); time left of the counter
+## (more damage after such a dodge, ShotStats.counter).
+var dodge := Dodge.new()
 var _dash_left: float = 0.0
 var _dash_dir: Vector3 = Vector3.ZERO
-var _dash_wait: float = 0.0
+var _narrow_left: float = 0.0
+var _counter_left: float = 0.0
+## The view widens and leans a little while dodging (0..1, and the side -1..1).
+var _dash_view: float = 0.0
+var _dash_lean: float = 0.0
 var _ring: MeshInstance3D
 ## How high the view floats now (grows to player.json fly_height while flying).
 var _lift: float = 0.0
@@ -85,6 +95,7 @@ func setup(run_state: RunState, the_dungeon: Dungeon) -> void:
 	run = run_state
 	dungeon = the_dungeon
 	weapon.setup(self, run_state, the_dungeon)
+	dodge = Dodge.new(run.stats)
 
 
 func _ready() -> void:
@@ -303,6 +314,8 @@ func is_hit_by(point: Vector3, ball_radius: float) -> bool:
 ## Takes `halves` half hearts unless just hit. `cause`: "trap", "bomb" … ("" = an enemy), for
 ## unlocks that count deaths by it (RunState.last_hit_cause).
 func take_hit(halves: int, cause: String = "") -> void:
+	if _narrow_left > 0.0 and cause != "trap" and run != null and not run.is_dead():
+		_dodged_narrowly()
 	if invulnerable > 0.0 or run == null or run.is_dead() or is_guarded():
 		return
 	if run.stats.roll("dodge"):
@@ -409,24 +422,71 @@ func shake(time: float) -> void:
 
 # --- Dash and blink (Shift) ------------------------------------------------------------
 
+## Everybody can: a quick step the way you walk (forwards when standing), nothing hits you
+## meanwhile. With "blink" you jump to the crosshair instead.
 func _update_dash(delta: float, wanted: Vector3) -> void:
-	_dash_wait = maxf(0.0, _dash_wait - delta)
 	var effects: Dictionary = Content.player().get("effects", {})
+	_update_dash_view(delta, effects)
+	_narrow_left = maxf(0.0, _narrow_left - delta)
+	if _counter_left > 0.0:
+		_counter_left -= delta
+		if _counter_left <= 0.0:
+			run.set_counter(false)
+	if run == null:
+		return
+	dodge.tick(delta, run.stats)
 	if _dash_left > 0.0:
 		_dash_left -= delta
 		velocity = _dash_dir * float(effects.get("dash_speed", 16.0))
+		# The step stops where it ends (no sliding on): at most walking speed afterwards.
+		if _dash_left <= 0.0:
+			velocity = velocity.limit_length(wanted.length())
 		return
-	if not controls_enabled or run == null or _dash_wait > 0.0 or not Input.is_action_just_pressed(Controls.DASH):
+	if not controls_enabled or _hold_left > 0.0 or not dodge.can_dodge() or not Input.is_action_just_pressed(Controls.DASH):
 		return
+	dodge.spend(run.stats)
 	if run.stats.has("blink"):
 		_blink()
-		_dash_wait = float(effects.get("blink_cooldown", 2.5))
-	elif run.stats.has("dash"):
-		_dash_dir = wanted.normalized() if wanted.length() > 0.1 else -global_basis.z
-		_dash_left = float(effects.get("dash_time", 0.18))
-		invulnerable = maxf(invulnerable, _dash_left + 0.1)
-		_dash_wait = float(effects.get("dash_cooldown", 0.9))
-		AudioManager.play_sound("dash")
+		return
+	_dash_dir = wanted.normalized() if wanted.length() > 0.1 else -global_basis.z
+	_dash_left = run.stats.dodge_range / float(effects.get("dash_speed", 16.0))
+	var safe: float = _dash_left + float(effects.get("dodge_safe", 0.1))
+	invulnerable = maxf(invulnerable, safe)
+	_narrow_left = safe
+	_dash_lean = _dash_dir.dot(global_basis.x)
+	_dash_view = 1.0
+	if dungeon:
+		Fx.puff(dungeon.effects, global_position + Vector3(0, 0.2, 0), "dust", 0.7)
+	AudioManager.play_stream(SoundSynth.make(Content.player().get("dodge_voice", {}), "dodge"), randf_range(0.95, 1.08))
+
+
+## Setting "Treffer-Gefühl" on: the view widens and leans into the step for a moment.
+func _update_dash_view(delta: float, effects: Dictionary) -> void:
+	if _dash_view <= 0.0:
+		return
+	_dash_view = maxf(0.0, _dash_view - delta / maxf(0.05, float(effects.get("dodge_view_time", 0.25))))
+	var amount: float = _dash_view * _dash_view if HitFeel.enabled() else 0.0
+	camera.fov = DisplaySettings.get_fov() + float(effects.get("dodge_view_wide", 7.0)) * amount
+	camera.rotation.z = -_dash_lean * float(effects.get("dodge_view_lean", 0.05)) * amount
+
+
+## A hit came while the step went on: dodged at the last moment. A bright chime, sparks, and with
+## the skill Konter more damage for a while.
+func _dodged_narrowly() -> void:
+	_narrow_left = 0.0
+	narrowly_dodged.emit()
+	AudioManager.play_sound("blocked", 1.7)
+	if dungeon:
+		Fx.puff(dungeon.effects, global_position + Vector3(0, 1.0, 0) - global_basis.z, "spark", 0.6)
+	if run.stats.counter > 0.0:
+		_counter_left = float((Content.player().get("effects", {}) as Dictionary).get("counter_time", 2.5))
+		run.set_counter(true)
+	run.note("narrow")
+
+
+## true during the step itself.
+func is_dodging() -> bool:
+	return _dash_left > 0.0
 
 
 ## Teleport to the point under the crosshair (inside the room, not into a rock).

@@ -5,7 +5,7 @@ extends RefCounted
 ##   W A S D / arrow keys  walk          left mouse button  shoot (hold: beam / charge)
 ##   E  bomb                             Tab  bag (inventory)     M  big map      Esc  pause
 ##   P  admin menu (only in debug builds: started from the editor): travel, items, gear, cheats
-##   Shift  dash / blink (with the right item)          Q  drink a potion
+##   Shift  dodge (everybody)                         Q  drink a potion
 ##   F  talk (to the merchant in the dungeon shop: his trade window)
 ##   With the AK-47 (rifle mode, CsMovement): Space jump, Ctrl crouch, R reload, Shift walk.
 ## The first key of every action in REBINDABLE can be changed in the settings (tab "Steuerung",
@@ -25,7 +25,7 @@ const MAP: StringName = &"map"
 const BAG: StringName = &"bag"
 const PAUSE: StringName = &"pause"
 const TEST_ROOM: StringName = &"test_room"
-## Shift: dash / blink (only with an item that has "dash" or "blink").
+## Shift: dodge (everybody; with an item that has "blink": jump to the crosshair).
 const DASH: StringName = &"dash"
 ## Q: drinks the potion of the potion place (RunState.drink_potion).
 const POTION: StringName = &"potion"

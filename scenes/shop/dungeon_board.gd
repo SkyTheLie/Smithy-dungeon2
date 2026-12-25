@@ -210,6 +210,10 @@ func _show_dungeon() -> void:
 		_desc_label.text += "\n\n" + lock_text(_selected)
 	elif MetaState.has_won(_selected):
 		_desc_label.text += "\n\n" + Language.translate("Schon einmal geschafft!")
+	# Egon's contract taken for this dungeon.
+	var contract: Dictionary = Contracts.active()
+	if String(contract.get("dungeon", "")) == _selected:
+		_desc_label.text += "\n\n" + Language.translate("Dein Auftrag: %s") % Contracts.text(contract)
 	_show_enemies()
 
 

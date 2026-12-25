@@ -127,6 +127,34 @@ Ziel: Ebene 1 eines Dungeons mit 2,5–4 Schüssen, Ebene 6 mit 6–8, Boss etwa
 
 Offen, selbst spielen: Der **Riesenkeiler** kostet den Bot 30–77 halbe Herzen (Leben 16), die Moormutter auf derselben Ebene 2–8. Langsamere Anstürme änderten beim Bot nichts Messbares, darum sind seine Werte unverändert.
 
+## Items wachsen mit, Ausweichen (2026-12-25, `feature/ausweichen-auftraege`)
+
+**Leitlinie:** 50 % Können, 30 % Glück, 20 % Grind. Das ist eine Richtung, keine Zahl, die man messen kann. Woran man es merkt: Mit gutem Ausweichen gewinnt man auch mit mittelmäßigen Items, und Ausrüstung allein reicht nicht.
+
+**Items wachsen mit:** fester Schaden aus Items × (1 + 0,3 × (Schaden von zu Hause − 1)). Was „+1 Schaden“ damit bringt:
+
+| Schaden von zu Hause | Item gibt | mehr Schaden |
+|---|---|---|
+| 1,3 (Kupfer, erster Dungeon) | +1,09 | +84 % |
+| 3,85 (Wiese) | +1,86 | +48 % |
+| 6,75 (Glutschlund) | +2,73 | +40 % (vorher +15 %) |
+
+Der Bot hat dreimal dieselben Kämpfe gespielt (je 119 Räume, 68 Bosse; ein Startwert, also grob lesen). Halbe Herzen je Kampf, ohne die Rätsel-Bosse:
+
+| Dungeon | Räume: vorher | Items wachsen | dazu ausweichen | Bosse: vorher | Items wachsen | dazu ausweichen |
+|---|---|---|---|---|---|---|
+| Glut | 7,3 | 8,9 | 5,5 | 17,8 | 15,1 | 10,7 |
+| Moor | 5,8 | 8,8 | 4,4 | 19,8 | 20,2 | 11,3 |
+| Wiese | 8,1 | 6,4 | 5,9 | 37,9 | 27,3 | 19,1 |
+| Frost | 16,0 | 13,9 | 11,6 | 35,8 | 28,6 | 23,0 |
+| Glutschlund | 18,2 | 15,0 | 10,9 | 52,3 | 36,4 | 24,8 |
+
+- **Ausweichen spart rund 30 %** des Schadens, überall ähnlich viel. Das ist Können, nicht Ausrüstung.
+- **Items helfen jetzt auch spät:** Im Glutschlund wuchs der Schaden des Bots bis Ebene 6 auf das 1,5-Fache (vorher 1,2), die Bosse dort dauern im Schnitt 40 statt 46 Sekunden (Ziel: 40). Im ersten Dungeon ist es fast wie vorher.
+- Die Dungeons sind damit leichter als vorher. Die Leben der Gegner sind absichtlich noch unverändert: erst selbst spielen. Zu leicht? Zuerst `dodge_wait` (1,8) erhöhen, dann `dungeons.json` `damage_mult`.
+
+Ohne Ausweichen messen: `BOT_DODGE=0 BOT_OUT=.godot/bot_nododge bash assets/_reference/balance/fight_bot.sh 1`.
+
 ## Was im Spiel geprüft werden muss
 
 Die Zahlen sind gerechnet und seit 2026-12-25 mit einem Bot geprüft, nicht von Menschen gespielt. Beim Spielen auf diese Punkte achten und die Werte in `data/` drehen:

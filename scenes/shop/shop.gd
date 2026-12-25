@@ -130,6 +130,9 @@ var _quest_slot: ShopSlot
 var _quest_label: Label
 var _quest_window: QuestWindow
 var _quests_button: Button
+## "Aufträge": the daily contracts (ContractWindow, Contracts).
+var _contract_window: ContractWindow
+var _contracts_button: Button
 ## "Erfolge" (bottom right, left of Quests): the achievements page (AchievementsWindow).
 var _achievements_button: Button
 var _achievements: AchievementsWindow
@@ -215,6 +218,7 @@ func _ready() -> void:
 	# What the runs since the last visit brought (gold and the worth of the new loot).
 	var day_earned: Dictionary = MetaState.take_day_earned()
 	var earned: int = int(day_earned.get("gold", 0))
+	var contract_result: Dictionary = Contracts.take_result()
 	if not MetaState.tutorial_done():
 		egon.run_tutorial()
 	elif MetaState.ruby_due():
@@ -228,6 +232,12 @@ func _ready() -> void:
 		MetaState.clear_broken_relic()
 	elif not _new_quest().is_empty():
 		_announce_quest(_new_quest())
+	elif not contract_result.is_empty():
+		_bark("contract_won" if bool(contract_result["won"]) else ("contract_lost" if int(contract_result["stake"]) > 0 else "contract_failed"))
+	elif _contracts_new():
+		_bark("contracts_new")
+		MetaState.write_value("contracts_told", true)
+		MetaState.save_game()
 	elif not MetaState.last_death_cause().is_empty():
 		_dialog.bark(death_line(MetaState.last_death_cause()))
 	elif earned >= int(_day_earned_rules().get("greedy_from", 0)) and earned > 0:
@@ -361,6 +371,9 @@ func _build() -> void:
 	_skills_button.pressed.connect(_open_skills)
 	_quests_button = _bar_button("QuestsButton", "res://assets/ui/kit/icon_quests.png", Language.translate("Quests"))
 	_quests_button.pressed.connect(_open_quests)
+	# From a certain day on (Contracts.unlocked); before, the place stays free.
+	_contracts_button = _bar_button("ContractsButton", "res://assets/ui/kit/icon_contracts.png", Language.translate("Aufträge"))
+	_contracts_button.pressed.connect(_open_contracts)
 	_achievements_button = _bar_button("AchievementsButton", "res://assets/ui/kit/icon_achievements.png", Language.translate("Erfolge"))
 	_achievements_button.pressed.connect(_open_achievements)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
@@ -369,8 +382,8 @@ func _build() -> void:
 	_key_help.add_theme_constant_override("outline_size", 0)
 	_key_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# Left of the icon buttons, under the stash.
-	_key_help.position = Vector2(70, BUTTON_Y + 6)
-	_key_help.size = Vector2(420, 10)
+	_key_help.position = Vector2(62, BUTTON_Y + 6)
+	_key_help.size = Vector2(388, 10)
 	# Some languages need more room than there is beside the icon buttons: smaller then.
 	var help_font: Font = _key_help.get_theme_default_font()
 	if help_font and help_font.get_string_size(_key_help.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x > _key_help.size.x:
@@ -399,6 +412,15 @@ func _build() -> void:
 		_quest_window.hide()
 		_deliver(index, from_bag))
 	windows.add_child(_quest_window)
+	_contract_window = ContractWindow.new()
+	_contract_window.hide()
+	_contract_window.taken.connect(func(stake: int) -> void:
+		_refresh()
+		_bark("contract_staked" if stake > 0 else "contract_taken"))
+	_contract_window.given_back.connect(func() -> void:
+		_refresh()
+		_bark("contract_back"))
+	windows.add_child(_contract_window)
 	_achievements = AchievementsWindow.new()
 	windows.add_child(_achievements)
 	# Right click on a piece: its menu, and the window of "Untersuchen".
@@ -1479,6 +1501,9 @@ func _refresh_buy_back() -> void:
 
 
 func _refresh_quest_place() -> void:
+	# A contract could still be taken today: "!".
+	_contracts_button.visible = Contracts.unlocked()
+	set_badge(_contracts_button, "!" if Contracts.unlocked() and Contracts.active().is_empty() else "")
 	var open: Array[String] = Quests.open_quests()
 	var stone: String = String(Quests.data(open[0]).get("item", "")) if not open.is_empty() else ""
 	_quest_slot.show_entry({})
@@ -1527,7 +1552,7 @@ func _update_quest_popup() -> void:
 	if _quest_title == null or not _quest_title.is_visible_in_tree():
 		return
 	var mouse: Vector2 = _frame.get_global_mouse_position()
-	var window_open: bool = _board.visible or _skill_window.visible or _quest_window.visible
+	var window_open: bool = _board.visible or _skill_window.visible or _quest_window.visible or _contract_window.visible
 	var show_it: bool = not window_open and (_quest_title.get_global_rect().grow(2).has_point(mouse) 			or (_quest_popup.visible and _quest_popup.get_global_rect().grow(2).has_point(mouse)))
 	if show_it == _quest_popup.visible:
 		return
@@ -1550,7 +1575,27 @@ func _open_quests() -> void:
 		return
 	_board.hide()
 	_skill_window.hide()
+	_contract_window.hide()
 	_quest_window.open()
+
+
+## Egon's daily contracts.
+func _open_contracts() -> void:
+	if _locked or not Contracts.unlocked():
+		return
+	_board.hide()
+	_skill_window.hide()
+	_quest_window.hide()
+	_contract_window.open()
+
+
+func get_contract_window() -> ContractWindow:
+	return _contract_window
+
+
+## The first day with contracts: Egon tells about them once.
+func _contracts_new() -> bool:
+	return Contracts.unlocked() and not bool(MetaState.read_value("contracts_told", false))
 
 
 ## The first open quest Egon has not told about yet ("" = none).
@@ -2099,6 +2144,7 @@ func _open_achievements() -> void:
 	_board.hide()
 	_skill_window.hide()
 	_quest_window.hide()
+	_contract_window.hide()
 	_achievements.open()
 
 
@@ -2107,6 +2153,7 @@ func _open_skills() -> void:
 		return
 	_board.hide()
 	_quest_window.hide()
+	_contract_window.hide()
 	_skill_window.open()
 
 
@@ -2115,6 +2162,7 @@ func _open_board() -> void:
 		return
 	_skill_window.hide()
 	_quest_window.hide()
+	_contract_window.hide()
 	_board.open()
 
 

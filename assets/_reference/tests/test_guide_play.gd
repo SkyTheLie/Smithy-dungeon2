@@ -38,15 +38,19 @@ func run() -> void:
 	check(guide_cell != Vector2i(-1, -1), "a practice room next to the start")
 	check(_start_doors().all(func(door: Node) -> bool: return door.get("closed")), "the doors of the start room are shut")
 
-	# 1-3: walk, look, shoot.
+	# 1-3: walk, look, shoot, dodge.
 	check_eq(guide.get("step"), 0, "first: walking")
 	player.global_position += Vector3(0, 0, -3.5)
 	check(await wait_until(func() -> bool: return int(guide.get("step")) == 1, 1.0), "walked: now looking")
 	player.call("look", Vector2(4000, 0))
 	check(await wait_until(func() -> bool: return int(guide.get("step")) == 2, 1.0), "looked around: now shooting")
 	Input.action_press(&"shoot")
-	check(await wait_until(func() -> bool: return int(guide.get("step")) == 3, 1.0), "shot: now go through the door")
+	check(await wait_until(func() -> bool: return int(guide.get("step")) == 3, 1.0), "shot: now dodge")
 	Input.action_release(&"shoot")
+	check(_start_doors().all(func(door: Node) -> bool: return door.get("closed")), "still shut until the dodge")
+	Input.action_press(&"dash")
+	check(await wait_until(func() -> bool: return int(guide.get("step")) == 4, 1.0), "dodged: now go through the door")
+	Input.action_release(&"dash")
 	for door: Node in _start_doors():
 		var leads_to_practice: bool = (door.get("cells") as Array).has(guide_cell)
 		check(door.get("closed") != leads_to_practice, "only the door to the practice room opens")
@@ -54,7 +58,7 @@ func run() -> void:
 	# 4-5: the practice room and its rat.
 	var room: Node3D = (dungeon.get("rooms") as Dictionary)[guide_cell]
 	player.global_position = Vector3(room.global_position.x, 0, room.global_position.z + 2.5)
-	check(await wait_until(func() -> bool: return int(guide.get("step")) == 4, 2.0), "in the practice room: shoot the rat")
+	check(await wait_until(func() -> bool: return int(guide.get("step")) == 5, 2.0), "in the practice room: shoot the rat")
 	var enemies: Array = dungeon.call("get_enemies")
 	check(enemies.size() == 1 and (enemies[0] as Node).get("id") == "tutorial_rat", "only the practice rat")
 	if enemies.is_empty():
@@ -67,7 +71,7 @@ func run() -> void:
 		await physics_frame
 	check_eq(run_state.get("health"), health, "the practice rat does no harm")
 	rat.call("take_damage", 99.0, Vector3.ZERO, false)
-	check(await wait_until(func() -> bool: return int(guide.get("step")) == 5, 2.0), "rat beaten: pick up its loot")
+	check(await wait_until(func() -> bool: return int(guide.get("step")) == 6, 2.0), "rat beaten: pick up its loot")
 
 	# 6: the fur.
 	var fur: Node3D = null
@@ -78,12 +82,12 @@ func run() -> void:
 	if fur == null:
 		return
 	player.global_position = Vector3(fur.global_position.x, 0, fur.global_position.z)
-	check(await wait_until(func() -> bool: return int(guide.get("step")) == 6, 2.0), "picked up: now open the bag")
+	check(await wait_until(func() -> bool: return int(guide.get("step")) == 7, 2.0), "picked up: now open the bag")
 
 	# 7-8: the bag and the safe place.
 	var window: CanvasLayer = scene.get("bag_window")
 	window.call("open")
-	check(await wait_until(func() -> bool: return int(guide.get("step")) == 7, 1.0), "bag open: into the safe place")
+	check(await wait_until(func() -> bool: return int(guide.get("step")) == 8, 1.0), "bag open: into the safe place")
 	check((window.get("safe_board") as Object).get("pulse"), "the safe place pulses")
 	check((window.get("_guide") as Label).visible, "the line is in the bag window too")
 	var bag: Object = run_state.get("bag")
@@ -92,7 +96,7 @@ func run() -> void:
 		if (bag.call("get_place", i) as Dictionary).get("id") == "rat_fur":
 			index = i
 	check(bag.call("move_to", index, bag.get("SAFE_ORIGIN"), false), "the fur goes into the safe place")
-	check(await wait_until(func() -> bool: return int(guide.get("step")) == 8, 1.0), "done")
+	check(await wait_until(func() -> bool: return int(guide.get("step")) == 9, 1.0), "done")
 	check(meta.call("guide_done"), "the guide is saved as done")
 	window.call("close")
 	paused = false

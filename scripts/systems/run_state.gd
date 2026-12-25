@@ -106,6 +106,16 @@ var lost_gold: int = 0
 var time: float = 0.0
 ## Hits taken on this floor (fury) and whether red hearts were lost (special room chance).
 var hits_this_floor: int = 0
+## Hits in the whole run (a boss beaten without one: Dungeon).
+var hits: int = 0
+## Egon's contract for this dungeon (null = none); note() tells it what happens.
+var contract: ContractTracker = null
+## How it ended (Contracts.settle), for the end screen.
+var contract_result: Dictionary = {}
+## So many items to choose one from in an item room (skill Zweite Wahl).
+var item_choices: int = 1
+## After a hit dodged at the last moment (set_counter): more damage by ShotStats.counter.
+var _counter_on: bool = false
 var lost_red_this_floor: bool = false
 ## Floors in a row without any hit (unlocks).
 var clean_floors: int = 0
@@ -198,6 +208,7 @@ func take_damage(halves: int) -> bool:
 	if stats.has("damage_cap"):
 		halves = 1
 	hits_this_floor += 1
+	hits += 1
 	var on_shield: int = mini(shield, halves)
 	shield -= on_shield
 	halves -= on_shield
@@ -281,6 +292,8 @@ func heart_value() -> int:
 ## Every physics frame of the run (Dungeon): time, regeneration.
 func tick(delta: float) -> void:
 	time += delta
+	if contract:
+		contract.tick(delta)
 	if not stats.has("regen"):
 		return
 	_regen_left -= delta
@@ -302,11 +315,14 @@ func on_kill() -> void:
 ## Down the trapdoor: what counted per floor starts again; best values for unlocks.
 func next_floor() -> void:
 	clean_floors = clean_floors + 1 if hits_this_floor == 0 else 0
+	if hits_this_floor == 0:
+		note("floor_clean")
 	note_best("clean_floors", clean_floors)
 	hits_this_floor = 0
 	lost_red_this_floor = false
 	floor_index += 1
 	note_best("floor", floor_index + 1)
+	note("floor", "", floor_index + 1)
 	count("floors")
 	compute_stats()
 
@@ -338,7 +354,14 @@ func take_pact(id: String, hearts: int) -> bool:
 	note_best("pacts", pacts)
 	count("pacts")
 	add_item(id)
+	note("items")
 	return true
+
+
+## Something happened that Egon's contract may want (ContractTracker.add).
+func note(what: String, id: String = "", amount: int = 1) -> void:
+	if contract:
+		contract.add(what, id, amount)
 
 
 ## For unlocks that look at the best value ever (Progress.note_best).
@@ -379,6 +402,7 @@ func drink_potion() -> bool:
 	shield += maxi(0, int(values.get("shield", 0)))
 	MetaState.use_potion(String(potion["slot"]))
 	count("potions")
+	note("potions")
 	changed.emit()
 	return true
 
@@ -406,6 +430,7 @@ func use_skills() -> void:
 		max_hearts = mini(MAX_HEARTS_LIMIT, max_hearts + hearts)
 		health = max_hearts * 2
 	sell_bonus = int(Skills.bonus("sell_bonus"))
+	item_choices = 1 + int(Skills.bonus("item_choice"))
 	var stats: Dictionary = Skills.run_stats()
 	if not stats.is_empty():
 		gear_sources.append({"stats": stats})
@@ -643,6 +668,15 @@ func note_loot(id: String) -> void:
 	note_best("loot:" + id, bag.count_of(id))
 
 
+## A hit dodged at the last moment (Player): ShotStats.counter more damage until it is over.
+func set_counter(on: bool) -> void:
+	if _counter_on == on:
+		return
+	_counter_on = on
+	compute_stats()
+	changed.emit()
+
+
 ## Items with "per_coin" (Goldglut) depend on the coins, so the shot is worked out again.
 func _coins_changed() -> void:
 	compute_stats()
@@ -728,6 +762,9 @@ func compute_stats() -> ShotStats:
 	synergies = find_synergies()
 	var sources: Array[Dictionary] = [Content.character(character)]
 	sources.append_array(gear_sources)
+	# What comes from home (before) and what was found in the run (from here on).
+	var home_sources: int = sources.size()
+	var growth: float = 1.0
 	for id: String in items:
 		sources.append(Content.item(id))
 	for id: String in synergies:
@@ -736,8 +773,11 @@ func compute_stats() -> ShotStats:
 	var has_bomb: bool = false
 	var has_melee: bool = false
 	var rifle: Dictionary = {}
-	for source: Dictionary in sources:
-		result.apply_adds(source.get("stats", {}))
+	for i in sources.size():
+		var source: Dictionary = sources[i]
+		if i == home_sources:
+			growth = ShotStats.item_growth(result.damage)
+		result.apply_adds(source.get("stats", {}), growth)
 		var per_coin: Dictionary = source.get("per_coin", {})
 		for key: String in per_coin:
 			# Counted up to 99 coins only, so the gold from home does not make it too strong.
@@ -755,11 +795,13 @@ func compute_stats() -> ShotStats:
 	# Desperate (at most one heart left) and fury (hits on this floor) add damage.
 	var effects: Dictionary = base.get("effects", {})
 	if result.has("desperate") and health <= 2:
-		result.damage += float(effects.get("desperate_damage", 1.5))
+		result.damage += float(effects.get("desperate_damage", 1.5)) * growth
 	if result.has("fury"):
-		result.damage += float(effects.get("fury_damage", 0.25)) * mini(hits_this_floor, int(effects.get("fury_max", 6)))
+		result.damage += float(effects.get("fury_damage", 0.25)) * mini(hits_this_floor, int(effects.get("fury_max", 6))) * growth
 	for source: Dictionary in sources:
 		result.apply_mults(source.get("stats", {}))
+	if _counter_on:
+		result.damage *= 1.0 + result.counter
 	if not rifle.is_empty():
 		result.mode = ShotStats.MODE_RIFLE
 		result.rifle = rifle
@@ -775,6 +817,15 @@ func compute_stats() -> ShotStats:
 	result.clamp_to(base.get("limits", {}))
 	stats = result
 	return result
+
+
+## How many items of a pool could still come (not seen, unlocked).
+func pool_left(pool_name: String) -> int:
+	var left: int = 0
+	for id: String in Content.pool(pool_name):
+		if not seen_items.has(id) and Progress.is_unlocked(id):
+			left += 1
+	return left
 
 
 ## Picks an item id for an item room / shop / boss that the run has not seen yet ("" if none is

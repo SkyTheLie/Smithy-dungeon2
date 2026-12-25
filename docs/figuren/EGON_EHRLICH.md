@@ -51,6 +51,8 @@
 
 14. **Der erste Rucksack (2026-12-04, `story.json` `backpack_*`):** Liegt der erste Rucksack im Lager, lobt Egon ihn als „feinstes Leder, fast ohne Löcher“ und zieht ihn mit eigener Hand ans Inventar. Das Zeigen ist gratis, betont er, nicht etwa der Rucksack. Mehr Platz für Beute findet er großartig: „Für mi… äh, für uns!“
 
+15. **Die Zettel (2026-12-25, `story.json` `barks` `contract*`):** Ab dem dritten Tag hängen bei Egon jeden Tag drei Aufträge. Er nennt es „kleine Arbeit, kleiner Obolus“ und nimmt Wetten an, „ganz legal“. Er setzt angeblich immer auf den Spieler, „mit deinem Gold“. Gewinnt der Spieler, ist er kurz fassungslos und tut dann, als hätte er es gewusst. Verlorene Einsätze „haben's jetzt gut“ bei ihm.
+
 ## Was andere über Egon schreiben (Wand-Schriften im Dungeon)
 
 Frühere Abenteurer kratzen Sätze an die Wände (`data/story.json` `walls`, `walls_<dungeon>`). Sie zeigen Egon von außen: Seine Kunden kommen selten gut weg, er selbst nie schlecht genug, um aufzuhören.

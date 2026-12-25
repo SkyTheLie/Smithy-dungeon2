@@ -45,6 +45,11 @@ func check_eq(actual: Variant, expected: Variant, text: String) -> void:
 	check(actual == expected, "%s: is %s, expected %s" % [text, str(actual), str(expected)])
 
 
+## Two numbers that are the same up to rounding.
+func check_near(actual: float, expected: float, text: String) -> void:
+	check(absf(actual - expected) < 0.01, "%s: is %.3f, expected %.3f" % [text, actual, expected])
+
+
 ## Waits (in game frames) until `condition` is true or `max_seconds` of game time passed.
 func wait_until(condition: Callable, max_seconds: float) -> bool:
 	var waited: float = 0.0

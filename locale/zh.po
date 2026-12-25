@@ -120,6 +120,9 @@ msgstr "但放在仓库里一点用都没有，伙计。得挂到物品栏上。
 msgid "Abgeben"
 msgstr "交付"
 
+msgid "Abgemacht, Partner! Ich drück dir die Daumen. Beide. Fast."
+msgstr "成交，伙计！我会为你祈祷。全心全意。差不多吧。"
+
 msgid "Abschließbar. Theoretisch."
 msgstr "能上锁。理论上。"
 
@@ -174,6 +177,9 @@ msgstr "全部达成！"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "商店所有东西半价"
 
+msgid "Alles oder nichts"
+msgstr "孤注一掷"
+
 msgid "Alles zusammen: %d Gold"
 msgstr "全部加起来: %d 金币"
 
@@ -222,11 +228,17 @@ msgstr "首领：%s"
 msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
 msgstr "被锁住了！往下看，把锁链打断！"
 
+msgid "Angenommen"
+msgstr "已接受"
+
 msgid "Angriffstempo"
 msgstr "攻击速度"
 
 msgid "Ankauf"
 msgstr "收购"
+
+msgid "Annehmen"
+msgstr "接受"
 
 msgid "Ans Licht"
 msgstr "重见天日"
@@ -267,6 +279,24 @@ msgstr "蓄力后松开：巨大的火焰光束"
 msgid "Aufräumer"
 msgstr "清道夫"
 
+msgid "Auftrag erfüllt!"
+msgstr "委托完成！"
+
+msgid "Auftrag erfüllt: %s, +%d Gold"
+msgstr "委托完成：%s，+%d 金币"
+
+msgid "Auftrag verpatzt!"
+msgstr "委托失败！"
+
+msgid "Auftrag verpatzt: %s"
+msgstr "委托失败：%s"
+
+msgid "Auftrag verpatzt: %s, -%d Gold"
+msgstr "委托失败：%s，-%d 金币"
+
+msgid "Aufträge"
+msgstr "委托"
+
 msgid "Aufwind"
 msgstr "上升气流"
 
@@ -284,6 +314,9 @@ msgstr "出口"
 
 msgid "Ausrüstung"
 msgstr "装备"
+
+msgid "Ausweich-Weite"
+msgstr "闪避距离"
 
 msgid "Ausweichen"
 msgstr "闪避"
@@ -345,11 +378,20 @@ msgstr "在一次冒险中击败%d个敌人"
 msgid "Besiege %d verschiedene Gegner"
 msgstr "击败%d种不同的敌人"
 
+msgid "Besiege %d-mal: %s."
+msgstr "击败 %d 次：%s。"
+
 msgid "Besiege %s %d-mal"
 msgstr "击败%s %d次"
 
+msgid "Besiege einen Anführer. Das ist der Große, Goldene."
+msgstr "击败一个首领。就是又大又金的那个。"
+
 msgid "Besiege einen Boss"
 msgstr "击败一个首领"
+
+msgid "Besiege einen Boss, ohne dass er dich trifft."
+msgstr "击败一个首领且不被击中。"
 
 msgid "Besiege jeden Gegner aus allen Dungeons"
 msgstr "击败所有地牢中的每种敌人"
@@ -380,6 +422,9 @@ msgstr "战利品我收：拖到我桌上就行。价格公道。真的！"
 
 msgid "Beute: %s"
 msgstr "战利品：%s"
+
+msgid "Bezwinge den ganzen Dungeon."
+msgstr "征服整个地牢。"
 
 msgid "Bezwinger"
 msgstr "征服者"
@@ -453,6 +498,9 @@ msgstr "首领猎人"
 msgid "Bossschreck"
 msgstr "首领克星"
 
+msgid "Botengang"
+msgstr "跑腿"
+
 msgid "Brakk der Brecher"
 msgstr "破坏者布拉克"
 
@@ -479,6 +527,9 @@ msgstr "在任何熔炉里都烧得很旺。"
 
 msgid "Bring Egon den Stein vom Endboss (Quests), dann öffnet sich der nächste Dungeon."
 msgstr "把最终首领的石头交给埃贡（任务），下一个地牢就会开启。"
+
+msgid "Bring mir %d-mal mit nach Hause: %s."
+msgstr "给我带 %d 份回家：%s。"
 
 msgid "Bronze"
 msgstr "青铜"
@@ -612,6 +663,9 @@ msgstr "不透明度"
 msgid "Defensiv"
 msgstr "防御"
 
+msgid "Dein Auftrag: %s"
+msgstr "你的委托：%s"
+
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "你的金币。在家放进罐子里很安全；在地牢中死亡会丢失，安全格中的除外。"
 
@@ -701,6 +755,9 @@ msgstr "余烬红宝石！真的！嗯……我从没怀疑过。"
 
 msgid "Der Goldberg atmet. Fass nichts an."
 msgstr "金山在呼吸。什么都别碰。"
+
+msgid "Der Goldene"
+msgstr "金色的家伙"
 
 msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
 msgstr "余烬之口的宝藏巨龙睡在金山上，有一颗余烬之心。把它带给埃贡。"
@@ -810,6 +867,9 @@ msgstr "蓟鸦"
 msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
 msgstr "在背包（Tab）中双击：一根绳子从上方落到你面前。抓住它，你就能带着身上的一切爬出去。"
 
+msgid "Doppelschritt"
+msgstr "双重步法"
+
 msgid "Doppelschuss"
 msgstr "双发"
 
@@ -900,6 +960,9 @@ msgstr "你能飞行，射击更快"
 msgid "Du fliegst über Fallen und Abgründe, Schaden +1"
 msgstr "你能飞越陷阱和深渊，伤害+1"
 
+msgid "Du fliegst über Fallen und Abgründe, viel mehr Schaden"
+msgstr "你能飞越陷阱和深渊，伤害大幅提升"
+
 msgid "Du fliegst über Fallen und Abgründe, zwei blaue Herzen"
 msgstr "你能飞越陷阱和深渊，两颗蓝心"
 
@@ -912,8 +975,17 @@ msgstr "你能飞行，速度提升，子弹击退敌人"
 msgid "Du hast den Dungeon bezwungen!"
 msgstr "你征服了地牢！"
 
+msgid "Du hast es geschafft?! Äh, ich meine: Natürlich hast du es geschafft! Dein Lohn liegt in der Dose. Ehrlich!"
+msgstr "你做到了？！呃，我是说：你当然做到了！报酬在罐子里。老实说！"
+
 msgid "Du hast nicht genug Leben"
 msgstr "你的生命不够"
+
+msgid "Du kannst einmal mehr hintereinander ausweichen."
+msgstr "你可以连续多闪避一次。"
+
+msgid "Du kannst schneller wieder ausweichen."
+msgstr "你能更快地再次闪避。"
 
 msgid "Du läufst schneller"
 msgstr "移动更快"
@@ -932,6 +1004,9 @@ msgstr "射速更快"
 
 msgid "Du schneidest dich, Blut tropft in die Schale"
 msgstr "你割伤自己，鲜血滴入碗中"
+
+msgid "Du weichst zweimal hintereinander aus, und weiter"
+msgstr "你可以连续闪避两次，而且更远"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "你投掷炸弹而不是火球"
@@ -962,6 +1037,9 @@ msgstr "你化为幽灵：飘过岩石，你的子弹也是"
 
 msgid "Ducken"
 msgstr "蹲下"
+
+msgid "Dungeon"
+msgstr "地牢"
 
 msgid "Dungeon der Glut"
 msgstr "余烬地牢"
@@ -1082,6 +1160,9 @@ msgstr "乌龙球"
 
 msgid "Eilbote"
 msgstr "疾行信使"
+
+msgid "Eilige Sache"
+msgstr "急事"
 
 msgid "Ein Anführer!"
 msgstr "首领！"
@@ -1314,6 +1395,9 @@ msgstr "2×2格的小包。在埃贡那里装到你的背包栏上。"
 msgid "Eine Truhe mit Schloss. Den Schlüssel hat Egon. Sagt er."
 msgstr "带锁的箱子。钥匙在埃贡那儿。他说的。"
 
+msgid "Eine Wette! Ich setze natürlich auf dich. Also … mit deinem Gold."
+msgstr "打赌！我当然押你赢。嗯……用你的金币。"
+
 msgid "Eine Wiese, so hoch wie ein Zwerg. Im Gras raschelt es, und ein Jäger stellt Fallen. Egon verkauft Sensen. Leider keine."
 msgstr "草长得和矮人一样高。草丛里沙沙作响，还有个猎人在设陷阱。埃贡卖镰刀。可惜卖完了。"
 
@@ -1329,11 +1413,17 @@ msgstr "一只练习鼠！它不会伤害你。射它。"
 msgid "Einen Dungeon in unter 15 Minuten bezwungen."
 msgstr "在15分钟内征服了一个地牢。"
 
+msgid "Einen Zettel darfst du annehmen. Er gilt für den nächsten Run in diesem Dungeon."
+msgstr "你可以接受一张纸条。它对该地牢的下一次冒险有效。"
+
 msgid "Einen ganzen Dungeon bezwungen."
 msgstr "征服了一整个地牢。"
 
 msgid "Einmal am Tag dreh ich den Tisch umsonst. Danach gibt's einen Freundschaftspreis. Wird jedes Mal ein bisschen freundschaftlicher."
 msgstr "每天我免费转一次桌子。之后就是友情价。每次都更友情一点。"
+
+msgid "Einsatz:"
+msgstr "赌注："
 
 msgid "Einstellungen"
 msgstr "设置"
@@ -1451,6 +1541,18 @@ msgstr "达成%d个成就"
 
 msgid "Erreiche Ebene %d"
 msgstr "到达第%d层"
+
+msgid "Erreiche Ebene %d in höchstens %d Minuten."
+msgstr "到达第 %d 层，最多用 %d 分钟。"
+
+msgid "Erreiche Ebene %d mit höchstens %d gefundenen Items."
+msgstr "到达第 %d 层，最多拾取 %d 件道具。"
+
+msgid "Erreiche Ebene %d, ohne einen Trank zu trinken."
+msgstr "不喝药水到达第 %d 层。"
+
+msgid "Erreiche Ebene %d."
+msgstr "到达第 %d 层。"
 
 msgid "Erreiche alle anderen Erfolge"
 msgstr "达成所有其他成就"
@@ -2406,6 +2508,9 @@ msgstr "余烬之口里有条龙睡在金山上。它的心在发光。把它带
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "炽焰喉里住着一条龙。它的心在发光。拿来给我，我会……非常非常感激。真的！"
 
+msgid "Im Item-Raum steht ein Item mehr zur Auswahl. Nehmen darfst du nur eins."
+msgstr "道具房间会多提供一件道具供选择。你只能拿一件。"
+
 msgid "Im Moor trägt der Endboss einen Irrlicht-Opal. Hübsch. Sehr hübsch. Bring ihn mir, ich … verwahre ihn. Ganz legal!"
 msgstr "沼泽里的最终首领带着一颗鬼火蛋白石。好看。非常好看。拿来给我，我……替你保管。完全合法！"
 
@@ -2501,6 +2606,9 @@ msgstr "现在去炽焰喉吧，伙计。至少那儿暖和。"
 
 msgid "Kalt! Kalt! Aber schön. Wie meine Preise."
 msgstr "好冰！好冰！但真漂亮。就像我的价格。"
+
+msgid "Kalte Füße? Versteh ich. Ich geh da ja auch nie runter."
+msgstr "怕了？我懂。我自己也从来不下去。"
 
 msgid "Kamille"
 msgstr "洋甘菊"
@@ -2652,8 +2760,14 @@ msgstr "彗星石"
 msgid "Kompassnadel"
 msgstr "罗盘指针"
 
+msgid "Konter"
+msgstr "反击"
+
 msgid "Kopf"
 msgstr "头部"
+
+msgid "Kopfgeld"
+msgstr "悬赏"
 
 msgid "Kostet: %s"
 msgstr "花费：%s"
@@ -2844,6 +2958,9 @@ msgstr "轻羽"
 msgid "Leichte Sohlen, schnelle Schritte."
 msgstr "鞋底轻，脚步快。"
 
+msgid "Leichtes Gepäck"
+msgstr "轻装上阵"
+
 msgid "Leichtfuß"
 msgstr "轻步"
 
@@ -2864,6 +2981,9 @@ msgstr "左"
 
 msgid "Linksklick: schießen. Probier es!"
 msgstr "左键：射击。试试看！"
+
+msgid "Lohn: %d Gold"
+msgstr "报酬：%d 金币"
 
 msgid "Länge"
 msgstr "长度"
@@ -3102,6 +3222,9 @@ msgstr "别舔。"
 msgid "Nicht angebaut"
 msgstr "未装上"
 
+msgid "Nicht geklappt? Macht nichts. Der nächste Zettel hängt schon."
+msgstr "没成？没关系。下一张纸条已经挂上了。"
+
 msgid "Nicht nach unten schauen. Nach oben auch nicht."
 msgstr "别往下看。也别往上看。"
 
@@ -3177,6 +3300,9 @@ msgstr "食人魔"
 msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
 msgstr "哦！一个背包！上等皮革，几乎没有破洞。说真的！"
 
+msgid "Ohne Kratzer"
+msgstr "毫发无伤"
+
 msgid "Onyx"
 msgstr "缟玛瑙"
 
@@ -3239,6 +3365,9 @@ msgstr "看好，我演示一次。免费！我是说演示免费。"
 
 msgid "Pause"
 msgstr "暂停"
+
+msgid "Pause beim Ausweichen"
+msgstr "闪避间隔"
 
 msgid "Pause zwischen Schüssen"
 msgstr "射击间隔"
@@ -3558,6 +3687,9 @@ msgstr "蓝宝石"
 msgid "Saphirjuwel"
 msgstr "蓝宝石珠宝"
 
+msgid "Schade um den Auftrag, Partner. Der Einsatz? Der hat's jetzt gut bei mir."
+msgstr "委托可惜了，伙计。赌注？它现在在我这儿过得很好。"
+
 msgid "Schaden"
 msgstr "伤害"
 
@@ -3626,6 +3758,9 @@ msgstr "伤害：%s"
 
 msgid "Schaffe %d Ebenen nacheinander ohne Treffer"
 msgstr "连续%d层不受伤"
+
+msgid "Schaffe eine ganze Ebene ohne einen Treffer."
+msgstr "不被击中地通过一整层。"
 
 msgid "Schaffe einen Dungeon, dann öffnet sich der nächste."
 msgstr "通关一个地牢，下一个就会开启。"
@@ -3948,6 +4083,9 @@ msgstr "它掉了东西。走过去捡起来。"
 msgid "Siegerring"
 msgstr "胜者之戒"
 
+msgid "Siehst du die Zettel, Partner? Kleine Arbeit, kleiner Obolus, und wetten darfst du auch. Ganz legal!"
+msgstr "看到那些纸条了吗，伙计？小活儿，小钱，还能下注。完全合法！"
+
 msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
 msgstr "看到没？装战利品的地方更多了！战利品越多，收购就越多。对我…呃，对我们有好处！"
 
@@ -4034,6 +4172,9 @@ msgstr "某种魔法玩意儿。我哪知道，我是个骗……呃，商人！
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "冷得手指都会粘住。"
+
+msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
+msgstr "你用罐子里的这些金币押自己赢。委托失败，金币就没了。"
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
 msgstr "可挂载的背包数量。学习技能“背包位”可增加（最多3个）。"
@@ -4275,6 +4416,9 @@ msgstr "风暴之杖"
 msgid "Stärketrank"
 msgstr "力量药水"
 
+msgid "Such dir eins aus. Nur eins!"
+msgstr "选一件。只能一件！"
+
 msgid "Suchende Bumerangs finden immer ein Ziel"
 msgstr "追踪回旋镖总能找到目标"
 
@@ -4356,6 +4500,9 @@ msgstr "第%d天 · %d金币"
 msgid "Tag drei. Die Ratten haben mein Brot. Und meine Stiefel."
 msgstr "第三天。老鼠拿走了我的面包。还有我的靴子。"
 
+msgid "Tanzstunde"
+msgstr "舞蹈课"
+
 msgid "Taste …"
 msgstr "按键…"
 
@@ -4416,6 +4563,9 @@ msgstr "测试房间 · P：管理菜单"
 msgid "Testraum · P: zurück"
 msgstr "测试房间 · P：返回"
 
+msgid "Tief hinunter"
+msgstr "深入地下"
+
 msgid "Tiefes Moor"
 msgstr "深沼"
 
@@ -4470,6 +4620,9 @@ msgstr "喝下%d瓶药水"
 msgid "Trinke einen Trank"
 msgstr "喝下一瓶药水"
 
+msgid "Trockene Kehle"
+msgstr "口干舌燥"
+
 msgid "Trollblut"
 msgstr "巨魔之血"
 
@@ -4502,6 +4655,9 @@ msgstr "轮廓"
 
 msgid "Umriss-Dicke"
 msgstr "轮廓粗细"
+
+msgid "Umschalt (Shift): ausweichen. Dabei trifft dich kurz nichts!"
+msgstr "Shift：闪避。片刻之内什么都打不到你！"
 
 msgid "Unaufhaltsam"
 msgstr "势不可挡"
@@ -4713,11 +4869,20 @@ msgstr "丢弃"
 msgid "Wegwerfen …"
 msgstr "丢弃中…"
 
+msgid "Weiche %d-mal im letzten Moment aus."
+msgstr "在最后一刻闪避 %d 次。"
+
+msgid "Weichst du im letzten Moment aus, machst du 2,5 Sekunden lang 25 % mehr Schaden."
+msgstr "在最后一刻闪避后，2.5 秒内伤害提高 25 %。"
+
 msgid "Weitblick"
 msgstr "远见"
 
 msgid "Weiter"
 msgstr "继续"
+
+msgid "Weiter Schritt"
+msgstr "大步"
 
 msgid "Weiter zum Frostgipfel! Zieh dich warm an. Ich hab da zufällig Mäntel."
 msgstr "去霜峰！穿暖和点。我刚好有大衣。"
@@ -4731,11 +4896,20 @@ msgstr "远程"
 msgid "Weiße Flügel"
 msgstr "白色之翼"
 
+msgid "Weiße Weste"
+msgstr "清清白白"
+
 msgid "Welle %d/%d"
 msgstr "第%d/%d波"
 
 msgid "Weltenstab"
 msgstr "世界之杖"
+
+msgid "Wendig"
+msgstr "灵巧"
+
+msgid "Wendigkeit"
+msgstr "灵活"
 
 msgid "Wenn du das lesen kannst, ist deine Nase noch dran."
 msgstr "你要是还能看清这行字，说明鼻子还没冻掉。"
@@ -4977,6 +5151,9 @@ msgstr "火绒盒"
 msgid "Zurück? Na gut. Kein Aufschlag. Diesmal. Ehrlich!"
 msgstr "要回去？行吧。不加价。就这一次。真的！"
 
+msgid "Zurückgeben"
+msgstr "退回"
+
 msgid "Zurückkaufen"
 msgstr "回购"
 
@@ -5031,6 +5208,9 @@ msgstr "两颗蓝心，受击后安全时间更长"
 msgid "Zwei blaue Herzen; geht eins verloren, trifft es alle Gegner"
 msgstr "两颗蓝心；失去一颗时攻击所有敌人"
 
+msgid "Zweite Wahl"
+msgstr "第二选择"
+
 msgid "Zwillingshandschuhe"
 msgstr "双子手套"
 
@@ -5045,6 +5225,9 @@ msgstr "点燃%d颗炸弹"
 
 msgid "Zünde eine Bombe"
 msgstr "点燃一颗炸弹"
+
+msgid "alle %s s"
+msgstr "每 %s 秒"
 
 msgid "auch sicherer Platz"
 msgstr "包括安全位"
@@ -5073,6 +5256,9 @@ msgstr "天花板掉下的石头"
 msgid "eine Falle"
 msgstr "一个陷阱"
 
+msgid "geschafft"
+msgstr "完成"
+
 msgid "hält %d Runs"
 msgstr "可用 %d 次冒险"
 
@@ -5087,6 +5273,9 @@ msgstr "或右键献上战利品"
 
 msgid "oder Leertaste"
 msgstr "或按空格键"
+
+msgid "verpatzt"
+msgstr "失败"
 
 msgid "Öffne %d Kisten"
 msgstr "打开%d个箱子"

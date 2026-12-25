@@ -37,13 +37,15 @@
 		"legs": {
 			"normal": {"weight": 4},
 			"heavy": {"name": "Schwer", "weight": 2, "mult": {"shield_hearts": 1.6}, "stats": {"move_speed": -0.4}},
-			"light": {"name": "Leicht", "weight": 2, "mult": {"shield_hearts": 0.5}, "stats": {"move_speed": 0.3}}
+			"light": {"name": "Leicht", "weight": 2, "mult": {"shield_hearts": 0.5}, "stats": {"move_speed": 0.3}},
+			"wide": {"name": "Weiter Schritt", "weight": 2, "mult": {"shield_hearts": 0.5}, "stats": {"dodge_range": 0.8}}
 		},
 		"feet": {
 			"normal": {"weight": 4},
 			"sprint": {"name": "Sprint", "weight": 2, "mult": {"move_speed": 2.2}, "stats": {"shield_hearts": -0.5}},
 			"iron": {"name": "Eisenschuh", "weight": 2, "mult": {"move_speed": 0.0}, "stats": {"shield_hearts": 0.5}},
-			"lucky": {"name": "Glücksschuh", "weight": 2, "mult": {"move_speed": 0.5}, "stats": {"luck": 0.5}}
+			"lucky": {"name": "Glücksschuh", "weight": 2, "mult": {"move_speed": 0.5}, "stats": {"luck": 0.5}},
+			"nimble": {"name": "Wendig", "weight": 2, "mult": {"move_speed": 0.5}, "stats": {"dodge_wait_mult": 0.8}}
 		}
 	},
 	"gear": {

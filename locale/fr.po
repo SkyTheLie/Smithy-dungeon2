@@ -120,6 +120,9 @@ msgstr "Mais dans la réserve, il ne te sert à rien, partenaire. Il doit aller 
 msgid "Abgeben"
 msgstr "Remettre"
 
+msgid "Abgemacht, Partner! Ich drück dir die Daumen. Beide. Fast."
+msgstr "Marché conclu, partenaire ! Je croise les doigts. Tous. Presque."
+
 msgid "Abschließbar. Theoretisch."
 msgstr "Verrouillable. En théorie."
 
@@ -174,6 +177,9 @@ msgstr "Tout est obtenu !"
 msgid "Alles im Laden kostet die Hälfte"
 msgstr "Tout coûte moitié prix au magasin"
 
+msgid "Alles oder nichts"
+msgstr "Tout ou rien"
+
 msgid "Alles zusammen: %d Gold"
 msgstr "Le tout : %d or"
 
@@ -222,11 +228,17 @@ msgstr "Chef : %s"
 msgid "Angekettet! Schau nach unten und schieß die Kette ab!"
 msgstr "Enchaîné ! Regarde vers le bas et tire sur la chaîne !"
 
+msgid "Angenommen"
+msgstr "Accepté"
+
 msgid "Angriffstempo"
 msgstr "Vitesse d'attaque"
 
 msgid "Ankauf"
 msgstr "Rachat"
+
+msgid "Annehmen"
+msgstr "Accepter"
 
 msgid "Ans Licht"
 msgstr "Vers la lumière"
@@ -267,6 +279,24 @@ msgstr "Charge, relâche : un rayon de feu colossal"
 msgid "Aufräumer"
 msgstr "Nettoyeur"
 
+msgid "Auftrag erfüllt!"
+msgstr "Contrat rempli !"
+
+msgid "Auftrag erfüllt: %s, +%d Gold"
+msgstr "Contrat rempli : %s, +%d or"
+
+msgid "Auftrag verpatzt!"
+msgstr "Contrat raté !"
+
+msgid "Auftrag verpatzt: %s"
+msgstr "Contrat raté : %s"
+
+msgid "Auftrag verpatzt: %s, -%d Gold"
+msgstr "Contrat raté : %s, -%d or"
+
+msgid "Aufträge"
+msgstr "Contrats"
+
 msgid "Aufwind"
 msgstr "Courant ascendant"
 
@@ -284,6 +314,9 @@ msgstr "Sortie"
 
 msgid "Ausrüstung"
 msgstr "Équipement"
+
+msgid "Ausweich-Weite"
+msgstr "Distance d'esquive"
 
 msgid "Ausweichen"
 msgstr "Esquive"
@@ -345,11 +378,20 @@ msgstr "Bats %d ennemis en une partie"
 msgid "Besiege %d verschiedene Gegner"
 msgstr "Vaincs %d ennemis différents"
 
+msgid "Besiege %d-mal: %s."
+msgstr "Bats %d fois : %s."
+
 msgid "Besiege %s %d-mal"
 msgstr "Bats %s %d fois"
 
+msgid "Besiege einen Anführer. Das ist der Große, Goldene."
+msgstr "Bats un chef. C'est le grand doré."
+
 msgid "Besiege einen Boss"
 msgstr "Bats un boss"
+
+msgid "Besiege einen Boss, ohne dass er dich trifft."
+msgstr "Bats un boss sans te faire toucher."
 
 msgid "Besiege jeden Gegner aus allen Dungeons"
 msgstr "Vaincs chaque ennemi de chaque donjon"
@@ -380,6 +422,9 @@ msgstr "Je t'achète ton butin : glisse-le sur ma table. Prix honnêtes. Promis 
 
 msgid "Beute: %s"
 msgstr "Butin : %s"
+
+msgid "Bezwinge den ganzen Dungeon."
+msgstr "Viens à bout de tout le donjon."
 
 msgid "Bezwinger"
 msgstr "Conquérant"
@@ -453,6 +498,9 @@ msgstr "Chasseur de boss"
 msgid "Bossschreck"
 msgstr "Terreur des boss"
 
+msgid "Botengang"
+msgstr "Course"
+
 msgid "Brakk der Brecher"
 msgstr "Brakk le Briseur"
 
@@ -479,6 +527,9 @@ msgstr "Brûle bien dans toute forge."
 
 msgid "Bring Egon den Stein vom Endboss (Quests), dann öffnet sich der nächste Dungeon."
 msgstr "Apporte à Egon la pierre du boss final (Quêtes) pour ouvrir le donjon suivant."
+
+msgid "Bring mir %d-mal mit nach Hause: %s."
+msgstr "Rapporte-moi %d fois : %s."
 
 msgid "Bronze"
 msgstr "Bronze"
@@ -612,6 +663,9 @@ msgstr "Opacité"
 msgid "Defensiv"
 msgstr "Défensif"
 
+msgid "Dein Auftrag: %s"
+msgstr "Ton contrat : %s"
+
 msgid "Dein Gold. Zu Hause sicher in der Dose; im Dungeon ist es beim Tod weg, außer im sicheren Platz."
 msgstr "Ton or. À la maison, en sécurité dans la boîte ; au donjon, il est perdu à ta mort, sauf dans l'emplacement sûr."
 
@@ -701,6 +755,9 @@ msgstr "Le rubis de braise ! Pour de vrai ! Enfin… je n'ai jamais douté."
 
 msgid "Der Goldberg atmet. Fass nichts an."
 msgstr "La montagne d'or respire. Ne touche à rien."
+
+msgid "Der Goldene"
+msgstr "Le Doré"
 
 msgid "Der Hortdrache im Glutschlund schläft auf einem Berg aus Gold und hat ein Herz aus Glut. Bring es Egon."
 msgstr "Le dragon du trésor de la Gueule de Braise dort sur une montagne d'or et a un cœur de braise. Apporte-le à Egon."
@@ -810,6 +867,9 @@ msgstr "Corneille des Chardons"
 msgid "Doppelklick im Inventar (Tab): Ein Seil fällt vor dir von oben herab. Halt dich daran fest und du kletterst mit allem, was du trägst, hinaus."
 msgstr "Double-clic dans l'inventaire (Tab) : une corde tombe devant toi. Attrape-la et tu grimpes dehors avec tout ce que tu portes."
 
+msgid "Doppelschritt"
+msgstr "Double pas"
+
 msgid "Doppelschuss"
 msgstr "Tir double"
 
@@ -900,6 +960,9 @@ msgstr "Tu voles et tires plus vite"
 msgid "Du fliegst über Fallen und Abgründe, Schaden +1"
 msgstr "Tu voles au-dessus des pièges et des gouffres, dégâts +1"
 
+msgid "Du fliegst über Fallen und Abgründe, viel mehr Schaden"
+msgstr "Tu voles au-dessus des pièges et des gouffres, beaucoup plus de dégâts"
+
 msgid "Du fliegst über Fallen und Abgründe, zwei blaue Herzen"
 msgstr "Tu voles au-dessus des pièges et des gouffres, deux cœurs bleus"
 
@@ -912,8 +975,17 @@ msgstr "Tu voles, vitesse en hausse, les tirs repoussent les ennemis"
 msgid "Du hast den Dungeon bezwungen!"
 msgstr "Tu as vaincu le donjon !"
 
+msgid "Du hast es geschafft?! Äh, ich meine: Natürlich hast du es geschafft! Dein Lohn liegt in der Dose. Ehrlich!"
+msgstr "Tu as réussi ?! Euh, je veux dire : bien sûr que tu as réussi ! Ta paie est dans la boîte. Honnêtement !"
+
 msgid "Du hast nicht genug Leben"
 msgstr "Tu n'as pas assez de vie"
+
+msgid "Du kannst einmal mehr hintereinander ausweichen."
+msgstr "Tu peux esquiver une fois de plus d'affilée."
+
+msgid "Du kannst schneller wieder ausweichen."
+msgstr "Tu peux esquiver de nouveau plus vite."
 
 msgid "Du läufst schneller"
 msgstr "Tu cours plus vite"
@@ -932,6 +1004,9 @@ msgstr "Tu tires plus vite"
 
 msgid "Du schneidest dich, Blut tropft in die Schale"
 msgstr "Tu te coupes, le sang goutte dans la coupe"
+
+msgid "Du weichst zweimal hintereinander aus, und weiter"
+msgstr "Tu esquives deux fois d'affilée, et plus loin"
 
 msgid "Du wirfst Bomben statt Feuerbällen"
 msgstr "Tu lances des bombes au lieu de boules de feu"
@@ -962,6 +1037,9 @@ msgstr "Tu deviens un fantôme : tu traverses les rochers, tes tirs aussi"
 
 msgid "Ducken"
 msgstr "S'accroupir"
+
+msgid "Dungeon"
+msgstr "Donjon"
 
 msgid "Dungeon der Glut"
 msgstr "Donjon des Braises"
@@ -1082,6 +1160,9 @@ msgstr "But contre son camp"
 
 msgid "Eilbote"
 msgstr "Coursier express"
+
+msgid "Eilige Sache"
+msgstr "Affaire urgente"
 
 msgid "Ein Anführer!"
 msgstr "Un chef !"
@@ -1314,6 +1395,9 @@ msgstr "Une sacoche de 2×2 cases. À attacher à ton inventaire chez Egon."
 msgid "Eine Truhe mit Schloss. Den Schlüssel hat Egon. Sagt er."
 msgstr "Un coffre avec serrure. Egon a la clé. À l'en croire."
 
+msgid "Eine Wette! Ich setze natürlich auf dich. Also … mit deinem Gold."
+msgstr "Un pari ! Je mise sur toi, bien sûr. Enfin … avec ton or."
+
 msgid "Eine Wiese, so hoch wie ein Zwerg. Im Gras raschelt es, und ein Jäger stellt Fallen. Egon verkauft Sensen. Leider keine."
 msgstr "Une prairie haute comme un nain. Ça bruisse dans l'herbe, et un chasseur pose des pièges. Egon vend des faux. Hélas, plus en stock."
 
@@ -1329,11 +1413,17 @@ msgstr "Un rat d'entraînement ! Il ne te fera rien. Tire-lui dessus."
 msgid "Einen Dungeon in unter 15 Minuten bezwungen."
 msgstr "Conquis un donjon en moins de 15 minutes."
 
+msgid "Einen Zettel darfst du annehmen. Er gilt für den nächsten Run in diesem Dungeon."
+msgstr "Tu peux accepter un billet. Il compte pour la prochaine partie dans ce donjon."
+
 msgid "Einen ganzen Dungeon bezwungen."
 msgstr "Conquis un donjon entier."
 
 msgid "Einmal am Tag dreh ich den Tisch umsonst. Danach gibt's einen Freundschaftspreis. Wird jedes Mal ein bisschen freundschaftlicher."
 msgstr "Une fois par jour, je tourne la table gratuitement. Ensuite, prix d'ami. Un peu plus amical à chaque fois."
+
+msgid "Einsatz:"
+msgstr "Mise :"
 
 msgid "Einstellungen"
 msgstr "Paramètres"
@@ -1451,6 +1541,18 @@ msgstr "Obtiens %d succès"
 
 msgid "Erreiche Ebene %d"
 msgstr "Atteins l'étage %d"
+
+msgid "Erreiche Ebene %d in höchstens %d Minuten."
+msgstr "Atteins l'étage %d en %d minutes maximum."
+
+msgid "Erreiche Ebene %d mit höchstens %d gefundenen Items."
+msgstr "Atteins l'étage %d avec au plus %d objets trouvés."
+
+msgid "Erreiche Ebene %d, ohne einen Trank zu trinken."
+msgstr "Atteins l'étage %d sans boire de potion."
+
+msgid "Erreiche Ebene %d."
+msgstr "Atteins l'étage %d."
 
 msgid "Erreiche alle anderen Erfolge"
 msgstr "Obtiens tous les autres succès"
@@ -2406,6 +2508,9 @@ msgstr "Dans la Gueule de Braise, un dragon dort sur une montagne d'or. Son cœu
 msgid "Im Glutschlund wohnt ein Drache. Sein Herz glüht. Bring es mir, und ich … ich bin sehr, sehr dankbar. Ehrlich!"
 msgstr "Un dragon vit dans la Gueule de Braise. Son cœur brûle. Apporte-le-moi, et je… je serai très, très reconnaissant. Promis !"
 
+msgid "Im Item-Raum steht ein Item mehr zur Auswahl. Nehmen darfst du nur eins."
+msgstr "La salle d'objets propose un objet de plus au choix. Tu ne peux en prendre qu'un."
+
 msgid "Im Moor trägt der Endboss einen Irrlicht-Opal. Hübsch. Sehr hübsch. Bring ihn mir, ich … verwahre ihn. Ganz legal!"
 msgstr "Dans le marais, le boss final porte une opale follette. Jolie. Très jolie. Apporte-la-moi, je… la garde. Tout à fait légal !"
 
@@ -2501,6 +2606,9 @@ msgstr "Maintenant, direction la Gueule de Braise, partenaire. Au moins il y fai
 
 msgid "Kalt! Kalt! Aber schön. Wie meine Preise."
 msgstr "Froid ! Froid ! Mais beau. Comme mes prix."
+
+msgid "Kalte Füße? Versteh ich. Ich geh da ja auch nie runter."
+msgstr "La trouille ? Je comprends. Moi non plus, je ne descends jamais."
 
 msgid "Kamille"
 msgstr "Camomille"
@@ -2652,8 +2760,14 @@ msgstr "Pierre de comète"
 msgid "Kompassnadel"
 msgstr "Aiguille de boussole"
 
+msgid "Konter"
+msgstr "Contre-attaque"
+
 msgid "Kopf"
 msgstr "Tête"
+
+msgid "Kopfgeld"
+msgstr "Prime"
 
 msgid "Kostet: %s"
 msgstr "Coût : %s"
@@ -2844,6 +2958,9 @@ msgstr "Plume légère"
 msgid "Leichte Sohlen, schnelle Schritte."
 msgstr "Semelles légères, pas rapides."
 
+msgid "Leichtes Gepäck"
+msgstr "Bagage léger"
+
 msgid "Leichtfuß"
 msgstr "Pied léger"
 
@@ -2864,6 +2981,9 @@ msgstr "Gauche"
 
 msgid "Linksklick: schießen. Probier es!"
 msgstr "Clic gauche : tirer. Essaie !"
+
+msgid "Lohn: %d Gold"
+msgstr "Paie : %d or"
 
 msgid "Länge"
 msgstr "Longueur"
@@ -3102,6 +3222,9 @@ msgstr "Ne pas lécher."
 msgid "Nicht angebaut"
 msgstr "Non attachés"
 
+msgid "Nicht geklappt? Macht nichts. Der nächste Zettel hängt schon."
+msgstr "Raté ? Pas grave. Le prochain billet est déjà affiché."
+
 msgid "Nicht nach unten schauen. Nach oben auch nicht."
 msgstr "Ne regarde pas en bas. En haut non plus."
 
@@ -3177,6 +3300,9 @@ msgstr "Ogre"
 msgid "Oh! Ein Rucksack! Feinstes Leder, fast ohne Löcher. Ehrlich!"
 msgstr "Oh ! Un sac à dos ! Cuir de premier choix, presque sans trous. Parole !"
 
+msgid "Ohne Kratzer"
+msgstr "Sans une égratignure"
+
 msgid "Onyx"
 msgstr "Onyx"
 
@@ -3239,6 +3365,9 @@ msgstr "Regarde, je te montre une fois. Gratuit ! La démonstration, je veux dir
 
 msgid "Pause"
 msgstr "Pause"
+
+msgid "Pause beim Ausweichen"
+msgstr "Pause entre les esquives"
 
 msgid "Pause zwischen Schüssen"
 msgstr "Délai entre les tirs"
@@ -3558,6 +3687,9 @@ msgstr "Saphir"
 msgid "Saphirjuwel"
 msgstr "Joyau de saphir"
 
+msgid "Schade um den Auftrag, Partner. Der Einsatz? Der hat's jetzt gut bei mir."
+msgstr "Dommage pour le contrat, partenaire. La mise ? Elle est très bien chez moi maintenant."
+
 msgid "Schaden"
 msgstr "Dégâts"
 
@@ -3626,6 +3758,9 @@ msgstr "Dégâts : %s"
 
 msgid "Schaffe %d Ebenen nacheinander ohne Treffer"
 msgstr "Termine %d étages d'affilée sans être touché"
+
+msgid "Schaffe eine ganze Ebene ohne einen Treffer."
+msgstr "Termine un étage entier sans te faire toucher."
 
 msgid "Schaffe einen Dungeon, dann öffnet sich der nächste."
 msgstr "Termine un donjon et le suivant s'ouvre."
@@ -3948,6 +4083,9 @@ msgstr "Il a laissé tomber quelque chose. Marche dessus pour le ramasser."
 msgid "Siegerring"
 msgstr "Anneau du vainqueur"
 
+msgid "Siehst du die Zettel, Partner? Kleine Arbeit, kleiner Obolus, und wetten darfst du auch. Ganz legal!"
+msgstr "Tu vois ces billets, partenaire ? Petit travail, petite obole, et tu peux même parier. Tout à fait légal !"
+
 msgid "Siehst du? Mehr Platz für Beute! Und mehr Beute heißt mehr Ankauf. Für mi… äh, für uns!"
 msgstr "Tu vois ? Plus de place pour le butin ! Et plus de butin, ça veut dire plus de rachats. Pour m… euh, pour nous !"
 
@@ -4034,6 +4172,9 @@ msgstr "Un truc magique. Aucune idée, je suis un escr… euh, un vendeur !"
 
 msgid "So kalt, dass die Finger kleben bleiben."
 msgstr "Si froid que les doigts y collent."
+
+msgid "So viel Gold aus der Dose wettest du auf dich. Verpatzt du den Auftrag, ist es weg."
+msgstr "Tu paries sur toi cette somme d'or de la boîte. Si tu rates le contrat, elle est perdue."
 
 msgid "So viele Rucksäcke kannst du anbauen. Mehr mit dem Skill Rucksack-Platz (höchstens 3)."
 msgstr "Voilà combien de sacs tu peux attacher. Plus avec la compétence Emplacement de sac (3 au maximum)."
@@ -4275,6 +4416,9 @@ msgstr "Bâton de tempête"
 msgid "Stärketrank"
 msgstr "Potion de force"
 
+msgid "Such dir eins aus. Nur eins!"
+msgstr "Choisis-en un. Un seul !"
+
 msgid "Suchende Bumerangs finden immer ein Ziel"
 msgstr "Les boomerangs chercheurs trouvent toujours une cible"
 
@@ -4356,6 +4500,9 @@ msgstr "Jour %d · %d or"
 msgid "Tag drei. Die Ratten haben mein Brot. Und meine Stiefel."
 msgstr "Jour trois. Les rats ont mon pain. Et mes bottes."
 
+msgid "Tanzstunde"
+msgstr "Leçon de danse"
+
 msgid "Taste …"
 msgstr "Touche …"
 
@@ -4416,6 +4563,9 @@ msgstr "Salle de test · P : menu admin"
 msgid "Testraum · P: zurück"
 msgstr "Salle de test · P : retour"
 
+msgid "Tief hinunter"
+msgstr "Tout en bas"
+
 msgid "Tiefes Moor"
 msgstr "Marais profond"
 
@@ -4470,6 +4620,9 @@ msgstr "Bois %d potions"
 msgid "Trinke einen Trank"
 msgstr "Bois une potion"
 
+msgid "Trockene Kehle"
+msgstr "Gorge sèche"
+
 msgid "Trollblut"
 msgstr "Sang de troll"
 
@@ -4502,6 +4655,9 @@ msgstr "Contour"
 
 msgid "Umriss-Dicke"
 msgstr "Épaisseur du contour"
+
+msgid "Umschalt (Shift): ausweichen. Dabei trifft dich kurz nichts!"
+msgstr "Maj (Shift) : esquiver. Rien ne te touche pendant un instant !"
 
 msgid "Unaufhaltsam"
 msgstr "Inarrêtable"
@@ -4713,11 +4869,20 @@ msgstr "Jeter"
 msgid "Wegwerfen …"
 msgstr "Jeter …"
 
+msgid "Weiche %d-mal im letzten Moment aus."
+msgstr "Esquive %d fois au dernier moment."
+
+msgid "Weichst du im letzten Moment aus, machst du 2,5 Sekunden lang 25 % mehr Schaden."
+msgstr "Si tu esquives au dernier moment, tu infliges 25 % de dégâts en plus pendant 2,5 secondes."
+
 msgid "Weitblick"
 msgstr "Vue perçante"
 
 msgid "Weiter"
 msgstr "Reprendre"
+
+msgid "Weiter Schritt"
+msgstr "Grand pas"
 
 msgid "Weiter zum Frostgipfel! Zieh dich warm an. Ich hab da zufällig Mäntel."
 msgstr "En route pour le Pic du Givre ! Couvre-toi bien. J'ai justement des manteaux."
@@ -4731,11 +4896,20 @@ msgstr "Longue portée"
 msgid "Weiße Flügel"
 msgstr "Ailes blanches"
 
+msgid "Weiße Weste"
+msgstr "Sans tache"
+
 msgid "Welle %d/%d"
 msgstr "Vague %d/%d"
 
 msgid "Weltenstab"
 msgstr "Bâton des mondes"
+
+msgid "Wendig"
+msgstr "Agile"
+
+msgid "Wendigkeit"
+msgstr "Agilité"
 
 msgid "Wenn du das lesen kannst, ist deine Nase noch dran."
 msgstr "Si tu peux lire ceci, ton nez est encore là."
@@ -4977,6 +5151,9 @@ msgstr "Boîte à amadou"
 msgid "Zurück? Na gut. Kein Aufschlag. Diesmal. Ehrlich!"
 msgstr "Tu le reprends ? Bon. Sans supplément. Cette fois. Promis !"
 
+msgid "Zurückgeben"
+msgstr "Rendre"
+
 msgid "Zurückkaufen"
 msgstr "Racheter"
 
@@ -5031,6 +5208,9 @@ msgstr "Deux cœurs bleus, plus longtemps à l'abri après un coup"
 msgid "Zwei blaue Herzen; geht eins verloren, trifft es alle Gegner"
 msgstr "Deux cœurs bleus ; en perdre un frappe tous les ennemis"
 
+msgid "Zweite Wahl"
+msgstr "Second choix"
+
 msgid "Zwillingshandschuhe"
 msgstr "Gants jumeaux"
 
@@ -5045,6 +5225,9 @@ msgstr "Allume %d bombes"
 
 msgid "Zünde eine Bombe"
 msgstr "Allume une bombe"
+
+msgid "alle %s s"
+msgstr "toutes les %s s"
 
 msgid "auch sicherer Platz"
 msgstr "emplacement sûr aussi"
@@ -5073,6 +5256,9 @@ msgstr "une pierre du plafond"
 msgid "eine Falle"
 msgstr "un piège"
 
+msgid "geschafft"
+msgstr "réussi"
+
 msgid "hält %d Runs"
 msgstr "dure %d parties"
 
@@ -5087,6 +5273,9 @@ msgstr "ou clic droit pour offrir du butin"
 
 msgid "oder Leertaste"
 msgstr "ou appuyez sur Espace"
+
+msgid "verpatzt"
+msgstr "raté"
 
 msgid "Öffne %d Kisten"
 msgstr "Ouvre %d coffres"
