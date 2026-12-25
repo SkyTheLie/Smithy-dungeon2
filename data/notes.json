@@ -1,0 +1,31 @@
+{
+	"_info": "Die Zettel in den Dungeons (Egons Geheimnis, docs/figuren/EGONS_GEHEIMNIS.md). Je Dungeon der Reihe nach: Ist ein Raum leer, liegt dort manchmal der nächste Zettel, den der Spieler noch nicht hat. chance = Wahrscheinlichkeit je Ebene, per_run = höchstens so viele in einem Run. Ein gelesener Zettel bleibt für immer (Laden, Knopf Zettel). notes: id (nie ändern, steht im Spielstand), dungeon, by = berta (früherer Partner) oder egon (Seite aus seinem Geschäftsbuch, anderes Papier), text (Deutsch = Übersetzungs-Schlüssel). papers: Überschrift und Farbe je Schreiber. egon: seine Ausrede, einmal im Laden, sobald alle Zettel eines Dungeons gefunden sind. sound = Rascheln am Boden alle sound_every Sekunden.",
+	"chance": 0.4,
+	"per_run": 1,
+	"icon": "res://assets/ui/kit/icon_notes.png",
+	"sound": "note_rustle",
+	"sound_every": 3.0,
+	"papers": {
+		"berta": {"title": "Ein zerknitterter Zettel", "color": [0.84, 0.75, 0.57]},
+		"egon": {"title": "Seite aus einem Geschäftsbuch", "color": [0.79, 0.79, 0.68]}
+	},
+	"notes": [
+		{"id": "glut_1", "dungeon": "glut", "by": "berta", "text": "Erster Tag bei Egon. Er nennt mich Partner und hat mir einen Kupfer-Zauberstab geschenkt. Netter Kerl! – B."},
+		{"id": "glut_2", "dungeon": "glut", "by": "egon", "text": "Partner Nr. 23: ein Kupfer-Zauberstab, geschenkt. Es ist immer derselbe. Er kommt ja jedes Mal zurück. – E."},
+		{"id": "moor_1", "dungeon": "moor", "by": "berta", "text": "Auf Egons Tisch lag heute Gundolfs Helm. Es steht Gundolf drin. Egon sagt, das ist die Marke. – B."},
+		{"id": "moor_2", "dungeon": "moor", "by": "egon", "text": "Wer stirbt, lässt alles fallen. Mein Kollege sammelt es ein, ich verkaufe es dem Nächsten. Ware ohne Einkaufspreis! – E."},
+		{"id": "wiese_1", "dungeon": "wiese", "by": "berta", "text": "Ich habe die ganze Nacht neben meiner Dose gewacht. Keine einzige Ratte. Nur Egon, mit einem Sack. – B."},
+		{"id": "wiese_2", "dungeon": "wiese", "by": "egon", "text": "Fünf Steine, fünf Schlösser, eine Schatzkammer ganz unten im Loch. Da gehe ich nie runter. Wozu gibt es Partner? – E."},
+		{"id": "frost_1", "dungeon": "frost", "by": "berta", "text": "Er will den Schatz mit mir teilen, halb und halb. Ich habe gefragt, wer oben das Seil hält. Er hat sehr lange gelacht. – B."},
+		{"id": "frost_2", "dungeon": "frost", "by": "egon", "text": "Der Partner schließt unten auf, ich ziehe das Gold hoch. Dann reißt leider das Seil. Merken: Schere kaufen! – E."},
+		{"id": "vulkan_1", "dungeon": "vulkan", "by": "berta", "text": "Ich habe ihm seine Steine geklaut und jeden dahin zurückgebracht, wo er herkam. An den Nächsten: Halt dein Seil selbst fest! – B."},
+		{"id": "vulkan_2", "dungeon": "vulkan", "by": "egon", "text": "Nr. 23 ist weg, meine Steine auch. Den Drachen selbst versucht, Stiefel verbrannt. Ich brauche einen Neuen. Einen mit Augen. – E."}
+	],
+	"egon": {
+		"glut": "Ein Geschäftsbuch? Nie gesehen! Und Nr. 23 ist … meine Schuhgröße. Ehrlich!",
+		"moor": "Gundolf? Das ist eine Marke, Partner! Sehr beliebt. Bei … früheren Kunden.",
+		"wiese": "Nachts an deiner Dose? Das war eine Inventur, Partner. Mit Sack. Ganz legal!",
+		"frost": "Die Schere? Die ist für die Preise, Partner. Ich schneide doch ständig Preise!",
+		"vulkan": "Du liest zu viel, Partner, das ist schlecht fürs Geschäft. Ich würde dich doch nie am Seil … hängen lassen. Ehrlich!"
+	}
+}

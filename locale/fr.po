@@ -261,6 +261,9 @@ msgstr "Cendre"
 msgid "Audio"
 msgstr "Audio"
 
+msgid "Auf Egons Tisch lag heute Gundolfs Helm. Es steht Gundolf drin. Egon sagt, das ist die Marke. – B."
+msgstr "Aujourd'hui, le casque de Gundolf était sur la table d'Egon. Il y a écrit Gundolf dedans. Egon dit que c'est la marque. – B."
+
 msgid "Auf der Wiese bewacht der Endboss einen Kristall. Er summt, sagt man. Bring ihn mir. Ich brauch was zum Summen. Ehrlich!"
 msgstr "Sur la prairie, le boss final garde un cristal. Il bourdonne, paraît-il. Apporte-le-moi. Il me faut un truc qui bourdonne. Promis !"
 
@@ -594,6 +597,9 @@ msgstr "Il y a un trou sous ma boutique, partenaire. J'y ai jeté une pierre ava
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "Il n'y a aucun butin que je pourrais t'acheter, partenaire. Hélas, hélas."
 
+msgid "Da liegt ein Zettel."
+msgstr "Il y a un billet par terre."
+
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "Ça ne rentre pas là, partenaire. Fais d'abord de la place."
 
@@ -789,6 +795,9 @@ msgstr "Le corps est trop coriace. Tranche-lui les têtes !"
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "L'opale ! Elle brille ! Presque autant que mon avenir."
 
+msgid "Der Partner schließt unten auf, ich ziehe das Gold hoch. Dann reißt leider das Seil. Merken: Schere kaufen! – E."
+msgstr "Le partenaire ouvre en bas, je remonte l'or. Ensuite, hélas, la corde casse. À noter : acheter des ciseaux ! – E."
+
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "Le rubis est à moi ! … Était."
 
@@ -860,6 +869,9 @@ msgstr "Les ennemis portent trois fois plus d'or."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "Ici, les moustiques ne piquent que les honnêtes gens. Tu vois ? Moi, ils me laissent tran… *clac* …tranquille."
+
+msgid "Die Schere? Die ist für die Preise, Partner. Ich schneide doch ständig Preise!"
+msgstr "Les ciseaux ? C'est pour les prix, partenaire. Je coupe toujours dans les prix !"
 
 msgid "Die Sumpfhydra in der Räderkluft besiegt."
 msgstr "Vaincu l'hydre des marais dans le Gouffre des rouages."
@@ -1013,6 +1025,9 @@ msgstr "Tu peux esquiver une fois de plus d'affilée."
 
 msgid "Du kannst schneller wieder ausweichen."
 msgstr "Tu peux esquiver de nouveau plus vite."
+
+msgid "Du liest zu viel, Partner, das ist schlecht fürs Geschäft. Ich würde dich doch nie am Seil … hängen lassen. Ehrlich!"
+msgstr "Tu lis trop, partenaire, c'est mauvais pour les affaires. Jamais je ne te laisserais pendre… à une corde. Honnêtement !"
 
 msgid "Du läufst schneller"
 msgstr "Tu cours plus vite"
@@ -1233,6 +1248,9 @@ msgstr "Une étincelle qui refuse de s'éteindre."
 msgid "Ein Geistervogel trägt dich: du fliegst, Glück +1"
 msgstr "Un oiseau fantôme te porte : tu voles, chance +1"
 
+msgid "Ein Geschäftsbuch? Nie gesehen! Und Nr. 23 ist … meine Schuhgröße. Ehrlich!"
+msgstr "Un livre de comptes ? Jamais vu ! Et le n° 23, c'est… ma pointure. Honnêtement !"
+
 msgid "Ein Glutpakt hat sich geöffnet"
 msgstr "Un pacte de braise s'est ouvert"
 
@@ -1398,6 +1416,9 @@ msgstr "Un emplacement sûr de plus dans le sac."
 msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
 msgstr "Un cœur de bouclier blanc pour la partie. Sent le fer et un peu le courage."
 
+msgid "Ein zerknitterter Zettel"
+msgstr "Un billet froissé"
+
 msgid "Ein zweiter Trank-Platz an der Figur."
 msgstr "Un deuxième emplacement de potion sur le héros."
 
@@ -1548,6 +1569,9 @@ msgstr "Épique"
 msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
 msgstr "Il est enragé ! Esquive jusqu'à ce qu'il fonce dans le mur !"
 
+msgid "Er will den Schatz mit mir teilen, halb und halb. Ich habe gefragt, wer oben das Seil hält. Er hat sehr lange gelacht. – B."
+msgstr "Il veut partager le trésor avec moi, moitié-moitié. J'ai demandé qui tient la corde en haut. Il a ri très longtemps. – B."
+
 msgid "Erdkoloss"
 msgstr "Colosse de terre"
 
@@ -1616,6 +1640,9 @@ msgstr "Premiers trophées"
 
 msgid "Erster Boss"
 msgstr "Premier boss"
+
+msgid "Erster Tag bei Egon. Er nennt mich Partner und hat mir einen Kupfer-Zauberstab geschenkt. Netter Kerl! – B."
+msgstr "Premier jour chez Egon. Il m'appelle partenaire et m'a offert une baguette en cuivre. Un type bien ! – B."
 
 msgid "Erstglut"
 msgstr "Braise première"
@@ -1841,6 +1868,9 @@ msgstr "Cinq pièces, trois bombes, trois clés"
 
 msgid "Fünf Schlüssel"
 msgstr "Cinq clés"
+
+msgid "Fünf Steine, fünf Schlösser, eine Schatzkammer ganz unten im Loch. Da gehe ich nie runter. Wozu gibt es Partner? – E."
+msgstr "Cinq pierres, cinq serrures, une salle au trésor tout au fond du trou. Moi, je n'y descends jamais. À quoi servent les partenaires ? – E."
 
 msgid "Fünf geheime Räume gefunden."
 msgstr "Trouvé cinq salles secrètes."
@@ -2316,6 +2346,9 @@ msgstr "Vert"
 msgid "Grün wie das Moor, nur teurer."
 msgstr "Vert comme le marais, mais plus cher."
 
+msgid "Gundolf? Das ist eine Marke, Partner! Sehr beliebt. Bei … früheren Kunden."
+msgstr "Gundolf ? C'est une marque, partenaire ! Très appréciée. Par… d'anciens clients."
+
 msgid "Gut gemacht! Jetzt ab in den Dungeon."
 msgstr "Bien joué ! Maintenant, au donjon."
 
@@ -2525,6 +2558,12 @@ msgstr "Tu entends ? Il bourdonne ! L'argent… euh, la chance bourdonne aussi."
 
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "Je suis l'escr… euh, le marchand. Je vends… …de l'équipement ! Oui, voilà. Je vends de l'équipement."
+
+msgid "Ich habe die ganze Nacht neben meiner Dose gewacht. Keine einzige Ratte. Nur Egon, mit einem Sack. – B."
+msgstr "J'ai veillé toute la nuit à côté de ma boîte. Pas un seul rat. Seulement Egon, avec un sac. – B."
+
+msgid "Ich habe ihm seine Steine geklaut und jeden dahin zurückgebracht, wo er herkam. An den Nächsten: Halt dein Seil selbst fest! – B."
+msgstr "Je lui ai volé ses pierres et j'ai rapporté chacune là d'où elle venait. Au suivant : tiens ta corde toi-même ! – B."
 
 msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
 msgstr "J'aime ton or, partenaire, vraiment, beaucoup ! Mais ta réserve est pleine : fais de la place d'abord, achète ensuite."
@@ -2771,6 +2810,9 @@ msgstr "Clic : trier (T) · Clic droit : changer le tri · Alt+clic sur un objet
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Clic : trier (T) · Clic droit : changer le tri · Ctrl+clic sur un objet : verrouiller"
+
+msgid "Klick: weiter · Im Laden kannst du ihn jederzeit nachlesen."
+msgstr "Clic : continuer · Tu peux le relire à la boutique quand tu veux."
 
 msgid "Klick: zu Egon · %s: direkt wieder rein"
 msgstr "Clic : chez Egon · %s : y retourner directement"
@@ -3246,6 +3288,9 @@ msgstr "Recharger"
 msgid "Nacht"
 msgstr "Nuit"
 
+msgid "Nachts an deiner Dose? Das war eine Inventur, Partner. Mit Sack. Ganz legal!"
+msgstr "La nuit, près de ta boîte ? C'était un inventaire, partenaire. Avec un sac. Tout à fait légal !"
+
 msgid "Nachtschatten"
 msgstr "Morelle"
 
@@ -3320,6 +3365,9 @@ msgstr "Pas encore découvert"
 
 msgid "Noch nicht erreicht"
 msgstr "Pas encore obtenu"
+
+msgid "Nr. 23 ist weg, meine Steine auch. Den Drachen selbst versucht, Stiefel verbrannt. Ich brauche einen Neuen. Einen mit Augen. – E."
+msgstr "La n° 23 est partie, mes pierres aussi. J'ai tenté le dragon moi-même, bottes brûlées. Il m'en faut un nouveau. Un avec des yeux. – E."
 
 msgid "Nur Punkt"
 msgstr "Point seul"
@@ -3410,6 +3458,9 @@ msgstr "Lingot de palladium"
 
 msgid "Palladiumklinge"
 msgstr "Lame de palladium"
+
+msgid "Partner Nr. 23: ein Kupfer-Zauberstab, geschenkt. Es ist immer derselbe. Er kommt ja jedes Mal zurück. – E."
+msgstr "Partenaire n° 23 : une baguette en cuivre, offerte. C'est toujours la même. Elle revient à chaque fois. – E."
 
 msgid "Partner! Du lebst! Und ist das… ist das mein Rubin?!"
 msgstr "Partenaire ! Tu es vivant ! Et c'est… c'est mon rubis ?!"
@@ -4094,6 +4145,9 @@ msgstr "Depuis ta dernière visite : %d or"
 
 msgid "Seite %d von %d"
 msgstr "Page %d sur %d"
+
+msgid "Seite aus einem Geschäftsbuch"
+msgstr "Page d'un livre de comptes"
 
 msgid "Seitenverhältnis"
 msgstr "Format d'image"
@@ -5004,6 +5058,9 @@ msgstr "Qui tient la corde quand Egon dort ?"
 msgid "Wer lässt es fallen"
 msgstr "Qui le lâche"
 
+msgid "Wer stirbt, lässt alles fallen. Mein Kollege sammelt es ein, ich verkaufe es dem Nächsten. Ware ohne Einkaufspreis! – E."
+msgstr "Qui meurt laisse tout tomber. Mon collègue ramasse, et je le vends au suivant. De la marchandise gratuite ! – E."
+
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "Un tir qui tue continue avec le reste"
 
@@ -5174,6 +5231,9 @@ msgstr "Détruis %d rochers"
 
 msgid "Zerstöre einen Stein"
 msgstr "Détruis un rocher"
+
+msgid "Zettel"
+msgstr "Billets"
 
 msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
 msgstr "Glisse de l'or dans l'inventaire pour l'emporter dans le donjon (Maj : choisir la quantité)."

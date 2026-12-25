@@ -261,6 +261,9 @@ msgstr "Ash"
 msgid "Audio"
 msgstr "Audio"
 
+msgid "Auf Egons Tisch lag heute Gundolfs Helm. Es steht Gundolf drin. Egon sagt, das ist die Marke. – B."
+msgstr "Gundolf's helmet was on Egon's table today. It says Gundolf inside. Egon says that's the brand. – B."
+
 msgid "Auf der Wiese bewacht der Endboss einen Kristall. Er summt, sagt man. Bring ihn mir. Ich brauch was zum Summen. Ehrlich!"
 msgstr "On the meadow the final boss guards a crystal. It hums, they say. Bring it to me. I need something to hum. Honest!"
 
@@ -594,6 +597,9 @@ msgstr "There's a hole under my shop, partner. I threw a stone in the day before
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "There's no loot I could buy from you, partner. Sadly, sadly."
 
+msgid "Da liegt ein Zettel."
+msgstr "There's a note on the floor."
+
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "That won't fit there, partner. Make room first."
 
@@ -789,6 +795,9 @@ msgstr "The body is too tough. Cut off her heads!"
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "The opal! It glows! Almost as bright as my future."
 
+msgid "Der Partner schließt unten auf, ich ziehe das Gold hoch. Dann reißt leider das Seil. Merken: Schere kaufen! – E."
+msgstr "The partner unlocks it down there, I pull up the gold. Then, sadly, the rope snaps. Note: buy scissors! – E."
+
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "The ruby is mine! … Was."
 
@@ -860,6 +869,9 @@ msgstr "Enemies carry three times as much gold."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "The mosquitoes here only bite honest folk. See? They leave me in pea… *slap* …peace."
+
+msgid "Die Schere? Die ist für die Preise, Partner. Ich schneide doch ständig Preise!"
+msgstr "The scissors? They're for the prices, partner. I'm always cutting prices!"
 
 msgid "Die Sumpfhydra in der Räderkluft besiegt."
 msgstr "Defeated the swamp hydra in the Gear Chasm."
@@ -1013,6 +1025,9 @@ msgstr "You can dodge one more time in a row."
 
 msgid "Du kannst schneller wieder ausweichen."
 msgstr "You can dodge again sooner."
+
+msgid "Du liest zu viel, Partner, das ist schlecht fürs Geschäft. Ich würde dich doch nie am Seil … hängen lassen. Ehrlich!"
+msgstr "You read too much, partner, it's bad for business. I'd never leave you hanging … on a rope. Honest!"
 
 msgid "Du läufst schneller"
 msgstr "You run faster"
@@ -1233,6 +1248,9 @@ msgstr "A spark that won't go out."
 msgid "Ein Geistervogel trägt dich: du fliegst, Glück +1"
 msgstr "A ghost bird carries you: you fly, luck +1"
 
+msgid "Ein Geschäftsbuch? Nie gesehen! Und Nr. 23 ist … meine Schuhgröße. Ehrlich!"
+msgstr "An account book? Never seen it! And no. 23 is … my shoe size. Honest!"
+
 msgid "Ein Glutpakt hat sich geöffnet"
 msgstr "An ember pact has opened"
 
@@ -1398,6 +1416,9 @@ msgstr "One more safe slot in the backpack."
 msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
 msgstr "A white shield heart for the run. Smells of iron and a little of courage."
 
+msgid "Ein zerknitterter Zettel"
+msgstr "A crumpled note"
+
 msgid "Ein zweiter Trank-Platz an der Figur."
 msgstr "A second potion slot on the hero."
 
@@ -1548,6 +1569,9 @@ msgstr "Epic"
 msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
 msgstr "He is raging! Dodge until he runs into the wall!"
 
+msgid "Er will den Schatz mit mir teilen, halb und halb. Ich habe gefragt, wer oben das Seil hält. Er hat sehr lange gelacht. – B."
+msgstr "He wants to share the treasure with me, half and half. I asked who holds the rope up there. He laughed for a very long time. – B."
+
 msgid "Erdkoloss"
 msgstr "Earth Colossus"
 
@@ -1616,6 +1640,9 @@ msgstr "First Trophies"
 
 msgid "Erster Boss"
 msgstr "First Boss"
+
+msgid "Erster Tag bei Egon. Er nennt mich Partner und hat mir einen Kupfer-Zauberstab geschenkt. Netter Kerl! – B."
+msgstr "First day with Egon. He calls me partner and gave me a copper wand as a gift. Nice guy! – B."
 
 msgid "Erstglut"
 msgstr "First Ember"
@@ -1841,6 +1868,9 @@ msgstr "Five coins, three bombs, three keys"
 
 msgid "Fünf Schlüssel"
 msgstr "Five keys"
+
+msgid "Fünf Steine, fünf Schlösser, eine Schatzkammer ganz unten im Loch. Da gehe ich nie runter. Wozu gibt es Partner? – E."
+msgstr "Five stones, five locks, one treasure vault at the very bottom of the hole. I'm never going down there. What are partners for? – E."
 
 msgid "Fünf geheime Räume gefunden."
 msgstr "Found five secret rooms."
@@ -2316,6 +2346,9 @@ msgstr "Green"
 msgid "Grün wie das Moor, nur teurer."
 msgstr "Green as the bog, only pricier."
 
+msgid "Gundolf? Das ist eine Marke, Partner! Sehr beliebt. Bei … früheren Kunden."
+msgstr "Gundolf? That's a brand, partner! Very popular. With … former customers."
+
 msgid "Gut gemacht! Jetzt ab in den Dungeon."
 msgstr "Well done! Now into the dungeon."
 
@@ -2525,6 +2558,12 @@ msgstr "Hear that? It hums! The money… er, the luck hums along."
 
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "I'm the swind… er, the gear-seller. I sell… …equipment! Yes, exactly. I sell equipment."
+
+msgid "Ich habe die ganze Nacht neben meiner Dose gewacht. Keine einzige Ratte. Nur Egon, mit einem Sack. – B."
+msgstr "I kept watch by my money box all night. Not a single rat. Only Egon, with a sack. – B."
+
+msgid "Ich habe ihm seine Steine geklaut und jeden dahin zurückgebracht, wo er herkam. An den Nächsten: Halt dein Seil selbst fest! – B."
+msgstr "I stole his stones and took each one back to where it came from. To the next one: hold your own rope! – B."
 
 msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
 msgstr "I like your gold, partner, really, a lot! But your stash is full: make room first, then buy."
@@ -2771,6 +2810,9 @@ msgstr "Click: sort (T) · Right click: change sorting · Alt+click a piece: loc
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Click: sort (T) · Right click: change sorting · Ctrl+click a piece: lock it"
+
+msgid "Klick: weiter · Im Laden kannst du ihn jederzeit nachlesen."
+msgstr "Click: continue · You can read it again in the shop at any time."
 
 msgid "Klick: zu Egon · %s: direkt wieder rein"
 msgstr "Click: to Egon · %s: straight back in"
@@ -3246,6 +3288,9 @@ msgstr "Reload"
 msgid "Nacht"
 msgstr "Night"
 
+msgid "Nachts an deiner Dose? Das war eine Inventur, Partner. Mit Sack. Ganz legal!"
+msgstr "At your money box at night? That was stocktaking, partner. With a sack. Perfectly legal!"
+
 msgid "Nachtschatten"
 msgstr "Nightshade"
 
@@ -3320,6 +3365,9 @@ msgstr "Not discovered yet"
 
 msgid "Noch nicht erreicht"
 msgstr "Not achieved yet"
+
+msgid "Nr. 23 ist weg, meine Steine auch. Den Drachen selbst versucht, Stiefel verbrannt. Ich brauche einen Neuen. Einen mit Augen. – E."
+msgstr "No. 23 is gone, and so are my stones. Tried the dragon myself, burned my boots. I need a new one. One with eyes. – E."
 
 msgid "Nur Punkt"
 msgstr "Dot only"
@@ -3410,6 +3458,9 @@ msgstr "Palladium Bar"
 
 msgid "Palladiumklinge"
 msgstr "Palladium Blade"
+
+msgid "Partner Nr. 23: ein Kupfer-Zauberstab, geschenkt. Es ist immer derselbe. Er kommt ja jedes Mal zurück. – E."
+msgstr "Partner no. 23: one copper wand, a gift. It's always the same one. It comes back every time, after all. – E."
 
 msgid "Partner! Du lebst! Und ist das… ist das mein Rubin?!"
 msgstr "Partner! You're alive! And is that… is that my ruby?!"
@@ -4094,6 +4145,9 @@ msgstr "Since your last visit: %d gold"
 
 msgid "Seite %d von %d"
 msgstr "Page %d of %d"
+
+msgid "Seite aus einem Geschäftsbuch"
+msgstr "Page from an account book"
 
 msgid "Seitenverhältnis"
 msgstr "Aspect ratio"
@@ -5004,6 +5058,9 @@ msgstr "Who holds the rope when Egon is asleep?"
 msgid "Wer lässt es fallen"
 msgstr "Who drops it"
 
+msgid "Wer stirbt, lässt alles fallen. Mein Kollege sammelt es ein, ich verkaufe es dem Nächsten. Ware ohne Einkaufspreis! – E."
+msgstr "Whoever dies drops everything. My colleague picks it up, I sell it to the next one. Goods at no cost! – E."
+
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "A killing shot flies on with what is left"
 
@@ -5174,6 +5231,9 @@ msgstr "Destroy %d rocks"
 
 msgid "Zerstöre einen Stein"
 msgstr "Destroy a rock"
+
+msgid "Zettel"
+msgstr "Notes"
 
 msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
 msgstr "Drag gold into your inventory to take it into the dungeon (Shift: choose amount)."

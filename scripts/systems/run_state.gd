@@ -94,6 +94,8 @@ var mantle_ready: bool = true
 var guided: bool = false
 ## false after the test room was used: then nothing of this run counts for the Lexikon/unlocks.
 var record_progress: bool = true
+## Notes found in this run (SecretNotes, at most notes.json per_run).
+var notes_found: int = 0
 ## What hit the player last ("trap", "bomb", "lava", "rock", "enemy:<id>"): Run counts deaths by
 ## it, the end screen and Egon name it.
 var last_hit_cause: String = ""

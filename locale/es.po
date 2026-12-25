@@ -261,6 +261,9 @@ msgstr "Ceniza"
 msgid "Audio"
 msgstr "Audio"
 
+msgid "Auf Egons Tisch lag heute Gundolfs Helm. Es steht Gundolf drin. Egon sagt, das ist die Marke. – B."
+msgstr "Hoy estaba el casco de Gundolf en la mesa de Egon. Dentro pone Gundolf. Egon dice que es la marca. – B."
+
 msgid "Auf der Wiese bewacht der Endboss einen Kristall. Er summt, sagt man. Bring ihn mir. Ich brauch was zum Summen. Ehrlich!"
 msgstr "En la pradera el jefe final guarda un cristal. Dicen que zumba. Tráemelo. Necesito algo que zumbe. ¡En serio!"
 
@@ -594,6 +597,9 @@ msgstr "Hay un agujero debajo de mi tienda, socio. Anteayer tiré una piedra y t
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "No hay botín que pueda comprarte, socio. Qué pena, qué pena."
 
+msgid "Da liegt ein Zettel."
+msgstr "Hay una nota en el suelo."
+
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "Eso no cabe ahí, socio. Haz sitio primero."
 
@@ -789,6 +795,9 @@ msgstr "El cuerpo es demasiado duro. ¡Córtale las cabezas!"
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "¡El ópalo! ¡Brilla! Casi tanto como mi futuro."
 
+msgid "Der Partner schließt unten auf, ich ziehe das Gold hoch. Dann reißt leider das Seil. Merken: Schere kaufen! – E."
+msgstr "El socio abre abajo, yo subo el oro. Luego, por desgracia, se rompe la cuerda. Nota: ¡comprar tijeras! – E."
+
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "¡El rubí es mío! … Era."
 
@@ -860,6 +869,9 @@ msgstr "Los enemigos llevan el triple de oro."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "Aquí los mosquitos solo pican a los honrados. ¿Ves? A mí me dejan en pa… *plaf* …paz."
+
+msgid "Die Schere? Die ist für die Preise, Partner. Ich schneide doch ständig Preise!"
+msgstr "¿Las tijeras? Son para los precios, socio. ¡Siempre estoy recortando precios!"
 
 msgid "Die Sumpfhydra in der Räderkluft besiegt."
 msgstr "Derrotaste a la hidra del pantano en el Abismo de Engranajes."
@@ -1013,6 +1025,9 @@ msgstr "Puedes esquivar una vez más seguida."
 
 msgid "Du kannst schneller wieder ausweichen."
 msgstr "Puedes volver a esquivar antes."
+
+msgid "Du liest zu viel, Partner, das ist schlecht fürs Geschäft. Ich würde dich doch nie am Seil … hängen lassen. Ehrlich!"
+msgstr "Lees demasiado, socio, y eso es malo para el negocio. Yo nunca te dejaría colgado… de una cuerda. ¡De verdad!"
 
 msgid "Du läufst schneller"
 msgstr "Corres más rápido"
@@ -1233,6 +1248,9 @@ msgstr "Una chispa que no quiere apagarse."
 msgid "Ein Geistervogel trägt dich: du fliegst, Glück +1"
 msgstr "Un pájaro fantasma te lleva: vuelas, suerte +1"
 
+msgid "Ein Geschäftsbuch? Nie gesehen! Und Nr. 23 ist … meine Schuhgröße. Ehrlich!"
+msgstr "¿Un libro de cuentas? ¡Nunca lo he visto! Y el n.º 23 es… mi talla de zapato. ¡De verdad!"
+
 msgid "Ein Glutpakt hat sich geöffnet"
 msgstr "Se ha abierto un pacto de brasa"
 
@@ -1398,6 +1416,9 @@ msgstr "Un espacio seguro más en la mochila."
 msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
 msgstr "Un corazón de escudo blanco para la partida. Huele a hierro y un poco a valor."
 
+msgid "Ein zerknitterter Zettel"
+msgstr "Una nota arrugada"
+
 msgid "Ein zweiter Trank-Platz an der Figur."
 msgstr "Una segunda ranura de poción en el héroe."
 
@@ -1548,6 +1569,9 @@ msgstr "Épico"
 msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
 msgstr "¡Está furioso! ¡Esquiva hasta que choque contra la pared!"
 
+msgid "Er will den Schatz mit mir teilen, halb und halb. Ich habe gefragt, wer oben das Seil hält. Er hat sehr lange gelacht. – B."
+msgstr "Quiere repartir el tesoro conmigo, mitad y mitad. Le pregunté quién sujeta la cuerda arriba. Se rio durante mucho rato. – B."
+
 msgid "Erdkoloss"
 msgstr "Coloso de tierra"
 
@@ -1616,6 +1640,9 @@ msgstr "Primeros trofeos"
 
 msgid "Erster Boss"
 msgstr "Primer jefe"
+
+msgid "Erster Tag bei Egon. Er nennt mich Partner und hat mir einen Kupfer-Zauberstab geschenkt. Netter Kerl! – B."
+msgstr "Primer día con Egon. Me llama socia y me ha regalado una varita de cobre. ¡Qué majo! – B."
 
 msgid "Erstglut"
 msgstr "Brasa primera"
@@ -1841,6 +1868,9 @@ msgstr "Cinco monedas, tres bombas, tres llaves"
 
 msgid "Fünf Schlüssel"
 msgstr "Cinco llaves"
+
+msgid "Fünf Steine, fünf Schlösser, eine Schatzkammer ganz unten im Loch. Da gehe ich nie runter. Wozu gibt es Partner? – E."
+msgstr "Cinco piedras, cinco cerraduras, una cámara del tesoro en el fondo del agujero. Yo ahí no bajo nunca. ¿Para qué están los socios? – E."
 
 msgid "Fünf geheime Räume gefunden."
 msgstr "Encontraste cinco salas secretas."
@@ -2316,6 +2346,9 @@ msgstr "Verde"
 msgid "Grün wie das Moor, nur teurer."
 msgstr "Verde como el pantano, pero más caro."
 
+msgid "Gundolf? Das ist eine Marke, Partner! Sehr beliebt. Bei … früheren Kunden."
+msgstr "¿Gundolf? ¡Es una marca, socio! Muy popular. Entre… antiguos clientes."
+
 msgid "Gut gemacht! Jetzt ab in den Dungeon."
 msgstr "¡Bien hecho! Ahora, a la mazmorra."
 
@@ -2525,6 +2558,12 @@ msgstr "¿Lo oyes? ¡Zumba! El dinero… eh, la suerte zumba también."
 
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "Soy el estaf… eh, el vendedor. Vendo… …¡equipo! Sí, eso. Vendo equipo."
+
+msgid "Ich habe die ganze Nacht neben meiner Dose gewacht. Keine einzige Ratte. Nur Egon, mit einem Sack. – B."
+msgstr "Pasé toda la noche vigilando mi lata. Ni una sola rata. Solo Egon, con un saco. – B."
+
+msgid "Ich habe ihm seine Steine geklaut und jeden dahin zurückgebracht, wo er herkam. An den Nächsten: Halt dein Seil selbst fest! – B."
+msgstr "Le robé sus piedras y devolví cada una a su sitio. Para el siguiente: ¡sujeta tú tu propia cuerda! – B."
 
 msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
 msgstr "¡Me gusta tu oro, socio, de verdad, mucho! Pero tu almacén está lleno: primero haz sitio, luego compra."
@@ -2771,6 +2810,9 @@ msgstr "Clic: ordenar (T) · Clic derecho: cambiar orden · Alt+clic en una piez
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Clic: ordenar (T) · Clic derecho: cambiar orden · Ctrl+clic en una pieza: bloquear"
+
+msgid "Klick: weiter · Im Laden kannst du ihn jederzeit nachlesen."
+msgstr "Clic: continuar · Puedes releerla en la tienda cuando quieras."
 
 msgid "Klick: zu Egon · %s: direkt wieder rein"
 msgstr "Clic: a Egon · %s: volver a entrar directamente"
@@ -3246,6 +3288,9 @@ msgstr "Recargar"
 msgid "Nacht"
 msgstr "Noche"
 
+msgid "Nachts an deiner Dose? Das war eine Inventur, Partner. Mit Sack. Ganz legal!"
+msgstr "¿De noche junto a tu lata? Era un inventario, socio. Con saco. ¡Totalmente legal!"
+
 msgid "Nachtschatten"
 msgstr "Belladona"
 
@@ -3320,6 +3365,9 @@ msgstr "Aún no descubierto"
 
 msgid "Noch nicht erreicht"
 msgstr "Aún no conseguido"
+
+msgid "Nr. 23 ist weg, meine Steine auch. Den Drachen selbst versucht, Stiefel verbrannt. Ich brauche einen Neuen. Einen mit Augen. – E."
+msgstr "La n.º 23 se ha ido, y mis piedras también. Probé yo mismo con el dragón: botas quemadas. Necesito a alguien nuevo. Con ojos. – E."
 
 msgid "Nur Punkt"
 msgstr "Solo punto"
@@ -3410,6 +3458,9 @@ msgstr "Lingote de paladio"
 
 msgid "Palladiumklinge"
 msgstr "Hoja de paladio"
+
+msgid "Partner Nr. 23: ein Kupfer-Zauberstab, geschenkt. Es ist immer derselbe. Er kommt ja jedes Mal zurück. – E."
+msgstr "Socio n.º 23: una varita de cobre, regalada. Siempre es la misma. Total, siempre vuelve. – E."
 
 msgid "Partner! Du lebst! Und ist das… ist das mein Rubin?!"
 msgstr "¡Socio! ¡Estás vivo! ¿Y eso es… es mi rubí?"
@@ -4094,6 +4145,9 @@ msgstr "Desde tu última visita: %d de oro"
 
 msgid "Seite %d von %d"
 msgstr "Página %d de %d"
+
+msgid "Seite aus einem Geschäftsbuch"
+msgstr "Página de un libro de cuentas"
 
 msgid "Seitenverhältnis"
 msgstr "Relación de aspecto"
@@ -5004,6 +5058,9 @@ msgstr "¿Quién sujeta la cuerda cuando Egon duerme?"
 msgid "Wer lässt es fallen"
 msgstr "Quién lo suelta"
 
+msgid "Wer stirbt, lässt alles fallen. Mein Kollege sammelt es ein, ich verkaufe es dem Nächsten. Ware ohne Einkaufspreis! – E."
+msgstr "Quien muere lo suelta todo. Mi colega lo recoge y yo se lo vendo al siguiente. ¡Mercancía a coste cero! – E."
+
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "El disparo que mata sigue con lo que queda"
 
@@ -5174,6 +5231,9 @@ msgstr "Destruye %d rocas"
 
 msgid "Zerstöre einen Stein"
 msgstr "Destruye una roca"
+
+msgid "Zettel"
+msgstr "Notas"
 
 msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
 msgstr "Arrastra oro al inventario para llevarlo a la mazmorra (Shift: elegir cantidad)."

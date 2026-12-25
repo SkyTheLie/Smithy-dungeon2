@@ -133,6 +133,8 @@ var _quests_button: Button
 ## "Aufträge": the daily contracts (ContractWindow, Contracts).
 var _contract_window: ContractWindow
 var _contracts_button: Button
+var _notes_window: NotesWindow
+var _notes_button: Button
 ## "Erfolge" (bottom right, left of Quests): the achievements page (AchievementsWindow).
 var _achievements_button: Button
 var _achievements: AchievementsWindow
@@ -242,6 +244,8 @@ func _ready() -> void:
 		_bark("depth_new")
 		MetaState.write_value("depth_told", true)
 		MetaState.save_game()
+	elif not SecretNotes.excuse_due().is_empty():
+		_dialog.bark(SecretNotes.take_excuse(SecretNotes.excuse_due()))
 	elif MetaState.take_depth_news():
 		_bark("depth_record")
 	elif not MetaState.last_death_cause().is_empty():
@@ -382,14 +386,17 @@ func _build() -> void:
 	_contracts_button.pressed.connect(_open_contracts)
 	_achievements_button = _bar_button("AchievementsButton", "res://assets/ui/kit/icon_achievements.png", Language.translate("Erfolge"))
 	_achievements_button.pressed.connect(_open_achievements)
+	# Only once a note was found in a dungeon (SecretNotes).
+	_notes_button = _bar_button("NotesButton", String(SecretNotes.rules().get("icon", "")), Language.translate("Zettel"))
+	_notes_button.pressed.connect(_open_notes)
 	# Key help along the bottom (settings: "Tastenhilfe anzeigen").
 	_key_help = _label(Language.translate("Rechtsklick: Menü · Strg+Rechtsklick: verkaufen · Strg+Klick: ins Lager / ins Inventar · R: drehen · T: sortieren"), 11, Color(0.75, 0.7, 0.65))
 	_key_help.name = "KeyHelp"
 	_key_help.add_theme_constant_override("outline_size", 0)
 	_key_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# Left of the icon buttons, under the stash.
-	_key_help.position = Vector2(62, BUTTON_Y + 6)
-	_key_help.size = Vector2(388, 10)
+	_key_help.position = Vector2(30, BUTTON_Y + 6)
+	_key_help.size = Vector2(_bar_left - 34, 10)
 	# Some languages need more room than there is beside the icon buttons: smaller then.
 	var help_font: Font = _key_help.get_theme_default_font()
 	if help_font and help_font.get_string_size(_key_help.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x > _key_help.size.x:
@@ -427,6 +434,9 @@ func _build() -> void:
 		_refresh()
 		_bark("contract_back"))
 	windows.add_child(_contract_window)
+	_notes_window = NotesWindow.new()
+	_notes_window.hide()
+	windows.add_child(_notes_window)
 	_achievements = AchievementsWindow.new()
 	windows.add_child(_achievements)
 	# Right click on a piece: its menu, and the window of "Untersuchen".
@@ -1509,6 +1519,8 @@ func _refresh_buy_back() -> void:
 func _refresh_quest_place() -> void:
 	# A contract could still be taken today: "!".
 	_contracts_button.visible = Contracts.unlocked()
+	_notes_button.visible = SecretNotes.found_count() > 0
+	set_badge(_notes_button, "!" if SecretNotes.has_unseen() else "")
 	set_badge(_contracts_button, "!" if Contracts.unlocked() and Contracts.active().is_empty() else "")
 	var open: Array[String] = Quests.open_quests()
 	var stone: String = String(Quests.data(open[0]).get("item", "")) if not open.is_empty() else ""
@@ -1558,7 +1570,7 @@ func _update_quest_popup() -> void:
 	if _quest_title == null or not _quest_title.is_visible_in_tree():
 		return
 	var mouse: Vector2 = _frame.get_global_mouse_position()
-	var window_open: bool = _board.visible or _skill_window.visible or _quest_window.visible or _contract_window.visible
+	var window_open: bool = _board.visible or _skill_window.visible or _quest_window.visible or _contract_window.visible or _notes_window.visible
 	var show_it: bool = not window_open and (_quest_title.get_global_rect().grow(2).has_point(mouse) 			or (_quest_popup.visible and _quest_popup.get_global_rect().grow(2).has_point(mouse)))
 	if show_it == _quest_popup.visible:
 		return
@@ -1582,6 +1594,7 @@ func _open_quests() -> void:
 	_board.hide()
 	_skill_window.hide()
 	_contract_window.hide()
+	_notes_window.hide()
 	_quest_window.open()
 
 
@@ -1592,7 +1605,25 @@ func _open_contracts() -> void:
 	_board.hide()
 	_skill_window.hide()
 	_quest_window.hide()
+	_notes_window.hide()
 	_contract_window.open()
+
+
+## The notes found in the dungeons, to read again.
+func _open_notes() -> void:
+	if _locked:
+		return
+	_board.hide()
+	_skill_window.hide()
+	_quest_window.hide()
+	_contract_window.hide()
+	AudioManager.play_sound("note_rustle")
+	_notes_window.open()
+	set_badge(_notes_button, "")
+
+
+func get_notes_window() -> NotesWindow:
+	return _notes_window
 
 
 func get_contract_window() -> ContractWindow:
@@ -2151,6 +2182,7 @@ func _open_achievements() -> void:
 	_skill_window.hide()
 	_quest_window.hide()
 	_contract_window.hide()
+	_notes_window.hide()
 	_achievements.open()
 
 
@@ -2160,6 +2192,7 @@ func _open_skills() -> void:
 	_board.hide()
 	_quest_window.hide()
 	_contract_window.hide()
+	_notes_window.hide()
 	_skill_window.open()
 
 
@@ -2169,6 +2202,7 @@ func _open_board() -> void:
 	_skill_window.hide()
 	_quest_window.hide()
 	_contract_window.hide()
+	_notes_window.hide()
 	_board.open()
 
 

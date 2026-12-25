@@ -52,6 +52,8 @@ signal trapdoor_entered(final: bool)
 signal rope_grabbed
 ## The player read an escape scroll from the bag (use_from_bag): RunScene takes them out.
 signal escape_read
+## A note was picked up (SecretNotes): the run scene opens it to read.
+signal note_found(id: String)
 ## The player took hold of an escape rope from the bag (use_from_bag "rope"): RunScene climbs out.
 signal escape_rope_grabbed
 ## The player stepped onto the way out in the start room.
@@ -221,6 +223,7 @@ func build(run_state: RunState, the_player: Player, index: int) -> void:
 	_place_leader()
 	_place_mystery()
 	_place_bomb_room()
+	_place_note()
 	if guide:
 		for door: Door in doors_of(FloorLayout.START):
 			door.set_closed(true)
@@ -520,6 +523,29 @@ func _place_bomb_room() -> void:
 	rng.seed = hash([run.seed_value, floor_index, "bomb_room"])
 	if rng.randf() >= float(rules.get("chance", 0.0)):
 		return
+	var room: DungeonRoom = _random_fight_room(rng)
+	if room:
+		room.bomb_room = true
+
+
+## Sometimes a note of Egon's secret lies in one normal room once it is cleared (SecretNotes: the
+## next one of this dungeon the player does not have). In the endless dungeon: of the place the
+## floor looks like. Own random numbers.
+func _place_note() -> void:
+	if guide:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run.seed_value, floor_index, "note"])
+	var note: String = SecretNotes.roll(String(run.depth.get("from", Content.dungeon_id())), run.notes_found, rng)
+	if note.is_empty():
+		return
+	var room: DungeonRoom = _random_fight_room(rng)
+	if room:
+		room.note_id = note
+
+
+## A normal room with enemies, not the tutorial's practice room (null = there is none).
+func _random_fight_room(rng: RandomNumberGenerator) -> DungeonRoom:
 	var options: Array[Vector2i] = []
 	for cell: Vector2i in layout.rooms:
 		if layout.get_type(cell) != FloorLayout.NORMAL or cell == guide_cell:
@@ -529,9 +555,9 @@ func _place_bomb_room() -> void:
 			continue
 		options.append(cell)
 	if options.is_empty():
-		return
+		return null
 	options.sort()
-	(rooms[options[rng.randi() % options.size()]] as DungeonRoom).bomb_room = true
+	return rooms[options[rng.randi() % options.size()]]
 
 
 ## Makes `room` a Mysterium-Raum of `kind` (mystery_rooms.json types).
@@ -1291,6 +1317,8 @@ func _clear_room(room: DungeonRoom) -> void:
 	if room.bomb_room:
 		room.bomb_room = false
 		drop_pickup(room, room.position + Vector3(0.8, 0, 0.8), "bomb")
+	if not room.note_id.is_empty():
+		_drop_note(room)
 	var drops: Dictionary = Content.floors_extra("room_drops")
 	if room_drops_left(room) > 0 and _rng.randf() < float(drops.get("chance", 0.4)) + run.stats.luck * _luck_drop():
 		drop_pickup(room, room.position, roll_drop())
@@ -1512,6 +1540,19 @@ func drop_pickup(room: DungeonRoom, at: Vector3, kind: String) -> void:
 	room.add_child(pickup)
 	pickup.global_position = Vector3(at.x, 0, at.z)
 	room.loot.append(pickup)
+
+
+## The note of a cleared room falls to the floor and rustles until it is picked up.
+func _drop_note(room: DungeonRoom) -> void:
+	var pickup := Pickup.new()
+	pickup.setup_note(room.note_id, run, player)
+	pickup.spread_rect = _spread_rect(room)
+	pickup.note_taken.connect(note_found.emit)
+	room.note_id = ""
+	room.add_child(pickup)
+	pickup.global_position = room.position + Vector3(-0.8, 0, 0.8)
+	room.loot.append(pickup)
+	message.emit("Da liegt ein Zettel.")
 
 
 ## Where pickups of `room` may slide apart (Pickup._spread): inside its walls; in the Räderkluft

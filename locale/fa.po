@@ -261,6 +261,9 @@ msgstr "خاکستر"
 msgid "Audio"
 msgstr "صدا"
 
+msgid "Auf Egons Tisch lag heute Gundolfs Helm. Es steht Gundolf drin. Egon sagt, das ist die Marke. – B."
+msgstr "امروز کلاه‌خود گوندولف روی میز اگون بود. داخلش نوشته گوندولف. اگون می‌گوید این مارکش است. – ب."
+
 msgid "Auf der Wiese bewacht der Endboss einen Kristall. Er summt, sagt man. Bring ihn mir. Ich brauch was zum Summen. Ehrlich!"
 msgstr "در چمنزار، غول آخر از یک کریستال نگهبانی می‌کند. می‌گویند وزوز می‌کند. برایم بیاورش. یک چیز وزوزی لازم دارم. راست می‌گویم!"
 
@@ -594,6 +597,9 @@ msgstr "زیر مغازه‌ام یک چاله هست، شریک. پریروز �
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "غنیمتی نیست که بتوانم از تو بخرم، رفیق. حیف، حیف."
 
+msgid "Da liegt ein Zettel."
+msgstr "یک یادداشت روی زمین افتاده."
+
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "آنجا جا نمی‌شود، رفیق. اول جا باز کن."
 
@@ -789,6 +795,9 @@ msgstr "بدنش خیلی سفت است. سرهایش را بزن!"
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "عقیق! می‌درخشد! تقریباً به روشنی آینده‌ام."
 
+msgid "Der Partner schließt unten auf, ich ziehe das Gold hoch. Dann reißt leider das Seil. Merken: Schere kaufen! – E."
+msgstr "شریک آن پایین قفل را باز می‌کند، من طلا را بالا می‌کشم. بعد متأسفانه طناب پاره می‌شود. یادم باشد: قیچی بخرم! – ا."
+
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "یاقوت مال من است! … بود."
 
@@ -860,6 +869,9 @@ msgstr "دشمن‌ها سه برابر طلا دارند."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "پشه‌های اینجا فقط آدم‌های درستکار را نیش می‌زنند. دیدی؟ مرا به حال… *شَپ* …خودم می‌گذارند."
+
+msgid "Die Schere? Die ist für die Preise, Partner. Ich schneide doch ständig Preise!"
+msgstr "قیچی؟ برای قیمت‌هاست، شریک. من که مدام قیمت‌ها را می‌بُرم!"
 
 msgid "Die Sumpfhydra in der Räderkluft besiegt."
 msgstr "هیدرای مرداب را در دره‌ی چرخ‌دنده‌ها شکست دادی."
@@ -1013,6 +1025,9 @@ msgstr "می‌توانی یک بار بیشتر پشت سر هم جاخالی �
 
 msgid "Du kannst schneller wieder ausweichen."
 msgstr "زودتر می‌توانی دوباره جاخالی بدهی."
+
+msgid "Du liest zu viel, Partner, das ist schlecht fürs Geschäft. Ich würde dich doch nie am Seil … hängen lassen. Ehrlich!"
+msgstr "زیادی می‌خوانی، شریک، برای کاسبی خوب نیست. من که هیچ‌وقت تو را از طناب … آویزان نمی‌گذارم. راست می‌گویم!"
 
 msgid "Du läufst schneller"
 msgstr "سریع‌تر می‌دوی"
@@ -1233,6 +1248,9 @@ msgstr "جرقه‌ای که نمی‌خواهد خاموش شود."
 msgid "Ein Geistervogel trägt dich: du fliegst, Glück +1"
 msgstr "پرنده‌ای شبح‌وار تو را می‌برد: پرواز می‌کنی، شانس +۱"
 
+msgid "Ein Geschäftsbuch? Nie gesehen! Und Nr. 23 ist … meine Schuhgröße. Ehrlich!"
+msgstr "دفتر حساب؟ هرگز ندیده‌ام! شماره ۲۳ هم … سایز کفشم است. راست می‌گویم!"
+
 msgid "Ein Glutpakt hat sich geöffnet"
 msgstr "یک پیمان اخگر باز شد"
 
@@ -1398,6 +1416,9 @@ msgstr "یک خانه‌ی امن بیشتر در کوله."
 msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
 msgstr "یک قلب سپر سفید برای این دور. بوی آهن و کمی شجاعت می‌دهد."
 
+msgid "Ein zerknitterter Zettel"
+msgstr "یک یادداشت مچاله"
+
 msgid "Ein zweiter Trank-Platz an der Figur."
 msgstr "یک جای معجون دوم روی قهرمان."
 
@@ -1548,6 +1569,9 @@ msgstr "حماسی"
 msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
 msgstr "خشمگین است! جاخالی بده تا به دیوار بخورد!"
 
+msgid "Er will den Schatz mit mir teilen, halb und halb. Ich habe gefragt, wer oben das Seil hält. Er hat sehr lange gelacht. – B."
+msgstr "می‌خواهد گنج را با من نصف کند، نصف نصف. پرسیدم بالا چه کسی طناب را نگه می‌دارد. خیلی طولانی خندید. – ب."
+
 msgid "Erdkoloss"
 msgstr "غول خاکی"
 
@@ -1616,6 +1640,9 @@ msgstr "اولین جام‌ها"
 
 msgid "Erster Boss"
 msgstr "اولین رئیس"
+
+msgid "Erster Tag bei Egon. Er nennt mich Partner und hat mir einen Kupfer-Zauberstab geschenkt. Netter Kerl! – B."
+msgstr "روز اول پیش اگون. به من می‌گوید شریک و یک عصای مسی هدیه داد. چه آدم خوبی! – ب."
 
 msgid "Erstglut"
 msgstr "نخستین اخگر"
@@ -1841,6 +1868,9 @@ msgstr "پنج سکه، سه بمب، سه کلید"
 
 msgid "Fünf Schlüssel"
 msgstr "پنج کلید"
+
+msgid "Fünf Steine, fünf Schlösser, eine Schatzkammer ganz unten im Loch. Da gehe ich nie runter. Wozu gibt es Partner? – E."
+msgstr "پنج سنگ، پنج قفل، یک گنج‌خانه ته ته سوراخ. من هرگز آن پایین نمی‌روم. پس شریک به چه درد می‌خورد؟ – ا."
 
 msgid "Fünf geheime Räume gefunden."
 msgstr "پنج اتاق مخفی پیدا کردی."
@@ -2316,6 +2346,9 @@ msgstr "سبز"
 msgid "Grün wie das Moor, nur teurer."
 msgstr "سبز مثل مرداب، فقط گران‌تر."
 
+msgid "Gundolf? Das ist eine Marke, Partner! Sehr beliebt. Bei … früheren Kunden."
+msgstr "گوندولف؟ یک مارک است، شریک! خیلی محبوب. بین … مشتری‌های سابق."
+
 msgid "Gut gemacht! Jetzt ab in den Dungeon."
 msgstr "آفرین! حالا برو داخل سیاه‌چال."
 
@@ -2525,6 +2558,12 @@ msgstr "می‌شنوی؟ وزوز می‌کند! پول… اِ، بخت هم �
 
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "من کلاه‌بر… اِه، فروشنده‌ام. من… …تجهیزات می‌فروشم! آره، دقیقاً. تجهیزات می‌فروشم."
+
+msgid "Ich habe die ganze Nacht neben meiner Dose gewacht. Keine einzige Ratte. Nur Egon, mit einem Sack. – B."
+msgstr "تمام شب کنار قوطی‌ام بیدار ماندم. حتی یک موش هم نبود. فقط اگون، با یک کیسه. – ب."
+
+msgid "Ich habe ihm seine Steine geklaut und jeden dahin zurückgebracht, wo er herkam. An den Nächsten: Halt dein Seil selbst fest! – B."
+msgstr "سنگ‌هایش را دزدیدم و هر کدام را برگرداندم به جایی که از آن آمده بود. به نفر بعدی: طنابت را خودت نگه دار! – ب."
 
 msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
 msgstr "طلایت را دوست دارم، رفیق، واقعاً، خیلی! ولی انبارت پر است: اول جا باز کن، بعد بخر."
@@ -2771,6 +2810,9 @@ msgstr "کلیک: مرتب‌سازی (T) · کلیک راست: تغییر تر�
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "کلیک: مرتب‌سازی (T) · کلیک راست: تغییر ترتیب · Ctrl+کلیک روی یک تکه: قفل"
+
+msgid "Klick: weiter · Im Laden kannst du ihn jederzeit nachlesen."
+msgstr "کلیک: ادامه · هر وقت بخواهی می‌توانی در مغازه دوباره بخوانی."
 
 msgid "Klick: zu Egon · %s: direkt wieder rein"
 msgstr "کلیک: پیش اگون · %s: مستقیم دوباره داخل"
@@ -3246,6 +3288,9 @@ msgstr "پر کردن خشاب"
 msgid "Nacht"
 msgstr "شب"
 
+msgid "Nachts an deiner Dose? Das war eine Inventur, Partner. Mit Sack. Ganz legal!"
+msgstr "شب کنار قوطی‌ات؟ انبارگردانی بود، شریک. با کیسه. کاملاً قانونی!"
+
 msgid "Nachtschatten"
 msgstr "تاجریزی"
 
@@ -3320,6 +3365,9 @@ msgstr "هنوز کشف نشده"
 
 msgid "Noch nicht erreicht"
 msgstr "هنوز به دست نیامده"
+
+msgid "Nr. 23 ist weg, meine Steine auch. Den Drachen selbst versucht, Stiefel verbrannt. Ich brauche einen Neuen. Einen mit Augen. – E."
+msgstr "شماره ۲۳ رفته، سنگ‌هایم هم همین‌طور. خودم سراغ اژدها رفتم، چکمه‌هایم سوخت. یک نفر جدید لازم دارم. یکی که چشم داشته باشد. – ا."
 
 msgid "Nur Punkt"
 msgstr "فقط نقطه"
@@ -3410,6 +3458,9 @@ msgstr "شمش پالادیوم"
 
 msgid "Palladiumklinge"
 msgstr "تیغ پالادیوم"
+
+msgid "Partner Nr. 23: ein Kupfer-Zauberstab, geschenkt. Es ist immer derselbe. Er kommt ja jedes Mal zurück. – E."
+msgstr "شریک شماره ۲۳: یک عصای مسی، هدیه. همیشه همان یکی است. آخر هر بار برمی‌گردد. – ا."
 
 msgid "Partner! Du lebst! Und ist das… ist das mein Rubin?!"
 msgstr "رفیق! زنده‌ای! و این… این یاقوت من است؟!"
@@ -4094,6 +4145,9 @@ msgstr "از آخرین سر زدنت: %d طلا"
 
 msgid "Seite %d von %d"
 msgstr "صفحه %d از %d"
+
+msgid "Seite aus einem Geschäftsbuch"
+msgstr "برگی از یک دفتر حساب"
 
 msgid "Seitenverhältnis"
 msgstr "نسبت تصویر"
@@ -5004,6 +5058,9 @@ msgstr "وقتی اگون خواب است، چه کسی طناب را نگه م�
 msgid "Wer lässt es fallen"
 msgstr "چه کسی می‌اندازد"
 
+msgid "Wer stirbt, lässt alles fallen. Mein Kollege sammelt es ein, ich verkaufe es dem Nächsten. Ware ohne Einkaufspreis! – E."
+msgstr "هر که بمیرد همه چیزش می‌افتد. همکارم جمعش می‌کند، من به نفر بعدی می‌فروشم. جنس بدون قیمت خرید! – ا."
+
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "تیری که بکشد با باقیمانده ادامه می‌دهد"
 
@@ -5174,6 +5231,9 @@ msgstr "%d سنگ را نابود کن"
 
 msgid "Zerstöre einen Stein"
 msgstr "یک سنگ را نابود کن"
+
+msgid "Zettel"
+msgstr "یادداشت‌ها"
 
 msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
 msgstr "طلا را به کوله بکش تا به سیاهچال ببری (Shift: انتخاب مقدار)."

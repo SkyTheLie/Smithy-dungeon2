@@ -9,13 +9,17 @@ extends Node3D
 
 ## Walked over loot while the bag is full (once per approach).
 signal bag_full
+## A note was picked up (SecretNotes): the run scene opens it to read.
+signal note_taken(id: String)
 
 const KINDS: Dictionary[String, String] = {
 	"heart": "res://assets/sprites/items/arena_heart.png",
 	"bomb": "res://assets/sprites/items/bomb.png",
 	"key": "res://assets/sprites/items/smithy_key.png",
+	"note": "res://assets/ui/kit/icon_notes.png",
 }
 const LOOT: String = "loot"
+const NOTE: String = "note"
 const PICK_DISTANCE: float = 0.8
 ## Dropped loot can be taken again after the player was this far away.
 const LEAVE_DISTANCE: float = 1.6
@@ -33,6 +37,8 @@ var kind: String = "heart"
 ## Only for "loot": which material and how many.
 var material_id: String = ""
 var amount: int = 1
+## Only for "note": which one (data/notes.json).
+var note_id: String = ""
 var run: RunState
 var player: Node3D
 
@@ -45,7 +51,8 @@ var _warned: bool = false
 var _filtered: bool = false
 ## The filter is asked only this close to the player (metres), not for loot far away.
 const FILTER_RANGE: float = 5.0
-## Quest stones on the floor sound every few seconds (loot.json quest_sound); < 0 = silent.
+## Quest stones (loot.json quest_sound) and notes (notes.json sound) on the floor sound every few
+## seconds; < 0 = silent.
 var _hum_left: float = -1.0
 var _hum_every: float = 0.0
 var _hum_sound: String = ""
@@ -77,6 +84,12 @@ func setup_loot(id: String, count: int, run_state: RunState, the_player: Node3D,
 	_must_leave = dropped
 
 
+## A note to read (SecretNotes).
+func setup_note(id: String, run_state: RunState, the_player: Node3D) -> void:
+	setup(NOTE, run_state, the_player)
+	note_id = id
+
+
 func _ready() -> void:
 	Fx.smooth(self)
 	var texture: Texture2D = icon(kind)
@@ -97,6 +110,10 @@ func _ready() -> void:
 		_hum_every = float(hum.get("every", 0.0))
 		if not _hum_sound.is_empty() and _hum_every > 0.0:
 			_hum_left = float(hum.get("first", _hum_every))
+	elif kind == NOTE:
+		_hum_sound = String(SecretNotes.rules().get("sound", ""))
+		_hum_every = float(SecretNotes.rules().get("sound_every", 3.0))
+		_hum_left = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -206,6 +223,12 @@ func _take() -> bool:
 		"heart":
 			if not run.heal(run.heart_value()):
 				return false
+		NOTE:
+			if SecretNotes.find(note_id):
+				run.notes_found += 1
+			AudioManager.play_sound("note_rustle")
+			note_taken.emit(note_id)
+			return true
 		LOOT:
 			var left: int = run.add_coins(amount) if material_id == Bag.GOLD else run.bag.add(material_id, amount)
 			if left < amount:

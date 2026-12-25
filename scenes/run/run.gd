@@ -20,6 +20,8 @@ const DEATH_DELAY: float = 1.2
 var bag_window: BagWindow
 ## The window for new items and achievements (only while the bag is open).
 var unlock_popup: UnlockPopup
+## The paper to read when a note was picked up (SecretNotes).
+var note_reader: NoteReader
 ## The guide of the very first run (null otherwise or once it is over).
 var guide: DungeonGuide = null
 ## P (only in debug builds): the admin menu for testing (AdminMenu).
@@ -44,6 +46,12 @@ func _ready() -> void:
 	add_child(bag_window)
 	bag_window.setup(run, dungeon)
 	bag_window.closed.connect(_capture_mouse)
+	note_reader = NoteReader.new()
+	note_reader.name = "NoteReader"
+	note_reader.layer = bag_window.layer
+	add_child(note_reader)
+	note_reader.closed.connect(_capture_mouse)
+	dungeon.note_found.connect(note_reader.open)
 	# New items and achievements: their window comes while the bag is open (else only a melody).
 	var popup_layer := CanvasLayer.new()
 	popup_layer.name = "UnlockLayer"

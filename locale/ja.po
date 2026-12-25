@@ -261,6 +261,9 @@ msgstr "灰"
 msgid "Audio"
 msgstr "オーディオ"
 
+msgid "Auf Egons Tisch lag heute Gundolfs Helm. Es steht Gundolf drin. Egon sagt, das ist die Marke. – B."
+msgstr "今日、エゴンの台にグンドルフの兜があった。内側にグンドルフと書いてある。エゴンはブランド名だと言う。――B"
+
 msgid "Auf der Wiese bewacht der Endboss einen Kristall. Er summt, sagt man. Bring ihn mir. Ich brauch was zum Summen. Ehrlich!"
 msgstr "草原では最後のボスが水晶を守っている。うなるらしい。持ってきてくれ。うなる物が欲しいんだ。本当さ！"
 
@@ -594,6 +597,9 @@ msgstr "うちの店の下に穴があるんだ、相棒。おととい石を投
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "買い取れる戦利品がないな、相棒。残念、残念。"
 
+msgid "Da liegt ein Zettel."
+msgstr "床にメモが落ちている。"
+
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "そこには入らないよ、相棒。まず場所を空けて。"
 
@@ -789,6 +795,9 @@ msgstr "胴体は硬すぎる。首を落とせ！"
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "オパールだ！光ってる！俺の未来くらい明るい。"
 
+msgid "Der Partner schließt unten auf, ich ziehe das Gold hoch. Dann reißt leider das Seil. Merken: Schere kaufen! – E."
+msgstr "相棒が下で錠を開け、俺が金を引き上げる。そのあと残念ながらロープが切れる。メモ：ハサミを買うこと！――E"
+
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "ルビーは俺のものだ！……だった。"
 
@@ -860,6 +869,9 @@ msgstr "敵が3倍のゴールドを持っている。"
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "ここの蚊は正直者しか刺さないんだ。ほらな？俺は放って… *パチン* …おかれてる。"
+
+msgid "Die Schere? Die ist für die Preise, Partner. Ich schneide doch ständig Preise!"
+msgstr "ハサミ？値段用だよ、相棒。俺はいつも値段を切ってるだろ！"
 
 msgid "Die Sumpfhydra in der Räderkluft besiegt."
 msgstr "歯車の裂け目で沼のヒュドラを倒した。"
@@ -1013,6 +1025,9 @@ msgstr "続けて回避できる回数が1回増える。"
 
 msgid "Du kannst schneller wieder ausweichen."
 msgstr "次の回避が早くできるようになる。"
+
+msgid "Du liest zu viel, Partner, das ist schlecht fürs Geschäft. Ich würde dich doch nie am Seil … hängen lassen. Ehrlich!"
+msgstr "読みすぎだよ、相棒、商売の邪魔だ。君をロープに……ぶら下げたままになんてするもんか。本当だって！"
 
 msgid "Du läufst schneller"
 msgstr "移動速度アップ"
@@ -1233,6 +1248,9 @@ msgstr "消えようとしない火の粉。"
 msgid "Ein Geistervogel trägt dich: du fliegst, Glück +1"
 msgstr "幽霊の鳥が運ぶ：飛べる、運+1"
 
+msgid "Ein Geschäftsbuch? Nie gesehen! Und Nr. 23 ist … meine Schuhgröße. Ehrlich!"
+msgstr "帳簿？見たこともない！23号ってのは……俺の靴のサイズだ。本当だって！"
+
 msgid "Ein Glutpakt hat sich geöffnet"
 msgstr "残り火の契約が開いた"
 
@@ -1398,6 +1416,9 @@ msgstr "リュックの安全枠が1つ増える。"
 msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
 msgstr "冒険中の白い盾ハート。鉄と少しの勇気の匂いがする。"
 
+msgid "Ein zerknitterter Zettel"
+msgstr "しわくちゃのメモ"
+
 msgid "Ein zweiter Trank-Platz an der Figur."
 msgstr "主人公に2つ目の薬スロット。"
 
@@ -1548,6 +1569,9 @@ msgstr "エピック"
 msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
 msgstr "怒り狂っている！壁に突っ込むまでかわせ！"
 
+msgid "Er will den Schatz mit mir teilen, halb und halb. Ich habe gefragt, wer oben das Seil hält. Er hat sehr lange gelacht. – B."
+msgstr "宝は山分け、半分ずつだと言う。上で誰がロープを持つのか聞いたら、とても長いあいだ笑っていた。――B"
+
 msgid "Erdkoloss"
 msgstr "大地の巨像"
 
@@ -1616,6 +1640,9 @@ msgstr "初めてのトロフィー"
 
 msgid "Erster Boss"
 msgstr "初めてのボス"
+
+msgid "Erster Tag bei Egon. Er nennt mich Partner und hat mir einen Kupfer-Zauberstab geschenkt. Netter Kerl! – B."
+msgstr "エゴンの店、初日。相棒と呼んで、銅の杖をくれた。いい人だ！――B"
 
 msgid "Erstglut"
 msgstr "始まりの残り火"
@@ -1841,6 +1868,9 @@ msgstr "コイン5枚、爆弾3個、鍵3本"
 
 msgid "Fünf Schlüssel"
 msgstr "鍵5本"
+
+msgid "Fünf Steine, fünf Schlösser, eine Schatzkammer ganz unten im Loch. Da gehe ich nie runter. Wozu gibt es Partner? – E."
+msgstr "石が五つ、錠が五つ、穴のいちばん底に宝物庫が一つ。俺は絶対に降りない。何のための相棒だ？――E"
 
 msgid "Fünf geheime Räume gefunden."
 msgstr "隠し部屋を5つ見つけた。"
@@ -2316,6 +2346,9 @@ msgstr "緑"
 msgid "Grün wie das Moor, nur teurer."
 msgstr "沼のように緑、でもずっと高い。"
 
+msgid "Gundolf? Das ist eine Marke, Partner! Sehr beliebt. Bei … früheren Kunden."
+msgstr "グンドルフ？ブランドだよ、相棒！大人気だ。その……昔のお客にな。"
+
 msgid "Gut gemacht! Jetzt ab in den Dungeon."
 msgstr "よくやった！ さあダンジョンへ。"
 
@@ -2525,6 +2558,12 @@ msgstr "聞こえる？うなってる！金が…いや、運がうなってる
 
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "俺は詐欺… いや、商人だ。売ってるのは… …装備だ！そう、装備を売ってる。"
+
+msgid "Ich habe die ganze Nacht neben meiner Dose gewacht. Keine einzige Ratte. Nur Egon, mit einem Sack. – B."
+msgstr "一晩中、自分のカンの横で見張った。ネズミは一匹もいない。いたのは袋を持ったエゴンだけ。――B"
+
+msgid "Ich habe ihm seine Steine geklaut und jeden dahin zurückgebracht, wo er herkam. An den Nächsten: Halt dein Seil selbst fest! – B."
+msgstr "あいつの石を盗んで、全部もとの場所に返してやった。次の人へ：自分のロープは自分で持て！――B"
 
 msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
 msgstr "君の金貨は好きだよ、相棒、本当に、すごく！でも倉庫がいっぱいだ。まず場所を空けて、それから買ってくれ。"
@@ -2771,6 +2810,9 @@ msgstr "クリック：整理（T）・右クリック：並び順変更・Alt+�
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "クリック：整理（T）・右クリック：並び順変更・Ctrl+クリック：ロック"
+
+msgid "Klick: weiter · Im Laden kannst du ihn jederzeit nachlesen."
+msgstr "クリック：続ける・店でいつでも読み返せる。"
 
 msgid "Klick: zu Egon · %s: direkt wieder rein"
 msgstr "クリック: エゴンの店へ · %s: すぐにもう一度"
@@ -3246,6 +3288,9 @@ msgstr "リロード"
 msgid "Nacht"
 msgstr "夜"
 
+msgid "Nachts an deiner Dose? Das war eine Inventur, Partner. Mit Sack. Ganz legal!"
+msgstr "夜中に君のカンのそばで？棚卸しだよ、相棒。袋を持ってな。完全に合法だ！"
+
 msgid "Nachtschatten"
 msgstr "ナイトシェード"
 
@@ -3320,6 +3365,9 @@ msgstr "未発見"
 
 msgid "Noch nicht erreicht"
 msgstr "未達成"
+
+msgid "Nr. 23 ist weg, meine Steine auch. Den Drachen selbst versucht, Stiefel verbrannt. Ich brauche einen Neuen. Einen mit Augen. – E."
+msgstr "23号が消えた。俺の石もだ。自分でドラゴンに挑んで、ブーツが焦げた。新しいのが要る。目があるやつだ。――E"
 
 msgid "Nur Punkt"
 msgstr "ドットのみ"
@@ -3410,6 +3458,9 @@ msgstr "パラジウムの延べ棒"
 
 msgid "Palladiumklinge"
 msgstr "パラジウムの刃"
+
+msgid "Partner Nr. 23: ein Kupfer-Zauberstab, geschenkt. Es ist immer derselbe. Er kommt ja jedes Mal zurück. – E."
+msgstr "相棒23号：銅の杖、プレゼント。いつも同じ一本だ。毎回ちゃんと戻ってくるからな。――E"
 
 msgid "Partner! Du lebst! Und ist das… ist das mein Rubin?!"
 msgstr "相棒！生きてたか！それは…それは俺のルビーか？！"
@@ -4094,6 +4145,9 @@ msgstr "前回の来店から: %dゴールド"
 
 msgid "Seite %d von %d"
 msgstr "%d / %d ページ"
+
+msgid "Seite aus einem Geschäftsbuch"
+msgstr "帳簿の一ページ"
 
 msgid "Seitenverhältnis"
 msgstr "アスペクト比"
@@ -5004,6 +5058,9 @@ msgstr "エゴンが寝ている間、誰がロープを持ってるんだ？"
 msgid "Wer lässt es fallen"
 msgstr "落とす敵"
 
+msgid "Wer stirbt, lässt alles fallen. Mein Kollege sammelt es ein, ich verkaufe es dem Nächsten. Ware ohne Einkaufspreis! – E."
+msgstr "死んだやつは全部落とす。仲間が拾い集め、俺が次のやつに売る。仕入れ値ゼロの商品だ！――E"
+
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "倒した弾は残りの威力で飛び続ける"
 
@@ -5174,6 +5231,9 @@ msgstr "岩を%d個壊す"
 
 msgid "Zerstöre einen Stein"
 msgstr "岩を壊す"
+
+msgid "Zettel"
+msgstr "メモ"
 
 msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
 msgstr "金をインベントリにドラッグするとダンジョンに持っていける（Shift：数を選ぶ）。"

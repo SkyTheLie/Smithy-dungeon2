@@ -110,6 +110,12 @@ Liste `floors` der Reihe nach: `name`, `floor_texture` (32×32), `wall_texture` 
 - Neue Gefahr oder neuer Lohn = eine Zeile in `dangers` / `rewards` mit `text` und Wirkung (die möglichen stehen in `_dangers_info` / `_rewards_info`). Danach übersetzen.
 - Gegenden braucht man nicht einzutragen: Jede Ebene eines offenen Dungeons kann kommen.
 
+## Zettel (`data/notes.json`)
+
+- Geschichte dahinter: `docs/figuren/EGONS_GEHEIMNIS.md`. Einen Text ändern: `text` ändern, dann neu übersetzen.
+- `chance` (je Ebene), `per_run` (höchstens so viele je Run). `notes`: der Reihe nach, so werden sie auch gefunden; `id` nie ändern (steht im Spielstand), `dungeon`, `by` = `berta` oder `egon` (Papier aus `papers`).
+- `egon`: seine Ausrede je Dungeon, wenn alle Zettel dort gefunden sind.
+
 ## Egons Aufträge (`data/contracts.json`)
 
 - Allgemein: `from_day` (ab diesem Tag), `per_day` (Zettel am Tag), `gold` (Grundlohn, mal `shop_mult` des Dungeons), `stakes` (Einsätze als Vielfaches davon), `newest_chance` (so oft geht es in den neuesten offenen Dungeon).

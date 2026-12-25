@@ -261,6 +261,9 @@ msgstr "灰烬"
 msgid "Audio"
 msgstr "音频"
 
+msgid "Auf Egons Tisch lag heute Gundolfs Helm. Es steht Gundolf drin. Egon sagt, das ist die Marke. – B."
+msgstr "今天埃贡的桌上放着贡多夫的头盔。里面写着贡多夫。埃贡说那是牌子。——B"
+
 msgid "Auf der Wiese bewacht der Endboss einen Kristall. Er summt, sagt man. Bring ihn mir. Ich brauch was zum Summen. Ehrlich!"
 msgstr "草原上的最终首领守着一块水晶。听说它会嗡嗡响。拿来给我。我需要个会嗡嗡响的东西。真的！"
 
@@ -594,6 +597,9 @@ msgstr "我店底下有个洞，伙计。我前天扔了块石头进去，它现
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "没有我能收购的战利品，伙伴。可惜，可惜。"
 
+msgid "Da liegt ein Zettel."
+msgstr "地上有一张纸条。"
+
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "那儿放不下，伙计。先腾点地方。"
 
@@ -789,6 +795,9 @@ msgstr "身体太结实了。砍掉她的头！"
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "蛋白石！它在发光！差不多跟我的前途一样亮。"
 
+msgid "Der Partner schließt unten auf, ich ziehe das Gold hoch. Dann reißt leider das Seil. Merken: Schere kaufen! – E."
+msgstr "伙计在下面开锁，我把金子拉上来。然后很遗憾，绳子断了。备忘：买把剪刀！——E"
+
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "红宝石是我的！……曾经是。"
 
@@ -860,6 +869,9 @@ msgstr "敌人携带三倍的金币。"
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "这里的蚊子只叮老实人。看见没？它们从不打扰… *啪* …我。"
+
+msgid "Die Schere? Die ist für die Preise, Partner. Ich schneide doch ständig Preise!"
+msgstr "剪刀？那是剪价格用的，伙计。我一直在剪价嘛！"
 
 msgid "Die Sumpfhydra in der Räderkluft besiegt."
 msgstr "在齿轮深渊击败了沼泽九头蛇。"
@@ -1013,6 +1025,9 @@ msgstr "你可以连续多闪避一次。"
 
 msgid "Du kannst schneller wieder ausweichen."
 msgstr "你能更快地再次闪避。"
+
+msgid "Du liest zu viel, Partner, das ist schlecht fürs Geschäft. Ich würde dich doch nie am Seil … hängen lassen. Ehrlich!"
+msgstr "你读得太多了，伙计，这对生意不好。我绝不会把你晾在……绳子上的。真的！"
 
 msgid "Du läufst schneller"
 msgstr "移动更快"
@@ -1233,6 +1248,9 @@ msgstr "一粒不肯熄灭的火星。"
 msgid "Ein Geistervogel trägt dich: du fliegst, Glück +1"
 msgstr "幽灵鸟托着你：你能飞行，幸运+1"
 
+msgid "Ein Geschäftsbuch? Nie gesehen! Und Nr. 23 ist … meine Schuhgröße. Ehrlich!"
+msgstr "账本？从没见过！23号嘛……是我的鞋码。真的！"
+
 msgid "Ein Glutpakt hat sich geöffnet"
 msgstr "余烬契约已开启"
 
@@ -1398,6 +1416,9 @@ msgstr "背包多一个安全格。"
 msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
 msgstr "本次冒险获得一颗白色护盾心。闻起来有铁味，还有一点勇气。"
 
+msgid "Ein zerknitterter Zettel"
+msgstr "一张皱巴巴的纸条"
+
 msgid "Ein zweiter Trank-Platz an der Figur."
 msgstr "英雄身上的第二个药水栏位。"
 
@@ -1548,6 +1569,9 @@ msgstr "史诗"
 msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
 msgstr "他发狂了！躲开，直到他撞上墙！"
 
+msgid "Er will den Schatz mit mir teilen, halb und halb. Ich habe gefragt, wer oben das Seil hält. Er hat sehr lange gelacht. – B."
+msgstr "他想和我平分宝藏，一人一半。我问谁在上面拉着绳子。他笑了很久很久。——B"
+
 msgid "Erdkoloss"
 msgstr "大地巨像"
 
@@ -1616,6 +1640,9 @@ msgstr "第一批奖杯"
 
 msgid "Erster Boss"
 msgstr "第一个首领"
+
+msgid "Erster Tag bei Egon. Er nennt mich Partner und hat mir einen Kupfer-Zauberstab geschenkt. Netter Kerl! – B."
+msgstr "在埃贡这里的第一天。他叫我伙计，还送了我一根铜法杖。真是个好人！——B"
 
 msgid "Erstglut"
 msgstr "初始余烬"
@@ -1841,6 +1868,9 @@ msgstr "五枚硬币、三枚炸弹、三把钥匙"
 
 msgid "Fünf Schlüssel"
 msgstr "五把钥匙"
+
+msgid "Fünf Steine, fünf Schlösser, eine Schatzkammer ganz unten im Loch. Da gehe ich nie runter. Wozu gibt es Partner? – E."
+msgstr "五块石头，五把锁，洞底最深处一间宝库。我才不下去。要伙计是干什么用的？——E"
 
 msgid "Fünf geheime Räume gefunden."
 msgstr "找到了五个密室。"
@@ -2316,6 +2346,9 @@ msgstr "绿色"
 msgid "Grün wie das Moor, nur teurer."
 msgstr "像沼泽一样绿，只是更贵。"
 
+msgid "Gundolf? Das ist eine Marke, Partner! Sehr beliebt. Bei … früheren Kunden."
+msgstr "贡多夫？那是个牌子，伙计！很受欢迎。受……以前的顾客欢迎。"
+
 msgid "Gut gemacht! Jetzt ab in den Dungeon."
 msgstr "干得好！现在进入地牢吧。"
 
@@ -2525,6 +2558,12 @@ msgstr "听到了吗？它在嗡嗡响！钱……呃，好运也跟着响。"
 
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "我是骗… 呃，卖货的。我卖… …装备！对，没错。我卖装备。"
+
+msgid "Ich habe die ganze Nacht neben meiner Dose gewacht. Keine einzige Ratte. Nur Egon, mit einem Sack. – B."
+msgstr "我在自己的罐子旁守了一整夜。一只老鼠也没有。只有埃贡，拿着个麻袋。——B"
+
+msgid "Ich habe ihm seine Steine geklaut und jeden dahin zurückgebracht, wo er herkam. An den Nächsten: Halt dein Seil selbst fest! – B."
+msgstr "我偷了他的石头，把每一块都送回了原处。致下一个人：你的绳子要自己抓牢！——B"
 
 msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
 msgstr "我喜欢你的金子，伙计，真的，非常喜欢！可你的仓库满了：先腾地方，再来买。"
@@ -2771,6 +2810,9 @@ msgstr "点击：整理（T）· 右键：切换排序 · Alt+点击物品：锁
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "点击：整理（T）· 右键：切换排序 · Ctrl+点击物品：锁定"
+
+msgid "Klick: weiter · Im Laden kannst du ihn jederzeit nachlesen."
+msgstr "点击：继续 · 随时可以在店里重读。"
 
 msgid "Klick: zu Egon · %s: direkt wieder rein"
 msgstr "点击：去埃贡那里 · %s：直接再进去"
@@ -3246,6 +3288,9 @@ msgstr "换弹"
 msgid "Nacht"
 msgstr "夜晚"
 
+msgid "Nachts an deiner Dose? Das war eine Inventur, Partner. Mit Sack. Ganz legal!"
+msgstr "半夜在你罐子旁边？那是盘点，伙计。带着麻袋。完全合法！"
+
 msgid "Nachtschatten"
 msgstr "颠茄"
 
@@ -3320,6 +3365,9 @@ msgstr "尚未发现"
 
 msgid "Noch nicht erreicht"
 msgstr "尚未达成"
+
+msgid "Nr. 23 ist weg, meine Steine auch. Den Drachen selbst versucht, Stiefel verbrannt. Ich brauche einen Neuen. Einen mit Augen. – E."
+msgstr "23号跑了，我的石头也没了。自己去试了试那条龙，靴子烧了。我需要一个新的。长着眼睛的。——E"
 
 msgid "Nur Punkt"
 msgstr "仅圆点"
@@ -3410,6 +3458,9 @@ msgstr "钯锭"
 
 msgid "Palladiumklinge"
 msgstr "钯金之刃"
+
+msgid "Partner Nr. 23: ein Kupfer-Zauberstab, geschenkt. Es ist immer derselbe. Er kommt ja jedes Mal zurück. – E."
+msgstr "23号伙计：铜法杖一根，赠送。每次都是同一根。反正它每次都会回来。——E"
 
 msgid "Partner! Du lebst! Und ist das… ist das mein Rubin?!"
 msgstr "伙计！你还活着！那是……那是我的红宝石吗？！"
@@ -4094,6 +4145,9 @@ msgstr "自你上次来访：%d金币"
 
 msgid "Seite %d von %d"
 msgstr "第%d页，共%d页"
+
+msgid "Seite aus einem Geschäftsbuch"
+msgstr "账本里的一页"
 
 msgid "Seitenverhältnis"
 msgstr "宽高比"
@@ -5004,6 +5058,9 @@ msgstr "埃贡睡觉的时候，谁在抓着绳子？"
 msgid "Wer lässt es fallen"
 msgstr "谁会掉落"
 
+msgid "Wer stirbt, lässt alles fallen. Mein Kollege sammelt es ein, ich verkaufe es dem Nächsten. Ware ohne Einkaufspreis! – E."
+msgstr "谁死了，东西就全掉下来。我同事去捡，我卖给下一个。零成本的货！——E"
+
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "击杀后射击带着剩余伤害继续飞行"
 
@@ -5174,6 +5231,9 @@ msgstr "摧毁%d块石头"
 
 msgid "Zerstöre einen Stein"
 msgstr "摧毁一块石头"
+
+msgid "Zettel"
+msgstr "纸条"
 
 msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
 msgstr "把金币拖进背包即可带入地牢（Shift：选择数量）。"

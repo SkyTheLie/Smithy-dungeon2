@@ -9,7 +9,7 @@
 | **Name** | Egon Ehrlich. Ob er wirklich so heißt? „Steht so auf meinem Schild. Also stimmt's.“ |
 | **Rolle** | Händler am Eingang des Dungeons (sein Stand steht links neben dem Eingang, Intro-Skizze `assets/_reference/vorlagen/intro_skizze.png`). Verkauft Ausrüstung, Tränke und Relikte, kauft Beute an, dreht den Glücksspiel-Tisch. |
 | **Was er ist** | Ein freundlicher Gauner. Er betrügt den Spieler ständig, aber nie so sehr, dass der Spieler ganz verliert. Er braucht ihn ja: Der Spieler holt Sachen aus Dungeons, in die Egon selbst nie gehen würde. |
-| **Was er will** | Reich werden, ohne zu arbeiten. Insgeheim mag er den Spieler, gibt das aber nie zu. |
+| **Was er will** | Reich werden, ohne zu arbeiten. Er tut so, als möge er den Spieler. Seine Fürsorge ist Kundenpflege. |
 | **Aussehen** | Vorschlag: `assets/sprites/npcs/black_market_dealer.png` (Schwarzmarkt-Händler aus Smithy). Breites Grinsen, zu viele Ringe, ein Hebel neben dem Tisch. |
 
 ## Charakter
@@ -30,6 +30,8 @@
 - Redet von Schrott als „Sammlerstück“ und von Wucherpreisen als „Freundschaftspreis“.
 - Spricht über Geld nie direkt: „ein kleiner Obolus“, „eine Aufwandsentschädigung“.
 - Kein Fluchen, keine echten Beleidigungen; alles bleibt freundlich und harmlos.
+
+> **Seine wahre Geschichte (2026-12-25): `EGONS_GEHEIMNIS.md`.** Der Spieler ist sein Partner Nummer 24, die Ware stammt von den Partnern davor, und am Ende will er ihn um den Schatz betrügen. Er bereut nichts. Im Laden gibt er davon nichts zu, er redet sich nur heraus.
 
 ## Running Gags
 
@@ -54,6 +56,8 @@
 15. **Die Zettel (2026-12-25, `story.json` `barks` `contract*`):** Ab dem dritten Tag hängen bei Egon jeden Tag drei Aufträge. Er nennt es „kleine Arbeit, kleiner Obolus“ und nimmt Wetten an, „ganz legal“. Er setzt angeblich immer auf den Spieler, „mit deinem Gold“. Gewinnt der Spieler, ist er kurz fassungslos und tut dann, als hätte er es gewusst. Verlorene Einsätze „haben's jetzt gut“ bei ihm.
 
 16. **Das Loch (2026-12-25, `barks.depth_*`):** Unter Egons Laden ist ein Loch ohne Boden (die Endlose Tiefe). Er hat einen Stein hineingeworfen, der noch immer fällt. Das Loch ist an jedem Ort da, an den er mit seinem Laden zieht; darüber redet er nicht gern. Er hält das Seil, an dem der Spieler heimklettert. Sagt er.
+
+17. **Das Geschäftsbuch (2026-12-25, `data/notes.json`):** Egon führt heimlich Buch über seine Partner, mit Nummern. Dort schreibt er ehrlich, trocken und ohne „Ehrlich!“, weil es ja keiner liest. Findet der Spieler Seiten daraus, hat Egon für jede eine Ausrede: Nr. 23 ist seine Schuhgröße, Gundolf eine Marke, der nächtliche Besuch an der Dose eine Inventur.
 
 ## Was andere über Egon schreiben (Wand-Schriften im Dungeon)
 

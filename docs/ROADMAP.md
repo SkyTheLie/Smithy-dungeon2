@@ -13,6 +13,7 @@ Ideen dazu: `docs/IDEEN.md`. Woher die Logik kommt: `docs/SMITHY_LOGIK.md`.
 | 5 | Schmieden (Smithy-Minispiele), Zauberstab-Relikte | später |
 | 6 | Tiefe: Ausweichen, Aufträge, Auswahl im Item-Raum, mitwachsende Items | erledigt (2026-12-25), im Spiel prüfen |
 | 7 | Endlose Tiefe | erledigt (2026-12-25), im Spiel prüfen |
+| 8 | Egons Geheimnis | Zettel erledigt (2026-12-25), im Spiel prüfen; Ende (Schatzkammer, Betrug mit dem Seil) offen, braucht Bilder: `docs/figuren/EGONS_GEHEIMNIS.md` |
 | 8 | Egons Geheimnis (Geschichte in Stücken, eigenes Ende) | als Nächstes, Geschichte zuerst absprechen |
 | 9 | Klassen mit eigenem Skillbaum, Glut-Stufen je Dungeon | offen (`docs/IDEEN.md`, „Mehr Tiefe“) |
 

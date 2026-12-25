@@ -261,6 +261,9 @@ msgstr "Пепел"
 msgid "Audio"
 msgstr "Звук"
 
+msgid "Auf Egons Tisch lag heute Gundolfs Helm. Es steht Gundolf drin. Egon sagt, das ist die Marke. – B."
+msgstr "Сегодня на столе у Эгона лежал шлем Гундольфа. Внутри написано «Гундольф». Эгон говорит, это марка. – Б."
+
 msgid "Auf der Wiese bewacht der Endboss einen Kristall. Er summt, sagt man. Bring ihn mir. Ich brauch was zum Summen. Ehrlich!"
 msgstr "На лугу финальный босс стережёт кристалл. Говорят, он гудит. Принеси его мне. Мне нужно что-то гудящее. Честно!"
 
@@ -594,6 +597,9 @@ msgstr "Под моей лавкой дыра, партнёр. Позавчер�
 msgid "Da ist keine Beute, die ich dir abkaufen könnte, Partner. Leider, leider."
 msgstr "Тут нет добычи, которую я мог бы купить, партнёр. Увы, увы."
 
+msgid "Da liegt ein Zettel."
+msgstr "На полу лежит записка."
+
 msgid "Da passt das nicht hin, Partner. Mach erst Platz."
 msgstr "Туда не влезет, партнёр. Сначала освободи место."
 
@@ -789,6 +795,9 @@ msgstr "Тело слишком прочное. Сруби ей головы!"
 msgid "Der Opal! Er leuchtet! Fast so hell wie meine Zukunft."
 msgstr "Опал! Он светится! Почти как моё будущее."
 
+msgid "Der Partner schließt unten auf, ich ziehe das Gold hoch. Dann reißt leider das Seil. Merken: Schere kaufen! – E."
+msgstr "Партнёр внизу отпирает, я тяну золото наверх. Потом верёвка, увы, рвётся. Не забыть: купить ножницы! – Э."
+
 msgid "Der Rubin gehört mir! … Gehörte."
 msgstr "Рубин мой! … Был."
 
@@ -860,6 +869,9 @@ msgstr "У врагов втрое больше золота."
 
 msgid "Die Mücken hier stechen nur Ehrliche. Siehst du? Mich lassen sie in Ru… *klatsch* …Ruhe."
 msgstr "Комары тут кусают только честных. Видишь? Меня они не тро… *шлёп* …трогают."
+
+msgid "Die Schere? Die ist für die Preise, Partner. Ich schneide doch ständig Preise!"
+msgstr "Ножницы? Это для цен, партнёр. Я же постоянно режу цены!"
 
 msgid "Die Sumpfhydra in der Räderkluft besiegt."
 msgstr "Побеждена болотная гидра в Пропасти шестерён."
@@ -1013,6 +1025,9 @@ msgstr "Ты можешь увернуться ещё один раз подря
 
 msgid "Du kannst schneller wieder ausweichen."
 msgstr "Ты быстрее можешь увернуться снова."
+
+msgid "Du liest zu viel, Partner, das ist schlecht fürs Geschäft. Ich würde dich doch nie am Seil … hängen lassen. Ehrlich!"
+msgstr "Ты слишком много читаешь, партнёр, это вредит делу. Я бы никогда не бросил тебя висеть… на верёвке. Честно!"
 
 msgid "Du läufst schneller"
 msgstr "Бегаешь быстрее"
@@ -1233,6 +1248,9 @@ msgstr "Искра, которая не хочет гаснуть."
 msgid "Ein Geistervogel trägt dich: du fliegst, Glück +1"
 msgstr "Призрачная птица несёт тебя: ты летаешь, удача +1"
 
+msgid "Ein Geschäftsbuch? Nie gesehen! Und Nr. 23 ist … meine Schuhgröße. Ehrlich!"
+msgstr "Счётная книга? В глаза не видел! А № 23 – это… мой размер обуви. Честно!"
+
 msgid "Ein Glutpakt hat sich geöffnet"
 msgstr "Открылся пакт жара"
 
@@ -1398,6 +1416,9 @@ msgstr "Ещё одна надёжная ячейка в рюкзаке."
 msgid "Ein weißes Schild-Herz für den Run. Riecht nach Eisen und ein bisschen nach Mut."
 msgstr "Белое сердце-щит на забег. Пахнет железом и чуточку смелостью."
 
+msgid "Ein zerknitterter Zettel"
+msgstr "Смятая записка"
+
 msgid "Ein zweiter Trank-Platz an der Figur."
 msgstr "Второе место для зелья у героя."
 
@@ -1548,6 +1569,9 @@ msgstr "Эпический"
 msgid "Er tobt! Weich aus, bis er gegen die Wand rennt!"
 msgstr "Он в ярости! Уворачивайся, пока он не врежется в стену!"
 
+msgid "Er will den Schatz mit mir teilen, halb und halb. Ich habe gefragt, wer oben das Seil hält. Er hat sehr lange gelacht. – B."
+msgstr "Он хочет поделить со мной сокровище, пополам. Я спросила, кто наверху держит верёвку. Он очень долго смеялся. – Б."
+
 msgid "Erdkoloss"
 msgstr "Земляной колосс"
 
@@ -1616,6 +1640,9 @@ msgstr "Первые кубки"
 
 msgid "Erster Boss"
 msgstr "Первый босс"
+
+msgid "Erster Tag bei Egon. Er nennt mich Partner und hat mir einen Kupfer-Zauberstab geschenkt. Netter Kerl! – B."
+msgstr "Первый день у Эгона. Он зовёт меня партнёром и подарил медный посох. Славный малый! – Б."
 
 msgid "Erstglut"
 msgstr "Первый жар"
@@ -1841,6 +1868,9 @@ msgstr "Пять монет, три бомбы, три ключа"
 
 msgid "Fünf Schlüssel"
 msgstr "Пять ключей"
+
+msgid "Fünf Steine, fünf Schlösser, eine Schatzkammer ganz unten im Loch. Da gehe ich nie runter. Wozu gibt es Partner? – E."
+msgstr "Пять камней, пять замков, одна сокровищница на самом дне дыры. Я туда ни ногой. А партнёры на что? – Э."
 
 msgid "Fünf geheime Räume gefunden."
 msgstr "Найдено пять тайных комнат."
@@ -2316,6 +2346,9 @@ msgstr "Зелёный"
 msgid "Grün wie das Moor, nur teurer."
 msgstr "Зелёный, как болото, только дороже."
 
+msgid "Gundolf? Das ist eine Marke, Partner! Sehr beliebt. Bei … früheren Kunden."
+msgstr "Гундольф? Это марка, партнёр! Очень популярная. У… бывших клиентов."
+
 msgid "Gut gemacht! Jetzt ab in den Dungeon."
 msgstr "Отлично! Теперь — в подземелье."
 
@@ -2525,6 +2558,12 @@ msgstr "Слышишь? Гудит! Деньги… э, удача гудит в
 
 msgid "Ich bin der Gau… äh, der Mann-Verkäufer. Ich verkaufe Mann… …Ausrüstung! Ja, genau. Ich verkaufe Ausrüstung."
 msgstr "Я жул… э-э, продавец. Я продаю… …снаряжение! Да, точно. Снаряжение продаю."
+
+msgid "Ich habe die ganze Nacht neben meiner Dose gewacht. Keine einzige Ratte. Nur Egon, mit einem Sack. – B."
+msgstr "Всю ночь караулила свою банку. Ни одной крысы. Только Эгон, с мешком. – Б."
+
+msgid "Ich habe ihm seine Steine geklaut und jeden dahin zurückgebracht, wo er herkam. An den Nächsten: Halt dein Seil selbst fest! – B."
+msgstr "Я украла у него камни и вернула каждый туда, откуда он взялся. Следующему: держи свою верёвку сам! – Б."
 
 msgid "Ich mag dein Gold, Partner, wirklich, sehr! Aber dein Lager ist voll: erst Platz machen, dann kaufen."
 msgstr "Я люблю твоё золото, партнёр, правда, очень! Но твой склад полон: сначала освободи место, потом покупай."
@@ -2771,6 +2810,9 @@ msgstr "Клик: сортировать (T) · Правый клик: друг�
 
 msgid "Klick: sortieren (T) · Rechtsklick: Sortierung wechseln · Strg+Klick auf ein Teil: sperren"
 msgstr "Клик: сортировать (T) · Правый клик: другой порядок · Ctrl+клик по предмету: закрепить"
+
+msgid "Klick: weiter · Im Laden kannst du ihn jederzeit nachlesen."
+msgstr "Клик: дальше · Перечитать можно в лавке в любое время."
 
 msgid "Klick: zu Egon · %s: direkt wieder rein"
 msgstr "Клик: к Эгону · %s: сразу обратно"
@@ -3246,6 +3288,9 @@ msgstr "Перезарядка"
 msgid "Nacht"
 msgstr "Ночь"
 
+msgid "Nachts an deiner Dose? Das war eine Inventur, Partner. Mit Sack. Ganz legal!"
+msgstr "Ночью у твоей банки? Это была инвентаризация, партнёр. С мешком. Всё законно!"
+
 msgid "Nachtschatten"
 msgstr "Паслён"
 
@@ -3320,6 +3365,9 @@ msgstr "Ещё не найдено"
 
 msgid "Noch nicht erreicht"
 msgstr "Ещё не получено"
+
+msgid "Nr. 23 ist weg, meine Steine auch. Den Drachen selbst versucht, Stiefel verbrannt. Ich brauche einen Neuen. Einen mit Augen. – E."
+msgstr "№ 23 пропала, мои камни тоже. Сам попробовал сунуться к дракону, сжёг сапоги. Нужен новый. С глазами. – Э."
 
 msgid "Nur Punkt"
 msgstr "Только точка"
@@ -3410,6 +3458,9 @@ msgstr "Палладиевый слиток"
 
 msgid "Palladiumklinge"
 msgstr "Палладиевый клинок"
+
+msgid "Partner Nr. 23: ein Kupfer-Zauberstab, geschenkt. Es ist immer derselbe. Er kommt ja jedes Mal zurück. – E."
+msgstr "Партнёр № 23: медный посох, в подарок. Всегда один и тот же. Он ведь каждый раз возвращается. – Э."
 
 msgid "Partner! Du lebst! Und ist das… ist das mein Rubin?!"
 msgstr "Партнёр! Ты жив! А это… это мой рубин?!"
@@ -4094,6 +4145,9 @@ msgstr "С твоего последнего визита: %d золота"
 
 msgid "Seite %d von %d"
 msgstr "Страница %d из %d"
+
+msgid "Seite aus einem Geschäftsbuch"
+msgstr "Страница из счётной книги"
 
 msgid "Seitenverhältnis"
 msgstr "Соотношение сторон"
@@ -5004,6 +5058,9 @@ msgstr "А кто держит верёвку, когда Эгон спит?"
 msgid "Wer lässt es fallen"
 msgstr "Кто роняет"
 
+msgid "Wer stirbt, lässt alles fallen. Mein Kollege sammelt es ein, ich verkaufe es dem Nächsten. Ware ohne Einkaufspreis! – E."
+msgstr "Кто умирает, роняет всё. Мой коллега подбирает, я продаю следующему. Товар без закупочной цены! – Э."
+
 msgid "Wer tötet, fliegt mit dem Rest weiter"
 msgstr "Убивший выстрел летит дальше с остатком"
 
@@ -5174,6 +5231,9 @@ msgstr "Разрушь %d камней"
 
 msgid "Zerstöre einen Stein"
 msgstr "Разрушь камень"
+
+msgid "Zettel"
+msgstr "Записки"
 
 msgid "Zieh Gold ins Inventar, um es in den Dungeon mitzunehmen (Shift: Menge wählen)."
 msgstr "Перетащи золото в инвентарь, чтобы взять его в подземелье (Shift: выбрать количество)."

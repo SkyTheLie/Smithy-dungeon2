@@ -833,6 +833,14 @@ Jede Mechanik ist eine eigene Klasse, `BossBrain` ruft sie nur auf (Angriff in `
 - `MetaState.backpack_tour_due`: nach Egons Tour, ein Rucksack im Lager (`first_backpack_index`), noch keiner angebaut, noch Platz (`can_attach_backpack`), noch nicht gezeigt (`backpack_tour_done`). Start: `MerchantShop._ready` (nach Trank-Vorführung), `_check_backpack_tour` nach dem Lernen eines Skills und nach einem Tausch.
 - `EgonScenes.run_backpack_tour`: Reiter Inventar, Rucksack leuchtet (`backpack_new`), Lager und Inventar leuchten (`backpack_drag`), `_drag_backpack`: Hand (`icon_hand.png`, Fingerspitze `HAND_TIP`) kommt, packt (Teil im Lager blass, `faint_index`), zieht Bild und Hand zu `BagLayout.first_spot` (`BackpackBoard.global_rect_of`), `MetaState.attach_backpack`; dann `backpack_done`. Admin: `MetaState.admin_backpack_tour_due`. Test: `test_backpack_tour`.
 
+## Zettel / Egons Geheimnis (SecretNotes, NotePaper, NoteReader, NotesWindow) – 2026-12-25, `feature/egons-geheimnis`
+
+- `data/notes.json` + `SecretNotes` (`scripts/systems/secret_notes.gd`, nur Regeln): `roll` (liegt auf dieser Ebene einer?), `next_id` (der nächste, den man noch nicht hat), `find` (speichert sofort), `excuse_due`/`take_excuse` (Egons Ausrede). Im Spielstand: `notes_found`, `notes_seen`, `notes_told`.
+- **Dungeon:** `Dungeon._place_note` wählt beim Bauen mit eigenem Zufall einen Kampfraum (`_random_fight_room`, auch für den Bomben-Raum) und setzt `DungeonRoom.note_id`; `_clear_room` lässt den Zettel fallen (`_drop_note`, `Pickup` Art `note`, raschelt wie die Quest-Steine). In der Endlosen Tiefe zählt der Dungeon, aus dem die Ebene kommt.
+- **Lesen:** `Pickup.note_taken` → `Dungeon.note_found` → `RunScene.note_reader` (`NoteReader`): hält das Spiel an, Klicks zählen erst nach `MIN_TIME`.
+- **Laden:** Knopf ganz links in der Icon-Leiste, `NotesWindow` (ein Reiter je Dungeon, fehlende als „?“). Beide Fenster zeichnen das Papier mit `NotePaper`.
+- Tests: `test_secret_notes`, `test_secret_notes_play`.
+
 ## Endlose Tiefe (EndlessDepth) – 2026-12-25, `feature/endlose-tiefe`
 
 - `data/endless.json` + `EndlessDepth` (`scripts/systems/endless_depth.gd`, nur Regeln). Id `Content.ENDLESS` („tiefe“): steht **nicht** in `Content.dungeons()`, damit Aufträge, Lexikon und Laden sie nicht mitzählen; `Content.dungeon("tiefe")` und `MetaState.is_dungeon_open` kennen sie.
