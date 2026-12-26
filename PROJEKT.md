@@ -44,6 +44,8 @@ Dateien `snake_case`, Klassen `PascalCase`, Bezeichner und Kommentare **Englisch
 
 Eigenes Repository, Remote `origin` = https://github.com/SkyTheLie/Smithy-dungeon2. `main` bleibt lauffähig, Arbeit auf Branches (`feature/…`, `fix/…`), kurze deutsche Commit-Nachrichten. `.godot/` nicht committen, `.import`/`.uid` schon.
 
+**Ordnernamen:** Das Spiel selbst behält seinen normalen Ordner (`Smithy_Dungeon_2`). Jede zusätzliche Arbeitskopie für einen Branch (Worktree) liegt daneben und beginnt mit `b_`: `git worktree add ../b_dungeon2_<thema> -b feature/<thema>`. Branches in Git heißen weiter `feature/…`, `fix/…`. Ist der Branch in `main`, Ordner mit `git worktree remove` entfernen (vorher auf nicht committete Arbeit prüfen) und Branch löschen.
+
 ## 5. Regeln für die KI
 
 1. Godot 4 / GDScript 2.0, statisch typisiert.
